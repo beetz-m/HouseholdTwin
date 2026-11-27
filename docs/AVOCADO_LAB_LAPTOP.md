@@ -38,22 +38,27 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
    python3.12 scripts/install_stack.py --venv ~/.virtualenvs/cramera-assist \
        --cram ~/WORK/assist-stack/cognitive_robot_abstract_machine --with-usd --dev
    ```
-   Import check (ROS sourced):
+   Import check (ROS sourced; use your ROS workspace, see step 3):
    ```bash
-   source /opt/ros/jazzy/setup.bash; source ~/ros_ws/install/setup.bash
+   source /opt/ros/jazzy/setup.bash; source ${ROS_WORKSPACE:-~/ros_ws}/install/setup.bash
    ~/.virtualenvs/cramera-assist/bin/python -c "import cramera_bridge, coraplex, cv2, trimesh, manifold3d, scipy, skimage, pxr; print('ok')"
    ```
    If one of the food modules is missing:
    `~/.virtualenvs/cramera-assist/bin/pip install opencv-python trimesh manifold3d scipy scikit-image`.
 
 3. **Ports.** The defaults are 8714 (viewer), 8772 (live) and 8773 (lab page). Check them with `ss -ltnp`. If one is
-   taken, set `AVOCADO_VIEWER_PORT`, `AVOCADO_LIVE_PORT` or `AVOCADO_PANEL_PORT`. If the ROS workspace is not
-   `~/ros_ws`, set `ROS_WORKSPACE`; if the environment lives elsewhere, set `AVOCADO_VENV`.
+   taken, set `AVOCADO_VIEWER_PORT`, `AVOCADO_LIVE_PORT` or `AVOCADO_PANEL_PORT`. If the environment lives
+   elsewhere, set `AVOCADO_VENV`.
+
+   **ROS workspace.** The launcher sources `~/ros_ws/install/setup.bash` unless `ROS_WORKSPACE` is set. On the
+   laptop the workspace is `~/WORK/ros2_ws` (it has `iai_pr2_description` and `iai_apartment`), so run the check and
+   the lab with `ROS_WORKSPACE=~/WORK/ros2_ws`, or `export ROS_WORKSPACE=~/WORK/ros2_ws` first. To find the right
+   workspace on another machine: `ls <ws>/install/share | grep -E "iai_pr2_description|iai_apartment"`.
 
 4. **Scripted check** (about 2 min, writes the recording `avocado_halve_pit`)
    ```bash
    cd ~/Documents/HouseholdTwin
-   cram/avocado_lab.sh --do detect,squeeze,cut,twist,spoon --name avocado_halve_pit
+   ROS_WORKSPACE=~/WORK/ros2_ws cram/avocado_lab.sh --do detect,squeeze,cut,twist,spoon --name avocado_halve_pit   # laptop; drop the variable if ~/ros_ws exists
    ```
    Expected (the GPU PC and a fresh clone, 2026-11-27):
    ```
@@ -65,7 +70,7 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
 
 5. **Start the lab**
    ```bash
-   cd ~/Documents/HouseholdTwin && nohup cram/avocado_lab.sh > /tmp/avocado_lab.log 2>&1 &
+   cd ~/Documents/HouseholdTwin && ROS_WORKSPACE=~/WORK/ros2_ws nohup cram/avocado_lab.sh > /tmp/avocado_lab.log 2>&1 &
    xdg-open http://127.0.0.1:8773/        # once the log says "avocado lab: open ..." (about 30 s)
    ```
    - The lab page has the live 3D view on the left and the commands, missions, questions, typed requests and the
