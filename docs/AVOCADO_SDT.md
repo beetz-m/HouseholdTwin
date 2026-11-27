@@ -200,6 +200,25 @@ annotation it adds or removes.
 The panel needs live CRAMERA, which is not available since 2026-11-06 (see section 5); the headless command
 sequence runs on CRAM main with the same outcomes.
 
+**CRAMERA lab "Preparing an avocado" (2026-11-27, `cram/avocado_lab.py`, `cram/avocado_lab.sh`).** The same kitchen
+on the assistance labs' stack (cramera 709833c + CRAM assist-labs, `~/.virtualenvs/cramera-assist`), served live
+to a CRAMERA viewer (3D view follows the PR2, every motion published and recorded) with its own lab page
+(`cram/avocado_lab.html`): commands, missions, questions and typed requests, and the views answers / belief /
+execution / imagined / plans / decision / audit / log; "Save this run" writes a CRAMERA recording. The pinned
+viewer's question panel shows only questions about saved scenes (it drops presets that need a live run), so the
+controls are on the lab page, not in CRAMERA's EQL panel.
+
+    cram/avocado_lab.sh                                   # open http://127.0.0.1:8773/ (viewer :8714, live :8772)
+    cram/avocado_lab.sh --do detect,squeeze,cut,twist,spoon --name avocado_halve_pit    # scripted, recorded
+
+Recordings: CRAMERA keeps only the objects present at the end, so the lab adds the pieces the kitchen removed (whole
+fruit, halves before pitting, the seed) and parks every piece out of sight in the frames where it did not exist.
+The scripted run reproduces section 5 (squeeze 3.40 N/mm as expected, cut as expected, twist torn: unexpected, spoon
+as expected, seed coat left); 'Guacamole in two days' from the page: every goal achieved, every risk prevented.
+Two compatibility fixes for CRAM of Nov 2026: `Color` stores HSV, so piece colours go through
+`avocado_world.rgb_color` (before, a yellow lemon showed dark purple); cramera 709833c reads the camera's
+`root_T_forward_view`, which this CRAM names `world_T_forward_view` (aliased in the lab).
+
 ## 7. A goal-directed agent: enforce goals, prevent risks, decide over the fruit's lifetime (`cram/avocado_agent.py`)
 
 **Effects.** Goals to enforce: halves apart, seed out, cavity clean, flesh intact, edible at service (eating quality

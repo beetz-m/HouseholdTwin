@@ -31,6 +31,7 @@ from semantic_digital_twin.datastructures.prefixed_name import PrefixedName  # n
 from semantic_digital_twin.robots.pr2 import PR2  # noqa: E402
 from semantic_digital_twin.world import World  # noqa: E402
 from semantic_digital_twin.world_description.geometry import Color, Mesh  # noqa: E402
+from avocado_world import rgb_color  # noqa: E402
 from semantic_digital_twin.world_description.shape_collection import ShapeCollection  # noqa: E402
 from semantic_digital_twin.world_description.world_entity import Body  # noqa: E402
 
@@ -50,7 +51,7 @@ SHELL_RGB = {"white": (0.93, 0.91, 0.86), "brown": (0.72, 0.50, 0.33)}
 def _mesh_body(name, path, rgb, collision=True):
     shape = Mesh(origin=HomogeneousTransformationMatrix(np.eye(4)), filename=path)
     vis = ShapeCollection([shape])
-    vis.dye_shapes(Color(*rgb, 1.0))
+    vis.dye_shapes(rgb_color(*rgb))
     coll = ShapeCollection([Mesh(origin=HomogeneousTransformationMatrix(np.eye(4)), filename=path)]) if collision \
         else ShapeCollection([])
     return Body(name=PrefixedName(name), visual=vis, collision=coll)

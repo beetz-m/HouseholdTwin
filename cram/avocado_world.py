@@ -24,6 +24,16 @@ except ImportError:
 from semantic_digital_twin.world import World
 from semantic_digital_twin.world_description.connections import FixedConnection
 from semantic_digital_twin.world_description.geometry import Color, Mesh
+
+
+def rgb_color(r, g, b, a=1.0):
+    """A CRAM Color from RGB channels on either CRAM: before Nov 2026 Color(R, G, B, A); from then on Color stores
+    hue, saturation, value (Color(*rgb) would read the RGB triple as HSV: a yellow lemon turns dark purple)."""
+    if hasattr(Color, "set_rgb"):
+        c = Color(opacity=a)
+        c.set_rgb(r, g, b)
+        return c
+    return Color(r, g, b, a)
 from semantic_digital_twin.world_description.shape_collection import ShapeCollection
 from semantic_digital_twin.world_description.world_entity import Body
 
@@ -94,7 +104,7 @@ class AvocadoMeshes:
 def _body(name, path, rgb, collision, origin):
     shape = Mesh(origin=HomogeneousTransformationMatrix(origin), filename=path)
     visual = ShapeCollection([shape])
-    visual.dye_shapes(Color(*rgb, 1.0))
+    visual.dye_shapes(rgb_color(*rgb))
     coll = ShapeCollection([Mesh(origin=HomogeneousTransformationMatrix(origin), filename=path)]) \
         if collision else ShapeCollection([])
     return Body(name=PrefixedName(name), visual=visual, collision=coll)
@@ -171,7 +181,7 @@ def spawn_board(world, xy, counter_top, size=(0.34, 0.24, 0.04), name="cutting_b
     """A wooden cutting board on the counter (box); returns its top height. A thick board lifts the fruit far enough
     above the counter for a knife held flat in the fruit's cut plane (the gripper and forearm stay above the counter)."""
     from semantic_digital_twin.world_description.geometry import Box, Scale
-    shape = Box(scale=Scale(*size), color=Color(0.62, 0.45, 0.28, 1.0))
+    shape = Box(scale=Scale(*size), color=rgb_color(0.62, 0.45, 0.28))
     body = Body(name=PrefixedName(name), visual=ShapeCollection([shape]),
                 collision=ShapeCollection([Box(scale=Scale(*size))]))
     board = World()
