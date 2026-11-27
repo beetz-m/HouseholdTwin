@@ -1,0 +1,81 @@
+# CRAMERA lab "Preparing an avocado" on the laptop
+
+The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with its own lab page. It needs three things:
+- this repository plus the lab data from branch `lab-data`;
+- the assistance labs' stack: cramera 709833c with CRAM `assist-labs` 0c462e6b73, in `~/.virtualenvs/cramera-assist`;
+- ROS Jazzy with a ROS workspace that holds the PR2 and iai apartment descriptions.
+
+## Prompt for a Claude session on the laptop
+
+> Set up and start the CRAMERA lab "Preparing an avocado" from beetz-m/HouseholdTwin, following
+> docs/AVOCADO_LAB_LAPTOP.md in that repo. Clone or pull the repo to ~/Documents/HouseholdTwin. Unpack the lab data
+> from branch lab-data and check its checksum. If ~/.virtualenvs/cramera-assist is missing or fails the import check,
+> build the assist stack as described there; don't switch or reset checkouts other sessions work in. Find free ports
+> (never stop another session's viewer). Run the scripted check and compare its four STEP lines with the doc. Then
+> start the lab and open the lab page in my browser.
+
+## Steps
+
+1. **Repository and lab data**
+   ```bash
+   git clone git@github.com:beetz-m/HouseholdTwin.git ~/Documents/HouseholdTwin   # or: git -C ~/Documents/HouseholdTwin pull
+   cd ~/Documents/HouseholdTwin
+   git fetch origin lab-data
+   git show origin/lab-data:avocado_lab_data.tar.gz > avocado_lab_data.tar.gz && tar xzf avocado_lab_data.tar.gz
+   sha256sum avocado_lab_data.tar.gz      # starts with 0b35eea1df9099ea
+   ```
+   This unpacks `cram/meshes/` and `assets/food/avocado_4/{instance.json, sdt.usda, truth.usda, belief/}`, about 15 MB.
+
+2. **Assist stack** (skip this step if `~/.virtualenvs/cramera-assist` exists and the import check below passes)
+   ```bash
+   mkdir -p ~/WORK/assist-stack
+   git clone --branch assist-labs git@github.com:beetz-m/cognitive_robot_abstract_machine.git \
+       ~/WORK/assist-stack/cognitive_robot_abstract_machine
+   git -C ~/WORK/assist-stack/cognitive_robot_abstract_machine checkout --detach 0c462e6b73
+   git -C ~/cramera fetch origin                          # ~/cramera: clone of AICOR-Solutions/cramera
+   git -C ~/cramera worktree add --detach ~/WORK/assist-stack/cramera 709833c
+   cd ~/WORK/assist-stack/cramera
+   python3.12 scripts/install_stack.py --venv ~/.virtualenvs/cramera-assist \
+       --cram ~/WORK/assist-stack/cognitive_robot_abstract_machine --with-usd --dev
+   ```
+   Import check (ROS sourced):
+   ```bash
+   source /opt/ros/jazzy/setup.bash; source ~/ros_ws/install/setup.bash
+   ~/.virtualenvs/cramera-assist/bin/python -c "import cramera_bridge, coraplex, cv2, trimesh, manifold3d, scipy, skimage, pxr; print('ok')"
+   ```
+   If one of the food modules is missing:
+   `~/.virtualenvs/cramera-assist/bin/pip install opencv-python trimesh manifold3d scipy scikit-image`.
+
+3. **Ports.** The defaults are 8714 (viewer), 8772 (live) and 8773 (lab page). Check them with `ss -ltnp`. If one is
+   taken, set `AVOCADO_VIEWER_PORT`, `AVOCADO_LIVE_PORT` or `AVOCADO_PANEL_PORT`. If the ROS workspace is not
+   `~/ros_ws`, set `ROS_WORKSPACE`; if the environment lives elsewhere, set `AVOCADO_VENV`.
+
+4. **Scripted check** (about 2 min, writes the recording `avocado_halve_pit`)
+   ```bash
+   cd ~/Documents/HouseholdTwin
+   cram/avocado_lab.sh --do detect,squeeze,cut,twist,spoon --name avocado_halve_pit
+   ```
+   Expected (the GPU PC and a fresh clone, 2026-11-27):
+   ```
+   STEP SqueezeTest     as expected  stiffness 3.40 N/mm at 3 N
+   STEP CutRoundSeed    as expected  scored, F_puncture_N 13.10
+   STEP TwistApart      unexpected   halved_torn, T_peak_Nm 0.18; flesh tears and stays on the seed
+   STEP RemoveSeed      as expected  pitted_testa_left, F_peak_N 3.37; spoon took flesh from the cavity rim
+   ```
+
+5. **Start the lab**
+   ```bash
+   cd ~/Documents/HouseholdTwin && nohup cram/avocado_lab.sh > /tmp/avocado_lab.log 2>&1 &
+   xdg-open http://127.0.0.1:8773/        # once the log says "avocado lab: open ..." (about 30 s)
+   ```
+   - The lab page has the live 3D view on the left and the commands, missions, questions, typed requests and the
+     robot's views on the right.
+   - "Save this run" writes a recording; replay it at `http://127.0.0.1:8714/?scene=<name>`.
+   - To stop the lab, kill the `avocado_lab.py` process and the viewer started on 8714 by PID.
+
+## Notes
+
+- Use the lab page for the controls. CRAMERA's own EQL panel in this version does not offer questions about a live
+  run.
+- The simulation is kinematic: knife, fingers and spoon pass through the fruit. Forces and outcomes come from the
+  avocado mechanics (`food/avocado_process.py`) on the hidden true avocado.
