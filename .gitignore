@@ -17,3 +17,4 @@ avocado_explorer/build/
 *.egg-info/
 cram/appearance_build/
 cram/robots/garmi_*/
+data/apartment_colours_*.png

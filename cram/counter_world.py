@@ -31,7 +31,8 @@ URDF = HERE / "robots/garmi_hybrid/garmi_hybrid.urdf"
 COUNTER_TOP = 0.90                      # standard kitchen worktop height (DIN EN 1116 range 0.85-0.95; here 0.90)
 COUNTER_FRONT_X = 2.07                  # the board (X = 2.4) lies 0.33 m behind the front edge
 COUNTER_SIZE = (0.65, 1.40, COUNTER_TOP)  # depth (x), width (y), height (z)
-BASE_GAP = 0.04                         # between the base's front face and the counter
+WORKTOP_THICKNESS = 0.04                # oak worktop slab on the cabinet (the apartment's kitchen; ILLUSTRATIVE)
+BASE_GAP = 0.04                        # between the base's front face and the counter
 BASE_HALF = 0.26                        # half the compact base's size (garmi_compact.BASE_SIZE)
 
 
@@ -74,10 +75,15 @@ def counter_with_garmi(board_xy, torso=None):
     world = World()
     with world.modify_world():
         world.add_kinematic_structure_entity(Body(name=PrefixedName("map")))
+    # built like the EASE apartment's kitchen (photos, cram/appearance.py): a 40 mm oak worktop on an anthracite cabinet
     d, w, h = COUNTER_SIZE
-    counter = _box_world("countertop", (d, w, h), (0.93, 0.92, 0.89))
+    t = WORKTOP_THICKNESS
+    cabinet = _box_world("counter_cabinet", (d, w, h - t), (0.21, 0.21, 0.205))
+    world.merge_world_at_pose(cabinet, HomogeneousTransformationMatrix.from_xyz_rpy(
+        COUNTER_FRONT_X + d / 2, board_xy[1], (h - t) / 2, reference_frame=world.root))
+    counter = _box_world("countertop", (d, w, t), (0.66, 0.46, 0.27))
     world.merge_world_at_pose(counter, HomogeneousTransformationMatrix.from_xyz_rpy(
-        COUNTER_FRONT_X + d / 2, board_xy[1], h / 2, reference_frame=world.root))
+        COUNTER_FRONT_X + d / 2, board_xy[1], h - t / 2, reference_frame=world.root))
     garmi = URDFParser.from_file(str(URDF)).create_world()
     bx, by = base_xy(board_xy[1])
     with world.modify_world():

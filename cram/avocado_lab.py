@@ -103,8 +103,10 @@ def serve_lab(k, viz):
 
 
 CAMERA = {"position": [1.15, 1.35, 1.75], "target": [2.4, 2.2, 0.9], "fov": 50.0, "far": 60.0}
-if K.GARMI:      # GARMI at the countertop: seen from the front left, over its left shoulder onto the board and the rack
-    CAMERA = {"position": [1.25, 2.95, 1.75], "target": [2.35, 2.05, 0.92], "fov": 48.0, "far": 30.0}
+ENVIRONMENT = "Avocado kitchen (iai apartment)"
+if K.GARMI:      # GARMI at the countertop: seen across the counter, facing the robot (from behind, its head hid the board)
+    CAMERA = {"position": [3.25, 3.05, 1.75], "target": [2.15, 2.10, 1.00], "fov": 50.0, "far": 30.0}
+    ENVIRONMENT = "Single countertop (EASE apartment materials)"
 ROBOT_LABEL = {"pr2": "PR2", "hybrid": "GARMI (soft gripper + tool changer)", "toolchanger": "GARMI (two tool changers)",
                "hands": "GARMI (two dexterous hands)"}[K.ROBOT]
 HIDDEN = [0.0, 0.0, -50.0, 0.0, 0.0, 0.0, 1.0]       # where a piece waits in the replay while it does not exist
@@ -167,7 +169,7 @@ class RemovedPieces:
                 f.setdefault(o["key"], HIDDEN)
         scene["camera"] = dict(CAMERA)             # the counter seen over the PR2's left shoulder
         scene["task"] = scene.get("task") or f"{ROBOT_LABEL} prepares an avocado: detect, squeeze, cut round the seed, twist, spoon"
-        scene["environmentName"] = scene.get("environmentName") or "Avocado kitchen (iai apartment)"
+        scene["environmentName"] = scene.get("environmentName") or ENVIRONMENT
         (bundle / "scene.json").write_text(json.dumps(scene))
         (bundle / "trajectory.json").write_text(json.dumps(traj))
         K.say(f"recording completed: {len(added)} removed pieces added, {len(scene['objects'])} objects")

@@ -16,9 +16,14 @@ How it reaches CRAMERA without changing cramera or the ROS workspace:
 
 Textures are procedural (tileable spectral noise, periodic Worley cells), generated once and cached in
 ``cram/appearance_build/`` (gitignored; about a minute on first use). Colours: avocado skin from the twin's ripeness
-colour model (food/avocado.py skin_colour, ashton2006), flesh bands from the piece manifest; the kitchen's materials
-are a plausible modern kitchen (white matte lacquer fronts, oiled oak worktop, brushed stainless sink, black glass
-ceramic hob), not a survey of the real IAI kitchen (ILLUSTRATIVE).
+colour model (food/avocado.py skin_colour, ashton2006), flesh bands from the piece manifest. The apartment's
+materials follow photos of the real EASE apartment (scripts/sample_apartment_colours.py -> data/apartment_colours.json;
+since 2026-11-28, user request "the iai apartment still has the wrong textures"): anthracite super-matt kitchen fronts
+and island body with stainless bar handles, a natural (knotty) oak worktop, black glass hob and oven, white walls, a
+light grey-washed plank floor, rust velvet sofa and armchair, light oak wardrobe, coffee table and bedside table,
+aluminium window frames. The model's meshes carry no colours (the Isaac import of the same URDF renders a default grey),
+so hue and lightness come from the photos; the photos are not calibrated (mixed daylight and ceiling light, white walls
+read 0.43-0.72), so the albedos are ILLUSTRATIVE, photo-derived. Patterns are procedural, not scans.
 
     AVOCADO_APPEARANCE=plain   switches all of it off (the flat colours as before)
 """
@@ -35,7 +40,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 BUILD = HERE / "appearance_build"
-VERSION = "1"
+VERSION = "2"   # 2: materials of the real EASE apartment (photos)
 
 
 def enabled() -> bool:
@@ -161,7 +166,7 @@ def glass_ceramic(n, seed):
     return Texture(a, 0.05 * smudge, 0.05 + 0.10 * smudge, 0.0, 0.5)
 
 
-def plaster(n, seed, colour=(0.87, 0.85, 0.81)):
+def plaster(n, seed, colour=(0.88, 0.87, 0.85)):   # neutral white (photos)
     m = spectral(n, 2.0, seed)
     g = spectral(n, 0.9, seed + 1)
     a = np.asarray(colour)[None, None, :] * (0.96 + 0.06 * m[..., None])
@@ -226,6 +231,14 @@ def citrus(n, seed, colour=(0.95, 0.80, 0.16)):
     return Texture(np.clip(a, 0, 1), -2.0 * pore + 0.5 * m, 0.38 + 0.15 * pore, 0.0, 4.0)
 
 
+def velvet(n, seed, colour):
+    """velvet: soft pile shading (large brushed patches lighter or darker with the pile direction), fine fibre noise"""
+    pile = spectral(n, 2.6, seed, stretch=(1.0, 1.6))
+    fine = spectral(n, 0.5, seed + 1)
+    a = np.asarray(colour)[None, None, :] * (0.82 + 0.30 * pile[..., None] + 0.06 * fine[..., None])
+    return Texture(np.clip(a, 0, 1), 0.6 * fine + 0.4 * pile, 0.92, 0.0, 1.5)
+
+
 def paper(n, seed, colour):
     m = spectral(n, 1.3, seed)
     a = np.asarray(colour)[None, None, :] * (0.96 + 0.06 * m[..., None])
@@ -237,9 +250,14 @@ MATERIALS = {
     "oak_worktop": (lambda n: wood(n, 11, (0.66, 0.46, 0.27), staves=30, stave_len=0.5, rough=0.48), 1024, 1.2, False),
     "oak_floor": (lambda n: wood(n, 12, (0.66, 0.55, 0.43), staves=16, stave_len=0.5, grain=0.14, rough=0.55), 1024, 2.4, False),
     "walnut": (lambda n: wood(n, 13, (0.36, 0.23, 0.14), staves=8, stave_len=1.0, rough=0.45, joints=False), 1024, 1.0, False),
+    "oak_light": (lambda n: wood(n, 15, (0.74, 0.57, 0.38), staves=6, stave_len=1.0, grain=0.16, rough=0.55, joints=False), 1024, 1.0, False),
+    "floor_greywash": (lambda n: wood(n, 16, (0.68, 0.65, 0.60), staves=10, stave_len=0.5, grain=0.10, rough=0.6, dark=0.85), 1024, 2.4, False),
+    "velvet_rust": (lambda n: velvet(n, 17, (0.50, 0.22, 0.09)), 512, 0.5, False),
+    "aluminium": (lambda n: brushed(n, 34, (0.75, 0.76, 0.77), rough=0.4), 256, 0.3, False),
+    "metal_black": (lambda n: brushed(n, 35, (0.06, 0.06, 0.065), rough=0.4), 256, 0.2, False),
     "beech_board": (lambda n: wood(n, 14, (0.80, 0.62, 0.42), staves=10, stave_len=1.0, grain=0.12, rough=0.62, joints=False), 512, 0.25, False),
     "lacquer_white": (lambda n: lacquer(n, 21, (0.86, 0.86, 0.84)), 512, 0.6, False),
-    "lacquer_anthracite": (lambda n: lacquer(n, 22, (0.15, 0.16, 0.17), rough=0.45), 512, 0.6, False),
+    "lacquer_anthracite": (lambda n: lacquer(n, 22, (0.21, 0.21, 0.205), rough=0.62), 512, 0.6, False),  # super-matt
     "steel_brushed": (lambda n: brushed(n, 31), 512, 0.3, False),
     "steel_polished": (lambda n: brushed(n, 32, (0.80, 0.80, 0.81), rough=0.12), 512, 0.15, False),
     "chrome": (lambda n: brushed(n, 33, (0.90, 0.90, 0.91), rough=0.06), 256, 0.2, False),
@@ -400,19 +418,21 @@ def cached(folder: str, key: str, build) -> Path:
 
 # %% the kitchen ---------------------------------------------------------------------------------------------------
 
-KITCHEN_RULES = [  # (link name pattern, material); first match wins
+KITCHEN_RULES = [  # (link name pattern, material); first match wins; from the photos (see the module docstring)
     (r"countertop|island_waterfall|island_back", "oak_worktop"),
     (r"^cooktop|hotplate|^oven", "black_glass"),
     (r"^sink", "steel_brushed"),
     (r"^tap", "chrome"),
-    (r"handle", "steel_brushed"),
+    (r"wardrobe.*handle", "metal_black"),          # black bar handles on the oak wardrobe
+    (r"handle", "steel_brushed"),                  # stainless bar handles on the kitchen fronts
     (r"coffe_machine", "black_plastic"),
     (r"useless_underbar", "lacquer_anthracite"),
-    (r"table_area|coffee_table|bedside_table|wardrobe", "walnut"),
-    (r"sofa|armchair", "fabric"),
+    (r"coffee_table|bedside_table|wardrobe", "oak_light"),
+    (r"table_area", "lacquer_anthracite"),         # not in the photos: the model's own dark top (big_table_1.dae)
+    (r"sofa|armchair", "velvet_rust"),
     (r"^walls", "plaster"),
     (r"^windows", "window"),
-    (r"cabinet|door|drawer|side_|dishwasher|fridge", "lacquer_white"),
+    (r"cabinet|door|drawer|side_|dishwasher|fridge", "lacquer_anthracite"),
 ]
 KEEP = set()
 
@@ -474,17 +494,17 @@ def walls_prims(mesh):
 
 
 def window_prims(mesh):
-    """the windows: the large flat panes as clear glass (so the sky shows through), frames and sills white"""
+    """the windows: the large flat panes as clear glass (so the sky shows through), frames and sills aluminium"""
     pane = (mesh.area_faces > 0.3) & (np.abs(mesh.face_normals).max(1) > 0.99)   # 28 triangles, 18.6 m2 of glass
     out = []
-    for sel, mat in ((pane, "glass"), (~pane, "lacquer_white")):
+    for sel, mat in ((pane, "glass"), (~pane, "aluminium")):
         if sel.any():
             out.append((mesh.submesh([np.nonzero(sel)[0]], append=True), mat))
     return out
 
 
 def add_floor(world, bounds=((-0.02, -0.13), (18.92, 5.12))):
-    """an oak floor under the apartment (visual only: no collision, so planning is unchanged)"""
+    """a light grey-washed plank floor under the apartment (visual only: no collision, so planning is unchanged)"""
     import trimesh
     from semantic_digital_twin.datastructures.prefixed_name import PrefixedName
     from semantic_digital_twin.world_description.connections import FixedConnection
@@ -499,7 +519,7 @@ def add_floor(world, bounds=((-0.02, -0.13), (18.92, 5.12))):
     (x0, y0), (x1, y1) = bounds
     box = trimesh.creation.box(extents=(x1 - x0, y1 - y0, 0.02))
     box.apply_translation(((x0 + x1) / 2, (y0 + y1) / 2, -0.0105))
-    path = cached("kitchen", f"floor|{bounds}", lambda p: write_gltf(p, [(box, "oak_floor")]))
+    path = cached("kitchen", f"floor|{bounds}", lambda p: write_gltf(p, [(box, "floor_greywash")]))
     body = Body(name=PrefixedName("kitchen_floor"), visual=ShapeCollection([Mesh(filename=str(path))]),
                 collision=ShapeCollection([]))
     with world.modify_world():
