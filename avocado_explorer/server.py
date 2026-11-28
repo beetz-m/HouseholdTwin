@@ -34,7 +34,8 @@ mimetypes.add_type("text/javascript", ".js")
 
 
 class KB:
-    def __init__(self):
+    def __init__(self, live: bool = False):
+        self.live = live
         self.kb, self.error, self.loaded_s = None, None, None
         self.lock = threading.Lock()
         import krrood.ontomatic.knowrob_queries.engine  # noqa: F401  (imported here, in the main thread)
@@ -44,7 +45,7 @@ class KB:
     def _load(self):
         t0 = time.time()
         try:
-            kb = avokb.AvocadoKB()
+            kb = avokb.AvocadoKB(live=self.live)
             self.kb, self.loaded_s = kb, round(time.time() - t0, 1)
         except BaseException as e:  # noqa: BLE001 - shown on the page
             self.error = f"{type(e).__name__}: {e}\n{traceback.format_exc(limit=3)}"
@@ -57,13 +58,13 @@ class KB:
             out["kb"] = json.loads(f.read_text())
         return out
 
-    def ask(self, query: str):
+    def ask(self, query: str, scene: bool = False):
         if not self.kb:
             st = self.status()
             return dict(query=query, status="NOT_READY", message=st["state"] + (": " + st["error"] if st["error"] else ""),
                         columns=[], open=None, closed=None, view=[])
         with self.lock:
-            return self.kb.ask(query)
+            return self.kb.ask(query, scene=scene)
 
 
 def make_handler(kb: KB):
@@ -110,7 +111,7 @@ def make_handler(kb: KB):
             if not q:
                 return self._json(dict(error="missing query"), 400)
             try:
-                return self._json(kb.ask(q))
+                return self._json(kb.ask(q, scene=bool(body.get("scene"))))
             except Exception as e:  # noqa: BLE001 - a query the engine cannot take is an answer, not a crash
                 return self._json(dict(query=q, status="REJECTED", message=f"{type(e).__name__}: {e}", columns=[],
                                        open=None, closed=None, view=[]))
@@ -121,8 +122,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8774)
     ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--live", action="store_true", help="also load the lab's live A-box (build/avocado-live.ttl)")
     a = ap.parse_args()
-    kb = KB()
+    kb = KB(live=a.live)
     srv = ThreadingHTTPServer((a.host, a.port), make_handler(kb))
     print(f"avocado explorer: open http://{a.host}:{a.port}/", flush=True)
     srv.serve_forever()

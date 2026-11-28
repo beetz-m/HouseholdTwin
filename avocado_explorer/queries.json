@@ -3,7 +3,8 @@
  "prefixes": {
   "avo": "https://aicor.knowledge/household/avocado#",
   "inst": "https://aicor.knowledge/household/food/avocado_4#",
-  "dul": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"
+  "dul": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#",
+  "live": "https://aicor.knowledge/household/food/avocado_4/live#"
  },
  "default_namespace": "avo",
  "chapters": [

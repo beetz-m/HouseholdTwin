@@ -68,6 +68,50 @@ at the top left is hidden, and a "☰ Layers" button in the playback footer (nex
 opens it as a pop-up. It closes with Escape or a click elsewhere. Because this is done in the plugin, the cramera
 checkout stays unchanged, but it applies to every scene of a viewer that has the plugin installed.
 
+## Intention, Realization, Causal (tabs next to KnowRob)
+
+User decisions 2026-11-28:
+- the panes are tabs on the right;
+- they are driven by the knowledge base, and queries expand them;
+- the structure has three parts.
+
+The design follows the OKF action ontology (`foundation/okf/cram/action-ontology/01-intentional-causal-structure.md`):
+the intentional structure lives on the mission and the designator, the causal structure is the believed world, and
+the realization binds the one to the other.
+
+- **What each pane shows:**
+  - **Intention:** the mission and its servings; the goals to enforce (P ≥ min) and the risks to prevent (P ≤ max;
+    safety rules at 0), each with the chosen plan's predicted probability and, after execution, what happened (the
+    agent's effect audit); the strategies that keep each risk under its bound, with their setting for this run; the
+    objective; the decision.
+  - **Realization:** the chosen plan (its dimensions, how many plans were compared and how many meet every bound);
+    per designator the motion phases, the parameters chosen for this run (and the belief variables they come from),
+    and the guards on the motion with the risk each prevents.
+  - **Causal:** the believed avocado (each belief variable with mean ± sd and its 90 % interval bar, what it
+    estimates and describes), its state (integrity, seed, seed coat), and the causal laws of the believed world
+    (what each reads, which risks it decides, in which tissue).
+- **Where the data comes from:** the lab assembles the structures (`cram/avocado_structure.py`, served at
+  `/api/structure`) from the agent (`avocado_agent.py`: mission, bounds, plans compared by mental simulation, decision,
+  audits), the SDT node's belief, and the designators' task models. `avocado_explorer/live_kb.py` turns them into the
+  live A-box of the knowledge base, with classes Mission, GoalBound, RiskBound, SafetyRule, Strategy, Objective,
+  PlanChoice, Decision, MotionPhase, PhaseParameter, Guard, BeliefVariable, StateAttribute and CausalLaw, and the
+  defined classes ViolatedBound and MetBound. These are linked to the static outcomes, parts, hidden properties and
+  steps.
+- **How the knowledge base follows the lab:** the plugin polls the structure every 2 s. On each new version it writes
+  the A-box and starts a fresh krrood process (`avocado_explorer/server.py --live`), about 5 s, then switches to it
+  when it is ready. krrood slowed down from reload to reload inside one process, so the viewer no longer imports krrood.
+- **How queries reach the panes:** every answer, asked in a pane's **Ask** list (12 live questions) or in the KnowRob
+  tab, expands and colours the pane nodes it names. Its visualization goals light the referents in 3D: a risk shows
+  the tissue it threatens, a strategy the tissue of the risk it prevents, a parameter the part its belief describes.
+  The KnowRob tab says which panes an answer reached.
+
+**Limits (v1):**
+- The intention is the mission's, set by the agent. Before a mission is planned, the standard bounds are shown
+  without predictions.
+- The designator's own telos is in its card in the designator pane, not yet filtered into the Intention pane.
+- The strategies, causal laws and effect-to-tissue mappings are tables in `avocado_structure.py`, read from the
+  agent and mechanics code, not inferred.
+
 ## Install and run
 
 `cram/avocado_lab.sh` installs the plugin into the lab's environment once

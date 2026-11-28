@@ -26,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 BUILD = HERE / "build"
 FILES = [BUILD / "avocado-tbox.ttl", BUILD / "avocado-abox.ttl"]
 CLOSURE = BUILD / "avocado-closure.ttl"
+LIVE_FILE = BUILD / "avocado-live.ttl"      # the lab's live structures (live_kb.py), when a lab runs
 COLOURS = {"red", "amber", "green", "blue", "grey"}
 VIZ = {"show": (1, 2), "focus": (1,), "label": (2,), "cut": (1,), "highlight": (1, 2)}   # highlight = show (nacelle explorer)
 CUTS = {"none", "halves", "quarter"}
@@ -159,12 +160,13 @@ class Views:
     """which meshes show an individual (rdflib over the same Turtle: a lookup, not reasoning)"""
 
     LINKS = ["actsOn", "damages", "leavesOn", "isPropertyOf", "affects", "aboutPart", "isValueOf"]
-    SCENE_LINKS = LINKS + ["usesInstrument"]
+    SCENE_LINKS = LINKS + ["usesInstrument", "threatens", "concernsPart", "beliefAbout", "stateOf", "lawAffects",
+                           "prevents", "guardPrevents", "chosenFrom", "isPhaseOf", "estimates"]
 
-    def __init__(self):
+    def __init__(self, live=None):
         from rdflib import Graph, Namespace
         self.g = Graph()
-        for f in FILES:
+        for f in FILES + ([live] if live else []):
             self.g.parse(f)
         self.AVO = Namespace(questions()["prefixes"]["avo"])
 
@@ -188,27 +190,31 @@ class Views:
                 out += self.meshes(str(o), 0)
         return list(dict.fromkeys(out))
 
-    def scene_bodies(self, iri: str, depth: int = 0) -> list[str]:
-        """the CRAMERA kitchen's body-name patterns that show an individual (avo:sceneBody; a step shows the parts it
-        acts on and the instruments it uses, an outcome the parts it damages, ...)"""
+    def scene_bodies(self, iri: str) -> list[str]:
+        """the CRAMERA kitchen's body-name patterns that show an individual (avo:sceneBody), else those of the
+        individuals it is linked to, nearest first (up to three links: a step shows the parts it acts on and the
+        instruments it uses, an outcome the parts it damages, a strategy the tissue of the risk it prevents, a phase
+        parameter the part of the belief it was chosen from ...)"""
         from rdflib import URIRef
-        s = URIRef(iri)
-        own = [str(o) for o in self.g.objects(s, self.AVO.sceneBody)]
-        if own or depth:
-            return own
-        out = []
-        for p in self.SCENE_LINKS:
-            for o in self.g.objects(s, self.AVO[p]):
-                out += self.scene_bodies(str(o), depth + 1)
-        if not out:
-            for o in self.g.objects(s, self.AVO.isFavouredBy):
-                out += self.scene_bodies(str(o), 0)
-        return list(dict.fromkeys(out))
+        frontier, seen = [URIRef(iri)], {URIRef(iri)}
+        for _ in range(4):
+            out = [str(o) for s in frontier for o in self.g.objects(s, self.AVO.sceneBody)]
+            if out:
+                return list(dict.fromkeys(out))
+            nxt = []
+            for s in frontier:
+                for p in self.SCENE_LINKS + ["isFavouredBy"]:
+                    for o in self.g.objects(s, self.AVO[p]):
+                        if o not in seen:
+                            seen.add(o)
+                            nxt.append(o)
+            frontier = nxt
+        return []
 
 
 # ------------------------------------------------------------------------------------------------ the engine
 class AvocadoKB:
-    def __init__(self):
+    def __init__(self, live: bool = False):
         from krrood.ontomatic.knowrob_queries.closure import DeclaredClosure
         from krrood.ontomatic.knowrob_queries.engine import KnowRobQueryEngine, WorldAnswer
         from krrood.ontomatic.owl_import.class_generation import OntologyIndividual
@@ -226,9 +232,11 @@ class AvocadoKB:
             raise SystemExit(f"missing {', '.join(map(str, missing))}: run avocado_explorer/build_kb.py")
         q = questions()
         self.prefixes = q["prefixes"]
-        self.kb = OntologyKnowledgeBase.from_files([str(f) for f in FILES])
+        files = FILES + ([LIVE_FILE] if live and LIVE_FILE.exists() else [])
+        self.live = live and LIVE_FILE.exists()
+        self.kb = OntologyKnowledgeBase.from_files([str(f) for f in files])
         self.engine = Engine(self.kb, self.prefixes, q["default_namespace"], closure=DeclaredClosure.from_turtle(CLOSURE))
-        self.views = Views()
+        self.views = Views(LIVE_FILE if self.live else None)
 
     def ask(self, query: str, maximum_rows: int = 500, scene: bool = False) -> dict:
         """scene: the view commands name the CRAMERA kitchen's body patterns ("bodies") instead of the explorer's meshes;

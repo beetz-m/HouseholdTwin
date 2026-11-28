@@ -265,6 +265,12 @@ class ControlPage:
                     self.reply(200, PANEL_HTML, "text/html; charset=utf-8")
                 elif self.path == "/api/state":
                     self.reply(200, json.dumps(page.state()))
+                elif self.path == "/api/structure":       # intention, realization, causal (avocado_structure.py)
+                    import avocado_structure
+                    try:
+                        self.reply(200, json.dumps(avocado_structure.structure(page.k), default=str))
+                    except Exception as e:  # noqa: BLE001 - reported to the panes
+                        self.reply(500, json.dumps({"error": f"{type(e).__name__}: {e}"}))
                 else:
                     self.reply(404, json.dumps({"error": "not found"}))
 

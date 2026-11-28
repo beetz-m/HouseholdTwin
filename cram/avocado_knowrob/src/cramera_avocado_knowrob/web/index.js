@@ -15,6 +15,7 @@ import { SidePanel } from '../../panels/panel-host.js';
 import { ownMeshes } from '../../scene/scene-highlights.js';
 import { layersInFooter } from './layers-button.js';
 import { DesignatorPane, LabLayout } from './designator-pane.js';
+import { StructurePanes } from './structure-panes.js';
 
 const NAME = 'avocado-knowrob';
 const STYLE_SHEET = new URL('avocado-knowrob.css', import.meta.url).href;
@@ -194,6 +195,7 @@ class KnowRobPane {
     this.api = context.api;
     this.marks = marks;
     this.element = el(document, 'section', 'avo-knowrob');
+    this.onAnswer = [];            // the structure panes expand what an answer names
     const head = el(document, 'div', 'akr-head');
     head.append(el(document, 'strong', null, 'KnowRob · avocado'));
     this.state = el(document, 'span', 'akr-state', 'knowledge base: …');
@@ -301,6 +303,8 @@ class KnowRobPane {
     this.time.textContent = a.ms !== undefined ? `${Math.round(a.ms)} ms` : '';
     if (a.formatted) this.setQuery(a.formatted);       // the canonical indented form (kql, as in the WindVRB panes)
     this.render(a);
+    for (const f of this.onAnswer) { try { f(a); } catch (e) { console.warn(e); } }
+    this.renderPaneHits();
     const legend = a.view?.length ? this.marks.apply(a.view) : (this.marks.clear(), []);
     this.legend.replaceChildren(...legend.map(([n, hex]) => {
       const s = el(this.doc, 'span', 'akr-key');
@@ -308,6 +312,21 @@ class KnowRobPane {
       s.append(i, this.doc.createTextNode(String(n).replace(/_/g, ' ')));
       return s;
     }));
+  }
+
+  renderPaneHits() {     // which structure panes the answer reached, with a button to each
+    const counts = this.structure?.counts ?? {};
+    const hits = Object.entries(counts).filter(([, n]) => n > 0);
+    if (!hits.length) return;
+    const p = el(this.doc, 'p', 'akr-panes');
+    p.append(this.doc.createTextNode('in the panes: '));
+    for (const [key, n] of hits) {
+      const b = el(this.doc, 'button', 'akr-panebtn', `${key[0].toUpperCase()}${key.slice(1)} (${n})`);
+      b.type = 'button';
+      b.addEventListener('click', () => this.showPane?.(key));
+      p.append(b);
+    }
+    this.answer.prepend(p);
   }
 
   render(a) {
@@ -376,6 +395,13 @@ export function register(context) {
   // the lab layout on avocado scenes: SDT scene left; right the action designators (top card) and KnowRob (tabs)
   const designators = new DesignatorPane(document, context, marks, pane, () => context.panels.show(NAME));
   const layout = new LabLayout(document, context, designators);
+  // the Intention, Realization and Causal panes, next to KnowRob (user decision 2026-11-28: tabs on the right)
+  const structure = new StructurePanes(document, context, pane);
+  pane.structure = structure;
+  for (const [key, label] of [['intention', 'Intention'], ['realization', 'Realization'], ['causal', 'Causal']]) {
+    context.panels.add(new SidePanel(`${NAME}-${key}`, label, structure.panes[key].element));
+  }
+  pane.showPane = (key) => context.panels.show(`${NAME}-${key}`);
   context.panels.add(new SidePanel(`${NAME}-eql`, 'EQL', layout.eql));
   context.bus.subscribe(ViewerEvent.SCENE_LOADED, (scene) => {
     pane.sceneShown();

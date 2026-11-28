@@ -84,6 +84,24 @@ CLASSES = [
     ("Knife", "Instrument", "", "cram/avocado_kitchen.py"), ("Spoon", "Instrument", "", "cram/avocado_kitchen.py"),
     ("CuttingBoard", "Instrument", "", "cram/avocado_kitchen.py"), ("Gripper", "Instrument", "", "cram/avocado_motions.py"),
     ("ParameterValue", DUL.Region, "The value one parameter has in this twin instance (drawn from the register).", "food/params.py sample"),
+    # the live structures of the lab (individuals: avocado_explorer/live_kb.py from cram/avocado_structure.py)
+    ("StructureEntity", DUL.Description, "An element of the robot's intentional, realization or causal structure "
+     "(OKF action-ontology 01-intentional-causal-structure).", "okf action ontology"),
+    ("Mission", "StructureEntity", "What the robot is asked to bring about, with servings and bounds (avocado_agent.py).", "cram/avocado_agent.py"),
+    ("Bound", "StructureEntity", "A chance bound on an effect of the mission.", "cram/avocado_agent.py"),
+    ("GoalBound", "Bound", "An effect to enforce: P(effect) >= minimum.", "cram/avocado_agent.py"),
+    ("RiskBound", "Bound", "An effect to prevent: P(effect) <= maximum.", "cram/avocado_agent.py"),
+    ("SafetyRule", "RiskBound", "A risk bound of 0 that is never traded for value.", "cram/avocado_agent.py"),
+    ("Objective", "StructureEntity", "What the robot maximises among the plans that meet the bounds.", "cram/avocado_agent.py"),
+    ("Strategy", "StructureEntity", "A way the plan keeps a risk under its bound (a plan dimension or a guard).", "cram/avocado_agent.py"),
+    ("PlanChoice", "StructureEntity", "The plan the robot chose (mental simulation over the belief).", "cram/avocado_agent.py"),
+    ("Decision", "StructureEntity", "Why this plan.", "cram/avocado_agent.py"),
+    ("MotionPhase", "StructureEntity", "A motion phase of a designator: its parameters must be set when it starts.", "food/avocado_tasks.py"),
+    ("PhaseParameter", "StructureEntity", "A parameter of a motion phase and the value chosen for this run.", "cram/avocado_kitchen.py"),
+    ("Guard", "StructureEntity", "A constraint on the motion (force, torque, clearance).", "food/schema.py; cram/avocado_agent.py"),
+    ("BeliefVariable", "StructureEntity", "A variable of the robot's particle belief about the avocado.", "food/avocado_belief.py"),
+    ("StateAttribute", "StructureEntity", "A discrete state of the avocado (integrity, seed, seed coat).", "food/schema.py"),
+    ("CausalLaw", "StructureEntity", "A law of the believed world that turns states and actions into effects.", "food/avocado_process.py; food/avocado_lifetime.py"),
 ]
 DISJOINT = [["PericarpLayer", "SkinLayer", "FleshBand", "Seed", "SeedCoatLayer", "EmbryoPart", "Lenticel",
              "PedicelRemnant", "VascularStrand", "VascularStrands", "Testa"],
@@ -118,6 +136,29 @@ OBJECT_PROPERTIES = [
     ("hasEvidenceStatus", "RegisterEntry", "EvidenceStatus", ["functional"], None, None, ""),
     ("ofParameter", "ParameterValue", "RegisterEntry", ["functional"], None, None, ""),
     ("isValueOf", "ParameterValue", "AnatomicalEntity", [], "hasParameterValue", None, ""),
+    # live structures
+    ("hasGoalBound", "Mission", "GoalBound", [], "isGoalBoundOf", None, "An effect the mission must bring about."),
+    ("hasRiskBound", "Mission", "RiskBound", [], "isRiskBoundOf", None, "An effect the mission must not cause."),
+    ("hasObjective", "Mission", "Objective", [], None, None, ""),
+    ("hasChosenPlan", "Mission", "PlanChoice", [], None, None, ""),
+    ("hasDecision", "Mission", "Decision", [], None, None, ""),
+    ("concernsOutcome", "Bound", "Outcome", [], None, None, "The step outcome the bound is about."),
+    ("threatens", "RiskBound", "FruitPart", [], None, None, "The tissue the risk would harm or spoil."),
+    ("concernsPart", "GoalBound", "AnatomicalEntity", [], None, None, "The tissue the goal is about."),
+    ("isPreventedBy", "RiskBound", "Strategy", [], "prevents", None, "A strategy that keeps the risk under its bound."),
+    ("riskDependsOn", "RiskBound", "HiddenProperty", [], None, None, "A hidden property that makes the risk likely."),
+    ("realizedIn", "Strategy", "PlanChoice", [], None, None, "The plan the strategy is part of."),
+    ("hasPhase", "PreparationStep", "MotionPhase", [], "isPhaseOf", None, ""),
+    ("hasParameter", "MotionPhase", "PhaseParameter", [], None, None, ""),
+    ("hasGuard", "MotionPhase", "Guard", [], None, None, ""),
+    ("guardPrevents", "Guard", "RiskBound", [], None, None, "The risk the guard is there for."),
+    ("chosenFrom", "PhaseParameter", "BeliefVariable", [], None, None, "The belief the value was chosen from."),
+    ("estimates", "BeliefVariable", "HiddenProperty", [], None, None, "The hidden property the belief variable is about."),
+    ("beliefAbout", "BeliefVariable", "AnatomicalEntity", [], None, None, "The part the belief variable describes."),
+    ("stateOf", "StateAttribute", "AnatomicalEntity", [], None, None, ""),
+    ("lawInput", "CausalLaw", "HiddenProperty", [], None, None, "What the law reads."),
+    ("lawEffect", "CausalLaw", "RiskBound", [], None, None, "A risk the law decides."),
+    ("lawAffects", "CausalLaw", "FruitPart", [], None, None, "The tissue the law acts in."),
 ]
 DATA_PROPERTIES = [  # (property, domain, range)
     ("mass_g", "AnatomicalEntity", XSD.double), ("volume_cm3", "FruitPart", XSD.double),
@@ -128,6 +169,18 @@ DATA_PROPERTIES = [  # (property, domain, range)
     ("textValue", "ParameterValue", XSD.string), ("guard", "PreparationStep", XSD.string),
     ("massShareSourced", "FruitPart", XSD.string),
     ("sceneBody", None, XSD.string),     # no union domain: krrood types a union domain as each member
+    ("label_text", "StructureEntity", XSD.string), ("effectName", "Bound", XSD.string),
+    ("minProbability", "GoalBound", XSD.double), ("maxProbability", "RiskBound", XSD.double),
+    ("predictedProbability", "Bound", XSD.double), ("isMet", "Bound", XSD.boolean),
+    ("servings", "Mission", XSD.string), ("planText", "PlanChoice", XSD.string), ("utility", "PlanChoice", XSD.double),
+    ("feasiblePlans", "PlanChoice", XSD.integer), ("comparedPlans", "PlanChoice", XSD.integer),
+    ("reason", "Decision", XSD.string), ("dimension", "Strategy", XSD.string), ("setting", "Strategy", XSD.string),
+    ("valueText", "PhaseParameter", XSD.string), ("limitText", "Guard", XSD.string),
+    ("mean", "BeliefVariable", XSD.double), ("sd", "BeliefVariable", XSD.double), ("p05", "BeliefVariable", XSD.double),
+    ("p95", "BeliefVariable", XSD.double), ("unitText", "BeliefVariable", XSD.string),
+    ("stateValue", "StateAttribute", XSD.string), ("lawText", "CausalLaw", XSD.string),
+    ("phaseIndex", "MotionPhase", XSD.integer),
+    ("auditStatus", "Bound", XSD.string), ("observedText", "Bound", XSD.string),
 ]
 # defined classes: (class, comment, OWL equivalent as ('and', named, ('some', property, class)) etc.)
 # (krrood turns a definition into a rule only when it is an intersection: hence FruitPart and ... throughout)
@@ -141,6 +194,8 @@ DEFINED = [
     ("WorkedTissue", "A part some preparation step cuts, presses or lifts.",
      ("and", "FruitPart", ("some", "isActedOnBy", "PreparationStep"))),
     ("DamagedTissue", "A part some failure outcome harms.", ("and", "FruitPart", ("some", "isDamagedBy", "FailureOutcome"))),
+    ("ViolatedBound", "A bound the chosen plan does not meet.", ("and", "Bound", ("value", "isMet", False))),
+    ("MetBound", "A bound the chosen plan meets.", ("and", "Bound", ("value", "isMet", True))),
     ("RecoverableFailure", "A failure some step repairs.", ("and", "FailureOutcome", ("some", "isRecoveredBy", "PreparationStep"))),
 ]
 
@@ -344,6 +399,11 @@ def build():
         if isinstance(e, str):
             return AVO[e]
         op = e[0]
+        if op == "value":
+            r = BNode()
+            T.add((r, RDF.type, OWL.Restriction)), T.add((r, OWL.onProperty, AVO[e[1]]))
+            T.add((r, OWL.hasValue, Literal(e[2])))
+            return r
         if op == "some":
             r = BNode()
             T.add((r, RDF.type, OWL.Restriction)), T.add((r, OWL.onProperty, AVO[e[1]]))
