@@ -108,7 +108,9 @@ task (`?task=<id>`, defined in `cram/avocado_knowrob/src/cramera_avocado_knowrob
 - replay the halve-and-pit run, and the anatomy;
 - the standalone avocado explorer.
 
-Enter the laptop's ports on the hub if they are not 8714/8772/8773/8774. Live tasks need the running lab. The replay
+The hub's source and the commands that operate the lab live in the studio `~/ResearchSpace/studios/avocado-lab-hub`:
+`make start` (viewer, live lab, explorer), `make show` (the hub), `make status`, `make stop`, `make open TASK=<id>`,
+`make update`, `make check`. Enter the laptop's ports on the hub if they are not 8714/8772/8773/8774. Live tasks need the running lab. The replay
 and anatomy tasks need the recording `avocado_halve_pit`, which the scripted check writes.
 
 ## Realistic look in CRAMERA

@@ -16,4 +16,3 @@ cram/meshes/
 avocado_explorer/build/
 *.egg-info/
 cram/appearance_build/
-cram/avocado_knowrob/hub/build/
