@@ -264,6 +264,10 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
                 PluginRoute(HttpMethod.GET, "designators/state", lambda r: Response.of_json(self.designators().state())),
                 PluginRoute(HttpMethod.POST, "designators/perform", self._perform),
                 PluginRoute(HttpMethod.GET, "structure", lambda r: Response.of_json(self._structure())),
+                PluginRoute(HttpMethod.GET, "theory", lambda r: Response.of_json(self._theory())),
+                PluginRoute(HttpMethod.GET, "mined", lambda r: Response.of_json(self._mined())),
+                PluginRoute(HttpMethod.POST, "mined/review", self._review),
+                PluginRoute(HttpMethod.GET, "physics", lambda r: Response.of_json(self._physics())),
                 PluginRoute(HttpMethod.GET, "perception/samples", lambda r: Response.of_json(self._samples())),
                 PluginRoute(HttpMethod.POST, "perception/analyze", self._analyze),
                 PluginRoute(HttpMethod.POST, "perception/ask", self._perception_ask)]
@@ -335,6 +339,66 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
         return dict(structure=getattr(s, "structure", None), loaded=getattr(s, "live_version", None),
                     error=getattr(s, "structure_error", None), questions=q,
                     live_ns=s.layer.questions()["prefixes"]["live"], inst_ns=s.layer.questions()["prefixes"]["inst"])
+
+    def _theory(self) -> dict:
+        """The axioms and their live audit from the lab (cram/avocado_theory_live.py); without a running lab, the axioms
+        and the stored audit only."""
+        import urllib.request
+        lab = f"http://127.0.0.1:{os.environ.get('AVOCADO_PANEL_PORT', '8773')}"
+        try:
+            with urllib.request.urlopen(lab + "/api/theory", timeout=4) as r:
+                return dict(json.loads(r.read()), live=True)
+        except Exception as e:  # noqa: BLE001 - no lab: the static part
+            try:
+                import importlib
+                T = importlib.import_module("cram.avocado_theory_live")
+                d = T.TheoryAudit.theory(type("Static", (), {"k": None, "steps": []})())
+            except Exception as e2:  # noqa: BLE001
+                return dict(error=f"no lab ({type(e).__name__}) and no theory module ({type(e2).__name__}: {e2})")
+            return dict(d, live=False, note="the lab is not running: axioms and the stored audit only")
+
+    # %% knowledge mined from biology and health sources, with the review gate (knowledge/mined/)
+
+    MINED = "knowledge/mined/avocado_candidates.json"
+    REVIEWS = "knowledge/mined/reviews.json"
+
+    def _mined(self) -> dict:
+        root = EXPLORER.parent
+        f, r = root / self.MINED, root / self.REVIEWS
+        if not f.is_file():
+            return dict(error=f"no candidates: {self.MINED} is missing")
+        d = json.loads(f.read_text())
+        return dict(d, reviews=json.loads(r.read_text()) if r.is_file() else {})
+
+    def _review(self, request: Request) -> Response:
+        """One reviewer decision (accept / reject / check / undecided) with a note, kept in knowledge/mined/reviews.json
+        (committed with the repository; accepted candidates enter the register and the knowledge base by a later,
+        separate step, never automatically)."""
+        b = request.json() or {}
+        cid, decision = str(b.get("id") or ""), str(b.get("decision") or "")
+        ids = {c["id"] for c in json.loads((EXPLORER.parent / self.MINED).read_text())["candidates"]}
+        if cid not in ids or decision not in ("accept", "reject", "check", "undecided"):
+            return Response.of_json(dict(ok=False, message="unknown candidate or decision"))
+        r = EXPLORER.parent / self.REVIEWS
+        with self._review_lock:
+            reviews = json.loads(r.read_text()) if r.is_file() else {}
+            if decision == "undecided":
+                reviews.pop(cid, None)
+            else:
+                reviews[cid] = dict(decision=decision, note=str(b.get("note") or "")[:500],
+                                    at=time.strftime("%Y-%m-%d %H:%M"))
+            r.write_text(json.dumps(reviews, indent=1, sort_keys=True))
+        return Response.of_json(dict(ok=True, reviews=reviews))
+
+    _review_lock = threading.Lock()
+
+    # %% physics simulation results (Isaac Sim FEM squeeze; test_reports/)
+
+    def _physics(self) -> dict:
+        f = EXPLORER.parent / "test_reports/avocado_squeeze.json"
+        if not f.is_file():
+            return dict(error="test_reports/avocado_squeeze.json is missing (scripts/sim_avocado_squeeze.py writes it)")
+        return dict(fem=json.loads(f.read_text()))
 
     def _perform(self, request: Request) -> Response:
         b = request.json() or {}

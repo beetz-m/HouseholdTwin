@@ -1,0 +1,1352 @@
+{
+ "mined": "2026-11-28",
+ "candidates": [
+  {
+   "id": "M01",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Hass ripens with a normal climacteric at 20-35 C, but ethylene production collapses above 30 C and ripening is abnormal and unacceptable at 40 C.",
+   "value": null,
+   "unit": "degC",
+   "range": [
+    20,
+    35
+   ],
+   "quote": "Typical climacteric patterns occurred at 20°, 25°, 30° and 35° ... only trace amounts were produced at 35° and essentially no ethylene production was detected at 40°. The ripened fruit quality was excellent at 20°, 25° and 30°, fair at 35° and abnormal and unacceptable at 40°.",
+   "source": {
+    "citation": "Eaks IL (1978) Ripening, respiration, and ethylene production of 'Hass' avocado fruits at 20° to 40°C. J. Amer. Soc. Hort. Sci.",
+    "url": "https://consensus.app/papers/details/w:9dd3bb76-a3af-45c5-971d-f59d60858a54/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "causal_law",
+    "key": "ripening_temperature_window",
+    "change": "Restrict the ripening-rate law's valid domain to about 20-30 C and model ripening failure above 35 C instead of extrapolating Arrhenius upward."
+   },
+   "conflicts_with": null,
+   "caveats": "Abstract only; mature fruit held continuously at each temperature; 1978 Californian fruit."
+  },
+  {
+   "id": "M02",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Shelf life of mature-green Hass was 8 d at 20 C, 22 d at 10 C, 32 d at 7 C and 6 d at 25 C, with a Q10 of 2.75 fitted from the 10/20 C pair.",
+   "value": 2.75,
+   "unit": "Q10 (dimensionless)",
+   "range": null,
+   "quote": "The avocado shelf lives were 22, 8, 32 and 6 days at 10, 20, 7 and 25 C, respectively. Based on the data of the first assay Q10 was calculated as 2.75",
+   "source": {
+    "citation": "Perez K et al. (2004) Note. Effect of storage temperature on the shelf life of Hass avocado (Persea americana). Food Sci. Technol. Int.",
+    "url": "https://consensus.app/papers/details/w:9f6f2e96-b234-4612-8066-149da2b97653/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "ripening_rate_q10",
+    "change": "Add a temperature dependence (Q10 about 2.75) to ripening_rate; the 8 d at 20 C agrees with the existing Ashton 8-9.5 d value."
+   },
+   "conflicts_with": null,
+   "caveats": "Abstract only; two batches, 'super extra' grade; the authors note Q10 under-predicts shelf life by 7% at 7 C and 20% at 25 C; the abstract lists ethylene peaks in 'mL/kg h', which looks like a unit error (likely uL), so those ethylene numbers are not proposed."
+  },
+  {
+   "id": "M03",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Avocado (Fuerte) will not soften while attached to the tree by a healthy stem, and as little as 0.1 ppm ethylene stimulates ripening.",
+   "value": 0.1,
+   "unit": "ppm ethylene",
+   "range": null,
+   "quote": "An extreme case of this behaviour is that of the Fuerte avocado (grown in southern California) which will not soften while attached to the tree by a healthy stem ... Fuerte avocados are stimulated to ripen by as little as 0.1 p.p.m. ethylene",
+   "source": {
+    "citation": "Burg SP et al. (1962) Post-harvest ripening of avocados. Nature",
+    "url": "https://consensus.app/papers/details/w:d04a3f90-c938-4839-9cba-152f4ae4c769/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Fuerte (not Hass)",
+   "strength": "reported",
+   "suggests": {
+    "target": "causal_law",
+    "key": "ripening_starts_at_harvest",
+    "change": "Model the ripening clock as starting at harvest (t_harvest), and treat co-storage with ethylene sources as an accelerator even at sub-ppm levels."
+   },
+   "conflicts_with": null,
+   "caveats": "Fuerte, not Hass; 0.1 ppm is cited from Biale, i.e. secondary within the paper; some Florida cultivars eventually ripen on the tree."
+  },
+  {
+   "id": "M04",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Hass and Fuerte fruit are unable to ripen on the tree; fruit detached with the peduncle attached ripened later than fruit with it removed.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "The inability of 'Fuerte' and 'Hass' avocado fruits to ripen on the tree has been attributed to a ripening inhibitor ... Fruit detached from the branch with the peduncle attached ripened later than when it was removed.",
+   "source": {
+    "citation": "Tingwa PO et al. (1975) Studies on the inhibition of ripening in attached avocado (Persea americana Mill.) fruits. J. Amer. Soc. Hort. Sci.",
+    "url": "https://consensus.app/papers/details/w:28513272-e7b4-4491-ad88-d8577f610fb2/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass, Fuerte",
+   "strength": "measured",
+   "suggests": {
+    "target": "knowledge_base",
+    "key": "ripening_requires_detachment",
+    "change": "Assert in the KB that a Hass fruit on the tree stays unripe; the stem/button state can be a weak cue for ripening delay."
+   },
+   "conflicts_with": null,
+   "caveats": "Abstract only; inhibitor never identified."
+  },
+  {
+   "id": "M05",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Physiologically mature Hass fruit on the tree differ in ripening inhibition strength: some are ethylene-insensitive at harvest and ripen no earlier when ethylene-treated.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "We conclude that avocado fruit on-tree have different strengths of ripening inhibition, which is caused by the differential retention of gibberellin and auxin-related biology that affects their sensitivity to ethylene.",
+   "source": {
+    "citation": "Hunter DA et al. (2024) On-tree ripening block of avocado fruit involves changes in ethylene sensitivity linked to gibberellin and auxin pathways. Postharvest Biol. Technol.",
+    "url": "https://consensus.app/papers/details/w:171caa0d-db4a-4b6b-aa28-64c54a5b7be0/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated in abstract; likely Hass)",
+   "strength": "measured",
+   "suggests": {
+    "target": "risk",
+    "key": "risk_ripening_heterogeneity",
+    "change": "Keep a per-fruit latent 'ethylene sensitivity' in the belief rather than one batch ripening rate."
+   },
+   "conflicts_with": null,
+   "caveats": "Cultivar not named in abstract; NZ study."
+  },
+  {
+   "id": "M06",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Fruit from the same Hass harvest entered the climacteric 5 d ('short') or 8 d ('long') after harvest, with peak ethylene of 2.1 vs 1.2 nmol/kg/s.",
+   "value": null,
+   "unit": "days to climacteric",
+   "range": [
+    5,
+    8
+   ],
+   "quote": "'Short'-PCP fruit entered the climacteric phase five days after harvest with a strong burst of ethylene production (2.1 ± 0.25 nmol kg −1 s −1 ) whereas in 'Long'-PCP fruit ethylene production was observed eight days after harvest with a lesser increase in ethylene production (1.2 ± 0.28 nmol kg −1 s −1 ).",
+   "source": {
+    "citation": "Günther CS et al. (2024) Gibberellin metabolism is important for modulating the pre-climacteric phase of 'Hass' avocado fruit after harvest. Postharvest Biol. Technol.",
+    "url": "https://consensus.app/papers/details/w:98a6d1c3-febd-41a8-913b-348374c626a2/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "preclimacteric_duration",
+    "change": "Add a pre-climacteric lag parameter with fruit-to-fruit spread (about 5-8 d in this harvest) ahead of the softening law."
+   },
+   "conflicts_with": null,
+   "caveats": "Single harvest; ripening temperature not given in abstract."
+  },
+  {
+   "id": "M07",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Dry matter at harvest does not predict, fruit by fruit, the time a Hass avocado needs to reach edible ripeness.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "previous work and empirical experience demonstrate that dry matter does not correlate on a fruit-to-fruit basis with time to reach edible ripeness.",
+   "source": {
+    "citation": "Hernández I et al. (2016) Factors associated with postharvest ripening heterogeneity of 'Hass' avocados. Fruits",
+    "url": "https://consensus.app/papers/details/w:60bd9438-911d-4e4b-8ca1-6d70424baf21/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "reviewed",
+   "suggests": {
+    "target": "strategy",
+    "key": "strategy_measure_not_assume_ripeness",
+    "change": "The robot should measure firmness of each fruit rather than infer days-to-ripe from batch metadata."
+   },
+   "conflicts_with": null,
+   "caveats": "Review; claim rests on cited prior work."
+  },
+  {
+   "id": "M08",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Softening of Hass depends on ethylene much more than skin colour change does; the Michaelis-Menten constant for ethylene regulation of the softening enzyme was about 15 times that for colour enzymes.",
+   "value": 15,
+   "unit": "ratio (dimensionless)",
+   "range": null,
+   "quote": "Effect of ethylene on softening was greater than on colour change ... the Michaelis-Menten constant for the regulation of the softening enzyme by ethylene, which was about 15 times larger than that for the colour degrading enzymes.",
+   "source": {
+    "citation": "Gwanpua SG et al. (2017) Modelling ethylene regulated changes in 'Hass' avocado quality. Postharvest Biol. Technol.",
+    "url": "https://consensus.app/papers/details/w:0303a090-81cb-4b02-b97d-4c3f88001819/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "causal_law",
+    "key": "softening_vs_colour_coupling",
+    "change": "Model softening and skin colour as two processes with different ethylene sensitivity, not one shared ripeness variable."
+   },
+   "conflicts_with": null,
+   "caveats": "Model calibrated at 5, 10, 20 C; parameter is a fitted model constant, not a direct measurement."
+  },
+  {
+   "id": "M09",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Untreated avocados in one carton can take from a few days to weeks to ripen; commercial ethylene conditioning uses 20-100 ppm, with a threshold believed to be about 10 ppm.",
+   "value": null,
+   "unit": "ppm ethylene",
+   "range": [
+    20,
+    100
+   ],
+   "quote": "Untreated, fruit ripening may range from a few days to even weeks within a carton ... Threshold is believed to be around 10 ppm ... Commercial application of 20 - 100 ppm is recommended",
+   "source": {
+    "citation": "Arpaia ML (2006) The road from the grove to the consumer (slides, citing I.L. Eaks, UC Riverside). California Avocado Research Symposium / avocadosource.com",
+    "url": "https://www.avocadosource.com/ARAC/Symposium_2006/ArpaiaMaryLu2006b.pdf",
+    "kind": "extension"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated; Hass context)",
+   "strength": "guideline",
+   "suggests": {
+    "target": "knowledge_base",
+    "key": "ethylene_conditioning",
+    "change": "Record ethylene conditioning as a known way to synchronise ripening; the twin should expect wide within-batch spread without it."
+   },
+   "conflicts_with": null,
+   "caveats": "Slide deck text, not a paper; 'believed' threshold; attributed to Eaks."
+  },
+  {
+   "id": "M10",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "Hass avocados harvested early in the season take longer to soften; immature August fruit softened only after about 18.5 days, and days to soften decreased as the season progressed.",
+   "value": 18.5,
+   "unit": "days",
+   "range": null,
+   "quote": "Untreated immature fruit harvested in August exhibited a climacteric, produced ethylene and softened after 18, 21 and 18.5 days, respectively ... The days to the climacteric peak and days to soften decreased as the season progressed.",
+   "source": {
+    "citation": "Eaks IL (1980) Respiratory rate, ethylene production, and ripening response of avocado fruit to ethylene or propylene following harvest at different maturities. J. Amer. Soc. Hort. Sci.",
+    "url": "https://consensus.app/papers/details/w:b97eab1f-a29f-4027-b143-7a4df1725608/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "ripening_rate",
+    "change": "Make ripening_rate depend on harvest maturity (season), so 8-9.5 d at 20 C is a mid/late-season value."
+   },
+   "conflicts_with": "Partly qualifies 'ripening ~8-9.5 days at 20 C (Ashton 2006)' as season-dependent",
+   "caveats": "Ripening temperature not stated in abstract; California fruit."
+  },
+  {
+   "id": "M11",
+   "topic": "biology",
+   "subtopic": "ripening",
+   "claim": "A logistic firmness model with Arrhenius temperature dependence predicted Hass shelf life at 12 C of 28 ± 3.1 days.",
+   "value": 28,
+   "unit": "days",
+   "range": [
+    24.9,
+    31.1
+   ],
+   "quote": "With the models, it was possible to satisfactorily predict the changes in color and firmness and it was possible to estimate the shelf life time at 12 ℃ (28 ± 3.1 days).",
+   "source": {
+    "citation": "Sierra NM et al. (2019) Evaluation and modeling of changes in shelf life, firmness and color of 'Hass' avocado depending on storage temperature. Food Sci. Technol. Int.",
+    "url": "https://consensus.app/papers/details/w:3e2dc4ef-ca95-4f39-a02b-389f1ea3e1d8/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "causal_law",
+    "key": "firmness_logistic_arrhenius",
+    "change": "Use a logistic (not linear) firmness-vs-time law with Arrhenius temperature dependence in the lifetime model."
+   },
+   "conflicts_with": null,
+   "caveats": "Colombian fruit; Arrhenius parameters not in abstract."
+  },
+  {
+   "id": "M12",
+   "topic": "biology",
+   "subtopic": "firmness",
+   "claim": "Optimum Hass firmness for eating is 4-7 N (penetrometer); fruit start near 190 N at harvest.",
+   "value": null,
+   "unit": "N",
+   "range": [
+    4,
+    7
+   ],
+   "quote": "the initial firmness of the fruits was 190 N ... Optimum firmness for consumption ranges between 4 and 7 N.",
+   "source": {
+    "citation": "Bittencourt MCS (2024) Ripening manipulation of 'Hass' avocado with ethylene. Thesis, Universidade Federal de Viçosa",
+    "url": "https://consensus.app/papers/details/w:413c838a-7101-4dc8-adc9-80dc2d36d5f3/?utm_source=claude_desktop",
+    "kind": "secondary"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "reported",
+   "suggests": {
+    "target": "register",
+    "key": "firmness_ready_to_eat_N",
+    "change": "Set the ready-to-eat target firmness band to about 4-7 N and harvest firmness to about 190 N; cross-check against the Avocados Australia stage chart."
+   },
+   "conflicts_with": null,
+   "caveats": "Master's thesis (not peer-reviewed); 4-7 N is stated, not measured here; probe type not given in abstract."
+  },
+  {
+   "id": "M13",
+   "topic": "biology",
+   "subtopic": "firmness",
+   "claim": "Fully ripe Hass fruit was defined at 4 N firmness, and a sharp rise in respiration and ethylene marked the start of rapid softening.",
+   "value": 4,
+   "unit": "N",
+   "range": null,
+   "quote": "A sharp increase in the rates of respiration and ethylene production marked a rapid increase in softening and the beginning of the climacteric ... a comparison of firm to fully ripe (4 N firmness) fruit.",
+   "source": {
+    "citation": "Obenland D et al. (2012) Influence of maturity and ripening on aroma volatiles and flavor in 'Hass' avocado. Postharvest Biol. Technol.",
+    "url": "https://consensus.app/papers/details/w:19edefdd-7ea8-434c-93b2-e725eed8b8b7/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "firmness_ready_to_eat_N",
+    "change": "Use 4 N as the lower anchor for 'fully ripe'."
+   },
+   "conflicts_with": null,
+   "caveats": "Ripened at 20 C; penetrometer details not in abstract."
+  },
+  {
+   "id": "M14",
+   "topic": "biology",
+   "subtopic": "firmness",
+   "claim": "Eating ripeness of Hass is operationally defined as firmness below 1.5 lbf (about 6.7 N).",
+   "value": 1.5,
+   "unit": "lbf",
+   "range": null,
+   "quote": "Average Days to Eating Ripeness (<1.5 lbf) in response to 24 hour treatment of 40 ppm ethylene.",
+   "source": {
+    "citation": "Arpaia ML (2006) The road from the grove to the consumer (slides). California Avocado Research Symposium / avocadosource.com",
+    "url": "https://www.avocadosource.com/ARAC/Symposium_2006/ArpaiaMaryLu2006b.pdf",
+    "kind": "extension"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "guideline",
+   "suggests": {
+    "target": "register",
+    "key": "firmness_ready_to_eat_N",
+    "change": "Corroborates an upper ready-to-eat bound of about 6.7 N (1.5 lbf x 4.448 N/lbf)."
+   },
+   "conflicts_with": null,
+   "caveats": "Slide axis label; probe size not stated; conversion to N is mine."
+  },
+  {
+   "id": "M15",
+   "topic": "biology",
+   "subtopic": "firmness",
+   "claim": "During 6 days of ripening at 18 C, Hass compression firmness fell exponentially from 304.1 to 2.1 N while resonant frequency fell from 1671 to 476 Hz; frequency correlated with log firmness at r = 0.87.",
+   "value": 0.87,
+   "unit": "Pearson r",
+   "range": null,
+   "quote": "Firmness decreased exponentially as expected (304.1 to 2.1 N) over six days ... The resonant frequency of the fruit decreased linearly until day 4 and then decreased more slowly (1671 to 476 Hz) ... Resonant frequencies showed good correlation to the logarithm of firmness (r=0.87)",
+   "source": {
+    "citation": "Landahl S et al. (2012) Avocado firmness monitoring with values obtained by means of laser Doppler vibrometry. Acta Horticulturae 945",
+    "url": "https://consensus.app/papers/details/w:1f76ec08-fb66-4cc1-a914-ae064016170a/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "firmness_nondestructive_model",
+    "change": "Add a non-contact vibration measurement model (frequency ~ log firmness) to the belief's sensor set as an alternative to squeezing."
+   },
+   "conflicts_with": null,
+   "caveats": "Spanish imported fruit, small n (8 per treatment per day); Instron compression, not penetrometer; seed end gave higher frequency than stem end."
+  },
+  {
+   "id": "M16",
+   "topic": "biology",
+   "subtopic": "firmness",
+   "claim": "LDV resonant frequency of Hass fell two- to four-fold during ripening as firmness fell from 253 N to 2 N.",
+   "value": null,
+   "unit": "N",
+   "range": [
+    2,
+    253
+   ],
+   "quote": "Resonant frequencies measured from fruit by means of LDV decreased two- to four-fold during ripening and this corresponded with a concomitant decrease in firmness (253 N –2 N).",
+   "source": {
+    "citation": "Landahl S et al. (2020) Non-destructive discrimination of avocado fruit ripeness using laser Doppler vibrometry. Biosystems Engineering",
+    "url": "https://consensus.app/papers/details/w:cd9ab0a3-54a9-472e-b907-60b81b6def03/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "firmness_range_N",
+    "change": "Use about 250-300 N (unripe) to about 2 N (overripe) as the firmness domain of the belief."
+   },
+   "conflicts_with": null,
+   "caveats": "Chilean and Spanish fruit ripened at 12 and 18 C."
+  },
+  {
+   "id": "M17",
+   "topic": "biology",
+   "subtopic": "firmness",
+   "claim": "Across 3,200 Hass fruit, a non-destructive texture analyser and a hand penetrometer agreed only moderately (Spearman rho 0.41-0.51), and different operators give different penetrometer readings.",
+   "value": null,
+   "unit": "Spearman rho",
+   "range": [
+    0.41,
+    0.51
+   ],
+   "quote": "different operators can generate quite different values for the same fruit using a hand-held penetrometer ... A moderate and positive association between destructive and non-destructive devices was found (rho coefficient ranging from 0.41 to 0.51).",
+   "source": {
+    "citation": "Uarrota VG et al. (2022) Mathematical modelling of Hass avocado firmness by using destructive and non-destructive devices at different maturity stages and under two storage conditions. Folia Horticulturae",
+    "url": "https://consensus.app/papers/details/w:807ada52-2c00-41c9-b4d0-198bd5d7557b/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "squeeze_measurement_noise",
+    "change": "Give the squeeze-test measurement model a large noise term and a device-mapping uncertainty; do not equate a gripper squeeze reading with penetrometer N."
+   },
+   "conflicts_with": null,
+   "caveats": "Chilean orchards; TA.XT plus vs Wagner FT327."
+  },
+  {
+   "id": "M18",
+   "topic": "biology",
+   "subtopic": "firmness",
+   "claim": "Whole-fruit compression readings of Hass depend partly on turgor (fruit drying), and penetrometer readings differ between five regions of the same fruit.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "Monitoring of fruit under drying conditions revealed the role that fruit turgor plays in the compression measurement ... Additional penetrometer measurements of five regions of the fruit flesh for each fruit assessed quantified differences in mesocarp softening within the fruit.",
+   "source": {
+    "citation": "Burdon JN et al. (2024) Fruit texture assessment and interpretation in 'Hass' avocado. N.Z. J. Crop Hortic. Sci.",
+    "url": "https://consensus.app/papers/details/w:dae27958-de7a-4552-990e-399a8f37c4a7/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "strategy",
+    "key": "strategy_multi_site_squeeze",
+    "change": "Squeeze at more than one site and treat water loss as a confound of squeeze stiffness."
+   },
+   "conflicts_with": null,
+   "caveats": "Numbers not in abstract."
+  },
+  {
+   "id": "M19",
+   "topic": "biology",
+   "subtopic": "anatomy",
+   "claim": "In the Hass plant patent, the seed coat is thin, brown and adheres tightly to the seed, and the seed sits tight in its cavity.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "The seed is tight in the cavity ... The seed coat is thin, brown and adheres tightly to the seed.",
+   "source": {
+    "citation": "Hass RG (1935) Avocado tree. US Plant Patent PP139",
+    "url": "https://patents.google.com/patent/USPP139P/en",
+    "kind": "official"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "reported",
+   "suggests": {
+    "target": "knowledge_base",
+    "key": "seedcoat_adheres_to_seed",
+    "change": "Assume the testa comes away with the seed during spoon removal (not left on the flesh) in the default anatomy graph."
+   },
+   "conflicts_with": null,
+   "caveats": "Patent description of the original tree, not a measurement; says nothing about ripeness dependence of testa adhesion. No peer-reviewed measurement of testa-flesh adhesion was found."
+  },
+  {
+   "id": "M20",
+   "topic": "biology",
+   "subtopic": "anatomy",
+   "claim": "The Hass patent gives average seed weight about one ounce and fruit weight six to ten ounces.",
+   "value": null,
+   "unit": "oz",
+   "range": [
+    6,
+    10
+   ],
+   "quote": "The seed is tight in the cavity; the average weight is about one ounce ... The fruits average from six'to ten ounces when mature",
+   "source": {
+    "citation": "Hass RG (1935) Avocado tree. US Plant Patent PP139",
+    "url": "https://patents.google.com/patent/USPP139P/en",
+    "kind": "official"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "reported",
+   "suggests": {
+    "target": "register",
+    "key": "fruit_mass_g",
+    "change": "Fruit 170-283 g (6-10 oz) and seed about 28 g (1 oz) bracket the existing 204 g fruit and 14-16% seed fraction (28/204 = 14%)."
+   },
+   "conflicts_with": null,
+   "caveats": "1935 description of the mother tree; oz-to-g conversion is mine; modern commercial fruit sizes differ."
+  },
+  {
+   "id": "M21",
+   "topic": "biology",
+   "subtopic": "anatomy",
+   "claim": "Hass fruit vascular traces run in two concentric rings in the mesocarp, and flesh oil concentration follows vascular density (highest below the pedicel and near the micropyle).",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "lipid levels closely parallel vascular distribution, with the highest lipid levels associated with the highest densities of vascular tissue ... Hand-cut sections of these fruit revealed numerous vascular traces arranged in two concentric rings.",
+   "source": {
+    "citation": "Kaiser C (1993) Vascular and associated tissue of 'Hass' avocado (Persea americana Mill.) fruit (thesis/industry report; venue not identified)",
+    "url": "https://consensus.app/papers/details/w:d241e498-633d-4590-b33b-257ccc7b194f/?utm_source=claude_desktop",
+    "kind": "secondary"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "knowledge_base",
+    "key": "part_vascular_strands",
+    "change": "Add vascular strands as two concentric shells in the anatomy part graph; they are where fibres and chilling-hardened strands appear when scooping."
+   },
+   "conflicts_with": null,
+   "caveats": "Venue unknown in Consensus (likely MSc or growers' yearbook); semi-mature fruit; qualitative."
+  },
+  {
+   "id": "M22",
+   "topic": "biology",
+   "subtopic": "anatomy",
+   "claim": "USDA lists the edible portion of one California (Hass) avocado without skin and seed as 136 g.",
+   "value": 136,
+   "unit": "g",
+   "range": null,
+   "quote": "1 fruit, without skin and seed: 136 g",
+   "source": {
+    "citation": "USDA ARS (2019) FoodData Central, SR Legacy, Avocados, raw, California (FDC ID 171706, NDB 9038)",
+    "url": "https://fdc.nal.usda.gov/portal-data/external/171706",
+    "kind": "official"
+   },
+   "species_or_cultivar": "Hass (USDA 'California')",
+   "strength": "reported",
+   "suggests": {
+    "target": "register",
+    "key": "flesh_mass_g",
+    "change": "Cross-check: 136 g flesh / 204 g fruit = 67% flesh, a little below the register's 72-73%."
+   },
+   "conflicts_with": "Slightly lower than flesh fraction 72-73% (16:12:72 / 14:13:73) if fruit is 204 g",
+   "caveats": "A household portion weight, not a dissection study; fruit size behind it unknown; WebFetch-summarised field."
+  },
+  {
+   "id": "M23",
+   "topic": "biology",
+   "subtopic": "browning",
+   "claim": "Cut Hass/avocado halves kept best in 1% ascorbic acid + 1% citric acid at pH 5 and 7 C; immersion plus refrigeration were both needed, and the effect was not due to oxygen exclusion or low pH.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "Results showed that immersion in solutions along with refrigerated storage was needed to get an inhibitory effect. Color preservation was not due to oxygen exclusion nor to low pH and sulfite was unnecessary. The best treatment was the storage of avocado halves in a 1% ascorbic acid/1 % citric acid solution at pH 5 and 7C.",
+   "source": {
+    "citation": "Gómez-López VM (2002) Inhibition of surface browning, cut avocado. J. Food Quality",
+    "url": "https://consensus.app/papers/details/w:08c22663-f171-49c6-9c56-9daeb61688d5/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated in abstract)",
+   "strength": "measured",
+   "suggests": {
+    "target": "step",
+    "key": "step_store_halves_antibrowning",
+    "change": "For stored halves, apply an ascorbic/citric treatment and refrigerate; do not count on wrapping alone."
+   },
+   "conflicts_with": null,
+   "caveats": "Abstract only; 15-day storage; cultivar not given; contradicts folk claims that air exclusion alone stops browning."
+  },
+  {
+   "id": "M24",
+   "topic": "biology",
+   "subtopic": "browning",
+   "claim": "Avocado polyphenol oxidase is one of the hardest fruit PPOs to inactivate and has dual (monophenolase/diphenolase) activity.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "particular emphasis on the information in relation to avocado, which is one of the hardiest species in terms of inactivation, has documented dual activity (EC 1.14.18.1/EC 1.10.3.1)",
+   "source": {
+    "citation": "Toledo L et al. (2016) Enzymatic browning in avocado (Persea americana) revisited: History, advances, and future perspectives. Crit. Rev. Food Sci. Nutr.",
+    "url": "https://consensus.app/papers/details/w:0367819c-e78e-42cd-af9b-0121ba75b51a/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "reviewed",
+   "suggests": {
+    "target": "causal_law",
+    "key": "browning_ppo",
+    "change": "Keep PPO browning as an oxygen- and time-driven process on exposed flesh that mild treatments slow but do not stop."
+   },
+   "conflicts_with": null,
+   "caveats": "Review; qualitative."
+  },
+  {
+   "id": "M25",
+   "topic": "biology",
+   "subtopic": "browning",
+   "claim": "Fuerte halves stored at 7.2 C in air, in vacuum or in a CO-containing gas mix all browned over 21 days; low microbial counts showed the browning was enzymatic.",
+   "value": 7.2,
+   "unit": "degC",
+   "range": null,
+   "quote": "All samples experienced mesocarp browning during storage which is typically associated with polyphenol oxidase activity ... Anaerobic and psychrotrophic plate counts remained less than 104 CFU/g throughout the study.",
+   "source": {
+    "citation": "Gerdes DL et al. (1995) Modified atmosphere packaging (MAP) of Fuerte avocado halves. LWT",
+    "url": "https://consensus.app/papers/details/w:90633184-2556-4532-b81b-0c84435b0319/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Fuerte (not Hass)",
+   "strength": "measured",
+   "suggests": {
+    "target": "risk",
+    "key": "risk_browning_stored_half",
+    "change": "Over multi-day storage, the twin should predict browning even for vacuum-packed halves."
+   },
+   "conflicts_with": null,
+   "caveats": "Fuerte; '104' in abstract is 10^4 CFU/g; conflicts in part with the 2004 SAAGA note that vacuum packing prevented browning."
+  },
+  {
+   "id": "M26",
+   "topic": "biology",
+   "subtopic": "browning",
+   "claim": "Vacuum packing of fresh-cut avocado prevented browning, but caused fermentation off-taste and was judged a possible food-safety risk.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "For the PPO browning reaction to take place, oxygen is necessary (Mayer & Harel, 1979). As a result, a vacuum pack was used. While efficient in preventing browning, there is a possibility that some degree of anaerobic respiration took place, as a fermentation off-taste occurred in the fresh cut fruit",
+   "source": {
+    "citation": "Anonymous/author not shown in index (2004) Alternative avocado products. South African Avocado Growers' Association Yearbook 27",
+    "url": "https://consensus.app/papers/details/w:121c1cad-ccad-4f55-a0f4-f016faca8a5e/?utm_source=claude_desktop",
+    "kind": "extension"
+   },
+   "species_or_cultivar": "avocado (South African; cultivar not stated)",
+   "strength": "reported",
+   "suggests": {
+    "target": "safety_rule",
+    "key": "rule_no_vacuum_storage_of_halves",
+    "change": "Do not plan vacuum/anaerobic storage of halves as the default anti-browning step."
+   },
+   "conflicts_with": null,
+   "caveats": "Growers' yearbook, not peer-reviewed; partly contradicts Gerdes 1995 (vacuum halves still browned)."
+  },
+  {
+   "id": "M27",
+   "topic": "biology",
+   "subtopic": "browning",
+   "claim": "An oxygen- and UV-barrier PLA/cellulose-nanocrystal film extended the shelf life of cut avocado by 1.3 days at 23 C and 5.4 days at 4 C compared with plain PLA film.",
+   "value": 5.4,
+   "unit": "days (at 4 C)",
+   "range": null,
+   "quote": "Compared with neat PLA, nanocomposite packaging reduced the enzymatic browning more and resulted in additional shelf life extension of 1.3 days at 23 °C and 5.4 days at 4 °C.",
+   "source": {
+    "citation": "Wongthanaroj D et al. (2022) Sustainable and eco-friendly poly(lactic acid)/cellulose nanocrystal nanocomposite films for the preservation of oxygen-sensitive food. Applied Food Research",
+    "url": "https://consensus.app/papers/details/w:dee9ab7e-d154-438e-a0f6-e7282c61497b/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "measured",
+   "suggests": {
+    "target": "causal_law",
+    "key": "browning_oxygen_temperature",
+    "change": "Model the browning rate falling both with lower oxygen contact and lower temperature; cold storage gives the larger benefit."
+   },
+   "conflicts_with": null,
+   "caveats": "Compared against another film, not against no film; cultivar unknown."
+  },
+  {
+   "id": "M28",
+   "topic": "biology",
+   "subtopic": "storage",
+   "claim": "Exogenous ethylene during cold storage intensified mesocarp discoloration (pulp browning) in Hass, while removing ethylene or 1-MCP reduced it.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "'Hass' fruit treated with 50 μl l−1 ethylene, for 12, 24 or 48 h at 5 °C showed a gradual increase in mesocarp discoloration after 3 weeks in cold storage plus shelf life ... Use of absorbent sachets that removed ethylene from modified atmosphere (MA) packaging reduced mesocarp discoloration",
+   "source": {
+    "citation": "Pesis E et al. (2002) Ethylene involvement in chilling injury symptoms of avocado during cold storage. Postharvest Biol. Technol.",
+    "url": "https://consensus.app/papers/details/w:3533740e-7d55-4462-a4bf-2e2c29db6b11/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass, Fuerte, Ettinger",
+   "strength": "measured",
+   "suggests": {
+    "target": "safety_rule",
+    "key": "rule_no_cold_costorage_with_ethylene",
+    "change": "Do not store whole fruit in the fridge next to ethylene sources if the goal is to hold them."
+   },
+   "conflicts_with": null,
+   "caveats": "Whole-fruit storage; 50 ppm is far above typical fridge levels."
+  },
+  {
+   "id": "M29",
+   "topic": "biology",
+   "subtopic": "storage",
+   "claim": "Hass held 2 weeks at 0 or 5 C ripened normally at 20 C without significant chilling injury, but 4-6 weeks at those temperatures caused chilling injury and abnormal ripening.",
+   "value": null,
+   "unit": "weeks",
+   "range": [
+    2,
+    4
+   ],
+   "quote": "Fruit held for 2 weeks at 0° or 5° displayed normal climacteric patterns and ethylene production at 20°, and developed no significant chilling injury symptoms. Exposures of 4 and 6 weeks at 0° or 5° resulted in the development of chilling injury symptoms, abnormal ripening",
+   "source": {
+    "citation": "Eaks IL (1983) Effects of chilling on respiration and ethylene production of 'Hass' avocado fruit at 20°C. HortScience",
+    "url": "https://consensus.app/papers/details/w:2eb2e899-f048-49a7-a0af-727f46f7853e/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "chilling_injury_onset_days",
+    "change": "Add a chilling-injury hazard for unripe whole fruit that starts between 2 and 4 weeks at 0-5 C."
+   },
+   "conflicts_with": null,
+   "caveats": "Unripe mature fruit; susceptibility varies with maturity and origin; ripe fruit not tested."
+  },
+  {
+   "id": "M30",
+   "topic": "biology",
+   "subtopic": "storage",
+   "claim": "Chilling injury in avocado shows as irregular ripening, darkened mesocarp, hardened vascular strands, off-flavours and pitted, darkened skin.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "Chilling injury (CI) produced by cold storage displays symptoms in avocado fruit such as irregular ripening, darkening of the mesocarp, hardening of vascular strands, lipid oxidation with \"off flavors\", and pitting and darkening of the skin, increasing weight loss.",
+   "source": {
+    "citation": "Ruiz-Aracil MC et al. (2024) Innovative postharvest management for Hass avocado at the preclimacteric stage: a combined technology with GABA and 1-MCP. Foods",
+    "url": "https://consensus.app/papers/details/w:3dd43dd9-d34b-4bd0-8bbf-deea4a3dde65/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "reviewed",
+   "suggests": {
+    "target": "knowledge_base",
+    "key": "chilling_injury_symptoms",
+    "change": "Add CI symptoms as observable defects for perception (dark flesh, hard strands) and as a reason to reject a fruit or a half."
+   },
+   "conflicts_with": null,
+   "caveats": "List from the paper's introduction."
+  },
+  {
+   "id": "M31",
+   "topic": "biology",
+   "subtopic": "storage",
+   "claim": "After 16 days, Hass kept 5.7% of its firmness at room temperature (21 C), 32.6% at 8 C, and 87.2% at 8 C in modified-atmosphere bags.",
+   "value": null,
+   "unit": "% firmness retained (day 16)",
+   "range": null,
+   "quote": "Firmness retention for avocados at RT, REF, and MAP, at day 16, was 5.7, 32.6, and 87.2%, and at day 32, it was 0 (no reading), 9.5, and 78.2%, respectively.",
+   "source": {
+    "citation": "Vázquez-López Y et al. (2022) Quality variables of 'Hass' avocado stored in modified atmosphere packaging. Agrociencia",
+    "url": "https://consensus.app/papers/details/w:f84c4d63-f361-4259-a1db-80277e719a7b/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "causal_law",
+    "key": "softening_storage_condition",
+    "change": "Calibrate the lifetime model so refrigeration and low-O2 packaging slow softening by these ratios."
+   },
+   "conflicts_with": null,
+   "caveats": "Whole fruit; 0.20 mm bags; Mexican fruit."
+  },
+  {
+   "id": "M32",
+   "topic": "biology",
+   "subtopic": "colour",
+   "claim": "Hass skin turns green-purple-black as chlorophyll falls (until about day 4-5) and then cyanidin 3-O-glucoside rises from day 3-6, earlier and higher at warmer ripening temperatures.",
+   "value": null,
+   "unit": "days",
+   "range": [
+    3,
+    6
+   ],
+   "quote": "Cyanidin 3- O -glucoside concentration increased after 3–6 days postharvest (depending on ripening temperature), and levels increased earlier, and were higher, with higher ripening temperature. Chlorophyll a and b levels decreased until 4–5 days after harvest",
+   "source": {
+    "citation": "Cox KA et al. (2004) Skin colour and pigment changes during ripening of 'Hass' avocado fruit. Postharvest Biol. Technol.",
+    "url": "https://consensus.app/papers/details/w:51ccd1ac-409f-4835-b4b1-2a63175c113f/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "causal_law",
+    "key": "skin_colour_pigments",
+    "change": "Model skin colour as two stages (chlorophyll loss, then anthocyanin rise) whose rate depends on temperature differently from softening."
+   },
+   "conflicts_with": null,
+   "caveats": "15, 20, 25 C; NZ/Australian fruit."
+  },
+  {
+   "id": "M33",
+   "topic": "biology",
+   "subtopic": "colour",
+   "claim": "Skin colour can lag softening in Hass: desynchronisation was more pronounced in regular-air storage and early-harvest fruit, and some ready-to-eat fruit stayed green.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "Results showed that color desynchronization was more pronounced in regular air (RA) condition and early harvest for all orchards. Prolonged controlled atmosphere (CA) storage synchronized color development in all orchards analyzed.",
+   "source": {
+    "citation": "Arancibia-Guerra C et al. (2022) Color desynchronization with softening of 'Hass' avocado: targeted pigment, hormone and gene expression analysis. Postharvest Biol. Technol.",
+    "url": "https://consensus.app/papers/details/w:08b77847-ee57-4264-9c78-94196cdec6b0/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "strategy",
+    "key": "strategy_colour_is_weak_cue",
+    "change": "Use skin colour only as a weak prior; a 'green but soft' fruit must be possible in the belief, so squeeze before deciding."
+   },
+   "conflicts_with": "Qualifies use of Ashton 2006 colour-over-ripening as a ripeness indicator",
+   "caveats": "Chilean orchards; 'RTE Green' phenotype frequency not given in abstract."
+  },
+  {
+   "id": "M34",
+   "topic": "biology",
+   "subtopic": "colour",
+   "claim": "Early-season Hass ripened at 25 C developed more skin colour and anthocyanin than fruit ripened at 16 or 21 C.",
+   "value": null,
+   "unit": "degC",
+   "range": [
+    16,
+    25
+   ],
+   "quote": "the visual colour of fruit ripened at 25 Â°C was significantly higher compared to 21 and 16 Â°C after 2 and 4 ripening days ... fruit ripened at 25 Â°C accumulated significantly higher exocarp anthocyanin concentration",
+   "source": {
+    "citation": "Sibeko DS et al. (2024) Effect of ripening temperature on early-season 'Hass' avocado fruit exocarp colour development and pigmentation during ripening. Horticultural Science",
+    "url": "https://consensus.app/papers/details/w:88bf74be-d849-466f-a26e-e6ad5781f2bf/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "causal_law",
+    "key": "skin_colour_pigments",
+    "change": "Make colour rate increase with ripening temperature, so fruit ripened cool look greener at the same firmness."
+   },
+   "conflicts_with": null,
+   "caveats": "South African early-season fruit after 28 d at 5.5 C; quote shows encoding artefact 'Â°C' from source."
+  },
+  {
+   "id": "M35",
+   "topic": "biology",
+   "subtopic": "colour",
+   "claim": "At the same firmness after 4 days at 25 C, small Hass fruit (<200 g) were purple (score 5) while large fruit (>201 g) were still olive green (score 3).",
+   "value": null,
+   "unit": "visual colour score",
+   "range": [
+    3,
+    5
+   ],
+   "quote": "There was no significant difference between the firmness of small and large fruit after 4 d of ripening. We found that after 4 ripening days at 25°C, smaller fruit exhibited a significantly higher visual colour score (5-purple) than large fruit with a lower visual colour score (3-olive green).",
+   "source": {
+    "citation": "Shikwambana K et al. (2022) The relationship between exocarp colour development and pigments of different size 'Hass' avocado fruit during ripening. Acta Horticulturae",
+    "url": "https://consensus.app/papers/details/w:73b30621-aad5-41d0-bffa-f67ed228c542/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "colour_given_firmness_size_effect",
+    "change": "Condition the colour-to-ripeness likelihood on fruit size: large fruit look less ripe than they are."
+   },
+   "conflicts_with": null,
+   "caveats": "After 28 d at 5.5 C; South African fruit; sample sizes not in abstract."
+  },
+  {
+   "id": "M36",
+   "topic": "health",
+   "subtopic": "injury",
+   "claim": "An estimated 49,331 avocado cutting injuries reached US emergency departments in 2000-2017, now nearly 2% of knife-related ED injuries.",
+   "value": 49331,
+   "unit": "ED visits (2000-2017)",
+   "range": [
+    34178,
+    64483
+   ],
+   "quote": "From 2000 to 2017, there were an estimated 49,331 avocado cutting injuries presenting to US emergency departments (95% CI 34,178-64,483) ... Avocado cutting injuries now constitute nearly 2% of knife-related injuries presenting to US hospital emergency departments.",
+   "source": {
+    "citation": "Rossheim ME et al. (2019) 49,000 avocado cutting injuries. Am. J. Health Behav.",
+    "url": "https://consensus.app/papers/details/w:1248725f-d904-4b25-bb61-277b953de0f4/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "measured",
+   "suggests": {
+    "target": "risk",
+    "key": "risk_avocado_knife_injury",
+    "change": "Independent estimate that corroborates Farley 2019; add the '~2% of knife injuries' share to the risk record."
+   },
+   "conflicts_with": null,
+   "caveats": "NEISS keyword search; wider CI than Farley; US only."
+  },
+  {
+   "id": "M37",
+   "topic": "health",
+   "subtopic": "injury",
+   "claim": "In a UK series of 35 patients (42 injuries), 85% of avocado hand injuries happened while de-stoning, all were in the non-dominant hand, 70% in flexor zone 3, and all needed surgery.",
+   "value": 85,
+   "unit": "% of injuries during de-stoning",
+   "range": null,
+   "quote": "Majority (85%, n = 36) of injuries happened during the de-stoning of the fruit. All injuries occurred in the non-dominant hand, with 70%, (n = 30) of wounds being sustained in zone 3. All injuries required surgical management",
+   "source": {
+    "citation": "Sajid S et al. (2020) The avocado hand - the UK experience of the management of avocado hand injuries. J. Hand Surg. (Asian-Pacific Vol.)",
+    "url": "https://consensus.app/papers/details/w:88d76402-a972-46df-a05b-bd3f25fba20d/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "measured",
+   "suggests": {
+    "target": "safety_rule",
+    "key": "rule_destone_without_knife",
+    "change": "Treat knife de-stoning as the riskiest step: the robot should remove the seed with a spoon (as planned) and never strike the seed with a blade near a human hand."
+   },
+   "conflicts_with": null,
+   "caveats": "Small surgical series (selection bias towards severe cases); 88% male, unlike Farley's 80% female ED data."
+  },
+  {
+   "id": "M38",
+   "topic": "health",
+   "subtopic": "injury",
+   "claim": "The typical avocado hand mechanism is a stab to the non-dominant hand holding the fruit, as the knife slips past the stone through the soft flesh.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "Classically, the patients hold the avocado in their non-dominant hand while using a knife to cut/peel the fruit with their dominant hand. The mechanism of injury is usually a stabbing injury to the non-dominant hand as the knife slips past the stone, through the soft avocado fruit.",
+   "source": {
+    "citation": "Rahmani G et al. (2017) The avocado hand. Irish Medical Journal",
+    "url": "https://consensus.app/papers/details/w:54365da0-e60f-4a16-8778-ce09a6875902/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "reported",
+   "suggests": {
+    "target": "causal_law",
+    "key": "knife_slip_past_seed",
+    "change": "Model a cut-round-seed failure mode where the blade deflects off the seed and exits through soft flesh; risk rises as flesh softens."
+   },
+   "conflicts_with": null,
+   "caveats": "Single case report; mechanism described from clinical experience."
+  },
+  {
+   "id": "M39",
+   "topic": "health",
+   "subtopic": "injury",
+   "claim": "Hand surgeons advise holding the avocado down on a chopping board, cutting onto the stone away from the skin, and twisting the halves apart, rather than cutting in the palm.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "We advise the method illustrated by Jamie Oliver (2015) of holding the fruit down on a chopping board with the non-dominant hand, and cutting onto the stone, away from one's own skin, with the dominant hand (Figure 1(a)). The fruit is twisted to remove the stone from one half",
+   "source": {
+    "citation": "Shah K et al. (2018) Letter about a published paper: The hand injury caused by cutting avocado in 18 patients. J. Hand Surg. (Eur. Vol.)",
+    "url": "https://consensus.app/papers/details/w:75239852-3b87-4777-aa32-b311cf49a1bd/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "guideline",
+   "suggests": {
+    "target": "step",
+    "key": "step_cut_on_board",
+    "change": "Keep the fruit on a board/fixture during cutting, with the blade path directed away from any hand or human workspace."
+   },
+   "conflicts_with": null,
+   "caveats": "Letter (expert opinion), not a trial."
+  },
+  {
+   "id": "M40",
+   "topic": "health",
+   "subtopic": "injury",
+   "claim": "University of Utah Health advises not cutting the avocado in the hand: cut lengthwise on a board, twist apart, and remove the pit without a knife.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "NOT cut the avocado while it is in your hand ... Place the avocado on a cutting board and cut lengthwise ... Twist the avocado and pull apart ... Remove the skin using a spoon.",
+   "source": {
+    "citation": "University of Utah Health (2022) Avocado hand: what it is and how to avoid it. HealthFeed",
+    "url": "https://healthcare.utah.edu/healthfeed/2022/11/avocado-hand-what-it-and-how-avoid-it",
+    "kind": "official"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "guideline",
+   "suggests": {
+    "target": "step",
+    "key": "step_twist_halves",
+    "change": "Supports the twin's sequence (cut on board, twist halves, non-knife seed removal, spoon scoop) as the safe reference plan."
+   },
+   "conflicts_with": null,
+   "caveats": "Patient-education page; technique not attributed to the quoted surgeon; quotes come from a WebFetch summary."
+  },
+  {
+   "id": "M41",
+   "topic": "health",
+   "subtopic": "allergy",
+   "claim": "More than half of people with IgE-mediated natural rubber latex allergy are sensitised to avocado, and about 10-20% report reactions after eating it; the main allergen is a class I endochitinase with a hevein domain.",
+   "value": null,
+   "unit": "% of latex-allergic reporting reactions",
+   "range": [
+    10,
+    20
+   ],
+   "quote": "more than 50% of subjects having IgE-mediated natural rubber latex allergy are sensitized to avocado fruit as demonstrated by skin-prick testing and/or specific IgE measurements and about 10-20% report hypersensitivity reactions after ingesting avocado.",
+   "source": {
+    "citation": "Posch A et al. (1999) Class I endochitinase containing a hevein domain is the causative allergen in latex-associated avocado allergy. Clin. Exp. Allergy",
+    "url": "https://consensus.app/papers/details/w:6217677d-d5e4-4afd-a5cb-8c79f2716b9c/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "reviewed",
+   "suggests": {
+    "target": "safety_rule",
+    "key": "rule_allergen_flag_avocado",
+    "change": "Flag avocado as an allergen for users with latex allergy; the robot should not use natural-rubber-latex gripper pads or gloves when serving such users (inference, not in source)."
+   },
+   "conflicts_with": null,
+   "caveats": "Prevalence is among latex-allergic people, not the general population; figure stated in background, not measured in this n=15 study."
+  },
+  {
+   "id": "M42",
+   "topic": "health",
+   "subtopic": "allergy",
+   "claim": "In a clinic series of 25 latex-allergic patients, 52% had fruit allergies, most often avocado and chestnut (9 each), and RAST inhibition showed latex-avocado cross-reactivity.",
+   "value": 52,
+   "unit": "% of latex-allergic with fruit allergy",
+   "range": null,
+   "quote": "Forty-two food allergies were diagnosed in 13 of our patients (52%), and 23 of these consisted of systemic anaphylaxis. The most frequent food hypersensitivities were to avocado (9), chestnut (9), banana (7), kiwi (5) and papaya (3).",
+   "source": {
+    "citation": "Blanco C et al. (1994) Latex allergy: clinical features and cross-reactivity with fruits. Annals of Allergy",
+    "url": "https://consensus.app/papers/details/w:f32bc1f2-1020-4582-a8c8-b9f4ab286b03/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "measured",
+   "suggests": {
+    "target": "knowledge_base",
+    "key": "latex_fruit_syndrome",
+    "change": "Record the latex-fruit syndrome (avocado, chestnut, banana, kiwi) in the allergy KB."
+   },
+   "conflicts_with": null,
+   "caveats": "n=25, Spanish clinic, mostly women in high-exposure jobs."
+  },
+  {
+   "id": "M43",
+   "topic": "health",
+   "subtopic": "allergy",
+   "claim": "Reported prevalence of latex-fruit syndrome among latex-allergic patients varies widely (4-88%), and avocado is among the most common fruits involved.",
+   "value": null,
+   "unit": "% of latex-allergic",
+   "range": [
+    4,
+    88
+   ],
+   "quote": "The analysis of original studies revealed a wide variation in LFS prevalence (4-88%) influenced by diverse diagnostic tools, different geographical regions, and the size of study populations. Our findings indicate that the most prevalent allergenic fruits in patients with LFS are banana, avocado, kiwifruit, and papaya.",
+   "source": {
+    "citation": "Gromek W et al. (2024) Revisiting latex-fruit syndrome after 30 years of research: a comprehensive literature review and description of two cases. J. Clin. Med.",
+    "url": "https://consensus.app/papers/details/w:5b1426ed-1cec-46bd-b23d-38c091b2543e/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "reviewed",
+   "suggests": {
+    "target": "risk",
+    "key": "risk_allergy_latex_fruit",
+    "change": "Use a wide prior; do not put one prevalence number into the register."
+   },
+   "conflicts_with": null,
+   "caveats": "Systematic-review style; heterogeneous diagnostics."
+  },
+  {
+   "id": "M44",
+   "topic": "health",
+   "subtopic": "food_safety",
+   "claim": "In FDA sampling of whole avocados (FY2014-2016), 64 of 361 skin samples (17.73%) were positive for Listeria monocytogenes.",
+   "value": 17.73,
+   "unit": "% of skin samples",
+   "range": null,
+   "quote": "Of the 361 avocado skin samples, 64 (17.73%) were positive for Listeria monocytogenes.",
+   "source": {
+    "citation": "US FDA (2018) FDA releases reports on avocado and hot pepper sampling (constituent update; summary report FY2014-2016)",
+    "url": "http://www.fda.gov/food/hfp-constituent-updates/fda-releases-reports-avocado-and-hot-pepper-sampling",
+    "kind": "official"
+   },
+   "species_or_cultivar": "avocado (domestic and imported; cultivar not stated)",
+   "strength": "measured",
+   "suggests": {
+    "target": "risk",
+    "key": "risk_listeria_on_skin",
+    "change": "Treat the skin as contaminated by default (prior about 0.18) and the knife path through it as a transfer route."
+   },
+   "conflicts_with": null,
+   "caveats": "US market; skin sampling only in first months of the assignment; prevalence not load."
+  },
+  {
+   "id": "M45",
+   "topic": "health",
+   "subtopic": "food_safety",
+   "claim": "In the same FDA assignment, 12 of 1,615 avocado samples (0.74%) were positive for Salmonella, all from skin of domestic fruit.",
+   "value": 0.74,
+   "unit": "% of samples",
+   "range": null,
+   "quote": "Of the 1,615 samples, 12 (0.74%) tested positive for Salmonella.",
+   "source": {
+    "citation": "US FDA (2018) FDA releases reports on avocado and hot pepper sampling",
+    "url": "http://www.fda.gov/food/hfp-constituent-updates/fda-releases-reports-avocado-and-hot-pepper-sampling",
+    "kind": "official"
+   },
+   "species_or_cultivar": "avocado (domestic and imported)",
+   "strength": "measured",
+   "suggests": {
+    "target": "risk",
+    "key": "risk_salmonella_on_skin",
+    "change": "Add Salmonella on the skin as a lower-probability hazard (about 0.7%)."
+   },
+   "conflicts_with": null,
+   "caveats": "That all 12 were domestic skin samples comes from the search summary of the report, not a quote I read."
+  },
+  {
+   "id": "M46",
+   "topic": "health",
+   "subtopic": "food_safety",
+   "claim": "Listeria monocytogenes was found in only 3 of 1,254 avocado pulp samples in the FDA assignment.",
+   "value": 3,
+   "unit": "positive pulp samples of 1254",
+   "range": null,
+   "quote": "Of the 1,254 avocado pulp samples, 3 (far less than one percent) were positive for Listeria monocytogenes.",
+   "source": {
+    "citation": "US FDA (2018) FDA releases reports on avocado and hot pepper sampling",
+    "url": "http://www.fda.gov/food/hfp-constituent-updates/fda-releases-reports-avocado-and-hot-pepper-sampling",
+    "kind": "official"
+   },
+   "species_or_cultivar": "avocado (domestic and imported)",
+   "strength": "measured",
+   "suggests": {
+    "target": "risk",
+    "key": "risk_listeria_in_pulp",
+    "change": "Model intact pulp as nearly clean, so contamination of flesh is dominated by transfer during cutting/handling."
+   },
+   "conflicts_with": null,
+   "caveats": "Pulp sampled from uncut fruit as received."
+  },
+  {
+   "id": "M47",
+   "topic": "health",
+   "subtopic": "food_safety",
+   "claim": "FDA testing of 474 processed avocado and guacamole samples found Listeria monocytogenes in 11 and no Salmonella.",
+   "value": 11,
+   "unit": "positive samples of 474",
+   "range": null,
+   "quote": "11 tested positive for Listeria monocytogenes (9 domestic, 2 import) ... The FDA did not detect Salmonella in any of the samples of processed avocado or guacamole.",
+   "source": {
+    "citation": "Food Safety Magazine (2022) FDA testing of domestic and imported fresh produce finds Salmonella, E. coli, Listeria and Cyclospora (reporting FDA FY17-19 sampling)",
+    "url": "https://www.food-safety.com/articles/6049-fda-testing-of-domestic-and-imported-fresh-produce-finds-salmonella-e-coli-listeria-and-cyclospora",
+    "kind": "secondary"
+   },
+   "species_or_cultivar": "processed avocado/guacamole",
+   "strength": "measured",
+   "suggests": {
+    "target": "risk",
+    "key": "risk_listeria_processed_flesh",
+    "change": "Stored halves/scooped flesh are a Listeria growth substrate; keep storage cold and short."
+   },
+   "conflicts_with": null,
+   "caveats": "Secondary trade report; FDA FY17-19 summary page itself not read."
+  },
+  {
+   "id": "M48",
+   "topic": "health",
+   "subtopic": "food_safety",
+   "claim": "When Hass skin was inoculated and then cut, about 0.4-0.7% of Listeria and Salmonella cells transferred to the pulp; knife type (smooth vs serrated) made no significant difference, and Listeria then grew by more than 4 log in pulp over 21 days at 4 C.",
+   "value": 0.73,
+   "unit": "% transfer (L. monocytogenes, high inoculum)",
+   "range": [
+    0.41,
+    0.73
+   ],
+   "quote": "Transfer rates from avocado exocarp to pulp immediately after cutting were 0.71% for S. enterica and 0.73% for L. monocytogenes with inocula of 7.5 log CFU/piece (high) ... The type of knife did not significantly impact the transfer or subsequent growth of either pathogen in pulp (p > 0.05).",
+   "source": {
+    "citation": "Hur M et al. (2026) Survival of Salmonella enterica and Listeria monocytogenes on the surface of whole avocados and subsequent transfer to pulp after cutting. Food Microbiology",
+    "url": "https://consensus.app/papers/details/w:89b90e15-6b68-4edf-ba8b-c51a6eb22018/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "Hass",
+   "strength": "measured",
+   "suggests": {
+    "target": "register",
+    "key": "listeria_skin_to_pulp_transfer_fraction",
+    "change": "Add a transfer fraction (~0.4-0.7%) to the cut step and a refrigerated growth term for stored halves."
+   },
+   "conflicts_with": null,
+   "caveats": "Spot-inoculated lab strains at high loads; transfer at natural low loads may differ."
+  },
+  {
+   "id": "M49",
+   "topic": "health",
+   "subtopic": "food_safety",
+   "claim": "Listeria applied to the stem scar of whole avocados internalised into the edible flesh next to the stem scar within 15 days at 4 C, even at 50 CFU per fruit.",
+   "value": 50,
+   "unit": "CFU per fruit (lowest inoculum)",
+   "range": null,
+   "quote": "In avocados spot inoculated with 50, 130, 500, and 1,300 CFU per fruit, bacteria were detected in the edible portion adjacent to the stem scar within 15 days postinoculation during storage at 4°C.",
+   "source": {
+    "citation": "Chen Y et al. (2016) Internalization of Listeria monocytogenes in whole avocado. J. Food Protection",
+    "url": "https://consensus.app/papers/details/w:95cb2d3e-801f-4b50-b3fb-cd254701762f/?utm_source=claude_desktop",
+    "kind": "peer-reviewed"
+   },
+   "species_or_cultivar": "avocado (cultivar not stated)",
+   "strength": "measured",
+   "suggests": {
+    "target": "risk",
+    "key": "risk_listeria_stem_scar",
+    "change": "Add the stem-scar region as a contamination entry point; washing the skin does not clean internalised bacteria."
+   },
+   "conflicts_with": null,
+   "caveats": "Lab simulation of postharvest practice (FDA authors)."
+  },
+  {
+   "id": "M50",
+   "topic": "health",
+   "subtopic": "food_safety",
+   "claim": "FDA advises washing all produce under running water before cutting, even if the skin is not eaten, scrubbing firm produce with a clean brush, not using soap or produce wash, and drying it.",
+   "value": null,
+   "unit": null,
+   "range": null,
+   "quote": "it is still important to wash produce first so dirt and bacteria are not transferred ... Scrub firm produce, such as melons and cucumbers, with a clean produce brush ... Washing fruits and vegetables with soap, detergent, or commercial produce wash is not recommended.",
+   "source": {
+    "citation": "US FDA. Selecting and serving produce safely (consumer guidance)",
+    "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely",
+    "kind": "official"
+   },
+   "species_or_cultivar": "produce in general",
+   "strength": "guideline",
+   "suggests": {
+    "target": "step",
+    "key": "step_wash_skin",
+    "change": "Add a 'rinse (and brush) under running water, then dry' step before the first cut."
+   },
+   "conflicts_with": null,
+   "caveats": "Generic produce advice, not avocado-specific; the efficacy of washing for avocado skin was not quantified in what I read."
+  },
+  {
+   "id": "M51",
+   "topic": "health",
+   "subtopic": "nutrition",
+   "claim": "Raw California (Hass) avocado provides 167 kcal, 15.4 g total fat, 6.8 g dietary fibre, 1.96 g protein, 8.64 g carbohydrate and 72.3 g water per 100 g.",
+   "value": 167,
+   "unit": "kcal/100 g",
+   "range": null,
+   "quote": "Water: 72.3 g; Energy: 167 kcal; Protein: 1.96 g; Total lipid (fat): 15.4 g; Carbohydrate, by difference: 8.64 g; Fiber, total dietary: 6.8 g",
+   "source": {
+    "citation": "USDA ARS (2019) FoodData Central, SR Legacy, Avocados, raw, California (FDC ID 171706, NDB 9038)",
+    "url": "https://fdc.nal.usda.gov/portal-data/external/171706",
+    "kind": "official"
+   },
+   "species_or_cultivar": "Hass (USDA 'California')",
+   "strength": "measured",
+   "suggests": {
+    "target": "knowledge_base",
+    "key": "nutrition_per_100g",
+    "change": "Store these as the flesh nutrition facts for portion and serving reports."
+   },
+   "conflicts_with": null,
+   "caveats": "SR Legacy (historical, last updated 2019); values from WebFetch reading of the FDC record, formatted by the tool."
+  },
+  {
+   "id": "M52",
+   "topic": "health",
+   "subtopic": "nutrition",
+   "claim": "Per 100 g raw California (Hass) avocado, fat splits into 9.80 g monounsaturated (9.07 g oleic acid), 2.13 g saturated and 1.82 g polyunsaturated.",
+   "value": 9.8,
+   "unit": "g MUFA/100 g",
+   "range": null,
+   "quote": "Monounsaturated fat: 9.80 g; Saturated fat: 2.13 g; Polyunsaturated fat: 1.82 g; Oleic acid (18:1): 9.07 g",
+   "source": {
+    "citation": "USDA ARS (2019) FoodData Central, SR Legacy, Avocados, raw, California (FDC ID 171706)",
+    "url": "https://fdc.nal.usda.gov/portal-data/external/171706",
+    "kind": "official"
+   },
+   "species_or_cultivar": "Hass (USDA 'California')",
+   "strength": "measured",
+   "suggests": {
+    "target": "knowledge_base",
+    "key": "nutrition_fat_profile",
+    "change": "Add the fatty-acid profile to the nutrition KB."
+   },
+   "conflicts_with": null,
+   "caveats": "As above."
+  },
+  {
+   "id": "M53",
+   "topic": "health",
+   "subtopic": "toxicity",
+   "claim": "Persin, the toxic principle of avocado, causes mastitis in lactating mice at 60-100 mg/kg and myocardial necrosis above 100 mg/kg; leaves are the most toxic part.",
+   "value": null,
+   "unit": "mg/kg",
+   "range": [
+    60,
+    100
+   ],
+   "quote": "persin, the toxic principle in avocado ... mastitis in lactating mice at 60–100 mg/kg ... doses > 100 mg/kg result in myocardial necrosis ... leaves are the most toxic part.",
+   "source": {
+    "citation": "Merck/MSD Veterinary Manual. Avocado (Persea spp) toxicosis in animals",
+    "url": "https://www.msdvetmanual.com/toxicology/food-hazards/avocado-toxicosis-in-animals",
+    "kind": "secondary"
+   },
+   "species_or_cultivar": "Persea spp.",
+   "strength": "reviewed",
+   "suggests": {
+    "target": "safety_rule",
+    "key": "rule_keep_avocado_waste_from_pets",
+    "change": "Dispose of skin, seed and scraps out of reach of pets, especially caged birds."
+   },
+   "conflicts_with": null,
+   "caveats": "Veterinary reference summarising Oelrichs et al. 1995 (primary not read); quotes are fragments from a WebFetch summary."
+  },
+  {
+   "id": "M54",
+   "topic": "health",
+   "subtopic": "toxicity",
+   "claim": "Caged birds are more susceptible to avocado than poultry; goats get severe mastitis from 20 g leaves/kg; dogs are relatively resistant but can swallow the pit and suffer GI obstruction.",
+   "value": 20,
+   "unit": "g leaves/kg body weight (goats)",
+   "range": null,
+   "quote": "Caged birds seem more susceptible to the effects of avocado ... chickens and turkeys seem more resistant ... Goats develop severe mastitis after ingesting 20 g of leaves/kg ... dogs seem relatively resistant compared with other species.",
+   "source": {
+    "citation": "Merck/MSD Veterinary Manual. Avocado (Persea spp) toxicosis in animals",
+    "url": "https://www.msdvetmanual.com/toxicology/food-hazards/avocado-toxicosis-in-animals",
+    "kind": "secondary"
+   },
+   "species_or_cultivar": "Persea spp.",
+   "strength": "reviewed",
+   "suggests": {
+    "target": "safety_rule",
+    "key": "rule_seed_disposal",
+    "change": "Dispose of the seed safely (choking/obstruction hazard for dogs) as well as the toxic parts."
+   },
+   "conflicts_with": null,
+   "caveats": "Veterinary reference; the page does not address human toxicity, so no human claim is made."
+  }
+ ]
+}

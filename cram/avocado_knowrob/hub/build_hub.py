@@ -18,16 +18,16 @@ EXTRA = [  # entries that are not CRAMERA tasks
     {"id": "explorer", "group": "Review", "title": "Avocado explorer: anatomy and KnowRob", "kind": "explorer",
      "question": "The fruit's parts in 3D (whole, quarter cut, twisted apart), explained in chapters whose every fact is "
                  "a KnowRob answer.", "source": "explorer"},
-    {"id": "motion", "group": "Act", "title": "Motions, predictions and feedback", "kind": "planned",
+    {"id": "motion", "group": "Ground", "title": "Motions, predictions and feedback", "kind": "planned",
      "question": "How each motion is predicted to change the avocado, which constraints enforce or prevent which "
                  "effects, and how feedback loops regulate cutting, twisting, squeezing and spooning.",
      "source": "live", "planned": "in preparation: real feedback loops in the process model, a timeline strip under "
                                   "the 3D view"},
 ]
 GROUPS = [("Act", "The robot works on the fruit"), ("Understand", "Why it acts as it does"),
-          ("Perceive", "What it sees"), ("Review", "Look back and explore")]
+          ("Ground", "What the knowledge rests on: axioms, sources, physics"), ("Perceive", "What it sees"), ("Review", "Look back and explore")]
 TAB_NAME = {"knowrob": "KnowRob", "intention": "Intention", "realization": "Realization", "causal": "Causal",
-            "perception": "Avocado perception"}
+            "perception": "Avocado perception", "theory": "Theory", "sources": "Sources", "physics": "Physics"}
 
 PAGE = r"""<title>Avocado Lab Hub</title>
 <meta name="claude:viewport-fit-sides" content="cover">

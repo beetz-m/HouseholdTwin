@@ -17,6 +17,8 @@ import { layersInFooter } from './layers-button.js';
 import { DesignatorPane, LabLayout } from './designator-pane.js';
 import { StructurePanes } from './structure-panes.js';
 import { PerceptionPane } from './perception-pane.js';
+import { TheoryPane } from './theory-pane.js';
+import { SourcesPane, PhysicsPane } from './knowledge-panes.js';
 
 const NAME = 'avocado-knowrob';
 const STYLE_SHEET = new URL('avocado-knowrob.css', import.meta.url).href;
@@ -386,7 +388,7 @@ class KnowRobPane {
 // %% research tasks (tasks.json; ?task=<id>): CRAMERA opened for one question by the hub artifact
 
 const TASKS = new URL('tasks.json', import.meta.url).href;
-const TAB_OF = { knowrob: NAME, intention: `${NAME}-intention`, realization: `${NAME}-realization`, causal: `${NAME}-causal`, perception: `${NAME}-perception` };
+const TAB_OF = { knowrob: NAME, intention: `${NAME}-intention`, realization: `${NAME}-realization`, causal: `${NAME}-causal`, perception: `${NAME}-perception`, theory: `${NAME}-theory`, sources: `${NAME}-sources`, physics: `${NAME}-physics` };
 
 async function waitFor(cond, ms = 90000) {
   const t0 = Date.now();
@@ -446,6 +448,10 @@ export function register(context) {
   pane.showPane = (key) => context.panels.show(`${NAME}-${key}`);
   const perception = new PerceptionPane(document, context);
   context.panels.add(new SidePanel(`${NAME}-perception`, 'Avocado perception', perception.element));
+  const theory = new TheoryPane(document, context);
+  context.panels.add(new SidePanel(`${NAME}-theory`, 'Theory', theory.element));
+  context.panels.add(new SidePanel(`${NAME}-sources`, 'Sources', new SourcesPane(document, context).element));
+  context.panels.add(new SidePanel(`${NAME}-physics`, 'Physics', new PhysicsPane(document, context).element));
   const taskId = new URLSearchParams(document.defaultView?.location.search ?? '').get('task');
   let taskDone = false;
   context.panels.add(new SidePanel(`${NAME}-eql`, 'EQL', layout.eql));

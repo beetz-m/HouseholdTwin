@@ -214,6 +214,7 @@ class AvocadoKitchen:
         self.clock_h = 0.0
         self.remnant = 0.0
         self.bruised = False
+        self.gouged = False              # per fruit (the live axiom audit found it carried over a reset)
         self.node = None
         self.T_whole = resting(self.meshes, "whole", X, Y, self.top, R=FRUIT_CUT_HORIZONTAL)
         self.add_piece("whole", self.T_whole, "avocado_whole")

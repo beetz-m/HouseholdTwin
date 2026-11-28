@@ -271,6 +271,11 @@ class ControlPage:
                         self.reply(200, json.dumps(avocado_structure.structure(page.k), default=str))
                     except Exception as e:  # noqa: BLE001 - reported to the panes
                         self.reply(500, json.dumps({"error": f"{type(e).__name__}: {e}"}))
+                elif self.path == "/api/theory":          # the axioms and their live audit (avocado_theory_live.py)
+                    try:
+                        self.reply(200, json.dumps(page.k.theory.theory(), default=str))
+                    except Exception as e:  # noqa: BLE001 - reported to the pane
+                        self.reply(500, json.dumps({"error": f"{type(e).__name__}: {e}"}))
                 else:
                     self.reply(404, json.dumps({"error": "not found"}))
 
@@ -304,6 +309,8 @@ def main():
     ap.add_argument("--name", default="avocado_lab_run", help="name of the saved recording (with --do)")
     args, _ = ap.parse_known_args()
     k = K.AvocadoKitchen()
+    import avocado_theory_live              # the axioms audited live on every executed step (Theory tab)
+    k.theory = avocado_theory_live.TheoryAudit(k)
     import appearance                       # realistic materials and lighting in CRAMERA (AVOCADO_APPEARANCE=plain: off)
     dressed = appearance.dress_kitchen(k.world, robot_bodies=k.pr2.bodies)
     tools = appearance.dress_tools(k.world)
@@ -325,6 +332,8 @@ def main():
         if k.node is not None:
             for m in k.node.monitoring:
                 K.say(f"STEP {m.step:28s} {m.verdict:12s} {m.measured[:90]}")
+        for st in k.theory.steps:
+            K.say(f"AXIOM {st['event']:13s} {st['verdict']:30s} branch {st['branches']} +{st['added']} -{st['removed']}")
         viz.stop()                          # writes the __recording__ bundle (completed by RemovedPieces)
         K.say(f"saved as {save_recording(args.name)}")
         return k

@@ -135,3 +135,26 @@
 .atk-banner { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--surface-sunken); font-size: 12.5px; }
 .atk-group { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .atk-q { color: var(--text-faint); }
+/* the Theory pane: axioms and their live audit */
+.ath-pane { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; min-width: 0; overflow-y: auto; }
+.ath-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ath-rel { font: 11px var(--mono); padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-sunken); }
+.ath-live, .ath-axioms { display: grid; gap: 6px; }
+.ath-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--page); padding: 6px 8px; display: grid; gap: 3px; min-width: 0; }
+.ath-card.ok { border-left: 3px solid #1f9d55; } .ath-card.bad { border-left: 3px solid #d33a2c; }
+.ath-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.ath-n { font: 11px var(--mono); color: var(--text-faint); }
+.ath-title { font: 700 12.5px var(--mono); }
+.ath-mono { font: 11.5px/1.4 var(--mono); overflow-wrap: anywhere; }
+.ath-law { font: italic 12px/1.45 var(--mono); color: var(--text); overflow-wrap: anywhere; }
+.ath-checks { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 11.5px var(--mono); }
+.ath-check.ok { color: #1f9d55; } .ath-check.bad { color: #d33a2c; }
+.ath-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ath-sec summary { cursor: pointer; font-size: 12.5px; font-weight: 600; padding: 4px 0; }
+/* the Sources (mined knowledge, review gate) and Physics panes */
+.asr-quote { margin: 2px 0; padding: 3px 8px; border-left: 2px solid var(--border-strong); font-size: 12px; color: var(--text-faint); font-style: italic; }
+.asr-change { font-size: 12.5px; }
+.asr-note { flex: 1; min-width: 8em; padding: 3px 6px; font: 12px var(--mono); color: var(--text); background: var(--page); border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.aph-chart { width: 100%; max-width: 460px; height: auto; }
+.aph-grid { stroke: var(--border); stroke-width: 1; }
+.aph-tick { font: 9.5px var(--mono); fill: var(--text-faint); }
