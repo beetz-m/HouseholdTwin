@@ -409,7 +409,7 @@ function qaCard(id) {
   const det = document.createElement("details"); det.className = "query";
   const sum = document.createElement("summary"); sum.textContent = "KnowRob query · why this question";
   const why = document.createElement("div"); why.className = "small"; why.textContent = q.why + (a && a.note ? ` (${a.note})` : "");
-  const pre = document.createElement("pre"); pre.className = "kq"; pre.textContent = pretty(q.query);
+  const pre = document.createElement("pre"); pre.className = "kq"; pre.textContent = (a && a.formatted) || pretty(q.query);
   det.append(sum, why, pre); card.append(det);
   return card;
 }
@@ -539,12 +539,17 @@ function runQuestion(id) {
   S.kq = id;
   const q = question(id);
   S.units = q.units || {};
-  if (S.tab === "knowrob") { renderKnowrob(); $("kq").value = q.query; }
+  if (S.tab === "knowrob") { renderKnowrob(); setQuery((answerOf(id) || {}).formatted || q.query); }
   if (STATIC || !D.status || D.status.state !== "ready") {
     const a = answerOf(id); if (a) { S.result = Object.assign({ recorded: true }, a); renderResult(S.result); applyView(a.view); }
     return;
   }
   ask(q.query);
+}
+
+function setQuery(text) {      // the canonical indented form (kql, as in the WindVRB panes); the editor grows with it
+  const ta = $("kq"); if (!ta) return;
+  ta.value = text; ta.rows = Math.min(18, Math.max(4, text.split("\n").length + 1));
 }
 
 async function ask(query) {
@@ -558,6 +563,7 @@ async function ask(query) {
     a = await r.json();
   } catch (e) { a = { status: "ERROR", message: String(e), columns: [], view: [] }; }
   S.result = a; renderResult(a);
+  if (a.formatted) { setQuery(a.formatted); S.lastQuery = a.formatted; }
   if (a.view) applyView(a.view);
 }
 

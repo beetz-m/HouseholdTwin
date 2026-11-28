@@ -147,8 +147,12 @@ class SceneMarks {
     this.sprites.push(sprite);
   }
 
-  apply(view) {
+  apply(view, opts = {}) {
+    // opts.autoFocus (default true): without a focus goal, the camera frames everything the view shows, so that the
+    // answers are visible however small they are (an avocado is 7 cm in a 19 m apartment)
+    const autoFocus = opts.autoFocus ?? true;
     this.clear();
+    const shown = [];
     const legend = [];
     const plain = view.filter((c) => c.op === 'show' && !c.colour);
     const own = plain.length > 1 && plain.length <= PALETTE.length;
@@ -160,6 +164,7 @@ class SceneMarks {
       if (c.op === 'show') {
         const hex = c.colour ? COLOURS[c.colour] : own ? PALETTE[plain.indexOf(c)] : PALETTE[0];
         this.tint(objects, hex);
+        shown.push(...this.keysOf(objects));
         const name = c.colour ? c.colour : own ? c.name : 'in the answer';
         if (!legend.some(([n]) => n === name)) legend.push([name, hex]);
       }
@@ -175,6 +180,7 @@ class SceneMarks {
     let i = 0;
     for (const { objects, texts } of labels.values()) this.label(objects, texts.join(' · '), i++);
     if (focus.length) this.bus.publish(ViewerEvent.FOCUS_REQUESTED, [...new Set(focus)]);
+    else if (autoFocus && shown.length) this.bus.publish(ViewerEvent.FOCUS_REQUESTED, [...new Set(shown)]);
     this.view.requestRender();
     return legend;
   }
@@ -203,6 +209,7 @@ class KnowRobPane {
     this.input.spellcheck = false;
     this.input.value = "entity(S, [['usesInstrument', 'inst:spoon'], ['actsOn', P]]), show(P, green), show('inst:spoon', amber), label(P, S)";
     this.input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) this.ask(); });
+    this.input.addEventListener('input', () => this.fit());
     const row = el(document, 'div', 'akr-row');
     const ask = el(document, 'button', 'akr-ask', 'Ask');
     ask.type = 'button';
@@ -235,6 +242,12 @@ class KnowRobPane {
 
   url(route) { return this.api.url(`/api/plugins/${NAME}/${route}`); }
 
+  fit() {   // the editor grows with the query: its indentation mirrors the structure it describes
+    this.input.rows = Math.min(18, Math.max(4, this.input.value.split('\n').length + 1));
+  }
+
+  setQuery(text) { this.input.value = text; this.fit(); }
+
   async poll() {
     try {
       const s = await this.api.json(this.url('status'));
@@ -261,7 +274,7 @@ class KnowRobPane {
         b.type = 'button';
         b.append(el(this.doc, 'span', 'pid', p.id), el(this.doc, 'span', 'txt', p.text), el(this.doc, 'span', 'why', p.why));
         if (p.checked) b.title = `recorded check: ${p.checked.agree ? 'equals' : 'DIFFERS FROM'} the SPARQL gold (open ${p.checked.open}, closure ${p.checked.closed})`;
-        b.addEventListener('click', () => { this.input.value = p.query; this.ask(); });
+        b.addEventListener('click', () => { this.setQuery(p.query); this.ask(); });
         det.append(b);
       }
       this.presets.append(det);
@@ -286,6 +299,7 @@ class KnowRobPane {
       return;
     }
     this.time.textContent = a.ms !== undefined ? `${Math.round(a.ms)} ms` : '';
+    if (a.formatted) this.setQuery(a.formatted);       // the canonical indented form (kql, as in the WindVRB panes)
     this.render(a);
     const legend = a.view?.length ? this.marks.apply(a.view) : (this.marks.clear(), []);
     this.legend.replaceChildren(...legend.map(([n, hex]) => {
@@ -363,8 +377,9 @@ export function register(context) {
   const designators = new DesignatorPane(document, context, marks, pane, () => context.panels.show(NAME));
   const layout = new LabLayout(document, context, designators);
   context.panels.add(new SidePanel(`${NAME}-eql`, 'EQL', layout.eql));
-  context.bus.subscribe(ViewerEvent.SCENE_LOADED, () => {
+  context.bus.subscribe(ViewerEvent.SCENE_LOADED, (scene) => {
     pane.sceneShown();
+    designators.setScene(scene?.name);
     const names = [...sceneBodies(context.view.content).keys()];
     const avocado = names.some((n) => n.startsWith('avocado_'));
     layout.set(avocado);

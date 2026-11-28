@@ -28,6 +28,7 @@ export class DesignatorPane {
     this.state = null;
     this.open = new Set(['cut']);
     this.followRunning = true;
+    this.sceneLive = true;      // a recording is shown: designators without Perform (the live lab is another world)
     this.lastLit = null;
     this.element = el(document, 'section', 'avo-designators');
     const head = el(document, 'div', 'adp-head');
@@ -61,23 +62,27 @@ export class DesignatorPane {
     this.render();
   }
 
+  setScene(name) { this.sceneLive = name === '__live__'; this.sig = null; if (this.state) this.render(); }
+
   render() {
-    const s = this.state ?? { live: false };
-    this.status.textContent = s.live ? (s.busy ? `lab: performing ${s.busy}${s.queued ? ` · ${s.queued} queued` : ''}` : 'lab: ready (live)') : 'no live lab: designators shown, Perform off';
+    const raw = this.state ?? { live: false };
+    const s = this.sceneLive ? raw : { ...raw, live: false, recording: true };
+    this.status.textContent = s.live ? (s.busy ? `lab: performing ${s.busy}${s.queued ? ` · ${s.queued} queued` : ''}` : 'lab: ready (live)')
+      : s.recording ? 'a recording: designators shown, Perform only in the live view' : 'no live lab: designators shown, Perform off';
     this.status.dataset.state = s.live ? (s.busy ? 'busy' : 'ready') : 'off';
     const sig = JSON.stringify([s.live, s.busy, s.available, [...this.open]]);
     if (sig !== this.sig) { this.sig = sig; this.renderList(); }
     this.renderRun();
     if (this.followRunning && s.busy && s.busy !== this.lastLit) {
       const d = this.library.find((x) => x.name === s.busy);
-      if (d) this.light(d);
+      if (d) this.light(d, undefined, false);         // following a run does not move the camera
       this.lastLit = s.busy;
     }
     if (!s.busy) this.lastLit = null;
   }
 
   renderList() {
-    const d = this.doc, s = this.state ?? {};
+    const d = this.doc, s = this.sceneLive ? (this.state ?? {}) : { live: false };
     this.list.replaceChildren();
     for (const des of this.library) {
       const avail = s.live ? (s.available?.[des.name] ?? 'yes') : 'no: no live lab';
@@ -149,7 +154,7 @@ export class DesignatorPane {
       q.append(el(d, 'div', 'adp-k', 'ask KnowRob'));
       for (const x of des.queries) {
         const b = el(d, 'button', 'adp-mini', x.text); b.type = 'button'; b.title = x.query;
-        b.addEventListener('click', () => { this.showKnowRob(); this.knowrob.input.value = x.query; this.knowrob.ask(); });
+        b.addEventListener('click', () => { this.showKnowRob(); this.knowrob.setQuery(x.query); this.knowrob.ask(); });
         q.append(b);
       }
       box.append(q);
@@ -163,7 +168,7 @@ export class DesignatorPane {
     return w;
   }
 
-  light(des, onlyRole) {
+  light(des, onlyRole, autoFocus = true) {
     const view = [];
     for (const r of des.roles) {
       if (onlyRole && r.role !== onlyRole) continue;
@@ -171,7 +176,7 @@ export class DesignatorPane {
       view.push({ op: 'show', bodies: r.bodies, colour: ROLE_COLOUR[r.role] ?? 'grey', name: r.role });
       view.push({ op: 'label', bodies: r.bodies, name: r.role, text: r.filler });
     }
-    this.marks.apply(view);
+    this.marks.apply(view, { autoFocus });
   }
 
   async perform(des) {
@@ -182,7 +187,7 @@ export class DesignatorPane {
   }
 
   renderRun() {
-    const d = this.doc, s = this.state ?? {};
+    const d = this.doc, s = this.sceneLive ? (this.state ?? {}) : { live: false };
     if (!s.live) { this.run.replaceChildren(el(d, 'p', 'adp-muted', 'Start the live lab (cram/avocado_lab.sh) to perform designators; a recording shows its plan in the Plan tab.')); return; }
     const sig = JSON.stringify([s.monitoring, s.log?.slice(0, 8)]);
     if (sig === this.runSig) return;

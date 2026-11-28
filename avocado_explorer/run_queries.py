@@ -62,7 +62,8 @@ def main() -> int:
         else:
             note = ""
         bad += not agree
-        out.append(dict(id=x["id"], level=x["level"], text=x["text"], query=x["query"], columns=a["columns"],
+        out.append(dict(id=x["id"], level=x["level"], text=x["text"], query=x["query"], formatted=a.get("formatted"),
+                        columns=a["columns"],
                         status=a["status"], message=a["message"], open=a["open"], closed=a["closed"], view=a["view"],
                         gold_rows=len(gold), agree=agree, note=note, ms=a["ms"]))
         print(f"{x['id']:4s} {'ok ' if agree else 'BAD'} {a['status']:10s} rows {len(rows):3d} gold {len(gold):3d}"

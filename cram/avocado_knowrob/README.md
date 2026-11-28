@@ -23,6 +23,18 @@ avocado bodies (the live lab run and its recordings). In that tab:
 
   Only bodies present in the shown frame are used; the recorder parks absent pieces at z = -50.
 
+**Query editor and view, as in the WindVRB panes:**
+- **Canonical form:** every query is shown in the canonical indented form of the WindVRB knowledge UI
+  (`avocado_explorer/kql.py`, vendored from `cramera-wind-transport/knowledge_ui`). This covers the competency
+  questions, the designators' questions and the designators themselves. After **Ask**, the editor shows the query in
+  that form, and it grows with the query. The formatted form of every question gives the same answers in krrood
+  (test).
+- **`highlight(X[, Colour])`:** accepted as `show`, as in the nacelle explorer.
+- **The view adapts:** without a `focus` goal, the camera frames every body the answer shows, so small answers such
+  as tissue bodies of a 7 cm avocado are visible. Following a running designator does not move the camera.
+- **Limit:** the viewer keeps its viewing direction when it zooms, so the robot's arms can stand in front of the
+  fruit; orbit, or add `focus(X)`.
+
 ## The lab layout: SDT scene, action designators, KnowRob
 
 On avocado scenes the plugin arranges CRAMERA's scene page as the lab layout (user request, 2026-11-28):
@@ -46,7 +58,7 @@ On avocado scenes the plugin arranges CRAMERA's scene page as the lab layout (us
 - **Right, tabs:** **Avocado KnowRob** is the default tab. EQL is in its own **EQL** tab; its element is moved, not
   rebuilt, and goes back to the top card on other scenes.
 
-Without a live lab (a recording), the designators are shown and Perform is off.
+On a recording, or without a live lab, the designators are shown and Perform is off. Perform acts only in the live view (`?live=`).
 
 Routes: `GET designators` (the library), `GET designators/state` (the live lab's state),
 `POST designators/perform {name}`.

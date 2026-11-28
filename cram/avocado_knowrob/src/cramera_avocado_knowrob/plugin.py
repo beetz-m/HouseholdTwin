@@ -92,7 +92,8 @@ class KBService:
         by_id = {x["id"]: x for x in q["questions"]}
         chapters = [dict(id=c["id"], title=c["title"],
                          questions=[dict(id=i, level=by_id[i]["level"], text=by_id[i]["text"], why=by_id[i]["why"],
-                                         query=by_id[i]["query"], checked=checked.get(i)) for i in c["questions"]])
+                                         query=self.layer.formatted(by_id[i]["query"]), checked=checked.get(i))
+                                    for i in c["questions"]])
                     for c in q["chapters"]]
         return dict(chapters=chapters, prefixes=q["prefixes"])
 

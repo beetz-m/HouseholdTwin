@@ -126,3 +126,16 @@ def test_scene_bodies_exist_in_the_kitchen():
     v = avokb.Views()
     step = q["prefixes"]["inst"] + "remove_seed"
     assert "spoon.stl" in v.scene_bodies(step) and "avocado_seed_*" in v.scene_bodies(step)
+
+
+def test_formatted_queries_answer_the_same():
+    """the canonical indented form (kql, as in the WindVRB panes) of every question gives the same answers and view"""
+    pytest.importorskip("krrood.ontomatic.knowrob_queries.engine")
+    kb = avokb.AvocadoKB()
+    for x in avokb.questions()["questions"]:
+        f = avokb.formatted(x["query"])
+        assert "\n" in f or len(f) < 80, x["id"]
+        a, b = kb.ask(x["query"]), kb.ask(f)
+        assert (a["status"], (a["closed"] or {}).get("rows"), a["view"]) == (b["status"], (b["closed"] or {}).get("rows"), b["view"]), x["id"]
+    a = kb.ask("entity(P, [a, 'EdiblePart']), highlight(P, green)")
+    assert a["view"] and all(c["op"] == "show" and c["colour"] == "green" for c in a["view"])

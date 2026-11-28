@@ -27,7 +27,7 @@ BUILD = HERE / "build"
 FILES = [BUILD / "avocado-tbox.ttl", BUILD / "avocado-abox.ttl"]
 CLOSURE = BUILD / "avocado-closure.ttl"
 COLOURS = {"red", "amber", "green", "blue", "grey"}
-VIZ = {"show": (1, 2), "focus": (1,), "label": (2,), "cut": (1,)}
+VIZ = {"show": (1, 2), "focus": (1,), "label": (2,), "cut": (1,), "highlight": (1, 2)}   # highlight = show (nacelle explorer)
 CUTS = {"none", "halves", "quarter"}
 
 
@@ -83,14 +83,14 @@ def split(query: str) -> tuple[str, list[Directive]]:
     """the query's conjuncts that are visualization goals, and the rest (the core query the engine answers)"""
     core, dirs = [], []
     for c in _split_top(query.strip().rstrip(".")):
-        m = re.fullmatch(r"(show|focus|label|cut)\((.*)\)", c, re.S)
+        m = re.fullmatch(r"(show|focus|label|cut|highlight)\((.*)\)", c, re.S)
         if not m:
             core.append(c)
             continue
         args = _split_top(m.group(2))
         if len(args) not in VIZ[m.group(1)]:
             raise VizRejected(f"{m.group(1)}/{len(args)}: takes {' or '.join(map(str, VIZ[m.group(1)]))} arguments")
-        dirs.append(Directive(m.group(1), args))
+        dirs.append(Directive("show" if m.group(1) == "highlight" else m.group(1), args))
     if not core:
         raise VizRejected("the query has no entity goal")
     return ", ".join(core), dirs
@@ -133,6 +133,16 @@ def apply(directives: list[Directive], rows: list[dict]) -> list[dict]:
             if cmd not in out:
                 out.append(cmd)
     return out
+
+
+def formatted(query: str) -> str:
+    """the query in the canonical indented form of the WindVRB knowledge UI (kql.format_source); unchanged if it
+    does not parse there"""
+    try:
+        import kql
+        return kql.format_source(query)
+    except Exception:  # noqa: BLE001 - krrood may still accept what kql's grammar does not
+        return query
 
 
 def fmt(v) -> str:
@@ -235,7 +245,7 @@ class AvocadoKB:
             return dict(status=w.status.value, rows=[[str(v) for v in r] for r in w.rows],
                         undetermined=[[str(v) for v in r] for r in w.undetermined_rows])
 
-        out = dict(query=query, core=core, status=a.status.value, message=a.message, columns=list(a.columns),
+        out = dict(query=query, formatted=formatted(query), core=core, status=a.status.value, message=a.message, columns=list(a.columns),
                    open=world(a.open_world), closed=world(a.declared_closure), ms=a.elapsed_milliseconds, view=[])
         decided = out["closed"] or out["open"]
         if directives:

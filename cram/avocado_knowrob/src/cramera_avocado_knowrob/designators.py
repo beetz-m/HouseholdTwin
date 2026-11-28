@@ -108,7 +108,10 @@ class Designators:
                     ("Which failures can be repaired?",
                      f"entity(O, [a, 'RecoverableFailure', ['isOutcomeOf', {s}], ['isRecoveredBy', R]])"),
                 ]
-            out.append(dict(name=name, type=dtype, step=step, text=entity_text(dtype, roles), roles=rr,
+            import avokb
+            text = avokb.formatted(f"entity(A, {entity_text(dtype, roles)})")
+            queries = [(t, avokb.formatted(q)) for t, q in queries]
+            out.append(dict(name=name, type=dtype, step=step, text=text, roles=rr,
                             goal=model.get("goal", ""), pre=model.get("pre", []), effects=model.get("effects", []),
                             phases=model.get("steps", []), params=params, failures=failures,
                             model=model.get("model", ""), sources=model.get("sources", []),
