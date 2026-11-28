@@ -114,6 +114,7 @@ class KBService:
         import avokb
         self.layer = avokb
         self.structure, self.live_version, self.structure_error = None, None, None
+        self.scenario, self.scenario_name = None, None      # a shown recording's scenario, merged into the live A-box
         threading.Thread(target=self._start, daemon=True).start()
 
     def _start(self):
@@ -144,6 +145,10 @@ class KBService:
             try:
                 with urllib.request.urlopen(lab + "/api/structure", timeout=3) as r:
                     st = json.loads(r.read())
+                if "error" not in st:
+                    if self.scenario is not None and not st.get("scenario"):
+                        st["scenario"] = self.scenario        # the recording shown in the Scenario pane (plan W3)
+                    st["version"] = f"{st.get('version')}+{self.scenario_name if self.scenario is not None else ''}"
                 if "error" in st:
                     self.structure_error = st["error"]
                 elif st.get("version") != self.live_version:
@@ -354,6 +359,16 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
         d = json.loads(f.read_text())
         if not d.get("vignette"):
             return Response.of_json(dict(error=f"{name} is not a scenario run (cram/avocado_lab.sh --do vignette)"))
+        robot = d.get("robotVariant", "pr2")
+        sm = EXPLORER.parent / "cram" / "cramera_data_lab" / f"self_model_{robot}.json"
+        me = json.loads(sm.read_text()) if sm.is_file() else {}
+        self.service.scenario = dict(
+            scenes=[dict(id=r["id"], title=r["title"], verdict=r["verdict"], note=r.get("note", ""),
+                         facts=r.get("facts", [])[:12], lines=r.get("lines", [])) for r in d["vignette"]],
+            route=d.get("vignetteRoute") or dict(chosen=None, reason=None, probs=None, limits=None),
+            commitments=me.get("commitments", []), handled=me.get("handled", []),
+            applied=(d.get("vignetteRoute") or {}).get("applied"))
+        self.service.scenario_name = name            # the knowledge base follows within a few seconds
         return Response.of_json(dict(scene=name, robot=d.get("robotVariant", "pr2"), task=d.get("task"),
                                      vignette=d["vignette"], endEffectorTerms=d.get("endEffectorTerms", {})))
 

@@ -206,5 +206,15 @@ def structure(k) -> dict:
     causal = dict(detected=node is not None, belief=belief, state=state, observations=obs, ess=ess, laws=laws)
 
     out = dict(intention=intention, realization=realization, causal=causal)
+    if getattr(k, "vignette", None):                 # the scenario (cram/avocado_vignette_run.py; plan W3)
+        import avocado_vignette_run as VR
+        me = VR.load_self_model()
+        out["scenario"] = dict(scenes=[dict(id=r["id"], title=r["title"], verdict=r["verdict"], note=r.get("note", ""),
+                                            facts=r.get("facts", [])[:12], lines=r.get("lines", []))
+                                       for r in k.vignette],
+                               route=dict(chosen=getattr(k, "route_taken", None), reason=getattr(k, "route_reason", None),
+                                          probs=getattr(k, "route_probs", None), limits=getattr(k, "decision_limits", None)),
+                               commitments=me.get("commitments", []), handled=me.get("handled", []),
+                               applied=getattr(k, "applied_commitment", None))
     out["version"] = hashlib.sha1(json.dumps(out, sort_keys=True, default=str).encode()).hexdigest()[:12]
     return out

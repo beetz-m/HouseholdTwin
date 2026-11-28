@@ -496,6 +496,7 @@ class AvocadoSDT:
         if m is not None and len(vals):
             q = float(np.mean(vals <= m))
             self.last_monitor.update(quantile=round(q, 3), p5=float(np.percentile(vals, 5)),
+                                     p50=float(np.percentile(vals, 50)),
                                      p95=float(np.percentile(vals, 95)))
             surprising |= q < 0.025 or q > 0.975
             q_txt = (f"; {key} imagined {np.percentile(vals, 5):.2f}..{np.percentile(vals, 95):.2f}, measured "

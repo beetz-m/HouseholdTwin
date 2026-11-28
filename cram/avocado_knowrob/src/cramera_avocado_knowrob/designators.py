@@ -17,11 +17,16 @@ import urllib.request
 
 # lab command -> (designator type, knowledge-base step, task model name, roles)
 # roles: (role, filler text, KB individual or None, body patterns when no KB individual)
+ROBOT = os.environ.get("AVOCADO_ROBOT", "pr2")
+_GARMI = ROBOT != "pr2"
+ROBOT_FILLER = (f"GARMI ({ROBOT})" if _GARMI else "the PR2",
+                ["garmi*/base_link", "garmi*/lift*"] if _GARMI else ["pr2/torso_lift_link", "pr2/base_link"])
+HEAD = ["garmi*/head*"] if _GARMI else ["pr2/head_*"]
 DESIGNATORS = [
     ("detect", "DetectingAvocado", None, None,
-     [("robot", "the PR2", None, ["pr2/torso_lift_link", "pr2/base_link"]),
+     [("robot", ROBOT_FILLER[0], None, ROBOT_FILLER[1]),
       ("object", "an avocado", "fruit", None),
-      ("sensor", "the head camera", None, ["pr2/head_*"]),
+      ("sensor", "the head camera", None, HEAD),
       ("location", "the cutting board", "cutting_board", None)]),
     ("squeeze", "SqueezeTest", "squeeze_test", None,
      [("object", "the avocado", "fruit", None),
@@ -46,7 +51,51 @@ DESIGNATORS = [
       ("tool", "the spoon", "spoon", None),
       ("arm", "right", "right_gripper", None),
       ("location", "the cutting board", "cutting_board", None)]),
+    # the scenario's steps (cram/avocado_vignette_run.py; process laws food/avocado_vignette.py, ILLUSTRATIVE): performed
+    # inside the scenario, not from the pane (no lab command of their own yet; plan W2)
+    ("quarter", "QuarterRoundSeed", None, None,
+     [("object", "the scored avocado", "fruit", None),
+      ("tool", "the knife", "knife", None),
+      ("arm", "right (knife)", "right_gripper", None),
+      ("holding-arm", "left", "left_gripper", None)]),
+    ("lift_quarter", "LiftQuarter", None, None,
+     [("object", "a quarter", "fruit", None),
+      ("arm", "right", "right_gripper", None),
+      ("holding-arm", "left (the rest on the seed)", "left_gripper", None)]),
+    ("slice", "SlicePiece", None, None,
+     [("object", "a (torn) half", "fruit", None),
+      ("tool", "the knife", "knife", None),
+      ("arm", "right (knife)", "right_gripper", None),
+      ("count", "4 slices", None, [])]),
+    ("peel", "PeelSkin", None, None,
+     [("object", "a quarter or a slice", "fruit", None),
+      ("tool", "the spoon (when flesh comes away)", "spoon", None),
+      ("arm", "right", "right_gripper", None),
+      ("monitors", "flesh on the skin, per segment", None, [])]),
 ]
+QUARTER = {"goal": "the fruit cut into quarters round the seed: a second cut perpendicular to the first",
+           "steps": ["hold the fruit", "turn it a quarter", "cut round the seed to the stone", "lay the knife down"],
+           "pre": ["the fruit is scored once (CutRoundSeed)"], "effects": ["quartered: four pieces, the seed inside"],
+           "failures": {"partly_quartered": ("the blade stalls (force limit)", "cut again")},
+           "model": "food/avocado_vignette.py quarter_cut (cut_round_seed on the turned plane)", "sources": []}
+LIFT = {"goal": "a quarter lifted off the seed with a quarter of the twist's torque",
+        "steps": ["grip the quarter", "roll it off the seed from its free edge", "put it on the board"],
+        "pre": ["the fruit is quartered"], "effects": ["one quarter free; the seed stays on the last quarters"],
+        "failures": {"torn": ("flesh stays on the seed", "carry on; less flesh"),
+                     "stuck": ("the grip slips (torque cap)", "cut the bridge again")},
+        "model": "food/avocado_vignette.py pull_quarter (ILLUSTRATIVE peel-front factor 0.5)", "sources": []}
+SLICE = {"goal": "a half cut into four lengthwise slices, skin on",
+         "steps": ["hold the half", "stroke the knife through", "repeat per slice"],
+         "pre": ["the halves are apart (clean or torn)"], "effects": ["slices"],
+         "failures": {"mashed": ("too soft for clean slices", "serve as mash")},
+         "model": "food/avocado_vignette.py slice_piece (ILLUSTRATIVE mash law)", "sources": []}
+PEEL = {"goal": "the skin off a piece from the stem end without taking flesh",
+        "steps": ["lift the skin at the stem end", "peel segment by segment", "on flesh coming away: lower the angle",
+                  "again: finish with the spoon"],
+        "pre": ["the piece is a quarter or a slice"], "effects": ["peeled piece"],
+        "failures": {"torn": ("flesh on the skin", "lower the angle, then the spoon (feedback)"),
+                     "skin_left": ("the strip breaks (unripe)", "peel the patch")},
+        "model": "food/avocado_vignette.py peel_skin (ILLUSTRATIVE laws)", "sources": []}
 SQUEEZE = {"goal": "a stiffness reading under a bruise-safe force: the belief over the ripeness stage narrows",
            "params": {"F_N": (3, None, "the strongest force that will not bruise it under the belief (0.6 x bruise force)")},
            "steps": ["open the left gripper beside the fruit", "close to contact", "press to the force", "read the "
@@ -85,7 +134,8 @@ class Designators:
             TASKS = {}
         out = []
         for name, dtype, step, task, roles in DESIGNATORS:
-            model = TASKS.get(task) if task else {"squeeze": SQUEEZE, "detect": DETECT, "wait": WAIT}.get(name, {})
+            model = TASKS.get(task) if task else {"squeeze": SQUEEZE, "detect": DETECT, "wait": WAIT, "quarter": QUARTER,
+                                                  "lift_quarter": LIFT, "slice": SLICE, "peel": PEEL}.get(name, {})
             rr = []
             for role, filler, iri, pats in roles:
                 bodies = self.views.scene_bodies(self.inst + iri) if iri else (pats or [])

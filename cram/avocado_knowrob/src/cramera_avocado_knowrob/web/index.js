@@ -457,6 +457,7 @@ export function register(context) {
   const aicor = new AicorPane(document, context);
   context.panels.add(new SidePanel(`${NAME}-aicor`, 'AICOR', aicor.element));
   const scenario = new ScenarioPane(document, context);
+  scenario.ask = async (q) => { context.panels.show(NAME); pane.setQuery(q); await pane.ask(); };
   context.panels.add(new SidePanel(`${NAME}-scenario`, 'Scenario', scenario.element));
   context.panels.add(new SidePanel(`${NAME}-sources`, 'Sources', new SourcesPane(document, context).element));
   context.panels.add(new SidePanel(`${NAME}-physics`, 'Physics', new PhysicsPane(document, context).element));

@@ -102,6 +102,12 @@ CLASSES = [
     ("BeliefVariable", "StructureEntity", "A variable of the robot's particle belief about the avocado.", "food/avocado_belief.py"),
     ("StateAttribute", "StructureEntity", "A discrete state of the avocado (integrity, seed, seed coat).", "food/schema.py"),
     ("CausalLaw", "StructureEntity", "A law of the believed world that turns states and actions into effects.", "food/avocado_process.py; food/avocado_lifetime.py"),
+    # the report's scenario (cram/avocado_vignette_run.py; plan W3)
+    ("ScenarioScene", "StructureEntity", "One of the report's ten scenes as the robot played it, with its verdict.", "cram/avocado_vignette_run.py"),
+    ("Utterance", "StructureEntity", "What the robot or the person said in a scene.", "cram/avocado_vignette_run.py"),
+    ("RouteDecision", "Decision", "How to open the fruit (halve, quarter) or to decline, from the imagined outcomes under the robot's own limits.", "cram/avocado_vignette_run.py"),
+    ("Commitment", "StructureEntity", "An announced change of the robot's own future conduct, tested by the next fruit like this one.", "cram/avocado_vignette_run.py"),
+    ("ExperienceRecord", "StructureEntity", "A fruit the robot has handled: its believed ripeness and what it did.", "cram/avocado_vignette_run.py"),
 ]
 DISJOINT = [["PericarpLayer", "SkinLayer", "FleshBand", "Seed", "SeedCoatLayer", "EmbryoPart", "Lenticel",
              "PedicelRemnant", "VascularStrand", "VascularStrands", "Testa"],
@@ -138,6 +144,11 @@ OBJECT_PROPERTIES = [
     ("isValueOf", "ParameterValue", "AnatomicalEntity", [], "hasParameterValue", None, ""),
     # live structures
     ("hasGoalBound", "Mission", "GoalBound", [], "isGoalBoundOf", None, "An effect the mission must bring about."),
+    ("hasScene", "Mission", "ScenarioScene", [], "isSceneOf", None, "A scene of the scenario run for the mission."),
+    ("hasUtterance", "ScenarioScene", "Utterance", [], "isUtteranceOf", None, "What was said in the scene."),
+    ("hasRouteDecision", "ScenarioScene", "RouteDecision", [], "isRouteDecisionOf", None, "The route decided in the scene."),
+    ("appliesCommitment", "ScenarioScene", "Commitment", [], "isAppliedIn", None, "A commitment applied in the scene."),
+    ("makesCommitment", "ScenarioScene", "Commitment", [], "isMadeIn", None, "A commitment announced in the scene."),
     ("hasRiskBound", "Mission", "RiskBound", [], "isRiskBoundOf", None, "An effect the mission must not cause."),
     ("hasObjective", "Mission", "Objective", [], None, None, ""),
     ("hasChosenPlan", "Mission", "PlanChoice", [], None, None, ""),
@@ -181,6 +192,16 @@ DATA_PROPERTIES = [  # (property, domain, range)
     ("stateValue", "StateAttribute", XSD.string), ("lawText", "CausalLaw", XSD.string),
     ("phaseIndex", "MotionPhase", XSD.integer),
     ("auditStatus", "Bound", XSD.string), ("observedText", "Bound", XSD.string),
+    ("sceneIndex", "ScenarioScene", XSD.integer), ("verdict", "ScenarioScene", XSD.string),
+    ("simplification", "ScenarioScene", XSD.string), ("sceneFact", "ScenarioScene", XSD.string),
+    ("speaker", "Utterance", XSD.string), ("utteranceText", "Utterance", XSD.string),
+    ("routeChosen", "RouteDecision", XSD.string), ("routeReason", "RouteDecision", XSD.string),
+    ("pTornHalving", "RouteDecision", XSD.double), ("pStuckHalving", "RouteDecision", XSD.double),
+    ("pTornQuartering", "RouteDecision", XSD.double), ("pStuckQuartering", "RouteDecision", XSD.double),
+    ("twistTorqueCapNm", "RouteDecision", XSD.double),
+    ("commitmentAction", "Commitment", XSD.string), ("commitmentReason", "Commitment", XSD.string),
+    ("stageLow", "Commitment", XSD.double), ("stageHigh", "Commitment", XSD.double),
+    ("handledStage", "ExperienceRecord", XSD.double), ("handledOutcome", "ExperienceRecord", XSD.string),
 ]
 # defined classes: (class, comment, OWL equivalent as ('and', named, ('some', property, class)) etc.)
 # (krrood turns a definition into a rule only when it is an intersection: hence FruitPart and ... throughout)

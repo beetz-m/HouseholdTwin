@@ -25,12 +25,26 @@ export function seekFraction(document, f) {
   }
 }
 
+// competency questions per scene, answered by KnowRob over the knowledge base (the scenario's A-box: live_kb.py)
+export function sceneQuestions(id) {
+  const i = Number(id.slice(1));
+  const q = [['What did the robot and the person say?',
+    `entity(S, [a, 'ScenarioScene', ['sceneIndex', ${i}], ['hasUtterance', U]]), entity(U, [['speaker', W], ['utteranceText', X]])`]];
+  if (i === 3) q.push(['Which route, and with which predicted outcomes?',
+    "entity(R, [a, 'RouteDecision', ['routeChosen', X], ['pTornHalving', TH], ['pStuckHalving', SH], ['pTornQuartering', TQ], ['pStuckQuartering', SQ]])"]);
+  if (i === 4 || i === 10) q.push(['Which commitments does the robot hold?',
+    "entity(C, [a, 'Commitment', ['commitmentAction', A], ['commitmentReason', W], ['stageLow', L], ['stageHigh', H]])"]);
+  if (i === 4) q.push(['Which fruits has it handled?', "entity(E, [a, 'ExperienceRecord', ['handledStage', S], ['handledOutcome', O]])"]);
+  return q;
+}
+
 export class ScenarioPane {
   constructor(document, context) {
     this.doc = document;
     this.api = context.api;
     this.scene = null;
     this.data = null;
+    this.ask = null;                              // set by index.js: (query) -> the KnowRob pane answers it
     const d = document;
     this.element = el(d, 'section', 'asc-pane');
     const head = el(d, 'div', 'asp-head');
@@ -90,6 +104,16 @@ export class ScenarioPane {
         card.append(p);
       }
       if (s.note) card.append(el(d, 'p', 'asc-note', s.note));
+      if (this.ask && s.verdict !== 'NOT REACHED') {
+        const qs = el(d, 'div', 'asc-qs');
+        for (const [label, q] of sceneQuestions(s.id)) {
+          const b = el(d, 'button', 'asc-ask', `Ask KnowRob: ${label}`);
+          b.type = 'button';
+          b.addEventListener('click', () => this.ask(q));
+          qs.append(b);
+        }
+        card.append(qs);
+      }
       if (s.facts?.length) {
         const det = el(d, 'details', 'asc-facts');
         det.append(el(d, 'summary', null, `what the twin computed (${s.facts.length})`));

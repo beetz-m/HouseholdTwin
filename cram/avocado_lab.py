@@ -178,6 +178,12 @@ class RemovedPieces:
             row["f0"] = next((i for i, t in enumerate(at) if t >= row["t0"]), max(len(at) - 1, 0))
             row["f1"] = max((i for i, t in enumerate(at) if t <= row.get("t1", row["t0"])), default=row["f0"])
             row["frames"] = len(at)
+        if scene.get("vignette"):                         # the route decision of the scenario (KB: RouteDecision)
+            scene["vignetteRoute"] = dict(chosen=getattr(self.k, "route_taken", None),
+                                          reason=getattr(self.k, "route_reason", None),
+                                          probs=getattr(self.k, "route_probs", None),
+                                          limits=getattr(self.k, "decision_limits", None),
+                                          applied=getattr(self.k, "applied_commitment", None))
         (bundle / "scene.json").write_text(json.dumps(scene))
         (bundle / "trajectory.json").write_text(json.dumps(traj))
         K.say(f"recording completed: {len(added)} removed pieces added, {len(scene['objects'])} objects")

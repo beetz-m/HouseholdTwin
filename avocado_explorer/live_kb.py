@@ -126,6 +126,40 @@ def graph(st: dict) -> Graph:
             rel(n, "lawEffect", LIVE[r])
         for p in law["parts"]:
             rel(n, "lawAffects", INST[p])
+    sc = st.get("scenario")
+    if sc:                                            # the scenario's scenes, utterances, route decision, commitments
+        D = XSD.double
+        for r in sc["scenes"]:
+            n = ind(f"scene_{r['id']}", "ScenarioScene", f"{r['id']}. {r['title']}")
+            rel(m, "hasScene", n, "isSceneOf")
+            lit(n, "sceneIndex", int(r["id"][1:]), XSD.integer), lit(n, "verdict", r["verdict"])
+            lit(n, "simplification", r.get("note") or None)
+            for f in r.get("facts", []):
+                g.add((n, AVO.sceneFact, Literal(f)))
+            for j, ln in enumerate(r.get("lines", [])):
+                u = ind(f"utt_{r['id']}_{j}", "Utterance", f"{ln['who']}: {ln['text']}")
+                lit(u, "speaker", ln["who"]), lit(u, "utteranceText", ln["text"])
+                rel(n, "hasUtterance", u, "isUtteranceOf")
+        rt = sc.get("route") or {}
+        if rt.get("probs") or rt.get("chosen"):
+            d = ind("route_decision", "RouteDecision", f"route: {rt.get('chosen') or 'declined'}")
+            lit(d, "routeChosen", rt.get("chosen") or "declined"), lit(d, "routeReason", rt.get("reason"))
+            pr = rt.get("probs") or {}
+            for key, plan in (("Halving", "halve"), ("Quartering", "quarter")):
+                if plan in pr:
+                    lit(d, f"pTorn{key}", float(pr[plan]["torn"]), D), lit(d, f"pStuck{key}", float(pr[plan]["stuck"]), D)
+            if (rt.get("limits") or {}).get("twist") is not None:
+                lit(d, "twistTorqueCapNm", float(rt["limits"]["twist"]), D)
+            rel(LIVE["scene_S3"], "hasRouteDecision", d, "isRouteDecisionOf")
+        for j, c in enumerate(sc.get("commitments", [])):
+            n = ind(f"commitment_{j}", "Commitment", f"{c['action']} for stage {c['lo']}..{c['hi']}")
+            lit(n, "commitmentAction", c["action"]), lit(n, "commitmentReason", c.get("why"))
+            lit(n, "stageLow", float(c["lo"]), D), lit(n, "stageHigh", float(c["hi"]), D)
+            if sc.get("applied") == c:
+                rel(LIVE["scene_S4"], "appliesCommitment", n, "isAppliedIn")
+        for j, h in enumerate(sc.get("handled", [])):
+            n = ind(f"handled_{j}", "ExperienceRecord", f"stage {h['stage']}: {h['outcome']}")
+            lit(n, "handledStage", float(h["stage"]), D), lit(n, "handledOutcome", h["outcome"])
     for i in list(g.subjects(RDF.type, None)):
         if str(i).startswith(str(LIVE)) and (i, RDFS.label, None) not in g:
             g.add((i, RDFS.label, Literal(str(i).rsplit("#", 1)[-1])))

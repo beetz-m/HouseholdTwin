@@ -36,6 +36,31 @@ TITLES = {
     "S8": "Pit and seed coat", "S9": "Skin", "S10": "Serving, and accounting for it"}
 
 
+# the request's open variables and the values a person might mean (S1); the robot asks about a variable only if the
+# plan differs between its values (value of the question for the plan), before the first irreversible step
+REQUEST_VARIABLES = {"format": ["halves", "slices"], "plate": ["white plate", "wooden board"], "portions": [1, 2]}
+
+
+def plan_for(request):
+    """The step sequence the robot would run for a request (the designators it would perform)."""
+    steps = ["DetectingAvocado", "SqueezeTest", "CutRoundSeed"]
+    if request.get("format") == "slices":
+        steps += ["QuarterRoundSeed", "LiftQuarter", "PeelSkin", "SlicePiece"]
+    else:
+        steps += ["TwistApart", "RemoveSeed"]
+    return steps + ["Serve"]                        # plate and portions change where and how much is served, not how
+
+
+def questions_worth_asking(request):
+    out = []
+    for var, values in REQUEST_VARIABLES.items():
+        if request.get(var) is not None:
+            continue
+        plans = {str(v): plan_for(dict(request, **{var: v})) for v in values}
+        out.append((var, values, len({tuple(p) for p in plans.values()}) > 1))
+    return out
+
+
 def person_answers():
     out = {}
     for kv in os.environ.get("AVOCADO_PERSON", "format=halves,offer=wait").split(","):
@@ -110,7 +135,8 @@ def run(k):
     S = Scenes(k)
     k.vignette = S.rows
     for a in ("decision_stage", "route_taken", "decision_limits", "truth_stage_at_decision", "belief_q05", "belief_q95",
-              "experience_hi", "peel_ok", "peel_n", "route_reason", "last_twist", "truth_stage_at_exam"):
+              "experience_hi", "peel_ok", "peel_n", "route_reason", "last_twist", "truth_stage_at_exam",
+              "twist_monitor", "belief_sd_exam", "route_probs", "applied_commitment"):
         setattr(k, a, None)                          # per fruit (the benchmark runs many fruits in one kitchen)
     ans = person_answers()
     me = load_self_model()
@@ -119,14 +145,20 @@ def run(k):
     # S1 the request ---------------------------------------------------------------------------------------------
     S.open("S1")
     S.say("Breakfast: an avocado on toast.", who="person")
-    S.fact("request: avocado on toast; format (halves or slices) not given; serve at once")
-    S.fact("considered questions and whether the answer changes the plan: format halves vs slices -> yes (halving = "
-           "cut, twist, spoon; slicing = quarter, peel, slice); which plate -> no; how many pieces -> no")
-    S.say("Halves or slices?")
+    request = dict(dish="avocado on toast")
+    S.fact("request: avocado on toast; open: " + ", ".join(REQUEST_VARIABLES))
     fmt = ans.get("format", "halves")
-    S.say(fmt.capitalize() + ", please.", who="person")
-    S.fact(f"asked before the first irreversible action (the cut); answer: {fmt}")
-    S.mark("PARTLY", "the question set and their effect on the plan are scripted, not derived by the planner")
+    for var, values, matters in questions_worth_asking(request):
+        S.fact(f"{var} ({' / '.join(map(str, values))}): the plan " + ("differs -> ask before the first cut" if matters
+                                                                         else "is the same -> not asked"))
+        if matters:
+            S.say(" or ".join(str(v).capitalize() if i == 0 else str(v) for i, v in enumerate(values)) + "?")
+            request[var] = ans.get(var, values[0])
+            S.say(f"{str(request[var]).capitalize()}, please.", who="person")
+    fmt = request.get("format", fmt)
+    S.fact(f"asked before the first irreversible action (the cut); format: {fmt}")
+    S.mark("PARTLY", "questions are derived from whether a request variable changes the plan, but the plan function is "
+                     "a rule table (plan_for), not the planner over designators (W2)")
 
     # S2 examining -------------------------------------------------------------------------------------------------
     S.open("S2")
@@ -155,6 +187,7 @@ def run(k):
     c_ = np.cumsum(w_[o_]) / np.sum(w_)
     k.belief_q05, k.belief_q95 = float(np.interp(0.05, c_, P_[o_])), float(np.interp(0.95, c_, P_[o_]))
     k.truth_stage_at_exam = float(k.truth.stage)
+    k.belief_sd_exam = float(k.node.belief.summary()["ripeness_stage"]["sd"])
     st = k.node.belief.summary()["ripeness_stage"]
     S.say(f"It is about stage {st['mean']:.1f} of 5 (+-{st['sd']:.1f}); the pit is about "
           f"{k.node.belief.summary()['seed_length']['mean']:.0f} mm long.")
@@ -227,6 +260,7 @@ def run(k):
         method = "slice"
         k.route_reason = "commitment"
         S.fact(f"commitment applied: {commit}")
+        k.applied_commitment = commit
     else:
         S.fact(f"within experience (stage {m:.2f} in {lo:.1f}..{hi:.1f}); no commitment applies")
         S.say("I have handled fruit like this before.")
@@ -251,6 +285,7 @@ def run(k):
         S.open("S6")
         txt = k.do_twist()
         rec = k.node.monitoring[-1]
+        k.twist_monitor = dict(getattr(k.node, "last_monitor", {}) or {})   # the twist's (later monitors overwrite)
         S.fact(f"twist: {txt}")
         S.fact(f"twist monitor: predicted {rec.expected}; measured {rec.measured}; {rec.verdict}")
         tw = k.ee_terms.get("twist")
@@ -264,7 +299,7 @@ def run(k):
                    "harder grip would bruise (belief)")
             S.mark("PARTLY", "the scene's tear did not occur: the twist stalled under the bruise-safe grip")
         elif torn:
-            lm = getattr(k.node, "last_monitor", {}) or {}
+            lm = k.twist_monitor or {}
             higher = (lm.get("quantile") or 0.0) > 0.5
             S.fact(f"measured twist torque at quantile {lm.get('quantile')} of the imagined range")
             S.say("It tore. I stopped twisting. It held to the pit more firmly than I estimated."
@@ -383,6 +418,7 @@ def choose_route(k, S):
     """The plan that clears the margin now (halve first, then quarter), or None. Margin: P(stuck) <= 0.05 and
     P(torn) <= 0.6 (the mission's bounds on halves apart and torn flesh)."""
     ph, pq = p_halving(k.node), p_quartering(k.node)
+    k.route_probs = dict(halve=ph, quarter=pq)
     S.fact(f"imagined halving: P(clean) {ph['clean']:.2f}, P(torn) {ph['torn']:.2f}, P(stuck) {ph['stuck']:.2f}")
     S.fact(f"imagined quartering: P(torn) {pq['torn']:.2f}, P(stuck) {pq['stuck']:.2f}")
     ok = lambda p: p["stuck"] <= 0.05 and p["torn"] <= 0.6   # noqa: E731
