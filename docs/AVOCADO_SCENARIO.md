@@ -51,3 +51,27 @@ named), NOT / NOT REACHED.
   ignores the skin's load spreading): a design defect of the twin's probe.
 - The PR2's cut motion stalls on some runs (MotionMadeNoProgress); the runner reports it and continues on the process
   model.
+
+## Designators, KnowRob reasoning, execution (2026-11-29)
+
+Every decision and every executed step of the scenario goes through a designator resolved by KnowRob:
+
+1. **Facts.** The robot's services compute facts and assert them into the knowledge base
+   (`cram/avocado_decision_kb.py`): route options with their imagined P(torn), P(stuck) and the comparison with each
+   bound; squeeze forces with their bruise risk under the belief; the belief mass beyond the robot's experience;
+   which commitment's stage range covers the believed stage; the kitchen's pieces with what holds the seed, what the
+   RoboKudo look saw in the cavity and how many scraping passes are left; which request variables change the plan.
+2. **Inference.** krrood (KnowRob 3), in the lab process over the avocado module and the live A-box (reloaded in
+   about 0.6 s), classifies them by DL definitions: `AdmissibleRoute`, `AdmissibleSqueeze`, `NovelFruit`,
+   `ApplicableCommitment`, `PieceToScrape`, `PieceToWithhold`, `AskWorthyVariable`, `BruisedPiece`,
+   `SeedHoldingPiece`.
+3. **Resolution.** Action designators (`cram/avocado_designators.py`) get their object and tool roles from entity
+   designators (KnowRob entity queries) and their open parameters (route, force, which piece) from queries over the
+   defined classes.
+4. **Execution.** The grounded designator is performed as CRAM action designators (coraplex actions, Giskard
+   motions) through the kitchen's steps; its effects reach the knowledge base at the next refresh.
+
+Each scene's facts list the designators and every KnowRob query with its answers (Scenario pane: "what the twin
+computed"). The numeric comparisons happen in the services, because the knowledge layer has no numeric facets; the
+decisions are the DL definitions over their results. Not yet through designators: the quartering, slicing and peeling
+motions (process model, piece swaps), the scenario's ordering of scenes (the runner), and the dialogue.
