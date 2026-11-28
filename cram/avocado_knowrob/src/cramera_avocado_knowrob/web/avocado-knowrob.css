@@ -39,3 +39,42 @@
 .akr-chapter summary { cursor: pointer; font-size: 12.5px; font-weight: 600; padding: 4px 0; }
 .akr-chapter { display: grid; gap: 5px; }
 .akr-chapter > .akr-preset { margin-top: 5px; }
+/* the action designator pane (top card of the right column on avocado scenes) */
+.adp-slot { overflow-y: auto; }
+.avo-designators { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; min-width: 0; }
+.avo-designators h4 { margin: 6px 0 0; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
+.adp-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
+.adp-status { font: 11.5px var(--mono); color: var(--text-faint); }
+.adp-status[data-state="ready"] { color: var(--accent); } .adp-status[data-state="busy"] { color: #e0a100; }
+.adp-opt { font-size: 12px; color: var(--text-faint); display: flex; gap: 6px; align-items: center; }
+.adp-list { display: grid; gap: 6px; }
+.adp-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--page); padding: 6px 8px; min-width: 0; }
+.adp-card.running { border-color: #e0a100; box-shadow: 0 0 0 1px #e0a100 inset; }
+.adp-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.adp-tog { background: none; border: 0; color: var(--text-faint); cursor: pointer; padding: 0 2px; font-size: 12px; }
+.adp-type { font: 700 12.5px var(--mono); color: var(--text); flex: 1; min-width: 8em; }
+.adp-chip { font: 11px var(--mono); padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border-strong); }
+.adp-chip.ok { color: #1f9d55; } .adp-chip.no { color: var(--text-faint); } .adp-chip.running { color: #e0a100; }
+.adp-btn, .adp-mini { padding: 3px 9px; color: var(--text); background: var(--control); border: 1px solid var(--control-border); border-radius: var(--radius); cursor: pointer; font-size: 12px; }
+.adp-mini { padding: 2px 7px; font-size: 11.5px; margin: 2px 4px 2px 0; }
+.adp-go { padding: 3px 12px; font-weight: 700; color: var(--accent-text); background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; border-radius: var(--radius); cursor: pointer; }
+.adp-go:disabled { background: var(--control); color: var(--text-faint); border: 1px solid var(--control-border); font-weight: 500; cursor: not-allowed; }
+.adp-mini:disabled { opacity: .4; cursor: not-allowed; }
+.adp-why { font-size: 11.5px; color: var(--text-faint); margin: 3px 0 0 22px; }
+.adp-details { display: grid; gap: 6px; margin: 8px 0 2px 22px; min-width: 0; }
+.adp-entity { margin: 0; padding: 7px 9px; font: 11.5px/1.45 var(--mono); background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--radius); white-space: pre-wrap; overflow-wrap: anywhere; }
+.adp-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.adp-table th, .adp-table td { text-align: left; padding: 2px 6px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+.adp-table th { color: var(--text-faint); font-weight: 600; }
+.adp-sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.adp-sw.c-green { background: #1f9d55; } .adp-sw.c-amber { background: #e0a100; } .adp-sw.c-blue { background: #2b7bd6; }
+.adp-sw.c-violet { background: #8b6cff; } .adp-sw.c-grey { background: #8a96a0; } .adp-sw.c-red { background: #d33a2c; }
+.adp-kv { font-size: 12.5px; } .adp-k { display: inline-block; min-width: 7.5em; color: var(--text-faint); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
+.adp-phases { margin: 2px 0 0 18px; padding: 0; font-size: 12.5px; }
+.adp-queries { display: flex; flex-wrap: wrap; align-items: center; }
+.adp-run { display: grid; gap: 6px; }
+.adp-verdict { font: 11px var(--mono); padding: 0 6px; border-radius: 4px; border: 1px solid currentColor; }
+.adp-verdict.ok { color: #1f9d55; } .adp-verdict.unexpected { color: #b7791f; } .adp-verdict.surprising { color: #d33a2c; }
+.adp-log { margin: 0; padding-left: 16px; font: 11.5px var(--mono); color: var(--text-faint); }
+.adp-muted { margin: 0; font-size: 12px; color: var(--text-faint); }
+.adp-eql { display: flex; flex-direction: column; min-height: 0; }

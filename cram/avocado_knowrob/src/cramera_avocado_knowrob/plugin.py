@@ -9,6 +9,9 @@ Routes (below /api/plugins/avocado-knowrob/):
   GET  status            the knowledge base's state (loading, ready, failed)
   GET  questions         the competency questions by chapter, with their recorded check against the SPARQL gold
   POST ask {query}       one query: both worlds and the view commands, each with the body-name patterns that show it
+  GET  designators       the lab's action designators (entity syntax, roles with their body patterns, task model)
+  GET  designators/state the live lab's state: availability, running designator, log, execution monitoring
+  POST designators/perform {name}   perform a designator in the live lab
 """
 from __future__ import annotations
 
@@ -109,6 +112,14 @@ class KBService:
 class AvocadoKnowRobPlugin(ViewerPlugin):
     def __init__(self, service: KBService | None = None):
         self.service = service or KBService()
+        self._designators = None
+
+    def designators(self):
+        if self._designators is None:
+            from .designators import Designators
+            views = self.service.kb.views if self.service.kb else self.service.layer.Views()
+            self._designators = Designators(views, self.service.layer.questions()["prefixes"])
+        return self._designators
 
     def name(self):
         return "avocado-knowrob"
@@ -125,7 +136,14 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
     def routes(self, context):
         return [PluginRoute(HttpMethod.GET, "status", lambda r: Response.of_json(self.service.status())),
                 PluginRoute(HttpMethod.GET, "questions", lambda r: Response.of_json(self.service.questions())),
-                PluginRoute(HttpMethod.POST, "ask", self._ask)]
+                PluginRoute(HttpMethod.POST, "ask", self._ask),
+                PluginRoute(HttpMethod.GET, "designators", lambda r: Response.of_json(self.designators().library())),
+                PluginRoute(HttpMethod.GET, "designators/state", lambda r: Response.of_json(self.designators().state())),
+                PluginRoute(HttpMethod.POST, "designators/perform", self._perform)]
+
+    def _perform(self, request: Request) -> Response:
+        b = request.json() or {}
+        return Response.of_json(self.designators().perform(str(b.get("name") or "")))
 
     def _ask(self, request: Request) -> Response:
         b = request.json() or {}

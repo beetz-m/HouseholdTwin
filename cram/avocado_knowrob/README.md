@@ -23,6 +23,34 @@ avocado bodies (the live lab run and its recordings). In that tab:
 
   Only bodies present in the shown frame are used; the recorder parks absent pieces at z = -50.
 
+## The lab layout: SDT scene, action designators, KnowRob
+
+On avocado scenes the plugin arranges CRAMERA's scene page as the lab layout (user request, 2026-11-28):
+- **Left:** the SDT scene pane, unchanged.
+- **Right, top card:** the **Action designators** pane, where cramera otherwise shows EQL. It holds one card per
+  designator the lab performs: `DetectingAvocado`, `SqueezeTest`, `Waiting`, `CutRoundSeed`, `TwistApart`,
+  `RemoveSeed`. Each card has:
+  - the designator in the KnowRob entity syntax;
+  - its roles and fillers (object, tool, arm, holding arm, location, sensor), each lit in the 3D view on demand in
+    its role colour, with a label. The fillers are the knowledge base's individuals and their scene bodies;
+  - goal, preconditions, effects, motion phases, parameters with ranges and sources, and failures with cue and
+    recovery (`food/avocado_tasks.py`; squeeze, detect and wait from the lab);
+  - whether it can be performed now, and if not, the lab's reason;
+  - **Perform**, which sends it to the live lab (`cram/avocado_lab.py` ControlPage, `AVOCADO_PANEL_PORT`, through
+    the plugin's routes);
+  - KnowRob questions about it (the parts it acts on, its tools and grippers, what it measures, what can go wrong
+    and why, which tissue it can harm, which failures can be repaired). They are answered in the KnowRob pane.
+
+  While a designator runs, its card is marked and its roles are lit (switchable). Below the cards, **The run** lists
+  the lab's execution monitoring (expected against measured, with a verdict) and its log.
+- **Right, tabs:** **Avocado KnowRob** is the default tab. EQL is in its own **EQL** tab; its element is moved, not
+  rebuilt, and goes back to the top card on other scenes.
+
+Without a live lab (a recording), the designators are shown and Perform is off.
+
+Routes: `GET designators` (the library), `GET designators/state` (the live lab's state),
+`POST designators/perform {name}`.
+
 The plugin also moves CRAMERA's **Layers** menu out of the 3D view, at the user's request of 2026-11-28. The overlay
 at the top left is hidden, and a "☰ Layers" button in the playback footer (next to Play / Record video / Save this run)
 opens it as a pop-up. It closes with Escape or a click elsewhere. Because this is done in the plugin, the cramera

@@ -14,10 +14,11 @@ import { ViewerEvent } from '../../protocol.js';
 import { SidePanel } from '../../panels/panel-host.js';
 import { ownMeshes } from '../../scene/scene-highlights.js';
 import { layersInFooter } from './layers-button.js';
+import { DesignatorPane, LabLayout } from './designator-pane.js';
 
 const NAME = 'avocado-knowrob';
 const STYLE_SHEET = new URL('avocado-knowrob.css', import.meta.url).href;
-const COLOURS = { red: 0xd33a2c, amber: 0xe0a100, green: 0x1f9d55, blue: 0x2b7bd6, grey: 0x8a96a0 };
+const COLOURS = { red: 0xd33a2c, amber: 0xe0a100, green: 0x1f9d55, blue: 0x2b7bd6, grey: 0x8a96a0, violet: 0x8b6cff };
 const PALETTE = [0x00b8a0, 0x2b7bd6, 0xe0a100, 0xd33a2c, 0x8b6cff, 0x1f9d55, 0xd45fc0, 0x4fb8d8, 0xb59a2a, 0xff8040];
 const STATUS_TEXT = {
   ANSWERED: 'answered', NONE_FOUND: 'none found', UNKNOWN: 'undetermined', REJECTED: 'rejected', YES: 'yes', NO: 'no',
@@ -358,11 +359,17 @@ export function register(context) {
   const marks = new SceneMarks(context.view, context.bus);
   const pane = new KnowRobPane(document, context, marks);
   context.panels.add(new SidePanel(NAME, 'Avocado KnowRob', pane.element));
+  // the lab layout on avocado scenes: SDT scene left; right the action designators (top card) and KnowRob (tabs)
+  const designators = new DesignatorPane(document, context, marks, pane, () => context.panels.show(NAME));
+  const layout = new LabLayout(document, context, designators);
+  context.panels.add(new SidePanel(`${NAME}-eql`, 'EQL', layout.eql));
   context.bus.subscribe(ViewerEvent.SCENE_LOADED, () => {
     pane.sceneShown();
     const names = [...sceneBodies(context.view.content).keys()];
+    const avocado = names.some((n) => n.startsWith('avocado_'));
+    layout.set(avocado);
     // the default tab on avocado scenes; after the viewer's own panels have taken the scene
-    if (names.some((n) => n.startsWith('avocado_'))) setTimeout(() => context.panels.show(NAME), 400);
+    if (avocado) setTimeout(() => context.panels.show(NAME), 400);
   });
   return pane;
 }

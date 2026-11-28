@@ -120,6 +120,10 @@ avocado_explorer/run.sh                    # http://127.0.0.1:8774/ (AVOCADO_EXP
 
 ## KnowRob queries in CRAMERA
 
+On avocado scenes CRAMERA shows the lab layout: the SDT scene on the left; on the right, the **Action designators**
+pane on top (designators in entity syntax, roles lit in 3D, task models, Perform into the live lab) and the **Avocado
+KnowRob** pane below. EQL has moved to its own tab.
+
 `cram/avocado_lab.sh` also installs the plugin `cram/avocado_knowrob` (once, into `AVOCADO_VENV`). Open
 `http://127.0.0.1:8714/?live=http://127.0.0.1:8772` for the live run, or `?scene=avocado_halve_pit` for the recording.
 The **Avocado KnowRob** tab answers KnowRob queries over the avocado knowledge base, and show/focus/label act on the
