@@ -198,6 +198,17 @@ class AvocadoKitchen:
             self.pr2 = Garmi.from_world(self.world)            # the robot (attribute name kept from the PR2 lab)
             self.pr2.mobile_base.full_body_controlled = False  # the base stands still while the arms work
             self.L, self.R = CW.garmi_arms(self.pr2)
+            HANDS_PARK_J6 = float(os.environ.get("GARMI_HANDS_PARK_J6", "2.0"))
+            if ROBOT == "hands":    # CRAM's park leaves the dexterous hands hovering over the board (lowest hand mesh
+                # 1.036 m, 3-4 cm above the avocado at the lowest lift); the wrist raised (joint 6: 1.57 -> 2.0 rad)
+                # gives 1.142 m, 0.24 m above the counter (forward kinematics, 2026-11-28; 2.2 rad, 1.199 m, made two
+                # Cartesian moves of the cut and the spoon stall). This instance only; CRAM stays unchanged.
+                from semantic_digital_twin.datastructures.definitions import StaticJointState
+                for arm in (self.L, self.R):
+                    js = arm.get_joint_state_by_type(StaticJointState.PARK)
+                    v = list(js.target_values)
+                    v[5] = HANDS_PARK_J6
+                    js.target_values = v
         else:
             self.pr2 = PR2.from_world(self.world)
             self.L, self.R = self.pr2.left_arm, self.pr2.right_arm
@@ -271,6 +282,7 @@ class AvocadoKitchen:
             return
         arm = self.R if side == "right" else self.L
         cur = ee.held[side]
+        self.__dict__.setdefault("exchanges", []).append(dict(t=time.time(), side=side, off=cur, on=tool))
         self.go("standard")
         if cur == "knife":
             rest = (KNIFE_REST[0], KNIFE_REST[1], self.counter + 0.007)
@@ -306,6 +318,7 @@ class AvocadoKitchen:
         import counter_world as CW
         bx, by = CW.base_xy(Y)
         dx, dy = WORK_POSE[name]
+        self.__dict__.setdefault("base_moves", []).append(dict(t=time.time(), to=name))
         self.perform([ParkArmsAction(arms=self.pr2.all_arms),
                       NavigateAction(target_location=Pose.from_xyz_rpy(bx + dx, by + dy, 0, reference_frame=self.world.root))])
         self.work_pose = name

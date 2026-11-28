@@ -170,6 +170,9 @@ class RemovedPieces:
         scene["camera"] = dict(CAMERA)             # the counter seen over the PR2's left shoulder
         scene["task"] = scene.get("task") or f"{ROBOT_LABEL} prepares an avocado: detect, squeeze, cut round the seed, twist, spoon"
         scene["environmentName"] = scene.get("environmentName") or ENVIRONMENT
+        scene["robotVariant"] = K.ROBOT
+        for key, attr in (("labSteps", "lab_steps"), ("toolExchanges", "exchanges"), ("baseMoves", "base_moves")):
+            scene[key] = getattr(self.k, attr, [])
         (bundle / "scene.json").write_text(json.dumps(scene))
         (bundle / "trajectory.json").write_text(json.dumps(traj))
         K.say(f"recording completed: {len(added)} removed pieces added, {len(scene['objects'])} objects")
@@ -341,10 +344,13 @@ def main():
     RemovedPieces(k, viz.publisher)
     K.say(f"avocado lab live on {viz.url()}  (viewer: ?live=http://127.0.0.1:{LIVE_PORT})")
     if args.do:
+        k.lab_steps = []                    # each command's wall-clock window: robot time per step (cram/robot_time.py)
         for n in args.do.split(","):
             k._last.clear()
+            t0 = time.time()
             k.request(k.commands[n])
             k.serve(stop_when_idle=True)
+            k.lab_steps.append(dict(command=n, t0=t0, t1=time.time(), status=k.commands[n].status[:160]))
         for c in k.commands.values():
             K.say(f"   {c.label:36s} last: {c.status[:120]}")
         if k.node is not None:

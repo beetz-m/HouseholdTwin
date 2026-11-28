@@ -1,0 +1,357 @@
+{
+ "method": "A kinematic run says how long the computer took, not how long the robot would. Robot time is estimated here from\nwhat the recording holds: the joint states and base pose per frame, and the wall-clock window of each lab command\n(scene.json labSteps, written by avocado_lab.py --do since 2026-11-28).",
+ "base_limits": {
+  "v": 0.5,
+  "w": 1.0
+ },
+ "status": "DERIVED from kinematic recordings; durations of planned motions; base limits ILLUSTRATIVE",
+ "runs": [
+  {
+   "scene": "avocado_halve_pit",
+   "variant": "pr2",
+   "robot": "PR2",
+   "frames": 449,
+   "steps": [
+    {
+     "command": "detect",
+     "compute_s": 7.2,
+     "frames": 86,
+     "plan_s": 33.4,
+     "joint_path_rad": 11.69,
+     "lift_m": 0.279,
+     "base_m": 0.361,
+     "hw_bound_s": null,
+     "exchanges": 0,
+     "base_moves": 0,
+     "status": "done: SDT node created (ripeness_stage 2.81 +- 1.04; seed_length 40.03 +- 2.43; testa_adheres_to_flesh 0.50 +- 0.50); head camera image: ripeness_stage 3.97 +- "
+    },
+    {
+     "command": "squeeze",
+     "compute_s": 1.1,
+     "frames": 72,
+     "plan_s": 13.6,
+     "joint_path_rad": 9.3,
+     "lift_m": 0.053,
+     "base_m": 0.0,
+     "hw_bound_s": null,
+     "exchanges": 0,
+     "base_moves": 0,
+     "status": "done: 3 N, stiffness 3.40 N/mm at 3 N: as expected; ripeness ripeness_stage 3.79 +- 0.52 (1 s)"
+    },
+    {
+     "command": "cut",
+     "compute_s": 8.9,
+     "frames": 99,
+     "plan_s": 13.8,
+     "joint_path_rad": 12.94,
+     "lift_m": 0.127,
+     "base_m": 0.0,
+     "hw_bound_s": null,
+     "exchanges": 0,
+     "base_moves": 0,
+     "status": "done: as expected: scored, F_puncture_N 13.10; pinch at the middle, blade clearance 16.0 mm (9 s)"
+    },
+    {
+     "command": "twist",
+     "compute_s": 6.1,
+     "frames": 108,
+     "plan_s": 13.2,
+     "joint_path_rad": 16.33,
+     "lift_m": 0.129,
+     "base_m": 0.0,
+     "hw_bound_s": null,
+     "exchanges": 0,
+     "base_moves": 0,
+     "status": "done: unexpected: halved_torn, T_peak_Nm 0.18; flesh tears and stays on the seed (6 s)"
+    },
+    {
+     "command": "spoon",
+     "compute_s": 2.5,
+     "frames": 82,
+     "plan_s": 12.8,
+     "joint_path_rad": 13.24,
+     "lift_m": 0.143,
+     "base_m": 0.0,
+     "hw_bound_s": null,
+     "exchanges": 0,
+     "base_moves": 0,
+     "status": "done: as expected: pitted_testa_left, F_peak_N 3.37; spoon took flesh from the cavity rim (2 s)"
+    }
+   ],
+   "total": {
+    "compute_s": 25.8,
+    "plan_s": 86.8,
+    "hw_bound_s": null,
+    "joint_path_rad": 63.5,
+    "lift_m": 0.731,
+    "base_m": 0.361,
+    "exchanges": 0,
+    "base_moves": 0
+   },
+   "exchange_log": []
+  },
+  {
+   "scene": "garmi_hybrid_halve_pit",
+   "variant": "hybrid",
+   "robot": "GARMI (soft gripper + tool changer)",
+   "frames": 970,
+   "steps": [
+    {
+     "command": "detect",
+     "compute_s": 6.1,
+     "frames": 32,
+     "plan_s": 15.0,
+     "joint_path_rad": 14.35,
+     "lift_m": 0.659,
+     "base_m": 0.0,
+     "hw_bound_s": 4.6,
+     "exchanges": 0,
+     "base_moves": 0,
+     "status": "done: SDT node created (ripeness_stage 2.81 +- 1.04; seed_length 40.03 +- 2.43; testa_adheres_to_flesh 0.50 +- 0.50); head camera image: ripeness_stage 3.97 +- "
+    },
+    {
+     "command": "squeeze",
+     "compute_s": 2.8,
+     "frames": 163,
+     "plan_s": 64.3,
+     "joint_path_rad": 46.17,
+     "lift_m": 0.003,
+     "base_m": 0.0,
+     "hw_bound_s": 4.2,
+     "exchanges": 1,
+     "base_moves": 0,
+     "status": "done: 3 N, stiffness 3.40 N/mm at 3 N: as expected; ripeness ripeness_stage 3.79 +- 0.52 (3 s)"
+    },
+    {
+     "command": "cut",
+     "compute_s": 11.3,
+     "frames": 329,
+     "plan_s": 123.5,
+     "joint_path_rad": 90.42,
+     "lift_m": 0.005,
+     "base_m": 0.418,
+     "hw_bound_s": 9.0,
+     "exchanges": 1,
+     "base_moves": 2,
+     "status": "done: as expected: scored, F_puncture_N 13.10; pinch at the middle, blade clearance 12.6 mm (11 s)"
+    },
+    {
+     "command": "twist",
+     "compute_s": 7.1,
+     "frames": 210,
+     "plan_s": 68.0,
+     "joint_path_rad": 51.33,
+     "lift_m": 0.005,
+     "base_m": 0.209,
+     "hw_bound_s": 4.9,
+     "exchanges": 1,
+     "base_moves": 1,
+     "status": "done: unexpected: halved_torn, T_peak_Nm 0.18; flesh tears and stays on the seed (7 s)"
+    },
+    {
+     "command": "spoon",
+     "compute_s": 3.9,
+     "frames": 234,
+     "plan_s": 79.4,
+     "joint_path_rad": 60.26,
+     "lift_m": 0.005,
+     "base_m": 0.418,
+     "hw_bound_s": 5.9,
+     "exchanges": 1,
+     "base_moves": 2,
+     "status": "done: as expected: pitted_testa_left, F_peak_N 3.37; spoon took flesh from the cavity rim (4 s)"
+    }
+   ],
+   "total": {
+    "compute_s": 31.2,
+    "plan_s": 350.2,
+    "hw_bound_s": 28.6,
+    "joint_path_rad": 262.53,
+    "lift_m": 0.677,
+    "base_m": 1.045,
+    "exchanges": 4,
+    "base_moves": 5
+   },
+   "exchange_log": [
+    "right: knife -> probe",
+    "right: probe -> None",
+    "right: None -> gripper",
+    "right: gripper -> None"
+   ]
+  },
+  {
+   "scene": "garmi_toolchanger_halve_pit",
+   "variant": "toolchanger",
+   "robot": "GARMI (two tool changers)",
+   "frames": 1025,
+   "steps": [
+    {
+     "command": "detect",
+     "compute_s": 5.8,
+     "frames": 34,
+     "plan_s": 15.0,
+     "joint_path_rad": 14.35,
+     "lift_m": 0.659,
+     "base_m": 0.0,
+     "hw_bound_s": 4.6,
+     "exchanges": 0,
+     "base_moves": 0,
+     "status": "done: SDT node created (ripeness_stage 2.81 +- 1.04; seed_length 40.03 +- 2.43; testa_adheres_to_flesh 0.50 +- 0.50); head camera image: ripeness_stage 3.97 +- "
+    },
+    {
+     "command": "squeeze",
+     "compute_s": 2.5,
+     "frames": 154,
+     "plan_s": 64.3,
+     "joint_path_rad": 46.12,
+     "lift_m": 0.003,
+     "base_m": 0.0,
+     "hw_bound_s": 4.2,
+     "exchanges": 1,
+     "base_moves": 0,
+     "status": "done: 3 N, stiffness 3.40 N/mm at 3 N: as expected; ripeness ripeness_stage 3.79 +- 0.52 (3 s)"
+    },
+    {
+     "command": "cut",
+     "compute_s": 12.3,
+     "frames": 386,
+     "plan_s": 148.4,
+     "joint_path_rad": 108.29,
+     "lift_m": 0.006,
+     "base_m": 0.418,
+     "hw_bound_s": 10.7,
+     "exchanges": 2,
+     "base_moves": 2,
+     "status": "done: as expected: scored, F_puncture_N 13.10; pinch at the middle, blade clearance 12.6 mm (12 s)"
+    },
+    {
+     "command": "twist",
+     "compute_s": 7.1,
+     "frames": 214,
+     "plan_s": 68.0,
+     "joint_path_rad": 51.31,
+     "lift_m": 0.005,
+     "base_m": 0.209,
+     "hw_bound_s": 4.9,
+     "exchanges": 1,
+     "base_moves": 1,
+     "status": "done: unexpected: halved_torn, T_peak_Nm 0.18; flesh tears and stays on the seed (7 s)"
+    },
+    {
+     "command": "spoon",
+     "compute_s": 4.0,
+     "frames": 235,
+     "plan_s": 79.3,
+     "joint_path_rad": 60.27,
+     "lift_m": 0.005,
+     "base_m": 0.418,
+     "hw_bound_s": 5.9,
+     "exchanges": 1,
+     "base_moves": 2,
+     "status": "done: as expected: pitted_testa_left, F_peak_N 3.37; spoon took flesh from the cavity rim (4 s)"
+    }
+   ],
+   "total": {
+    "compute_s": 31.7,
+    "plan_s": 375.0,
+    "hw_bound_s": 30.3,
+    "joint_path_rad": 280.34,
+    "lift_m": 0.678,
+    "base_m": 1.045,
+    "exchanges": 5,
+    "base_moves": 5
+   },
+   "exchange_log": [
+    "right: knife -> probe",
+    "left: None -> finray",
+    "right: probe -> None",
+    "right: None -> gripper",
+    "right: gripper -> None"
+   ]
+  },
+  {
+   "scene": "garmi_hands_halve_pit",
+   "variant": "hands",
+   "robot": "GARMI (two dexterous hands)",
+   "frames": 576,
+   "steps": [
+    {
+     "command": "detect",
+     "compute_s": 6.5,
+     "frames": 33,
+     "plan_s": 15.0,
+     "joint_path_rad": 15.21,
+     "lift_m": 0.659,
+     "base_m": 0.0,
+     "hw_bound_s": 4.6,
+     "exchanges": 0,
+     "base_moves": 0,
+     "status": "done: SDT node created (ripeness_stage 2.81 +- 1.04; seed_length 40.03 +- 2.43; testa_adheres_to_flesh 0.50 +- 0.50); head camera image: ripeness_stage 3.97 +- "
+    },
+    {
+     "command": "squeeze",
+     "compute_s": 0.9,
+     "frames": 42,
+     "plan_s": 12.8,
+     "joint_path_rad": 8.57,
+     "lift_m": 0.001,
+     "base_m": 0.0,
+     "hw_bound_s": 0.7,
+     "exchanges": 0,
+     "base_moves": 0,
+     "status": "done: 3 N, stiffness 3.40 N/mm at 3 N: as expected; ripeness ripeness_stage 3.79 +- 0.52 (1 s)"
+    },
+    {
+     "command": "cut",
+     "compute_s": 9.6,
+     "frames": 194,
+     "plan_s": 67.9,
+     "joint_path_rad": 52.03,
+     "lift_m": 0.003,
+     "base_m": 0.418,
+     "hw_bound_s": 5.4,
+     "exchanges": 0,
+     "base_moves": 2,
+     "status": "done: as expected: scored, F_puncture_N 13.10; pinch at the middle, blade clearance 12.3 mm (10 s)"
+    },
+    {
+     "command": "twist",
+     "compute_s": 6.2,
+     "frames": 135,
+     "plan_s": 37.1,
+     "joint_path_rad": 31.96,
+     "lift_m": 0.004,
+     "base_m": 0.209,
+     "hw_bound_s": 3.2,
+     "exchanges": 0,
+     "base_moves": 1,
+     "status": "done: unexpected: halved_torn, T_peak_Nm 0.18; flesh tears and stays on the seed (6 s)"
+    },
+    {
+     "command": "spoon",
+     "compute_s": 3.2,
+     "frames": 170,
+     "plan_s": 52.4,
+     "joint_path_rad": 43.53,
+     "lift_m": 0.003,
+     "base_m": 0.418,
+     "hw_bound_s": 4.3,
+     "exchanges": 0,
+     "base_moves": 2,
+     "status": "done: as expected: pitted_testa_left, F_peak_N 3.37; spoon took flesh from the cavity rim (3 s)"
+    }
+   ],
+   "total": {
+    "compute_s": 26.4,
+    "plan_s": 185.2,
+    "hw_bound_s": 18.2,
+    "joint_path_rad": 151.3,
+    "lift_m": 0.67,
+    "base_m": 1.045,
+    "exchanges": 0,
+    "base_moves": 5
+   },
+   "exchange_log": []
+  }
+ ]
+}
