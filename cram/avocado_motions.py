@@ -48,7 +48,32 @@ def rot_y(deg):
     return Rotation.from_euler("y", deg, degrees=True).as_matrix()
 
 
+# Tool-frame convention. Every orientation in this module is written for the PR2 tool frame: x is the approach
+# direction, y the finger-opening direction. The Franka hand (GARMI) approaches along z and opens along y, so its tool
+# frame is the PR2 one turned by TOOL_C: R_franka = R_pr2 @ TOOL_C (columns: franka x = -pr2 z, y = pr2 y, z = pr2 x).
+TOOL_C = np.eye(3)
+FRANKA_C = np.array([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]])
+
+
+def use_tool_convention(robot):
+    """'pr2' (default) or 'franka' (GARMI's Franka hands)."""
+    global TOOL_C
+    TOOL_C = FRANKA_C if robot in ("franka", "garmi") else np.eye(3)
+
+
+def mount_for_robot(mount):
+    """A tool mount (from_xyz_rpy keywords) written in the PR2 tool frame, as the 4x4 transform in the current robot's
+    tool frame: tool_r_T_tool = TOOL_C^T @ tool_p_T_tool."""
+    T = np.eye(4)
+    T[:3, :3] = Rotation.from_euler("xyz", [mount.get("roll", 0.0), mount.get("pitch", 0.0), mount.get("yaw", 0.0)]).as_matrix()
+    T[:3, 3] = [mount.get("x", 0.0), mount.get("y", 0.0), mount.get("z", 0.0)]
+    C = np.eye(4)
+    C[:3, :3] = TOOL_C.T
+    return C @ T
+
+
 def pose(world, p, R):
+    R = np.asarray(R) @ TOOL_C
     r, pi, y = Rotation.from_matrix(R).as_euler("xyz")
     return Pose.from_xyz_rpy(*map(float, p), roll=r, pitch=pi, yaw=y, reference_frame=world.root)
 
