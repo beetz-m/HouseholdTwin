@@ -131,3 +131,7 @@
 .apc-q { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .apc-list { margin: 0; padding-left: 18px; font-size: 12.5px; }
 .apc-free, .apc-out { display: grid; gap: 5px; min-width: 0; }
+/* a research task opened from the hub */
+.atk-banner { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--surface-sunken); font-size: 12.5px; }
+.atk-group { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.atk-q { color: var(--text-faint); }

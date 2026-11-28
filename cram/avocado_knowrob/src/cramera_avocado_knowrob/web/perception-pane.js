@@ -81,14 +81,29 @@ export class PerceptionPane {
     ask.addEventListener('submit', (e) => { e.preventDefault(); this.ask(); });
     this.free = el(d, 'div', 'apc-free');
     this.element.append(this.figure, ask, this.free, this.out);
-    this.loadSamples();
+    this.samplesP = this.loadSamples();
   }
 
   url(route) { return this.api.url(`/api/plugins/${NAME}/${route}`); }
 
+  async configure({ mode, designator, sample }) {     // a research task's setting (tasks.json)
+    if (designator) this.des.value = designator;
+    if (mode) {
+      this.mode = mode;
+      for (const x of this.element.querySelectorAll('.apc-mode')) x.classList.toggle('on', x.dataset.mode === mode);
+      this.desRow.hidden = mode !== 'guided';
+    }
+    if (sample !== undefined) {
+      const s = await (this.samplesP ?? this.loadSamples());
+      if (s && s[sample]) this.image = s[sample].image;
+    }
+    await this.analyze();
+  }
+
   async loadSamples() {
     try {
       const s = await this.api.json(this.url('perception/samples'));
+      this.sampleList = s;
       this.samples.append(el(this.doc, 'span', 'asp-k', 'test images'));
       for (const x of s) {
         const b = el(this.doc, 'button', 'apc-sample'); b.type = 'button'; b.title = x.label;
@@ -98,6 +113,7 @@ export class PerceptionPane {
         this.samples.append(b);
       }
     } catch (e) { /* no samples: upload only */ }
+    return this.sampleList;
   }
 
   read(file) {

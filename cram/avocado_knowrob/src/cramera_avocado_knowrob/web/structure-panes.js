@@ -58,8 +58,9 @@ export class StructurePanes {
     try { d = await this.api.json(this.url('structure')); } catch (e) { d = { error: e.message }; }
     this.ns = d.live_ns ?? this.ns;
     this.inst = d.inst_ns ?? this.inst;
-    if (d.questions && !this.questionsShown) { this.renderQuestions(d.questions); this.questionsShown = true; }
+    if (d.questions && !this.questionsShown) { this.renderQuestions(d.questions); this.questionsShown = true; this.questionList = d.questions; }
     const st = d.structure;
+    this.ready = Boolean(st) && d.loaded === st.version;
     const status = !st ? (d.error ?? 'waiting for the live lab') : d.loaded === st.version ? `live · knowledge base ${st.version}` : 'live · knowledge base updating…';
     for (const p of Object.values(this.panes)) p.status.textContent = status;
     if (st && st.version !== this.version) { this.data = st; this.version = st.version; this.render(); }

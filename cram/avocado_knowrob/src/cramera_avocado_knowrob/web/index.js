@@ -383,6 +383,47 @@ class KnowRobPane {
 
 // %% registration
 
+// %% research tasks (tasks.json; ?task=<id>): CRAMERA opened for one question by the hub artifact
+
+const TASKS = new URL('tasks.json', import.meta.url).href;
+const TAB_OF = { knowrob: NAME, intention: `${NAME}-intention`, realization: `${NAME}-realization`, causal: `${NAME}-causal`, perception: `${NAME}-perception` };
+
+async function waitFor(cond, ms = 90000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) { if (await cond()) return true; await new Promise((r) => setTimeout(r, 500)); }
+  return false;
+}
+
+async function applyTask(id, ctx) {
+  const { context, pane, designators, structure, perception, document } = ctx;
+  let task;
+  try { task = (await (await fetch(TASKS)).json()).tasks.find((t) => t.id === id); } catch (e) { return; }
+  if (!task) return;
+  const banner = el(document, 'div', 'atk-banner');
+  banner.append(el(document, 'span', 'atk-group', task.group), el(document, 'strong', null, task.title), el(document, 'span', 'atk-q', task.question));
+  designators.element.prepend(banner);
+  if (task.open_designators) { designators.open = new Set(task.open_designators); designators.sig = null; designators.render?.(); }
+  if (task.frame === 'end') {
+    for (const x of document.querySelectorAll('input[type=range]')) { x.value = x.max; x.dispatchEvent(new Event('input', { bubbles: true })); x.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  const tab = TAB_OF[task.tab];
+  if (tab) context.panels.show(tab);
+  if (task.perception) await perception.configure(task.perception);
+  const kbReady = async () => { try { return (await context.api.json(context.api.url(`/api/plugins/${NAME}/status`))).state === 'ready'; } catch (e) { return false; } };
+  if (task.query) {
+    await waitFor(kbReady);
+    pane.setQuery(task.query);
+    await pane.ask();
+    if (tab) context.panels.show(tab);
+  }
+  if (task.structure_question) {
+    await waitFor(async () => structure.ready && structure.questionList);
+    const [p, i] = task.structure_question;
+    const q = structure.questionList[p]?.[i];
+    if (q) { pane.setQuery(q.query); await pane.ask(); if (tab) context.panels.show(tab); }
+  }
+}
+
 export function register(context) {
   const document = context.view.renderer.domElement.ownerDocument;
   const style = document.createElement('link');
@@ -405,6 +446,8 @@ export function register(context) {
   pane.showPane = (key) => context.panels.show(`${NAME}-${key}`);
   const perception = new PerceptionPane(document, context);
   context.panels.add(new SidePanel(`${NAME}-perception`, 'Avocado perception', perception.element));
+  const taskId = new URLSearchParams(document.defaultView?.location.search ?? '').get('task');
+  let taskDone = false;
   context.panels.add(new SidePanel(`${NAME}-eql`, 'EQL', layout.eql));
   context.bus.subscribe(ViewerEvent.SCENE_LOADED, (scene) => {
     pane.sceneShown();
@@ -413,7 +456,11 @@ export function register(context) {
     const avocado = names.some((n) => n.startsWith('avocado_'));
     layout.set(avocado);
     // the default tab on avocado scenes; after the viewer's own panels have taken the scene
-    if (avocado) setTimeout(() => context.panels.show(NAME), 400);
+    if (avocado && !taskId) setTimeout(() => context.panels.show(NAME), 400);
+    if (avocado && taskId && !taskDone) {
+      taskDone = true;
+      setTimeout(() => applyTask(taskId, { context, pane, designators, structure, perception, document }), 600);
+    }
   });
   return pane;
 }

@@ -1,0 +1,32 @@
+{
+ "about": "Research tasks of the avocado lab: each opens CRAMERA configured for one question (cramera ?task=<id>, read by the avocado-knowrob plugin: index.js applyTask). The hub artifact is generated from this file (cram/avocado_knowrob/hub/build_hub.py), so the links and the configurations agree. source: live (the running lab) | recording (scene). tab: the tab shown below the designators. Every step is optional.",
+ "tasks": [
+  {"id": "prepare", "group": "Act", "title": "Prepare the avocado with action designators",
+   "question": "Which designators can the robot perform now, with which roles, and what happens when it does?",
+   "source": "live", "tab": "knowrob", "open_designators": ["cut"],
+   "query": "entity(S, [a, 'PreparationStep', ['stepIndex', I], ['usesInstrument', T]]), show(T), label(T, S)"},
+  {"id": "intention", "group": "Understand", "title": "Why this plan? Goals, risks and strategies",
+   "question": "What must the mission achieve and prevent, how likely does the chosen plan make each, and which strategy keeps each risk under its bound?",
+   "source": "live", "tab": "intention", "structure_question": ["intention", 1]},
+  {"id": "realization", "group": "Understand", "title": "How is the intention carried out?",
+   "question": "Which motion parameters are set from the belief, and which guards constrain the motions?",
+   "source": "live", "tab": "realization", "structure_question": ["realization", 1]},
+  {"id": "belief", "group": "Understand", "title": "What does the robot believe about the avocado?",
+   "question": "How ripe, how big, how sure, and which risks depend on what it does not know?",
+   "source": "live", "tab": "causal", "structure_question": ["causal", 1]},
+  {"id": "perceive", "group": "Perceive", "title": "Perception guided by the task",
+   "question": "What does RemoveSeed need to see, where should it look, and what does the image show?",
+   "source": "live", "tab": "perception", "perception": {"mode": "guided", "designator": "spoon", "sample": 3}},
+  {"id": "perceive_plain", "group": "Perceive", "title": "Perception from the image alone",
+   "question": "What can be said about an avocado from one image, without task knowledge?",
+   "source": "live", "tab": "perception", "perception": {"mode": "image", "sample": 0}},
+  {"id": "replay", "group": "Review", "title": "Replay the halve-and-pit run",
+   "question": "What went wrong in the recorded run, and which tissue did it harm?",
+   "source": "recording", "scene": "avocado_halve_pit", "tab": "knowrob", "frame": "end",
+   "query": "entity(O, [a, 'FailureOutcome', ['damages', P], ['isOutcomeOf', S]]), highlight(P, red), label(P, O)"},
+  {"id": "anatomy", "group": "Review", "title": "What is an avocado made of?",
+   "question": "The parts of the fruit, how they lie in one another, and what each preparation step does to them.",
+   "source": "recording", "scene": "avocado_halve_pit", "tab": "knowrob", "frame": "end",
+   "query": "entity(P, [a, 'FruitPart', ['isDirectPartOf', 'inst:fruit'], ['mass_g', M]]), show(P), label(P, M)"}
+ ]
+}
