@@ -135,6 +135,8 @@ ACTIONS = [
     ("vignette", "Breakfast scenario (ten scenes)", "the report's scenario: request, examining, whether to start, "
      "judging itself, halving, tear, recovery, pit and seed coat, skin, serving and the account "
      "(cram/avocado_vignette_run.py; AVOCADO_FRUIT=lab|firm|soft)"),
+    ("look", "Look with RoboKudo", "RoboKudo through the head camera: which avocado tissues are visible "
+     "(cram/avocado_robokudo.py)"),
     ("bench", "Scenario benchmark (many fruits)", "the scenario on fruits drawn from the register, scored against the "
      "hidden truth (cram/vignette_bench.py; AVOCADO_BENCH_SEEDS, AVOCADO_NO_MOTION=1 for decisions only)"),
     ("mission_now", "Make guacamole now", "the agent: squeeze if worth it, plan (goals to enforce, risks to prevent), "
@@ -898,6 +900,14 @@ class AvocadoKitchen:
         return out
 
     # %% the agent's missions
+    def do_look(self):
+        import avocado_robokudo as RK
+        r = RK.look(self)
+        if "tissues" not in r:
+            return f"RoboKudo pipeline did not reach the avocado annotator: {r}"
+        return (f"RoboKudo: {r['object_hypotheses']} object hypotheses, avocado tissues seen {r['tissues']}, "
+                f"seed coat visible {r['seed_coat_visible']} ({r['seconds']} s)")
+
     def do_bench(self):
         import vignette_bench as VB
         return VB.bench(self)
