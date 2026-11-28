@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avocado Explorer</title>
+<link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+<div class="app">
+  <div class="view" id="view">
+    <canvas id="c" aria-label="3D view of the avocado's parts"></canvas>
+    <div id="labels" class="labels"></div>
+    <div class="toolbar" role="toolbar" aria-label="View">
+      <div class="seg" id="cutSeg" role="group" aria-label="Cut">
+        <button data-cut="none" class="on">Whole</button><button data-cut="quarter">Quarter cut</button><button data-cut="halves" title="The halves after twisting apart; the seed stays in one half">Twisted apart</button>
+      </div>
+      <label class="peel" title="Peel the tissue layers off, from the outside in">Peel
+        <input id="peel" type="range" min="0" max="11" step="1" value="0"><span id="peelName">none</span></label>
+      <label class="chk"><input type="checkbox" id="ghostSkin"> see-through skin</label>
+      <button id="reset" title="Reset the camera and clear the highlight">Reset</button>
+    </div>
+    <div class="legend" id="legend" hidden></div>
+    <div class="hover" id="hover" hidden></div>
+    <div class="credit" id="credit"></div>
+  </div>
+  <aside class="side">
+    <header>
+      <h1>Avocado explorer</h1>
+      <div class="sub" id="sub">Hass avocado · a semantic digital twin node · knowledge answered by KnowRob queries</div>
+      <div class="status"><span class="dot" id="dot"></span><span id="status">connecting…</span></div>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="explain" class="on">Explain</button>
+      <button role="tab" data-tab="explore">Parts</button>
+      <button role="tab" data-tab="knowrob">KnowRob</button>
+    </nav>
+    <section id="tab-explain" class="tab on"></section>
+    <section id="tab-explore" class="tab"></section>
+    <section id="tab-knowrob" class="tab"></section>
+    <footer class="note" id="note">Geometry and masses: the twin instance avocado_4 (food/avocado.py, from public sources; partly
+      ILLUSTRATIVE). Knowledge: the avocado OWL module generated from the twin's part graph, register and mechanics,
+      reasoned by krrood. The robot steps are the twin's simulation, not measurements on real fruit.</footer>
+  </aside>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="explorer.js"></script>
+</body>
+</html>

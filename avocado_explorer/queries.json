@@ -1,0 +1,375 @@
+{
+ "about": "Competency questions of the avocado explorer. query: a KnowRob entity query (euROBIN D6.2 syntax with the sugars) with visualization goals (show, focus, label, cut: avokb.py), answered by krrood in both worlds over build/avocado-tbox.ttl + avocado-abox.ttl, the declared closure build/avocado-closure.ttl. gold: a SPARQL query over the same Turtle (rdflib, classes by rdfs:subClassOf*, defined classes spelled out by their definition), written independently of the engine; the decided world's rows must equal it (run_queries.py). hard: needs negation under the declared closure, a comparison between variables, a defined class or a join over several hops.",
+ "prefixes": {
+  "avo": "https://aicor.knowledge/household/avocado#",
+  "inst": "https://aicor.knowledge/household/food/avocado_4#",
+  "dul": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#"
+ },
+ "default_namespace": "avo",
+ "chapters": [
+  {
+   "id": "made_of",
+   "title": "What an avocado is made of",
+   "questions": [
+    "A1",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "about": [
+    "inst:fruit",
+    "inst:exocarp",
+    "inst:mesocarp",
+    "inst:endocarp",
+    "inst:seed"
+   ]
+  },
+  {
+   "id": "skin",
+   "title": "The skin",
+   "questions": [
+    "A2",
+    "A8"
+   ],
+   "about": [
+    "inst:exocarp",
+    "inst:hypodermis",
+    "inst:stone_cell_layer",
+    "inst:lenticels"
+   ]
+  },
+  {
+   "id": "flesh_seed",
+   "title": "Flesh and seed",
+   "questions": [
+    "A3",
+    "A5",
+    "A9"
+   ],
+   "about": [
+    "inst:mesocarp",
+    "inst:vascular_strands",
+    "inst:endocarp",
+    "inst:seed",
+    "inst:seed_coat",
+    "inst:cotyledon_1"
+   ]
+  },
+  {
+   "id": "ripening",
+   "title": "How it ripens and browns",
+   "questions": [
+    "A10",
+    "A11"
+   ],
+   "about": [
+    "inst:ripening",
+    "inst:browning"
+   ]
+  },
+  {
+   "id": "prepare",
+   "title": "How the robot halves and pits it",
+   "questions": [
+    "A12",
+    "A13",
+    "A14",
+    "A15"
+   ],
+   "about": [
+    "inst:squeeze_test",
+    "inst:cut_round_seed",
+    "inst:twist_apart",
+    "inst:remove_seed",
+    "inst:scoop"
+   ]
+  },
+  {
+   "id": "wrong",
+   "title": "What can go wrong",
+   "questions": [
+    "A16",
+    "A17",
+    "A18"
+   ],
+   "about": [
+    "inst:halved_torn",
+    "inst:pitted_testa_left",
+    "inst:pitted_gouged",
+    "inst:bruised"
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "What the numbers rest on",
+   "questions": [
+    "A19"
+   ],
+   "about": []
+  }
+ ],
+ "questions": [
+  {
+   "id": "A1",
+   "level": "basic",
+   "text": "What is the avocado made of, and how heavy is each part?",
+   "why": "the fruit's direct parts in the part graph, with the twin instance's masses",
+   "query": "entity(P, [a, 'FruitPart', ['isDirectPartOf', 'inst:fruit'], ['mass_g', M]]), show(P), label(P, M), cut(quarter)",
+   "columns": [
+    "P",
+    "M"
+   ],
+   "gold": "SELECT ?P ?M WHERE { inst:fruit avo:hasDirectPart ?P . ?P avo:mass_g ?M }",
+   "say": "{P} {M} g",
+   "units": {
+    "M": "g",
+    "MS": "g"
+   }
+  },
+  {
+   "id": "A2",
+   "level": "basic",
+   "text": "Which tissue layers make up the skin, from the outside in?",
+   "why": "the exocarp's five layers (cs42) with their order",
+   "query": "entity(L, [a, 'SkinLayer', ['isDirectPartOf', 'inst:exocarp'], ['layerIndex', I]]), show(L, amber), label(L, I), cut(quarter)",
+   "columns": [
+    "L",
+    "I"
+   ],
+   "gold": "SELECT ?L ?I WHERE { inst:exocarp avo:hasDirectPart ?L . ?L a/rdfs:subClassOf* avo:SkinLayer ; avo:layerIndex ?I }",
+   "say": "{I}. {L}"
+  },
+  {
+   "id": "A3",
+   "level": "basic",
+   "text": "What lies inside the flesh?",
+   "why": "nesting of the tissue shells, transitive: everything inside the inner flesh band",
+   "query": "entity(P, [a, 'FruitPart', ['liesInside', 'inst:flesh_inner']]), show(P, blue), cut(quarter)",
+   "columns": [
+    "P"
+   ],
+   "gold": "SELECT ?P WHERE { ?P avo:liesDirectlyInside+ inst:flesh_inner }",
+   "say": "{P*}"
+  },
+  {
+   "id": "A4",
+   "level": "basic",
+   "text": "What does the seed consist of?",
+   "why": "the seed's parts at every depth (transitive parthood)",
+   "query": "entity(P, [a, 'FruitPart', ['isPartOf', 'inst:seed']]), show(P), cut(quarter)",
+   "columns": [
+    "P"
+   ],
+   "gold": "SELECT ?P WHERE { inst:seed avo:hasDirectPart+ ?P }",
+   "say": "{P*}"
+  },
+  {
+   "id": "A5",
+   "level": "hard",
+   "text": "Which parts are edible?",
+   "why": "a defined class: the flesh and every part of it (EdiblePart = FruitPart and (Mesocarp or isPartOf some Mesocarp))",
+   "query": "entity(P, [a, 'EdiblePart']), show(P, green), cut(quarter)",
+   "columns": [
+    "P"
+   ],
+   "gold": "SELECT ?P WHERE { ?M a/rdfs:subClassOf* avo:Mesocarp . ?M avo:hasDirectPart* ?P }",
+   "say": "{P*}"
+  },
+  {
+   "id": "A6",
+   "level": "basic",
+   "text": "How heavy are seed, skin and flesh, and what do sources say their shares are?",
+   "why": "the twin's masses next to the sourced seed:skin:flesh ratio (avocadosource, uspto_pp14239)",
+   "query": "entity(P, [a, 'FruitPart', ['mass_g', M], ['massShareSourced', S]]), show(P), label(P, M), cut(quarter)",
+   "columns": [
+    "P",
+    "M",
+    "S"
+   ],
+   "gold": "SELECT ?P ?M ?S WHERE { ?P avo:mass_g ?M ; avo:massShareSourced ?S }",
+   "say": "{P} {M} g (sources: {S})",
+   "units": {
+    "M": "g",
+    "MS": "g"
+   }
+  },
+  {
+   "id": "A7",
+   "level": "basic",
+   "text": "Which parts can the robot see on the whole fruit?",
+   "why": "visibility of each part node (food/partgraph.py observability)",
+   "query": "entity(P, [a, 'FruitPart', ['hasVisibility', 'avo:visible']]), show(P, green)",
+   "columns": [
+    "P"
+   ],
+   "gold": "SELECT ?P WHERE { ?P avo:hasVisibility avo:visible }",
+   "say": "{P*}"
+  },
+  {
+   "id": "A8",
+   "level": "basic",
+   "text": "What does the skin consist of besides its layers?",
+   "why": "lenticels are parts of the exocarp that are not tissue layers; the negation is decided in the open world too, by the disjointness of Lenticel and SkinLayer",
+   "query": "entity(P, [a, 'FruitPart', ['isDirectPartOf', 'inst:exocarp']]), not(entity(P, [a, 'SkinLayer'])), show(P, amber)",
+   "columns": [
+    "P"
+   ],
+   "gold": "SELECT ?P WHERE { inst:exocarp avo:hasDirectPart ?P . FILTER NOT EXISTS { ?P a/rdfs:subClassOf* avo:SkinLayer } }",
+   "negation": "disjointness",
+   "say": "{P*}"
+  },
+  {
+   "id": "A9",
+   "level": "hard",
+   "text": "Which parts are heavier than the seed?",
+   "why": "a comparison between two variables over the instance's masses",
+   "query": "entity('inst:seed', [['mass_g', MS]]), entity(P, [a, 'FruitPart', ['mass_g', M]]), M > MS, show(P, amber), label(P, M), cut(quarter)",
+   "columns": [
+    "MS",
+    "P",
+    "M"
+   ],
+   "gold": "SELECT ?MS ?P ?M WHERE { inst:seed avo:mass_g ?MS . ?P a/rdfs:subClassOf* avo:FruitPart ; avo:mass_g ?M . FILTER (?M > ?MS) }",
+   "say": "{P} {M} g",
+   "units": {
+    "M": "g",
+    "MS": "g"
+   }
+  },
+  {
+   "id": "A10",
+   "level": "basic",
+   "text": "What does ripening change, and in which part?",
+   "why": "the ripening process and the hidden properties it changes (avo_au_stages, ashton2006)",
+   "query": "entity('inst:ripening', [['changes', H]]), entity(H, [['isPropertyOf', P]]), show(P), label(P, H), cut(quarter)",
+   "columns": [
+    "H",
+    "P"
+   ],
+   "gold": "SELECT ?H ?P WHERE { inst:ripening avo:changes ?H . ?H avo:isPropertyOf ?P }",
+   "say": "{H} of the {P}"
+  },
+  {
+   "id": "A11",
+   "level": "basic",
+   "text": "Which parts brown when they are cut open?",
+   "why": "enzymatic browning of exposed tissue",
+   "query": "entity('inst:browning', [['affects', P]]), show(P, amber), cut(quarter)",
+   "columns": [
+    "P"
+   ],
+   "gold": "SELECT ?P WHERE { inst:browning avo:affects ?P }",
+   "say": "{P*}"
+  },
+  {
+   "id": "A12",
+   "level": "basic",
+   "text": "In which order does the robot prepare the avocado?",
+   "why": "the preparation steps and what comes directly before each",
+   "query": "entity(S, [a, 'PreparationStep', ['stepIndex', I]]), entity(S, [['actsOn', P]]), show(P), label(S, I), cut(quarter)",
+   "columns": [
+    "S",
+    "I",
+    "P"
+   ],
+   "gold": "SELECT ?S ?I ?P WHERE { ?S a/rdfs:subClassOf* avo:PreparationStep ; avo:stepIndex ?I ; avo:actsOn ?P }",
+   "say": "{I}. {S}: {P*}"
+  },
+  {
+   "id": "A13",
+   "level": "hard",
+   "text": "What does each step measure, and what does it tell the robot about which part?",
+   "why": "measurement -> hidden property -> part: how the robot learns what it cannot see",
+   "query": "entity(S, [a, 'PreparationStep', ['measures', M]]), entity(M, [['informsAbout', H]]), entity(H, [['isPropertyOf', P]]), show(P), label(P, H), cut(quarter)",
+   "columns": [
+    "S",
+    "M",
+    "H",
+    "P"
+   ],
+   "gold": "SELECT ?S ?M ?H ?P WHERE { ?S avo:measures ?M . ?M avo:informsAbout ?H . ?H avo:isPropertyOf ?P }",
+   "say": "{S} measures {M}: tells about {H} of the {P}"
+  },
+  {
+   "id": "A14",
+   "level": "basic",
+   "text": "Where does the knife stop when it cuts round the seed?",
+   "why": "the blade's stop depths measure the seed",
+   "query": "entity(S, [a, 'CutRoundSeed', ['stopsOn', P]]), show(P, red), label(P, 'the blade stops here'), focus(P), cut(quarter)",
+   "columns": [
+    "S",
+    "P"
+   ],
+   "gold": "SELECT ?S ?P WHERE { ?S a avo:CutRoundSeed ; avo:stopsOn ?P }",
+   "say": "the {S} stops on the {P}"
+  },
+  {
+   "id": "A15",
+   "level": "hard",
+   "text": "Which parts are first seen when the halves come apart?",
+   "why": "a defined class over revealedBy (RevealedByHalving)",
+   "query": "entity(P, [a, 'RevealedByHalving']), show(P, green), cut(halves)",
+   "columns": [
+    "P"
+   ],
+   "gold": "SELECT ?P WHERE { ?P avo:revealedBy ?S . ?S a avo:TwistApart }",
+   "say": "{P*}"
+  },
+  {
+   "id": "A16",
+   "level": "hard",
+   "text": "Which failures harm the flesh, in which step, and what makes them likely?",
+   "why": "outcome -> damaged part, step and favouring hidden property",
+   "query": "entity(O, [a, 'FailureOutcome', ['damages', P], ['isOutcomeOf', S], ['isFavouredBy', H]]), show(P, red), label(P, O), cut(quarter)",
+   "columns": [
+    "O",
+    "P",
+    "S",
+    "H"
+   ],
+   "gold": "SELECT ?O ?P ?S ?H WHERE { ?O a avo:FailureOutcome ; avo:damages ?P ; avo:isFavouredBy ?H . ?S avo:hasPossibleOutcome ?O }",
+   "say": "{O} ({S}): harms the {P}; likely with {H}"
+  },
+  {
+   "id": "A17",
+   "level": "hard",
+   "text": "Which failures can be repaired, and by which step?",
+   "why": "a defined class (RecoverableFailure) and its repair step",
+   "query": "entity(O, [a, 'RecoverableFailure', ['isRecoveredBy', R]]), show(O, amber), label(O, R), cut(quarter)",
+   "columns": [
+    "O",
+    "R"
+   ],
+   "gold": "SELECT ?O ?R WHERE { ?O a avo:FailureOutcome ; avo:isRecoveredBy ?R }",
+   "say": "{O}: repaired by {R}"
+  },
+  {
+   "id": "A18",
+   "level": "hard",
+   "text": "Which parts does no preparation step touch?",
+   "why": "negation: undecided in the open world (a missing fact proves nothing), decided by the closure (the steps' actsOn is declared complete)",
+   "query": "entity(P, [a, 'FruitPart', ['viewKey', K]]), not(entity(P, [['isActedOnBy', _S]])), show(P, grey), cut(quarter)",
+   "columns": [
+    "P",
+    "K"
+   ],
+   "gold": "SELECT ?P ?K WHERE { ?P a/rdfs:subClassOf* avo:FruitPart ; avo:viewKey ?K . FILTER NOT EXISTS { ?s avo:actsOn ?P } }",
+   "negation": "closure",
+   "note": "K is named: krrood drops a property condition whose value is an anonymous variable (README)",
+   "say": "{P*}"
+  },
+  {
+   "id": "A19",
+   "level": "hard",
+   "text": "Which numbers about the seed are only illustrative?",
+   "why": "register entries about seed tissue with status ILLUSTRATIVE: what must be calibrated before a claim",
+   "query": "entity(E, [a, 'RegisterEntry', ['aboutPart', P], ['hasEvidenceStatus', 'avo:status_ILLUSTRATIVE']]), entity(P, [a, 'SeedTissue']), show(P, amber), label(P, E), cut(quarter)",
+   "columns": [
+    "E",
+    "P"
+   ],
+   "gold": "SELECT ?E ?P WHERE { ?E avo:aboutPart ?P ; avo:hasEvidenceStatus avo:status_ILLUSTRATIVE . inst:seed avo:hasDirectPart* ?P }",
+   "say": "{P}: {E*}"
+  }
+ ]
+}

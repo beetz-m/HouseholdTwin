@@ -12,7 +12,8 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
 > from branch lab-data and check its checksum. If ~/.virtualenvs/cramera-assist is missing or fails the import check,
 > build the assist stack as described there; don't switch or reset checkouts other sessions work in. Find free ports
 > (never stop another session's viewer). Run the scripted check and compare its four STEP lines with the doc. Then
-> start the lab and open the lab page in my browser.
+> start the lab and open the lab page in my browser. Also unpack the avocado explorer's data from lab-data, start
+> avocado_explorer/run.sh (check that it prints 19/19 agree with the gold) and open the explorer.
 
 ## Steps
 
@@ -77,6 +78,22 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
      robot's views on the right.
    - "Save this run" writes a recording; replay it at `http://127.0.0.1:8714/?scene=<name>`.
    - To stop the lab, kill the `avocado_lab.py` process and the viewer started on 8714 by PID.
+
+## Avocado explorer (anatomy and KnowRob queries)
+
+`avocado_explorer/` explains what the avocado is made of and how its preparation works. Every fact is the answer to
+a KnowRob query over the avocado knowledge base, answered by krrood, and the answers light up the parts in 3D. It uses
+the same environment as the lab (step 2). The 3D parts ship in the `lab-data` branch, because exporting them needs
+`shapely`:
+
+```bash
+cd ~/Documents/HouseholdTwin
+git show origin/lab-data:avocado_explorer_data.tar.gz > avocado_explorer_data.tar.gz && tar xzf avocado_explorer_data.tar.gz
+sha256sum avocado_explorer_data.tar.gz     # starts with 3b66bf0426fbc9fe
+avocado_explorer/run.sh                    # http://127.0.0.1:8774/ (AVOCADO_EXPLORER_PORT if taken)
+```
+
+`run.sh` prints `19/19 agree with the gold` before it starts the server. See `avocado_explorer/README.md`.
 
 ## Notes
 

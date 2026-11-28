@@ -11,3 +11,6 @@ cram/meshes/
 .venv*/
 .pytest_cache/
 *.pyc
+
+# avocado explorer: generated (build_kb.py, run_queries.py, export_meshes.py); the meshes ship in the lab-data package
+avocado_explorer/build/

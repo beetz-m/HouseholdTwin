@@ -1,0 +1,235 @@
+"""
+The avocado explorer's knowledge layer: the avocado module (build/avocado-*.ttl, from build_kb.py) loaded into
+krrood's OWL importer, a KnowRob entity query engine answering in both worlds (open, declared closure), and the
+visualization predicates of a query turned into commands on the avocado's part meshes:
+
+    show(X)            light part X up                  show(X, Colour)   ... in red, amber, green, blue or grey
+    focus(X)           move the camera onto X           label(X, Text)    put Text (quoted or a variable) on X
+    cut(Plane)         open the fruit: none | halves | quarter (a view directive, no variable)
+
+X is an individual of the knowledge base. A part shows as its own mesh (avo:viewKey) or, for a group without a mesh
+(Mesocarp, Seed, ...), as the meshes of its parts. A step, outcome, measurement or process is shown through the parts
+it is linked to (actsOn, damages / leavesOn, isPropertyOf, affects).
+
+Used by run_queries.py (answers checked against independent SPARQL golds), the server and the static export, so all
+three read one source. Needs krrood with the OWL importer and knowrob_queries (the assist stack:
+~/.virtualenvs/cramera-assist).
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+BUILD = HERE / "build"
+FILES = [BUILD / "avocado-tbox.ttl", BUILD / "avocado-abox.ttl"]
+CLOSURE = BUILD / "avocado-closure.ttl"
+COLOURS = {"red", "amber", "green", "blue", "grey"}
+VIZ = {"show": (1, 2), "focus": (1,), "label": (2,), "cut": (1,)}
+CUTS = {"none", "halves", "quarter"}
+
+
+def questions() -> dict:
+    return json.loads((HERE / "queries.json").read_text())
+
+
+def short(v) -> str:
+    s = str(v)
+    if s.startswith("http") and ("#" in s or "/" in s[8:]):
+        tail = s.rsplit("#", 1)[-1] if "#" in s else s.rsplit("/", 1)[-1]
+        return tail[len("status_"):].replace("_", "-") if tail.startswith("status_") else tail
+    return s
+
+
+# ------------------------------------------------------------------------------------------------ visualization goals
+class VizRejected(ValueError):
+    pass
+
+
+@dataclass
+class Directive:
+    name: str
+    args: list[str]
+
+
+def _split_top(s: str) -> list[str]:
+    """split at top-level commas (outside brackets, parentheses and quotes)"""
+    out, depth, cur, q = [], 0, "", None
+    for ch in s:
+        if q:
+            cur += ch
+            if ch == q:
+                q = None
+            continue
+        if ch in "'\"":
+            q = ch
+        elif ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def split(query: str) -> tuple[str, list[Directive]]:
+    """the query's conjuncts that are visualization goals, and the rest (the core query the engine answers)"""
+    core, dirs = [], []
+    for c in _split_top(query.strip().rstrip(".")):
+        m = re.fullmatch(r"(show|focus|label|cut)\((.*)\)", c, re.S)
+        if not m:
+            core.append(c)
+            continue
+        args = _split_top(m.group(2))
+        if len(args) not in VIZ[m.group(1)]:
+            raise VizRejected(f"{m.group(1)}/{len(args)}: takes {' or '.join(map(str, VIZ[m.group(1)]))} arguments")
+        dirs.append(Directive(m.group(1), args))
+    if not core:
+        raise VizRejected("the query has no entity goal")
+    return ", ".join(core), dirs
+
+
+def _value(arg: str, row: dict):
+    a = arg.strip()
+    if a[:1] in "'\"":
+        return a[1:-1]
+    if a[:1].isupper() or a[:1] == "_":
+        return row.get(a)
+    return a
+
+
+def apply(directives: list[Directive], rows: list[dict]) -> list[dict]:
+    out = []
+    for d in directives:
+        if d.name == "cut":
+            plane = _value(d.args[0], {})
+            if plane not in CUTS:
+                raise VizRejected(f"cut/1: one of {', '.join(sorted(CUTS))}")
+            out.append(dict(op="cut", target=None, plane=plane))
+            continue
+        for row in rows or [{}]:
+            vals = [_value(a, row) for a in d.args]
+            if any(v is None for v in vals):
+                continue
+            cmd = dict(op=d.name, target=vals[0])
+            if d.name == "show" and len(vals) == 2:
+                if short(vals[1]) not in COLOURS:
+                    raise VizRejected(f"show/2: unknown colour {vals[1]!r} (one of {', '.join(sorted(COLOURS))})")
+                cmd["colour"] = short(vals[1])
+            if d.name == "label":
+                cmd["text"] = fmt(vals[1])
+                if d.args[1].strip()[:1].isupper():
+                    cmd["var"] = d.args[1].strip()
+            if cmd not in out:
+                out.append(cmd)
+    return out
+
+
+def fmt(v) -> str:
+    s = short(v)
+    try:
+        x = float(s)
+        return f"{x:.3g}" if abs(x) < 1000 else f"{x:.0f}"
+    except ValueError:
+        return s.replace("_", " ")
+
+
+# ------------------------------------------------------------------------------------------------ the part meshes of X
+class Views:
+    """which meshes show an individual (rdflib over the same Turtle: a lookup, not reasoning)"""
+
+    LINKS = ["actsOn", "damages", "leavesOn", "isPropertyOf", "affects", "aboutPart", "isValueOf"]
+
+    def __init__(self):
+        from rdflib import Graph, Namespace
+        self.g = Graph()
+        for f in FILES:
+            self.g.parse(f)
+        self.AVO = Namespace(questions()["prefixes"]["avo"])
+
+    def meshes(self, iri: str, depth: int = 0) -> list[str]:
+        from rdflib import URIRef
+        s = URIRef(iri)
+        own = [str(o) for o in self.g.objects(s, self.AVO.viewKey)]
+        if own:
+            return own
+        kids = list(self.g.objects(s, self.AVO.hasDirectPart))
+        if kids:
+            return [k for c in kids for k in self.meshes(str(c), depth + 1)]
+        if depth:
+            return []
+        out = []
+        for p in self.LINKS:
+            for o in self.g.objects(s, self.AVO[p]):
+                out += self.meshes(str(o), depth + 1)
+        if not out:           # an outcome favoured by a hidden property: the property's part
+            for o in self.g.objects(s, self.AVO.isFavouredBy):
+                out += self.meshes(str(o), 0)
+        return list(dict.fromkeys(out))
+
+
+# ------------------------------------------------------------------------------------------------ the engine
+class AvocadoKB:
+    def __init__(self):
+        from krrood.ontomatic.knowrob_queries.closure import DeclaredClosure
+        from krrood.ontomatic.knowrob_queries.engine import KnowRobQueryEngine, WorldAnswer
+        from krrood.ontomatic.owl_import.class_generation import OntologyIndividual
+        from krrood.ontomatic.owl_import.knowledge_base import OntologyKnowledgeBase
+
+        class Engine(KnowRobQueryEngine):
+            def shown_value(self, value):          # full IRIs: the views resolve them; the page shows them short
+                if isinstance(value, OntologyIndividual):
+                    return value.iri
+                return super().shown_value(value)
+
+        WorldAnswer.maximum_shown_undetermined = 10_000
+        missing = [f for f in FILES + [CLOSURE] if not f.exists()]
+        if missing:
+            raise SystemExit(f"missing {', '.join(map(str, missing))}: run avocado_explorer/build_kb.py")
+        q = questions()
+        self.prefixes = q["prefixes"]
+        self.kb = OntologyKnowledgeBase.from_files([str(f) for f in FILES])
+        self.engine = Engine(self.kb, self.prefixes, q["default_namespace"], closure=DeclaredClosure.from_turtle(CLOSURE))
+        self.views = Views()
+
+    def ask(self, query: str, maximum_rows: int = 500) -> dict:
+        try:
+            core, directives = split(query)
+        except VizRejected as e:
+            return dict(query=query, status="REJECTED", message=f"visualization: {e}", columns=[], open=None, closed=None, view=[])
+        a = self.engine.answer(core, maximum_rows=maximum_rows)
+
+        def world(w):
+            if w is None:
+                return None
+            return dict(status=w.status.value, rows=[[str(v) for v in r] for r in w.rows],
+                        undetermined=[[str(v) for v in r] for r in w.undetermined_rows])
+
+        out = dict(query=query, core=core, status=a.status.value, message=a.message, columns=list(a.columns),
+                   open=world(a.open_world), closed=world(a.declared_closure), ms=a.elapsed_milliseconds, view=[])
+        decided = out["closed"] or out["open"]
+        if directives:
+            rows = [dict(zip(out["columns"], r)) for r in (decided["rows"] if decided else [])]
+            try:
+                cmds = apply(directives, rows)
+            except VizRejected as e:
+                out["message"] = f"visualization: {e}"
+                cmds = []
+            for c in cmds:
+                if c["target"] is not None:
+                    c["meshes"] = self.views.meshes(c["target"])
+                    c["name"] = short(c["target"])
+            out["view"] = cmds
+            out["unshown"] = sorted({c["name"] for c in cmds if c.get("target") and not c["meshes"]})
+        for w in ("open", "closed"):
+            if out.get(w):
+                out[w]["shown"] = [[fmt(v) for v in r] for r in out[w]["rows"]]
+                out[w]["shown_undetermined"] = [[fmt(v) for v in r] for r in out[w]["undetermined"]]
+        return out
