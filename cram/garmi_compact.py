@@ -82,7 +82,7 @@ def hidden_fingers(links, side):
     facing points) is computed from the fingers' collision shapes and fails on empty ones."""
     for f in (f"{side}_fr3_leftfinger", f"{side}_fr3_rightfinger"):
         e = sub(links[f], "collision", name="hidden_finger_pad")
-        sub(e, "origin", xyz="0 0.004 0.02", rpy="0 0 0")
+        sub(e, "origin", xyz="0 0.009 0.03", rpy="0 0 0")      # where the Fin Ray pad sits (CRAM picks the inner face)
         g = sub(e, "geometry")
         sub(g, "box", size="0.004 0.004 0.004")
 
@@ -184,7 +184,8 @@ def main(variant):
                 continue
             l = sub(r, "link", name=name)
             e = sub(l, "collision", name="tip_pad")         # CRAM computes finger geometry from these shapes
-            g = sub(e, "geometry")
+            sub(e, "origin", xyz="0 0.009 0", rpy="0 0 0")  # on the finger's inner side, as a pad (a centred one
+            g = sub(e, "geometry")                           # makes CRAM's opening come out as -4 mm)
             sub(g, "box", size="0.004 0.004 0.004")
             j = sub(r, "joint", name=f"{name}_joint", type="fixed")
             sub(j, "parent", link=f"{side}_fr3_{f}")

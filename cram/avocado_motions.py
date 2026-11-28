@@ -55,6 +55,10 @@ TOOL_C = np.eye(3)
 FRANKA_C = np.array([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]])
 
 
+FINGER_WIDTH_CONTROL = True    # False for dexterous hands: a width command means nothing to a five-finger hand; holding
+                               # and squeezing are a hand closure there (finger-level control is not modelled)
+
+
 def use_tool_convention(robot):
     """'pr2' (default) or 'franka' (GARMI's Franka hands)."""
     global TOOL_C
@@ -126,7 +130,7 @@ def fingers_to_gap(arm, gap_m):
     """Close the gripper until the finger pads stand ``gap_m`` apart (coraplex MoveFingersToWidthAction; Giskard finds
     the finger joint positions). The kinematic simulation has no force control: the squeeze is commanded as a width,
     the force comes from the fruit model."""
-    if MoveFingersToWidthAction is None:
+    if MoveFingersToWidthAction is None or not FINGER_WIDTH_CONTROL:
         # CRAM main: MoveFingersToWidthMotion raises FingerWidthNeedsPhysics under kinematic execution, where a held
         # object hangs off the tool frame however the fingers stand; closing the gripper means the same there
         return gripper(arm, False)

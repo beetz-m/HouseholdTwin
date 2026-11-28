@@ -181,6 +181,7 @@ class AvocadoKitchen:
             from semantic_digital_twin.robots.garmi import Garmi
             CW.URDF = Path(HERE) / f"robots/garmi_{ROBOT}/garmi_{ROBOT}.urdf"
             M.use_tool_convention("franka")
+            M.FINGER_WIDTH_CONTROL = ROBOT != "hands"
             self.world = CW.counter_with_garmi((X, Y))
         else:
             self.world = setup_world()
