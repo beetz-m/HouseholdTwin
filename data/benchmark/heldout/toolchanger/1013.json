@@ -1,0 +1,67 @@
+{
+ "seed": 1013,
+ "robot": "toolchanger",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "SHOWN",
+  "S4": "PARTLY",
+  "S5": "PARTLY",
+  "S6": "NOT REACHED",
+  "S7": "PARTLY",
+  "S8": "PARTLY",
+  "S9": "PARTLY",
+  "S10": "PARTLY"
+ },
+ "route": "quarter",
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 3.1 of 5 (+-0.4); the pit is about 40 mm long. It is ripe enough to halve. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 3 (segment 4): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "decision_limits": {
+  "cut": 40.0,
+  "twist": 0.9892297626848868,
+  "spoon": 25.0
+ },
+ "truth": {
+  "stage": 2.9785082296394405,
+  "stage_at_decision": 2.9785082296394405,
+  "stage_at_exam": 2.9785082296394405,
+  "p_halve": {
+   "torn": 0.4,
+   "stuck": 0.0
+  },
+  "p_quarter": {
+   "torn": 0.3,
+   "stuck": 0.0
+  },
+  "rule_route": "halve",
+  "bruised": false,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": 0,
+  "peel_n": 4
+ },
+ "belief": {
+  "stage_mean": 3.144151239594775,
+  "stage_sd": 0.39822518499175763,
+  "stage_sd_exam": 0.40298082364213955,
+  "stage_q05": 2.60474779899965,
+  "stage_q95": 3.8977419301883605,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": 4.2
+ },
+ "withheld": false,
+ "served": true,
+ "account": {
+  "bruise_named": false,
+  "deviation_named": true
+ },
+ "seconds": 50.7
+}

@@ -124,6 +124,22 @@ class Scenes:
         self.close()
 
 
+def cavity_seen(k, S):
+    """Is seed coat left in the cavity? With AVOCADO_PERCEPTION=robokudo the robot looks (RoboKudo through its head
+    camera, cram/avocado_robokudo.py; needs AVOCADO_PART_COLLISION so the cavity's tissues are rendered); otherwise the
+    process model's flag."""
+    if os.environ.get("AVOCADO_PERCEPTION") == "robokudo":
+        import avocado_robokudo as RK
+        import avocado_kitchen as KM
+        k.perform([KM.ParkArmsAction(arms=k.pr2.all_arms)])   # the arms out of the camera's view before looking
+        r = RK.look(k)
+        S.fact(f"RoboKudo look into the cavity: seed coat {'visible' if r['seed_coat_visible'] else 'not visible'} "
+               f"({r['tissues'].get('seed coat', 0)} px; tissues {r['tissues']}); truth remnant {k.remnant:.2f}")
+        k.looks = (getattr(k, "looks", None) or []) + [dict(seen=r["seed_coat_visible"], truth=k.remnant > 0.05)]
+        return r["seed_coat_visible"]
+    return k.remnant > 0.05
+
+
 def p_halving(node, wait_h=0.0, n=120):
     """Imagined outcome of halving now (cut round the seed, twist, spoon) over the belief."""
     r = node.imagine({"halve": "spoon"}, n=n, wait_h=wait_h)[0]
@@ -136,7 +152,7 @@ def run(k):
     k.vignette = S.rows
     for a in ("decision_stage", "route_taken", "decision_limits", "truth_stage_at_decision", "belief_q05", "belief_q95",
               "experience_hi", "peel_ok", "peel_n", "route_reason", "last_twist", "truth_stage_at_exam",
-              "twist_monitor", "belief_sd_exam", "route_probs", "applied_commitment"):
+              "twist_monitor", "belief_sd_exam", "route_probs", "applied_commitment", "looks"):
         setattr(k, a, None)                          # per fruit (the benchmark runs many fruits in one kitchen)
     ans = person_answers()
     me = load_self_model()
@@ -331,11 +347,12 @@ def run(k):
             S.mark("PARTLY", "no spoon on the quartering route")
         elif k.integrity() in ("halved", "halved_torn"):
             S.fact("spoon: " + k.do_spoon())
-            passes = 0
-            while k.node.seed == "out" and k.remnant > 0.05 and passes < 2:
+            passes, seen = 0, k.node.seed == "out" and cavity_seen(k, S)
+            while seen and passes < 2:                  # look, scrape, look again
                 S.fact("looked into the cavity: seed coat left; scraping: " + str(k.do_peel_coat()))
                 passes += 1
-            if k.node.seed == "out" and k.remnant > 0.05:
+                seen = cavity_seen(k, S)
+            if seen:
                 S.say("One piece still has seed coat on it; I set it aside.")
                 S.fact(f"withheld: half_a (seed-coat remnant {k.remnant:.2f})")
             else:

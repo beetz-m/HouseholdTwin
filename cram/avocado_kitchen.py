@@ -906,7 +906,8 @@ class AvocadoKitchen:
         if "tissues" not in r:
             return f"RoboKudo pipeline did not reach the avocado annotator: {r}"
         return (f"RoboKudo: {r['object_hypotheses']} object hypotheses, avocado tissues seen {r['tissues']}, "
-                f"seed coat visible {r['seed_coat_visible']} ({r['seconds']} s)")
+                f"seed coat visible {r['seed_coat_visible']} ({r['seconds']} s); colours {r.get('colours')}; "
+                f"camera {r.get('camera')}")
 
     def do_bench(self):
         import vignette_bench as VB

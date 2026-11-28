@@ -109,8 +109,15 @@ def _body(name, path, rgb, collision, origin, part=None):
     else:
         visual = ShapeCollection([Mesh(origin=HomogeneousTransformationMatrix(origin), filename=path)])
         visual.dye_shapes(rgb_color(*rgb))
-    coll = ShapeCollection([Mesh(origin=HomogeneousTransformationMatrix(origin), filename=path)]) \
-        if collision else ShapeCollection([])
+    if collision:                           # the first part; with AVOCADO_PART_COLLISION every part, coloured like its
+        coll = ShapeCollection([Mesh(origin=HomogeneousTransformationMatrix(origin), filename=path)])   # tissue, so
+        if os.environ.get("AVOCADO_PART_COLLISION"):   # a ray tracer (RoboKudo, W4) sees the inner tissues
+            coll.dye_shapes(rgb_color(*rgb))
+    elif os.environ.get("AVOCADO_PART_COLLISION"):
+        coll = ShapeCollection([Mesh(origin=HomogeneousTransformationMatrix(origin), filename=path)])
+        coll.dye_shapes(rgb_color(*rgb))
+    else:
+        coll = ShapeCollection([])
     return Body(name=PrefixedName(name), visual=visual, collision=coll)
 
 

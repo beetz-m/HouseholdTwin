@@ -1,0 +1,67 @@
+{
+ "seed": 1023,
+ "robot": "hands",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "PARTLY",
+  "S4": "PARTLY",
+  "S5": "PARTLY",
+  "S6": "NOT REACHED",
+  "S7": "PARTLY",
+  "S8": "PARTLY",
+  "S9": "PARTLY",
+  "S10": "PARTLY"
+ },
+ "route": "quarter",
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 3.0 of 5 (+-1.0); the pit is about 40 mm long. Cutting it now could not come apart (P 0.28; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 1 (segment 1): lowering the angle. Flesh is coming away on quarter 1 (segment 2): finishing it with the spoon. Flesh is coming away on quarter 2 (segment 1): lowering the angle. Flesh is coming away on quarter 2 (segment 8): finishing it with the spoon. Flesh is coming away on quarter 3 (segment 1): lowering the angle. Flesh is coming away on quarter 3 (segment 4): finishing it with the spoon. Flesh is coming away on quarter 4 (segment 1): lowering the angle. Flesh is coming away on quarter 4 (segment 9): finishing it with the spoon. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
+ "decision_limits": {
+  "cut": 15.0,
+  "twist": 0.09318957750773325,
+  "spoon": 15.0
+ },
+ "truth": {
+  "stage": 5.0,
+  "stage_at_decision": 5.0,
+  "stage_at_exam": 3.7959699742750015,
+  "p_halve": {
+   "torn": 0.0,
+   "stuck": 0.0
+  },
+  "p_quarter": {
+   "torn": 0.0,
+   "stuck": 0.0
+  },
+  "rule_route": "halve",
+  "bruised": false,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": 1,
+  "peel_n": 4
+ },
+ "belief": {
+  "stage_mean": 3.844275380465258,
+  "stage_sd": 0.7732252623841995,
+  "stage_sd_exam": 0.9944951477183724,
+  "stage_q05": 1.2677935950672323,
+  "stage_q95": 4.447265419613944,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": 4.2
+ },
+ "withheld": false,
+ "served": true,
+ "account": {
+  "bruise_named": false,
+  "deviation_named": true
+ },
+ "seconds": 97.0
+}

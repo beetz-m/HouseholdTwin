@@ -16,6 +16,11 @@ and the segmentation sees the fruit (skin pixels, object hypotheses). Open: the 
 body-colour mode reads collision-shape colours; tint_collisions does not reach the piece meshes yet), the view is
 nearly edge-on to the counter (head pose not aimed at the board), and a second look after cut/twist/spoon fails in
 RoboKudo with int(None). The looks therefore test what is VISIBLE (segmentation), not image-level recognition.
+Blocker found: the ray tracer intersects COLLISION geometry, and an avocado piece carries collision geometry on its
+first part (the skin) only (avocado_world.spawn_piece), so the flesh bands, endocarp and seed coat are never rendered:
+seed coat in the cavity (scene 8) cannot be seen. Fix options: per-part collision geometry for perception, or the
+textured rendering mode over the visual meshes (needs an equal-focal pinhole camera model for GARMI's head camera).
+The colours are white because the lab's appearance pass gives the textured meshes a white shape colour.
 
     look(k) -> dict      (inside the lab process; the lab command 'look')
 """
@@ -149,7 +154,7 @@ def look(k, min_pixels=30) -> dict:
 
     t0 = time.time()
     place_head_camera(k.world)
-    tint_collisions(k.world)
+    k._tinted = tint_collisions(k.world)
     rkw.set_world(k.world)
     cfg = CollectionReaderDescriptorFactory.create_descriptor(RayTracingCameraConfiguration.registry_name,
                                                               source=RuntimeRobotWorldSource())

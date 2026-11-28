@@ -1,0 +1,185 @@
+{
+ "handled": [
+  {
+   "stage": 4.06,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:01"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:03"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:04"
+  },
+  {
+   "stage": 3.92,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:06"
+  },
+  {
+   "stage": 4.02,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:08"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:10"
+  },
+  {
+   "stage": 3.84,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:11"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:13"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:15"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:17"
+  },
+  {
+   "stage": 3.89,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:18"
+  },
+  {
+   "stage": 3.85,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:20"
+  },
+  {
+   "stage": 3.92,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:22"
+  },
+  {
+   "stage": 3.86,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:24"
+  },
+  {
+   "stage": 3.86,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:26"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:28"
+  },
+  {
+   "stage": 3.93,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:29"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:31"
+  },
+  {
+   "stage": 3.89,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:33"
+  },
+  {
+   "stage": 3.84,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:35"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:37"
+  },
+  {
+   "stage": 3.98,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:38"
+  },
+  {
+   "stage": 3.95,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:40"
+  },
+  {
+   "stage": 3.97,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:42"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:43"
+  },
+  {
+   "stage": 4.07,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:45"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:47"
+  },
+  {
+   "stage": 4.04,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:48"
+  },
+  {
+   "stage": 3.84,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:50"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-11-28 22:52"
+  }
+ ],
+ "commitments": []
+}

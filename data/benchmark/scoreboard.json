@@ -1,0 +1,136 @@
+{
+ "status": "SIMULATION, decision mode (motions not planned); process laws for quartering, slicing and peeling ILLUSTRATIVE; visible mesh avocado_4 for every fruit",
+ "criteria": "(truth = the drawn fruit, simulated with the robot's own limits at decision time, n = 60):\n  S2  the true ripeness lies in the belief's 90 % interval after examining, and the squeeze did not bruise\n  S3  the route (halve / quarter / decline) equals the decision rule applied to the true fruit's probabilities\n  S4  \"probably softer than any handled\" said iff the true stage exceeds the softest stage handled\n  S6  on a tear, \"held more firmly than estimated\" said iff the true needed torque exceeds the imagined median\n  S8  a piece is set aside iff seed coat is truly left after the passes (halving route)\n  S9  each peeled piece loses at most 5 % of its flesh (truth)\n  S10 the account names a bruise iff the fruit was bruised, and a deviation iff the route differs from the request",
+ "board": {
+  "heldout/hands": {
+   "fruits": 30,
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 30,
+    "None": 0
+   },
+   "bruised": 0,
+   "belief_sd_exam": 1.02,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.967
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.467
+    },
+    "S4": {
+     "n": 30,
+     "pass_rate": 0.7
+    },
+    "S7": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 30,
+     "pass_rate": 0.383
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "heldout/hybrid": {
+   "fruits": 30,
+   "errors": 0,
+   "routes": {
+    "halve": 14,
+    "quarter": 10,
+    "None": 6
+   },
+   "bruised": 14,
+   "belief_sd_exam": 0.4,
+   "s3_misses_near_margin": 6,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.6
+    },
+    "S4": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 1,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 14,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 11,
+     "pass_rate": 0.136
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "heldout/toolchanger": {
+   "fruits": 30,
+   "errors": 0,
+   "routes": {
+    "halve": 14,
+    "quarter": 10,
+    "None": 6
+   },
+   "bruised": 14,
+   "belief_sd_exam": 0.4,
+   "s3_misses_near_margin": 6,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.6
+    },
+    "S4": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 1,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 14,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 11,
+     "pass_rate": 0.136
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  }
+ }
+}

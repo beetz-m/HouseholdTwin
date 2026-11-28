@@ -170,7 +170,12 @@ def score_fruit(r):
 
 def margin_distance(T):
     """How close the true fruit is to the decision margin (smallest distance of a probability to its bound)."""
-    return min(min(abs(T[p]["torn"] - 0.6), abs(T[p]["stuck"] - 0.05)) for p in ("p_halve", "p_quarter"))
+    d = []
+    for p in ("p_halve", "p_quarter"):
+        d.append(abs(T[p]["torn"] - 0.6))
+        if T[p]["stuck"] > 0.01:                     # a zero probability is not "near" its bound
+            d.append(abs(T[p]["stuck"] - 0.05))
+    return min(d)
 
 
 def score(dirs):
