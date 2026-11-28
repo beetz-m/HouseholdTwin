@@ -136,7 +136,9 @@ def tint_collisions(world):
     return n
 
 
-def look(k, min_pixels=30) -> dict:
+def look(k, min_pixels=30, target=None) -> dict:
+    """``target``: a body-name prefix (e.g. avocado_half_a_pitted) whose tissues the look is about; the others (the pit
+    lying on the board, the other half) are reported but do not count."""
     """Run the RoboKudo pipeline once on the lab's world through the robot's head camera."""
     import robokudo.world as rkw
     from py_trees.common import Status
@@ -154,6 +156,10 @@ def look(k, min_pixels=30) -> dict:
 
     t0 = time.time()
     place_head_camera(k.world)
+    # the world's ray tracer (a cached property) adds new bodies to its scene but never removes dropped ones (an
+    # avocado piece replaced by its next state): a ray then hits a body without an index (int(None) in
+    # raytracer.create_segmentation_and_depth). A fresh ray tracer per look (upstream issue; twin-side workaround)
+    k.world.__dict__.pop("ray_tracer", None)
     k._tinted = tint_collisions(k.world)
     rkw.set_world(k.world)
     cfg = CollectionReaderDescriptorFactory.create_descriptor(RayTracingCameraConfiguration.registry_name,
@@ -188,6 +194,14 @@ def look(k, min_pixels=30) -> dict:
     failed = [c.name for c in seq.iterate() if getattr(c, "status", None) == Status.FAILURE]
     out = dict(status=str(status), failed=failed, seconds=round(time.time() - t0, 1), object_hypotheses=len(hyps),
                image=list(cas.color_image.shape[:2]), **avo.result)
+    if target and "bodies" in out:
+        tt = {}
+        for nm, c in out["bodies"].items():
+            if nm.startswith(target):
+                t = _tissue(nm) or "other"
+                tt[t] = tt.get(t, 0) + c
+        out["target"], out["target_tissues"] = target, tt
+        out["seed_coat_visible"] = tt.get("seed coat", 0) > min_pixels
     k.last_look = out
     k.last_look_rgb = cas.color_image
     import os

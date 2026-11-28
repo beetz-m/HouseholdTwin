@@ -132,9 +132,10 @@ def cavity_seen(k, S):
         import avocado_robokudo as RK
         import avocado_kitchen as KM
         k.perform([KM.ParkArmsAction(arms=k.pr2.all_arms)])   # the arms out of the camera's view before looking
-        r = RK.look(k)
+        r = RK.look(k, target="avocado_half_a_pitted")
         S.fact(f"RoboKudo look into the cavity: seed coat {'visible' if r['seed_coat_visible'] else 'not visible'} "
-               f"({r['tissues'].get('seed coat', 0)} px; tissues {r['tissues']}); truth remnant {k.remnant:.2f}")
+               f"({r.get('target_tissues', {}).get('seed coat', 0)} px on the pitted half; its tissues "
+               f"{r.get('target_tissues')}; all avocado bodies {r['tissues']}); truth remnant {k.remnant:.2f}")
         k.looks = (getattr(k, "looks", None) or []) + [dict(seen=r["seed_coat_visible"], truth=k.remnant > 0.05)]
         return r["seed_coat_visible"]
     return k.remnant > 0.05
