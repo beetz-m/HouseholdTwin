@@ -1,0 +1,41 @@
+/* The KnowRob pane (plugin avocado-knowrob), in the viewer's own tokens. */
+.avo-knowrob { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; min-width: 0; overflow-y: auto; }
+.avo-knowrob h4 { margin: 8px 0 0; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
+.akr-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
+.akr-state { font: 11.5px var(--mono); color: var(--text-faint); }
+.akr-state[data-state="ready"] { color: var(--accent); }
+.akr-state[data-state="failed"] { color: #d33a2c; }
+.akr-note { margin: 0; font-size: 12.5px; color: var(--text-faint); line-height: 1.45; }
+.akr-box { display: grid; gap: 6px; }
+.akr-box textarea { width: 100%; box-sizing: border-box; padding: 8px; font: 12px/1.45 var(--mono); color: var(--text); background: var(--page);
+  border: 1px solid var(--border-strong); border-radius: var(--radius); resize: vertical; }
+.akr-box textarea:focus { outline: none; border-color: var(--accent); }
+.akr-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.akr-ask { padding: 5px 16px; font-weight: 700; color: var(--accent-text); background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; border-radius: var(--radius); cursor: pointer; }
+.akr-clear { padding: 4px 10px; color: var(--text); background: var(--control); border: 1px solid var(--control-border); border-radius: var(--radius); cursor: pointer; }
+.akr-muted { font-size: 12px; color: var(--text-faint); }
+.akr-msg { margin: 0; font-size: 12px; color: #d33a2c; white-space: pre-wrap; }
+.akr-answer { display: grid; gap: 6px; min-width: 0; }
+.akr-worlds { display: flex; flex-wrap: wrap; gap: 6px; }
+.akr-chip { font: 11px var(--mono); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-sunken); }
+.akr-chip.ANSWERED { color: #1f9d55; } .akr-chip.UNKNOWN, .akr-chip.NOT_UNIQUE { color: #b7791f; }
+.akr-chip.NONE_FOUND { color: var(--text-faint); } .akr-chip.REJECTED, .akr-chip.NOT_REPRESENTED, .akr-chip.NOT_READY { color: #d33a2c; }
+.akr-table { overflow-x: auto; max-width: 100%; }
+.akr-table table { border-collapse: collapse; width: 100%; font: 11.5px var(--mono); }
+.akr-table caption { text-align: left; font: 11px var(--mono); color: var(--text-faint); padding-bottom: 3px; }
+.akr-table th, .akr-table td { text-align: left; padding: 2px 6px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+.akr-table th { color: var(--text-faint); font-weight: 600; }
+.akr-und summary, .akr-help summary { cursor: pointer; font-size: 12px; color: var(--text-faint); }
+.akr-help p { font-size: 12px; color: var(--text-faint); line-height: 1.45; }
+.akr-presets { display: grid; gap: 6px; }
+.akr-preset { display: block; width: 100%; text-align: left; padding: 7px 9px; color: var(--text); background: var(--page); border: 1px solid var(--border);
+  border-radius: var(--radius); cursor: pointer; font-size: 12.5px; }
+.akr-preset:hover { border-color: var(--accent); }
+.akr-preset .pid { font: 700 11px var(--mono); color: var(--accent); margin-right: 6px; }
+.akr-preset.hard .pid { color: #d33a2c; }
+.akr-preset .why { display: block; margin-top: 2px; font-size: 11.5px; color: var(--text-faint); }
+.akr-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; }
+.akr-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.akr-chapter summary { cursor: pointer; font-size: 12.5px; font-weight: 600; padding: 4px 0; }
+.akr-chapter { display: grid; gap: 5px; }
+.akr-chapter > .akr-preset { margin-top: 5px; }

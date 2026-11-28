@@ -1,0 +1,2 @@
+[cramera.plugins]
+avocado-knowrob = cramera_avocado_knowrob.plugin:AvocadoKnowRobPlugin

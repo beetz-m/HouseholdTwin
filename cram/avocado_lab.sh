@@ -16,9 +16,13 @@ export CRAMERA_DATA="$PWD/cramera_data_lab" HOUSEHOLD_APARTMENT="${HOUSEHOLD_APA
 export AVOCADO_LIVE_PORT="${AVOCADO_LIVE_PORT:-8772}" AVOCADO_VIEWER_PORT="${AVOCADO_VIEWER_PORT:-8714}" AVOCADO_PANEL_PORT="${AVOCADO_PANEL_PORT:-8773}" PYTHONPATH="$PWD/..:${PYTHONPATH:-}"
 VIEWER="${AVOCADO_VIEWER_PORT:-8714}"
 mkdir -p "$CRAMERA_DATA/scenes"
+# the KnowRob pane of the lab's scenes (avocado_knowrob: KnowRob queries over the avocado knowledge base, answers shown
+# on the kitchen's bodies; also puts the Layers menu into the playback footer), installed once into the environment
+"$VENV/bin/pip" show -q cramera-avocado-knowrob > /dev/null 2>&1 || "$VENV/bin/pip" install -q -e "$PWD/avocado_knowrob" --no-deps
 if [ "${1:-}" != "--do" ] && ! ss -ltn | grep -q ":$VIEWER "; then
   nohup "$VENV/bin/cramera" --port "$VIEWER" --keep-running --no-browser > "$CRAMERA_DATA/viewer.log" 2>&1 &
   echo "viewer pid $! on :$VIEWER"
 fi
 echo "lab page: http://127.0.0.1:${AVOCADO_PANEL_PORT:-8773}/   (3D view alone: http://127.0.0.1:$VIEWER/?live=http://127.0.0.1:$AVOCADO_LIVE_PORT)"
+echo "CRAMERA with the KnowRob pane: http://127.0.0.1:$VIEWER/?live=http://127.0.0.1:$AVOCADO_LIVE_PORT  (recording: ?scene=avocado_halve_pit)"
 CORAPLEX_VISUALIZATION=none exec "$VENV/bin/python" avocado_lab.py "$@"

@@ -99,7 +99,10 @@ def split(query: str) -> tuple[str, list[Directive]]:
 def _value(arg: str, row: dict):
     a = arg.strip()
     if a[:1] in "'\"":
-        return a[1:-1]
+        v = a[1:-1]
+        pre = v.split(":", 1)[0]
+        prefixes = questions()["prefixes"]
+        return prefixes[pre] + v.split(":", 1)[1] if ":" in v and pre in prefixes else v
     if a[:1].isupper() or a[:1] == "_":
         return row.get(a)
     return a
@@ -146,6 +149,7 @@ class Views:
     """which meshes show an individual (rdflib over the same Turtle: a lookup, not reasoning)"""
 
     LINKS = ["actsOn", "damages", "leavesOn", "isPropertyOf", "affects", "aboutPart", "isValueOf"]
+    SCENE_LINKS = LINKS + ["usesInstrument"]
 
     def __init__(self):
         from rdflib import Graph, Namespace
@@ -174,6 +178,23 @@ class Views:
                 out += self.meshes(str(o), 0)
         return list(dict.fromkeys(out))
 
+    def scene_bodies(self, iri: str, depth: int = 0) -> list[str]:
+        """the CRAMERA kitchen's body-name patterns that show an individual (avo:sceneBody; a step shows the parts it
+        acts on and the instruments it uses, an outcome the parts it damages, ...)"""
+        from rdflib import URIRef
+        s = URIRef(iri)
+        own = [str(o) for o in self.g.objects(s, self.AVO.sceneBody)]
+        if own or depth:
+            return own
+        out = []
+        for p in self.SCENE_LINKS:
+            for o in self.g.objects(s, self.AVO[p]):
+                out += self.scene_bodies(str(o), depth + 1)
+        if not out:
+            for o in self.g.objects(s, self.AVO.isFavouredBy):
+                out += self.scene_bodies(str(o), 0)
+        return list(dict.fromkeys(out))
+
 
 # ------------------------------------------------------------------------------------------------ the engine
 class AvocadoKB:
@@ -199,7 +220,9 @@ class AvocadoKB:
         self.engine = Engine(self.kb, self.prefixes, q["default_namespace"], closure=DeclaredClosure.from_turtle(CLOSURE))
         self.views = Views()
 
-    def ask(self, query: str, maximum_rows: int = 500) -> dict:
+    def ask(self, query: str, maximum_rows: int = 500, scene: bool = False) -> dict:
+        """scene: the view commands name the CRAMERA kitchen's body patterns ("bodies") instead of the explorer's meshes;
+        cut/1 is left out (the kitchen shows the avocado's pieces as the run left them)"""
         try:
             core, directives = split(query)
         except VizRejected as e:
@@ -222,12 +245,17 @@ class AvocadoKB:
             except VizRejected as e:
                 out["message"] = f"visualization: {e}"
                 cmds = []
+            if scene:
+                cmds = [c for c in cmds if c["op"] != "cut"]
             for c in cmds:
                 if c["target"] is not None:
-                    c["meshes"] = self.views.meshes(c["target"])
                     c["name"] = short(c["target"])
+                    if scene:
+                        c["bodies"] = self.views.scene_bodies(c["target"])
+                    else:
+                        c["meshes"] = self.views.meshes(c["target"])
             out["view"] = cmds
-            out["unshown"] = sorted({c["name"] for c in cmds if c.get("target") and not c["meshes"]})
+            out["unshown"] = sorted({c["name"] for c in cmds if c.get("target") and not c.get("bodies" if scene else "meshes")})
         for w in ("open", "closed"):
             if out.get(w):
                 out[w]["shown"] = [[fmt(v) for v in r] for r in out[w]["rows"]]

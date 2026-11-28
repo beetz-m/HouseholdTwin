@@ -107,3 +107,22 @@ def test_visualization_goals():
         avokb.apply(avokb.split("entity(P, [a, 'X']), show(P, purple)")[1], [{"P": "p"}])
     with pytest.raises(avokb.VizRejected):
         avokb.split("show(P)")
+
+
+def test_scene_bodies_exist_in_the_kitchen():
+    """every avo:sceneBody pattern names at least one body of the lab's recorded kitchen (when the recording is here),
+    and the CRAMERA view of a query names patterns, not explorer meshes"""
+    import fnmatch
+    from rdflib import URIRef
+    rec = ROOT / "cram/cramera_data_lab/scenes/avocado_halve_pit/scene.json"
+    if not rec.exists():
+        pytest.skip("no lab recording (cram/avocado_lab.sh --do ... --name avocado_halve_pit)")
+    bodies = list(json.loads(rec.read_text())["classes"]["bodies"])
+    g, q = graph(), avokb.questions()
+    pats = {str(o) for o in g.objects(None, URIRef(q["prefixes"]["avo"] + "sceneBody"))}
+    assert len(pats) >= 10
+    for p in pats:
+        assert fnmatch.filter(bodies, p), f"{p} matches no body of the kitchen"
+    v = avokb.Views()
+    step = q["prefixes"]["inst"] + "remove_seed"
+    assert "spoon.stl" in v.scene_bodies(step) and "avocado_seed_*" in v.scene_bodies(step)

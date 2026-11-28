@@ -48,14 +48,15 @@ Artifact. Free queries need the live explorer.
 
   **Peel** removes the tissue layers from the outside in. You can also turn on a see-through skin. Hover a part to
   see its name; click it to select it.
-- **Explain.** Seven chapters:
+- **Explain.** Eight chapters:
   1. what it is made of;
   2. the skin;
   3. flesh and seed;
   4. ripening and browning;
   5. how the robot halves and pits it;
-  6. what can go wrong;
-  7. what the numbers rest on.
+  6. in the kitchen (tools and grippers);
+  7. what can go wrong;
+  8. what the numbers rest on.
 
   Each chapter opens with the part graph's own descriptions. The chapter's competency questions follow, each with
   the answer in words, both worlds' status, the check against its SPARQL gold, the KnowRob query and **Show in 3D**.
@@ -75,12 +76,17 @@ Artifact. Free queries need the live explorer.
 
   Deep links: `?ch=skin`, `?ch=prepare&q=A13`, `?tab=knowrob&q=A18`.
 
+## In CRAMERA
+
+The same knowledge base and questions are a KnowRob pane in CRAMERA's scene page for the live lab run and its
+recordings, with the answers shown on the kitchen's bodies: `cram/avocado_knowrob/` (README there).
+
 ## Files
 
 | File | What |
 |---|---|
 | `build_kb.py` | writes `build/avocado-tbox.ttl`, `avocado-abox.ttl` and `avocado-closure.ttl` (details below) |
-| `queries.json` | 19 competency questions in 7 chapters: KnowRob query with visualization goals, independent SPARQL gold, answer phrasing (`say`), units |
+| `queries.json` | 22 competency questions in 8 chapters: KnowRob query with visualization goals, independent SPARQL gold, answer phrasing (`say`), units |
 | `run_queries.py` | answers every question with krrood; the decided world must equal the gold; a negation decided by the closure must stay undetermined in the open world; writes `build/answers.json` (exit 1 on a difference) |
 | `avokb.py` | the engine wrapper: krrood `OntologyKnowledgeBase` + `KnowRobQueryEngine` with the declared closure, the visualization goals, the meshes that show an individual |
 | `export_meshes.py` | the 3D parts from `Avocado(seed=4)` at browser resolution in three states, and `parts.json` |
@@ -93,12 +99,13 @@ What `build_kb.py` puts into the knowledge base:
 
 | Part | What | Source |
 |---|---|---|
-| T-box | 52 classes, 7 defined classes, 37 object properties (with their inverses) | under the DUL upper classes |
+| T-box | 57 classes (incl. 5 instrument classes), 7 defined classes, 37 object properties (with their inverses) | under the DUL upper classes |
 | Defined classes | EdiblePart, SeedTissue, SkinTissue, RevealedByHalving, WorkedTissue, DamagedTissue, RecoverableFailure | |
 | A-box | the 30 part nodes with masses, visibility and USD paths; the nesting of the tissue shells | `Avocado.parts()` and `instance.json`; the nesting is read from the shell construction |
 | A-box | 6 preparation steps: what each acts on and stops on, what it measures, and the hidden property each measurement informs | |
 | A-box | 15 outcomes: what each damages or leaves tissue on, what makes it likely, what repairs it | |
 | A-box | ripening and browning | |
+| A-box | 5 instruments (knife, spoon, board, both grippers) and each step's instruments; each part's and instrument's body in the CRAMERA kitchen (`sceneBody`) | `cram/avocado_kitchen.py`, `cram/avocado_world.py` |
 | A-box | 48 register entries with status and source, and the instance's 22 drawn values | |
 
 The tests:
@@ -114,9 +121,9 @@ The tests:
 
 ## Results (2026-11-28)
 
-- 19/19 answers equal their SPARQL gold. A18 (parts no step touches) is undetermined in the open world and decided
+- 22/22 answers equal their SPARQL gold (A20–A22, the kitchen's instruments, added with the CRAMERA pane). A18 (parts no step touches) is undetermined in the open world and decided
   under the closure: 17 parts. A8 is a negation decided in the open world by disjointness.
-- The knowledge base loads in about 3 s: 59 classes, 1080 A-box triples, 178 closure axioms.
+- The knowledge base loads in about 3 s: 64 classes, 1152 A-box triples, 189 closure axioms.
 - The geometry test found two errors in the first hand-written nesting, both fixed:
   - the vascular strands are not inside the inner flesh band: they run from the stem end through every band;
   - the embryonic axis lies between the cotyledons, not inside one of them.

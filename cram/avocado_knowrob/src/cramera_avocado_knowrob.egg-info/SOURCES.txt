@@ -1,0 +1,10 @@
+pyproject.toml
+src/cramera_avocado_knowrob/__init__.py
+src/cramera_avocado_knowrob/plugin.py
+src/cramera_avocado_knowrob.egg-info/PKG-INFO
+src/cramera_avocado_knowrob.egg-info/SOURCES.txt
+src/cramera_avocado_knowrob.egg-info/dependency_links.txt
+src/cramera_avocado_knowrob.egg-info/entry_points.txt
+src/cramera_avocado_knowrob.egg-info/top_level.txt
+src/cramera_avocado_knowrob/web/avocado-knowrob.css
+src/cramera_avocado_knowrob/web/index.js

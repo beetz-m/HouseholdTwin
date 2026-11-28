@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cramera-avocado-knowrob"
+version = "0.1.0"
+description = "KnowRob pane for the avocado lab's CRAMERA scenes: KnowRob entity queries over the avocado knowledge base (HouseholdTwin avocado_explorer), answered by krrood in both worlds, with the answers shown on the kitchen scene's bodies (private)."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.entry-points."cramera.plugins"]
+avocado-knowrob = "cramera_avocado_knowrob.plugin:AvocadoKnowRobPlugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cramera_avocado_knowrob = ["web/**/*"]

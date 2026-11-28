@@ -85,6 +85,16 @@
    ]
   },
   {
+   "id": "kitchen",
+   "title": "In the kitchen",
+   "questions": [
+    "A20",
+    "A21",
+    "A22"
+   ],
+   "about": []
+  },
+  {
    "id": "wrong",
    "title": "What can go wrong",
    "questions": [
@@ -370,6 +380,47 @@
    ],
    "gold": "SELECT ?E ?P WHERE { ?E avo:aboutPart ?P ; avo:hasEvidenceStatus avo:status_ILLUSTRATIVE . inst:seed avo:hasDirectPart* ?P }",
    "say": "{P}: {E*}"
+  },
+  {
+   "id": "A20",
+   "level": "basic",
+   "text": "Which tools and grippers does each step use?",
+   "why": "the instruments of the robot's steps in the kitchen (cram/avocado_kitchen.py)",
+   "query": "entity(S, [a, 'PreparationStep', ['stepIndex', I], ['usesInstrument', T]]), show(T), label(T, S)",
+   "columns": [
+    "S",
+    "I",
+    "T"
+   ],
+   "gold": "SELECT ?S ?I ?T WHERE { ?S avo:stepIndex ?I ; avo:usesInstrument ?T }",
+   "say": "{I}. {S}: {T*}"
+  },
+  {
+   "id": "A21",
+   "level": "basic",
+   "text": "What does the spoon work on, and in which steps?",
+   "why": "instrument -> step -> parts: the spoon and the tissue it touches",
+   "query": "entity(S, [['usesInstrument', 'inst:spoon'], ['actsOn', P]]), show(P, green), show('inst:spoon', amber), label(P, S)",
+   "columns": [
+    "S",
+    "P"
+   ],
+   "gold": "SELECT ?S ?P WHERE { ?S avo:usesInstrument inst:spoon ; avo:actsOn ?P }",
+   "say": "{S}: {P*}"
+  },
+  {
+   "id": "A22",
+   "level": "hard",
+   "text": "Which steps work without the knife?",
+   "why": "negation: undecided in the open world, decided by the closure (each step's instruments are declared complete)",
+   "query": "entity(S, [a, 'PreparationStep', ['stepIndex', I]]), not(entity(S, [['usesInstrument', 'inst:knife']])), show(S, blue), label(S, I)",
+   "columns": [
+    "S",
+    "I"
+   ],
+   "gold": "SELECT ?S ?I WHERE { ?S avo:stepIndex ?I . FILTER NOT EXISTS { ?S avo:usesInstrument inst:knife } }",
+   "negation": "closure",
+   "say": "{I}. {S}"
   }
  ]
 }

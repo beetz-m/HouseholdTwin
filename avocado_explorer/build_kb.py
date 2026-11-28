@@ -80,12 +80,16 @@ CLASSES = [
     ("Browning", "Process", "Enzymatic (PPO) browning of cut tissue.", "cs42; atk_browning"),
     ("RegisterEntry", DUL.InformationObject, "A row of the parameter register (food/params.py AVOCADO).", "food/params.py"),
     ("EvidenceStatus", DUL.Quality, "How a register value is supported.", "food/params.py"),
+    ("Instrument", DUL.PhysicalObject, "A tool or effector a preparation step uses.", "cram/avocado_kitchen.py"),
+    ("Knife", "Instrument", "", "cram/avocado_kitchen.py"), ("Spoon", "Instrument", "", "cram/avocado_kitchen.py"),
+    ("CuttingBoard", "Instrument", "", "cram/avocado_kitchen.py"), ("Gripper", "Instrument", "", "cram/avocado_motions.py"),
     ("ParameterValue", DUL.Region, "The value one parameter has in this twin instance (drawn from the register).", "food/params.py sample"),
 ]
 DISJOINT = [["PericarpLayer", "SkinLayer", "FleshBand", "Seed", "SeedCoatLayer", "EmbryoPart", "Lenticel",
              "PedicelRemnant", "VascularStrand", "VascularStrands", "Testa"],
             ["NominalOutcome", "FailureOutcome"], ["Fruit", "FruitPart"],
-            ["AnatomicalEntity", "PreparationStep", "Outcome", "Process", "Measurement", "HiddenProperty", "RegisterEntry"]]
+            ["AnatomicalEntity", "PreparationStep", "Outcome", "Process", "Measurement", "HiddenProperty", "RegisterEntry",
+             "Instrument"]]
 
 # (property, kind, domain, range, characteristics, inverse, superproperty, comment)
 OBJECT_PROPERTIES = [
@@ -109,6 +113,7 @@ OBJECT_PROPERTIES = [
     ("follows", "PreparationStep", "PreparationStep", [], "isFollowedBy", None, "The step that comes directly before."),
     ("changes", "Process", "HiddenProperty", [], "isChangedBy", None, ""),
     ("affects", "Process", "FruitPart", [], "isAffectedBy", None, ""),
+    ("usesInstrument", "PreparationStep", "Instrument", [], "isInstrumentOf", None, "A tool or gripper the step uses."),
     ("aboutPart", "RegisterEntry", "AnatomicalEntity", [], None, None, "The part a register entry describes."),
     ("hasEvidenceStatus", "RegisterEntry", "EvidenceStatus", ["functional"], None, None, ""),
     ("ofParameter", "ParameterValue", "RegisterEntry", ["functional"], None, None, ""),
@@ -122,6 +127,7 @@ DATA_PROPERTIES = [  # (property, domain, range)
     ("registerSource", "RegisterEntry", XSD.string), ("numericValue", "ParameterValue", XSD.double),
     ("textValue", "ParameterValue", XSD.string), ("guard", "PreparationStep", XSD.string),
     ("massShareSourced", "FruitPart", XSD.string),
+    ("sceneBody", None, XSD.string),     # no union domain: krrood types a union domain as each member
 ]
 # defined classes: (class, comment, OWL equivalent as ('and', named, ('some', property, class)) etc.)
 # (krrood turns a definition into a rule only when it is an intersection: hence FruitPart and ... throughout)
@@ -206,6 +212,26 @@ PROCESSES = [  # (process, class, changes, affects, comment)
     ("browning", "Browning", [], ["flesh_outer", "flesh_middle", "flesh_inner", "cotyledon_1", "cotyledon_2"],
      "cut flesh and cotyledons brown in air (PPO)"),
 ]
+# the instruments of each step (cram/avocado_kitchen.py: squeeze with the left arm; the left gripper holds the fruit
+# while the right arm cuts with the knife and twists; the right gripper holds the spoon)
+INSTRUMENTS = [("knife", "Knife"), ("spoon", "Spoon"), ("cutting_board", "CuttingBoard"), ("left_gripper", "Gripper"),
+               ("right_gripper", "Gripper")]
+USES = {"squeeze_test": ["left_gripper"], "cut_round_seed": ["knife", "right_gripper", "left_gripper", "cutting_board"],
+        "twist_apart": ["right_gripper", "left_gripper"], "remove_seed": ["spoon", "right_gripper"],
+        "peel_seed_coat": ["spoon", "right_gripper"], "scoop": ["spoon", "right_gripper"]}
+# what shows an individual in the CRAMERA kitchen scene (cram/avocado_world.py bodies; glob patterns over the free
+# objects' names and the URDF link names). The kitchen's avocado is coarser than the part graph: one body per tissue
+# group and piece (skin, three flesh bands, endocarp, seed coat), so every skin layer shows as the skin, the seed's
+# inner parts as the seed body.
+SCENE = {"fruit": ["avocado_*"], "exocarp": ["avocado_*skin"], "stem_button": ["avocado_*skin"],
+         "lenticels": ["avocado_*skin"], "mesocarp": ["avocado_*flesh_*"], "vascular_strands": ["avocado_*flesh_*"],
+         "flesh_outer": ["avocado_*flesh_outer"], "flesh_middle": ["avocado_*flesh_middle"],
+         "flesh_inner": ["avocado_*flesh_inner"], "endocarp": ["avocado_*endocarp"], "seed": ["avocado_seed_*"],
+         "seed_coat": ["avocado_*seed_coat"], "outer_testa": ["avocado_*seed_coat"],
+         "knife": ["big-knife.stl"], "spoon": ["spoon.stl"], "cutting_board": ["cutting_board"],
+         "left_gripper": ["pr2/l_gripper_*"], "right_gripper": ["pr2/r_gripper_*"]}
+SCENE_OF_GROUP = {"Exocarp/": "exocarp", "Mesocarp/VascularStrands/": "vascular_strands", "Seed/": "seed"}
+
 # register entry -> the part (or the whole fruit) it describes
 PARAM_PART = {
     "skin_thickness": "exocarp", "skin_layers": "exocarp", "pebble_scale": "exocarp", "skin_density": "exocarp",
@@ -309,7 +335,9 @@ def build():
     for inv_sub, inv_sup in (("isDirectPartOf", "isPartOf"), ("directlyEncloses", "encloses")):
         T.add((AVO[inv_sub], RDFS.subPropertyOf, AVO[inv_sup]))
     for p, dom, rng in DATA_PROPERTIES:
-        T.add((AVO[p], RDF.type, OWL.DatatypeProperty)), T.add((AVO[p], RDFS.domain, union(dom)))
+        T.add((AVO[p], RDF.type, OWL.DatatypeProperty))
+        if dom:
+            T.add((AVO[p], RDFS.domain, union(dom)))
         T.add((AVO[p], RDFS.range, rng))
 
     def expr(e):
@@ -408,6 +436,21 @@ def build():
             A.add((INST[o], AVO.isFavouredBy, INST[h]))
         for s in rec:
             A.add((INST[o], AVO.isRecoveredBy, INST[s]))
+    for ind, cls in INSTRUMENTS:
+        A.add((INST[ind], RDF.type, AVO[cls])), A.add((INST[ind], RDFS.label, Literal(ind.replace("_", " "))))
+    for step, tools in USES.items():
+        for t in tools:
+            A.add((INST[step], AVO.usesInstrument, INST[t]))
+    for p in [None] + parts:
+        k = "fruit" if p is None else p.key
+        pats = SCENE.get(k)
+        if pats is None and p is not None:
+            pats = next((SCENE[v] for pre, v in SCENE_OF_GROUP.items() if p.path.startswith(pre)), None)
+        for pat in pats or []:
+            A.add((INST[k], AVO.sceneBody, Literal(pat)))
+    for ind, _cls in INSTRUMENTS:
+        for pat in SCENE[ind]:
+            A.add((INST[ind], AVO.sceneBody, Literal(pat)))
     for pr, cls, ch, af, comment in PROCESSES:
         A.add((INST[pr], RDF.type, AVO[cls])), A.add((INST[pr], RDFS.comment, Literal(comment)))
         for h in ch:
@@ -471,6 +514,9 @@ def build():
     for ind, *_ in STEPS:
         complete(INST[ind], AVO.actsOn, list(A.objects(INST[ind], AVO.actsOn)))
         complete(INST[ind], AVO.hasPossibleOutcome, list(A.objects(INST[ind], AVO.hasPossibleOutcome)))
+        complete(INST[ind], AVO.usesInstrument, list(A.objects(INST[ind], AVO.usesInstrument)))
+    for ind, _cls in INSTRUMENTS:
+        complete(INST[ind], AVO.isInstrumentOf, list(A.subjects(AVO.usesInstrument, INST[ind])))
 
     BUILD.mkdir(exist_ok=True)
     head = "# generated by avocado_explorer/build_kb.py (edit the script, not this file)\n"

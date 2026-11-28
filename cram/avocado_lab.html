@@ -55,7 +55,8 @@
   <div class="view"><iframe id="viewer" title="CRAMERA 3D view"></iframe></div>
   <div class="side">
     <h1>Preparing an avocado</h1>
-    <div class="sub">CRAMERA lab · PR2 in the iai apartment kitchen · the avocado as a probabilistic SDT node</div>
+    <div class="sub">CRAMERA lab · PR2 in the iai apartment kitchen · the avocado as a probabilistic SDT node ·
+      <a id="cramera" target="_blank" rel="noopener" style="color: var(--accent)">CRAMERA with KnowRob queries ↗</a></div>
     <div class="status"><span class="dot" id="dot"></span><span id="status">connecting…</span></div>
 
     <h2>Commands</h2><div class="buttons" id="actions"></div>
@@ -151,7 +152,7 @@ function renderButtons() {
 async function poll() {
   try {
     state = await (await fetch("/api/state", { cache: "no-store" })).json();
-    if (!viewerSet) { $("viewer").src = state.viewer; viewerSet = true; }
+    if (!viewerSet) { $("viewer").src = state.viewer; $("cramera").href = state.viewer.replace("layout=scene&", ""); viewerSet = true; }
     $("dot").className = "dot" + (state.busy ? " busy" : "");
     $("status").textContent = state.busy ? `working: ${state.busy}` + (state.queued ? ` · ${state.queued} queued` : "") : "ready";
     const top = state.log[0];

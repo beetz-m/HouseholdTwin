@@ -13,7 +13,7 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
 > build the assist stack as described there; don't switch or reset checkouts other sessions work in. Find free ports
 > (never stop another session's viewer). Run the scripted check and compare its four STEP lines with the doc. Then
 > start the lab and open the lab page in my browser. Also unpack the avocado explorer's data from lab-data, start
-> avocado_explorer/run.sh (check that it prints 19/19 agree with the gold) and open the explorer.
+> avocado_explorer/run.sh (check that it prints 22/22 agree with the gold) and open the explorer.
 
 ## Steps
 
@@ -93,7 +93,14 @@ sha256sum avocado_explorer_data.tar.gz     # starts with 3b66bf0426fbc9fe
 avocado_explorer/run.sh                    # http://127.0.0.1:8774/ (AVOCADO_EXPLORER_PORT if taken)
 ```
 
-`run.sh` prints `19/19 agree with the gold` before it starts the server. See `avocado_explorer/README.md`.
+`run.sh` prints `22/22 agree with the gold` before it starts the server. See `avocado_explorer/README.md`.
+
+## KnowRob queries in CRAMERA
+
+`cram/avocado_lab.sh` also installs the plugin `cram/avocado_knowrob` (once, into `AVOCADO_VENV`). Open
+`http://127.0.0.1:8714/?live=http://127.0.0.1:8772` for the live run, or `?scene=avocado_halve_pit` for the recording.
+The **Avocado KnowRob** tab answers KnowRob queries over the avocado knowledge base, and show/focus/label act on the
+kitchen's bodies. The Layers menu is a button in the playback footer. Restart a viewer that ran before the install.
 
 ## Notes
 
