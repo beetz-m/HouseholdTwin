@@ -20,6 +20,9 @@ export CRAMERA_DATA="$PWD/cramera_data_lab" HOUSEHOLD_APARTMENT="${HOUSEHOLD_APA
 export AVOCADO_LIVE_PORT="${AVOCADO_LIVE_PORT:-8772}" AVOCADO_VIEWER_PORT="${AVOCADO_VIEWER_PORT:-8714}" AVOCADO_PANEL_PORT="${AVOCADO_PANEL_PORT:-8773}" PYTHONPATH="$PWD/..:${PYTHONPATH:-}"
 VIEWER="${AVOCADO_VIEWER_PORT:-8714}"
 mkdir -p "$CRAMERA_DATA/scenes"
+# AVOCADO_ROBOT=hybrid|toolchanger|hands: GARMI at a single countertop (cram/garmi_compact.py, counter_world.py)
+export AVOCADO_ROBOT="${AVOCADO_ROBOT:-pr2}"
+if [ "$AVOCADO_ROBOT" != pr2 ] && [ ! -f "robots/garmi_$AVOCADO_ROBOT/garmi_$AVOCADO_ROBOT.urdf" ]; then "$VENV/bin/python" garmi_compact.py; fi
 # the KnowRob pane of the lab's scenes (avocado_knowrob: KnowRob queries over the avocado knowledge base, answers shown
 # on the kitchen's bodies; also puts the Layers menu into the playback footer), installed once into the environment
 "$VENV/bin/pip" show -q cramera-avocado-knowrob > /dev/null 2>&1 || "$VENV/bin/pip" install -q -e "$PWD/avocado_knowrob" --no-deps

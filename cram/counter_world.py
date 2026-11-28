@@ -35,8 +35,12 @@ BASE_GAP = 0.04                         # between the base's front face and the 
 BASE_HALF = 0.26                        # half the compact base's size (garmi_compact.BASE_SIZE)
 
 
+BASE_DX = float(os.environ.get("GARMI_BASE_DX", "0"))   # shift of the base from its default (front edge, centred on the
+BASE_DY = float(os.environ.get("GARMI_BASE_DY", "0"))   # board): tuning the work place into the arms' best region
+
+
 def base_xy(board_y):
-    return (COUNTER_FRONT_X - BASE_GAP - BASE_HALF, board_y)
+    return (COUNTER_FRONT_X - BASE_GAP - BASE_HALF + BASE_DX, board_y + BASE_DY)
 
 
 def _box_world(name, size, rgb):

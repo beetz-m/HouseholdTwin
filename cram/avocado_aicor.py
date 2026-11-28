@@ -44,6 +44,21 @@ AUDIT_FILE = ROOT / "theory/results/axiom_audit.json"
 
 # %% the robot-world manipulation system
 
+ROBOT = __import__("os").environ.get("AVOCADO_ROBOT", "pr2")
+BODY = {   # B of [B ⋈ W] per robot variant (user decision 2026-11-28: compare GARMI variants at a single countertop)
+    "pr2": ["PR2 (kinematic)", "big knife in the right gripper", "spoon on the counter", "cutting board"],
+    "hybrid": ["GARMI upper body, compact omni base", "left: Fin Ray soft gripper", "right: tool changer + rack",
+               "(probe, knife, spoon, gripper module)"],
+    "toolchanger": ["GARMI upper body, compact omni base", "tool changers on both arms", "rack: Fin Ray module, probe,",
+                    "knife, spoon, gripper module"],
+    "hands": ["GARMI upper body, compact omni base", "two five-finger dexterous hands", "(Fourier 6-DoF)",
+              "knife and spoon grasped"],
+}
+WORLD = {"pr2": ["one Hass avocado (hidden:", "ripeness, seed size,", "seed-coat side, bruise)", "IAI apartment kitchen"]}
+WORLD_COUNTER = ["one Hass avocado (hidden:", "ripeness, seed size,", "seed-coat side, bruise)",
+                 "one countertop: board, tools, lemon"]
+
+
 def rwms():
     return dict(
         me=dict(name="Avocado executive", rows=["avocado agent + CRAM plans", "chance-constrained decisions", "over the fruit's lifetime"],
@@ -59,11 +74,12 @@ def rwms():
                 os_services=[
                     ("task management", "cram/avocado_kitchen.py: command queue, refusals, missions"),
                     ("observation to percept", "SDT monitors, squeeze stiffness, cut / twist / spoon outcomes; cram/avocado_perception.py for images"),
-                    ("action-token realization", "action designators -> cram/avocado_motions.py -> Giskard motions on the PR2"),
+                    ("action-token realization", "action designators -> cram/avocado_motions.py -> Giskard motions on the "
+                     + ("PR2" if ROBOT == "pr2" else "GARMI arms (base standing still); tool exchange as its own step")),
                 ]),
         bws=dict(
-            b=["PR2 (kinematic)", "big knife in the right gripper", "spoon on the counter", "cutting board"],
-            w=["one Hass avocado (hidden: ripeness, seed size,", "seed-coat side, bruise)", "IAI apartment kitchen"],
+            b=BODY.get(ROBOT, BODY["pr2"]),
+            w=WORLD.get(ROBOT, WORLD_COUNTER),
             coupling="contact and cutting of blade, spoon and gripper on skin, flesh and seed; ripening and browning over time",
             boundary="task-relative: the fruit's parts and the tools in contact; the kitchen only for reach and collisions"),
         digital=dict(rows=["digital BWS: the avocado SDT", "USD part graph + belief layer", "process model (executable prediction)",

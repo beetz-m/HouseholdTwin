@@ -27,29 +27,32 @@ X, Y = 2.4, 2.2
 M.use_tool_convention("franka")
 world = counter_with_garmi((X, Y))
 g = Garmi.from_world(world)
+g.mobile_base.full_body_controlled = False      # the base stands still while the arms work (else the planner drives it)
 perform_steps(world, g, [ParkArmsAction(arms=g.all_arms), MoveTorsoAction(torso_state=TorsoState.MID)])
-state = world.state.data.copy()
 out = []
 xs = np.arange(COUNTER_FRONT_X + 0.08, COUNTER_FRONT_X + COUNTER_SIZE[0] - 0.05, 0.1)
-ys = np.arange(Y - 0.55, Y + 0.56, 0.1)
+ys = np.arange(Y - 0.65, Y + 0.66, 0.1)
 t0 = time.time()
 GL, GR = garmi_arms(g)
 for arm_name, arm in (("right", GR), ("left", GL)):
     for x in xs:
         for y in ys:
             for orient, R in (("from above", M.TOP_ALONG_Y), ("knife flat", M.KNIFE_FLAT)):
-                world.state.data[:] = state
-                world.notify_state_change()
                 p = np.array([x, y, COUNTER_TOP + 0.08])
                 try:
-                    perform_steps(world, g, [M.move(world, arm, p, R)])
-                    ok = True
-                except Exception as e:  # noqa: BLE001
-                    ok = False
-                out.append(dict(arm=arm_name, x=round(float(x), 3), y=round(float(y), 3), orient=orient, ok=ok))
+                    perform_steps(world, g, [ParkArmsAction(arms=[arm]), M.move(world, arm, p, R)])
+                    T = arm.end_effector.tool_frame.global_pose.to_np()
+                    err = float(np.linalg.norm(T[:3, 3] - p))
+                    want = (np.asarray(R) @ M.TOOL_C)[:, 2]
+                    ang = float(np.degrees(np.arccos(np.clip(T[:3, 2] @ want, -1, 1))))
+                    ok = err < 0.01 and ang < 5.0
+                except Exception:  # noqa: BLE001
+                    ok, err, ang = False, None, None
+                out.append(dict(arm=arm_name, x=round(float(x), 3), y=round(float(y), 3), orient=orient, ok=ok,
+                                err_m=None if err is None else round(err, 4), angle_deg=None if ang is None else round(ang, 1)))
             print(arm_name, round(x, 2), [r["ok"] for r in out[-2 * len(ys):]][::2].count(True), "of", len(ys), flush=True)
 Path(HERE.parent / "data").mkdir(exist_ok=True)
 (HERE.parent / "data/garmi_reach.json").write_text(json.dumps(dict(counter_top=COUNTER_TOP, front_x=COUNTER_FRONT_X,
-                                                                   board=(X, Y), torso="mid", points=out,
+                                                                   board=(X, Y), torso="mid", base="locked", criterion="TCP within 1 cm and 5 deg", points=out,
                                                                    seconds=round(time.time() - t0)), indent=1))
 print("done", sum(r["ok"] for r in out), "of", len(out))

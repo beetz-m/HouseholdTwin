@@ -1,0 +1,3038 @@
+{
+ "counter_top": 0.9,
+ "front_x": 2.07,
+ "board": [
+  2.4,
+  2.2
+ ],
+ "torso": "mid",
+ "base": "locked",
+ "criterion": "TCP within 1 cm and 5 deg",
+ "points": [
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0038,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0038,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0008,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0007,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.001,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0012,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0003,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0006,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0011,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0043,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.004,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.004,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0036,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0009,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0005,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0033,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.15,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0048,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.005,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0016,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0004,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0002,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0002,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0045,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0014,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0032,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0032,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0039,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.003,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0028,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0005,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0034,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0048,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.25,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0036,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0035,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0012,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0008,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0012,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0024,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0033,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0028,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0039,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0019,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0028,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0023,
+   "angle_deg": 0.0
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.35,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0045,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.004,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0048,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0012,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0014,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0014,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0039,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0021,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 1.0
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0023,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0026,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0028,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0035,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0024,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.45,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.005,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.005,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0031,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0014,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0037,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.005,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0025,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0034,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0041,
+   "angle_deg": 1.0
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0027,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 1.1
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.002,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0048,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0039,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.55,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0045,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 1.0
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0037,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0035,
+   "angle_deg": 1.1
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0037,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.002,
+   "angle_deg": 1.1
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0037,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0015,
+   "angle_deg": 1.0
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0034,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0034,
+   "angle_deg": 1.1
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.003,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0014,
+   "angle_deg": 1.0
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0023,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.9
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0029,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0039,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0034,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.004,
+   "angle_deg": 1.1
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0035,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "right",
+   "x": 2.65,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0039,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.004,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0037,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0039,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.003,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0025,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.004,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.002,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0041,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0037,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0015,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0027,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0006,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0025,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0009,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0038,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.005,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0034,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.15,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0031,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0045,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0038,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0028,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.005,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0021,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0018,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0034,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0033,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0023,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0026,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0025,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0038,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0035,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0003,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0005,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0045,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0035,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.25,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0025,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0038,
+   "angle_deg": 0.0
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0048,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0029,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0024,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0034,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0006,
+   "angle_deg": 0.0
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0022,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.005,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0026,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.003,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0015,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0004,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0013,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.35,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.004,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0041,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0048,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0032,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0036,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0048,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0041,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0033,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.9
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0011,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.001,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0025,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0035,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.45,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0043,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0036,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.003,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0013,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0041,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0041,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0016,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0021,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.004,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0017,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0041,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0031,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.005,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0048,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.55,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0048,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.55,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.55,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.65,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.65,
+   "orient": "knife flat",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0044,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.85,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.003,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.95,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.003,
+   "angle_deg": 0.1
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 1.95,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.3
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.05,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0026,
+   "angle_deg": 0.2
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.05,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0045,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.15,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 0.5
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.15,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0049,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.25,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0024,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.25,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0042,
+   "angle_deg": 0.7
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.35,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.35,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.45,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0039,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.45,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0041,
+   "angle_deg": 0.8
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.55,
+   "orient": "from above",
+   "ok": true,
+   "err_m": 0.0026,
+   "angle_deg": 0.4
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.55,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0021,
+   "angle_deg": 1.0
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.65,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.65,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.005,
+   "angle_deg": 1.0
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.75,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.75,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0047,
+   "angle_deg": 0.6
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.85,
+   "orient": "from above",
+   "ok": false,
+   "err_m": null,
+   "angle_deg": null
+  },
+  {
+   "arm": "left",
+   "x": 2.65,
+   "y": 2.85,
+   "orient": "knife flat",
+   "ok": true,
+   "err_m": 0.0046,
+   "angle_deg": 0.8
+  }
+ ],
+ "seconds": 110
+}

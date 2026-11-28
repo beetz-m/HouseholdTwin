@@ -103,6 +103,10 @@ def serve_lab(k, viz):
 
 
 CAMERA = {"position": [1.15, 1.35, 1.75], "target": [2.4, 2.2, 0.9], "fov": 50.0, "far": 60.0}
+if K.GARMI:      # GARMI at the countertop: seen from the front left, over its left shoulder onto the board and the rack
+    CAMERA = {"position": [1.25, 2.95, 1.75], "target": [2.35, 2.05, 0.92], "fov": 48.0, "far": 30.0}
+ROBOT_LABEL = {"pr2": "PR2", "hybrid": "GARMI (soft gripper + tool changer)", "toolchanger": "GARMI (two tool changers)",
+               "hands": "GARMI (two dexterous hands)"}[K.ROBOT]
 HIDDEN = [0.0, 0.0, -50.0, 0.0, 0.0, 0.0, 1.0]       # where a piece waits in the replay while it does not exist
 
 
@@ -162,7 +166,7 @@ class RemovedPieces:
             for f in traj["objects"]:
                 f.setdefault(o["key"], HIDDEN)
         scene["camera"] = dict(CAMERA)             # the counter seen over the PR2's left shoulder
-        scene["task"] = scene.get("task") or "PR2 prepares an avocado: detect, squeeze, cut round the seed, twist, spoon"
+        scene["task"] = scene.get("task") or f"{ROBOT_LABEL} prepares an avocado: detect, squeeze, cut round the seed, twist, spoon"
         scene["environmentName"] = scene.get("environmentName") or "Avocado kitchen (iai apartment)"
         (bundle / "scene.json").write_text(json.dumps(scene))
         (bundle / "trajectory.json").write_text(json.dumps(traj))
@@ -323,7 +327,13 @@ def main():
     appearance.stage_bundles()
     K.say(f"appearance: {dressed}, {tools} tools textured")
     viz = LiveVisualization(world=k.world, port=LIVE_PORT, read_ros_markers=False, read_robokudo_images=False).start()
-    k.perform = lambda steps: perform_steps(k.world, k.pr2, steps, extensions=[viz.progress()])
+    if K.GARMI:     # GARMI: each action as its own plan (a combined plan stalls GARMI's arm goals; found 2026-11-28)
+        def _perform(steps):
+            for st in steps:
+                perform_steps(k.world, k.pr2, [st], extensions=[viz.progress()])
+        k.perform = _perform
+    else:
+        k.perform = lambda steps: perform_steps(k.world, k.pr2, steps, extensions=[viz.progress()])
     serve_lab(k, viz)
     viz.publisher.pacing.interval = 1 / 120        # the kinematic simulation runs faster than real time: denser frames
     RemovedPieces(k, viz.publisher)

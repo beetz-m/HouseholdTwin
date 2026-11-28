@@ -77,10 +77,21 @@ def finray(links, side):
                 material(e, "finray_silicone", "0.30 0.55 0.85 1")
 
 
+def hidden_fingers(links, side):
+    """Tiny collision boxes (4 mm, no visual) on the hidden finger links: CRAM's gripper geometry (finger separation,
+    facing points) is computed from the fingers' collision shapes and fails on empty ones."""
+    for f in (f"{side}_fr3_leftfinger", f"{side}_fr3_rightfinger"):
+        e = sub(links[f], "collision", name="hidden_finger_pad")
+        sub(e, "origin", xyz="0 0.004 0.02", rpy="0 0 0")
+        g = sub(e, "geometry")
+        sub(g, "box", size="0.004 0.004 0.004")
+
+
 def changer_plate(links, side):
     """A tool changer master plate (63 mm, 30 mm high) on the flange; the Franka hand loses its geometry (its links and
     finger joints stay in the chain: CRAM's Garmi class annotates them)."""
     strip(links, [f"{side}_fr3_hand", f"{side}_fr3_leftfinger", f"{side}_fr3_rightfinger"])
+    hidden_fingers(links, side)
     l8 = links[f"{side}_fr3_link8"]
     for tag in ("visual", "collision"):
         e = sub(l8, tag, name=f"tool_changer_master_{tag}")
@@ -96,6 +107,7 @@ def dexterous_hand(r, links, side):
     referenced in place from FOURIER_HAND_DIR, never copied) on the FR3 flange through a 20 mm adapter, fingers along
     the flange's z; the Franka hand loses its geometry (links stay for CRAM's Garmi class)."""
     strip(links, [f"{side}_fr3_hand", f"{side}_fr3_leftfinger", f"{side}_fr3_rightfinger"])
+    hidden_fingers(links, side)
     L = "L" if side == "left" else "R"
     src = FOURIER / "urdf" / f"fourier_{side}_hand_6dof.urdf"
     if not src.is_file():
@@ -171,6 +183,9 @@ def main(variant):
             if name in links:
                 continue
             l = sub(r, "link", name=name)
+            e = sub(l, "collision", name="tip_pad")         # CRAM computes finger geometry from these shapes
+            g = sub(e, "geometry")
+            sub(g, "box", size="0.004 0.004 0.004")
             j = sub(r, "joint", name=f"{name}_joint", type="fixed")
             sub(j, "parent", link=f"{side}_fr3_{f}")
             sub(j, "child", link=name)
