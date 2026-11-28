@@ -19,6 +19,7 @@ import { StructurePanes } from './structure-panes.js';
 import { PerceptionPane } from './perception-pane.js';
 import { TheoryPane } from './theory-pane.js';
 import { SourcesPane, PhysicsPane } from './knowledge-panes.js';
+import { AicorPane } from './aicor-pane.js';
 
 const NAME = 'avocado-knowrob';
 const STYLE_SHEET = new URL('avocado-knowrob.css', import.meta.url).href;
@@ -388,7 +389,7 @@ class KnowRobPane {
 // %% research tasks (tasks.json; ?task=<id>): CRAMERA opened for one question by the hub artifact
 
 const TASKS = new URL('tasks.json', import.meta.url).href;
-const TAB_OF = { knowrob: NAME, intention: `${NAME}-intention`, realization: `${NAME}-realization`, causal: `${NAME}-causal`, perception: `${NAME}-perception`, theory: `${NAME}-theory`, sources: `${NAME}-sources`, physics: `${NAME}-physics` };
+const TAB_OF = { knowrob: NAME, intention: `${NAME}-intention`, realization: `${NAME}-realization`, causal: `${NAME}-causal`, perception: `${NAME}-perception`, theory: `${NAME}-theory`, sources: `${NAME}-sources`, physics: `${NAME}-physics`, aicor: `${NAME}-aicor` };
 
 async function waitFor(cond, ms = 90000) {
   const t0 = Date.now();
@@ -411,6 +412,7 @@ async function applyTask(id, ctx) {
   const tab = TAB_OF[task.tab];
   if (tab) context.panels.show(tab);
   if (task.perception) await perception.configure(task.perception);
+  if (task.aicor) { await ctx.aicor.ready; ctx.aicor.configure(task.aicor); }
   const kbReady = async () => { try { return (await context.api.json(context.api.url(`/api/plugins/${NAME}/status`))).state === 'ready'; } catch (e) { return false; } };
   if (task.query) {
     await waitFor(kbReady);
@@ -450,6 +452,8 @@ export function register(context) {
   context.panels.add(new SidePanel(`${NAME}-perception`, 'Avocado perception', perception.element));
   const theory = new TheoryPane(document, context);
   context.panels.add(new SidePanel(`${NAME}-theory`, 'Theory', theory.element));
+  const aicor = new AicorPane(document, context);
+  context.panels.add(new SidePanel(`${NAME}-aicor`, 'AICOR', aicor.element));
   context.panels.add(new SidePanel(`${NAME}-sources`, 'Sources', new SourcesPane(document, context).element));
   context.panels.add(new SidePanel(`${NAME}-physics`, 'Physics', new PhysicsPane(document, context).element));
   const taskId = new URLSearchParams(document.defaultView?.location.search ?? '').get('task');
@@ -465,7 +469,7 @@ export function register(context) {
     if (avocado && !taskId) setTimeout(() => context.panels.show(NAME), 400);
     if (avocado && taskId && !taskDone) {
       taskDone = true;
-      setTimeout(() => applyTask(taskId, { context, pane, designators, structure, perception, document }), 600);
+      setTimeout(() => applyTask(taskId, { context, pane, designators, structure, perception, aicor, document }), 600);
     }
   });
   return pane;

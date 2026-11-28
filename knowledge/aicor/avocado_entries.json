@@ -1,0 +1,103 @@
+{
+ "source": "vendored from ~/ResearchSpace/studios/ManipulationVRB/vrb.yaml data.entries (room avocado) and data.avocado_lineage, 2026-11-28; the registry there is the authority",
+ "entries": [
+  {
+   "id": "E7",
+   "room": "avocado",
+   "me": "theory executive T2",
+   "mp": "halve and pit; clean cavity",
+   "scope": "[[B] ⋈ [W ripe Hass avocados]]",
+   "pred": "Correct",
+   "status": "corroborated",
+   "evidence": "88 of 90 held-out avocados; without the seed-coat attribute 39 of 90 (that program also lacked a peeling step)",
+   "premises": "partly illustrative laws",
+   "layer2": "none"
+  },
+  {
+   "id": "E8",
+   "room": "avocado",
+   "me": "theory executive T5",
+   "mp": "halve and pit; clean cavity",
+   "scope": "[[B] ⋈ [W a sticky cultivar]]",
+   "pred": "Correct",
+   "status": "refuted",
+   "evidence": "41 of 60; the scope was restricted to Hass",
+   "premises": "",
+   "layer2": "none"
+  },
+  {
+   "id": "E9",
+   "room": "avocado",
+   "me": "firm thumb, 10 N",
+   "mp": "probe ripeness without bruising",
+   "scope": "[[B] ⋈ [W breaking and ripe avocados]]",
+   "pred": "Correct",
+   "status": "refuted",
+   "evidence": "6 of 30 breaking, 0 of 30 ripe",
+   "premises": "",
+   "layer2": "none"
+  },
+  {
+   "id": "E10",
+   "room": "avocado",
+   "me": "closed-loop probe",
+   "mp": "probe ripeness without bruising",
+   "scope": "[[B] ⋈ [W ripe avocados]]",
+   "pred": "Correct",
+   "status": "undecided",
+   "evidence": "23 of 30 (unripe 30/30, breaking 29/30 verified)",
+   "premises": "",
+   "layer2": "none"
+  }
+ ],
+ "lineage": [
+  {
+   "t": "T0",
+   "req": "halve and pit a ripe Hass",
+   "patch": "seed theory",
+   "before": "",
+   "after": "30/30",
+   "status": "corroborated"
+  },
+  {
+   "t": "T1",
+   "req": "halve a firm avocado",
+   "patch": "+ ripeness stage, torn flesh",
+   "before": "10/60",
+   "after": "88/90",
+   "status": "corroborated"
+  },
+  {
+   "t": "T2",
+   "req": "the cavity must be clean",
+   "patch": "+ seed-coat side",
+   "before": "39/90",
+   "after": "88/90",
+   "status": "corroborated"
+  },
+  {
+   "t": "T3",
+   "req": "a new camera",
+   "patch": "restrict + version; + tactile ripeness",
+   "before": "27/30",
+   "after": "30/30",
+   "status": "corroborated"
+  },
+  {
+   "t": "T4",
+   "req": "keep the other half for tomorrow",
+   "patch": "+ browning",
+   "before": "0/90",
+   "after": "88/90",
+   "status": "corroborated"
+  },
+  {
+   "t": "T5",
+   "req": "another cultivar",
+   "patch": "restrict the scope",
+   "before": "",
+   "after": "41/60",
+   "status": "refuted"
+  }
+ ]
+}

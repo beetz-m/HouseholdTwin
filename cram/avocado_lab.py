@@ -271,6 +271,12 @@ class ControlPage:
                         self.reply(200, json.dumps(avocado_structure.structure(page.k), default=str))
                     except Exception as e:  # noqa: BLE001 - reported to the panes
                         self.reply(500, json.dumps({"error": f"{type(e).__name__}: {e}"}))
+                elif self.path == "/api/aicor":           # the AICOR account with the live episode (avocado_aicor.py)
+                    import avocado_aicor
+                    try:
+                        self.reply(200, json.dumps(avocado_aicor.account(page.k), default=str))
+                    except Exception as e:  # noqa: BLE001 - reported to the pane
+                        self.reply(500, json.dumps({"error": f"{type(e).__name__}: {e}"}))
                 elif self.path == "/api/theory":          # the axioms and their live audit (avocado_theory_live.py)
                     try:
                         self.reply(200, json.dumps(page.k.theory.theory(), default=str))

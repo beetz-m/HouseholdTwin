@@ -158,3 +158,14 @@
 .aph-chart { width: 100%; max-width: 460px; height: auto; }
 .aph-grid { stroke: var(--border); stroke-width: 1; }
 .aph-tick { font: 9.5px var(--mono); fill: var(--text-faint); }
+/* the AICOR pane: manipmap graphical language, its tokens mapped to the viewer's */
+.aai-pane { --paper: var(--page); --ink: var(--text); --rule: var(--border); --tint: var(--surface-sunken); --g-line: var(--text-faint);
+  --accent: #d97a12; --good: #2f9a4d; --good-s: color-mix(in srgb, #2f9a4d 16%, var(--page)); --crit: #d33a2c;
+  --crit-s: color-mix(in srgb, #d33a2c 14%, var(--page)); --fm: var(--mono); }
+.aai-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.aai-tabs .on { border-color: var(--accent); color: var(--accent); }
+.aai-body { display: grid; gap: 8px; min-width: 0; }
+.aai-diagram { overflow-x: auto; max-width: 100%; }
+.aai-diagram svg.gl { display: block; width: 100%; min-width: 520px; height: auto; }
+.aai-diagram svg.gl text { font-family: inherit; }
+.aai-diagram svg.gl .t { fill: var(--ink); } .aai-diagram svg.gl .q { fill: var(--g-line); }

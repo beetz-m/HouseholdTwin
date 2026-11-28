@@ -125,6 +125,42 @@
    "tab": "knowrob",
    "frame": "end",
    "query": "entity(P, [a, 'FruitPart', ['isDirectPartOf', 'inst:fruit'], ['mass_g', M]]), show(P), label(P, M)"
+  },
+  {
+   "id": "aicor_system",
+   "group": "AICOR",
+   "title": "The avocado robot-world manipulation system",
+   "source": "live",
+   "tab": "aicor",
+   "aicor": {
+    "view": "system"
+   },
+   "question": "What is the executive, the body-world system and its coupling, and the digital BWS the executive uses, and where is each in the code?"
+  },
+  {
+   "id": "aicor_meal",
+   "group": "AICOR",
+   "title": "Guacamole as manipulation problems",
+   "source": "live",
+   "tab": "aicor",
+   "aicor": {
+    "view": "problems"
+   },
+   "open_designators": [
+    "TwistApart"
+   ],
+   "question": "Which phase problems make up the meal, what must each reach, hold and never do, and does the chosen plan meet every bound?"
+  },
+  {
+   "id": "aicor_claims",
+   "group": "AICOR",
+   "title": "What is claimed, with which evidence?",
+   "source": "live",
+   "tab": "aicor",
+   "aicor": {
+    "view": "claims"
+   },
+   "question": "Which entries [ME] solves [MP] on [BWS] are corroborated, refuted or undecided, and what does layer 1 leave open?"
   }
  ]
 }

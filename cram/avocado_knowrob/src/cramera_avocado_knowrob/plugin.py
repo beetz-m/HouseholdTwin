@@ -265,6 +265,7 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
                 PluginRoute(HttpMethod.POST, "designators/perform", self._perform),
                 PluginRoute(HttpMethod.GET, "structure", lambda r: Response.of_json(self._structure())),
                 PluginRoute(HttpMethod.GET, "theory", lambda r: Response.of_json(self._theory())),
+                PluginRoute(HttpMethod.GET, "aicor", lambda r: Response.of_json(self._aicor())),
                 PluginRoute(HttpMethod.GET, "mined", lambda r: Response.of_json(self._mined())),
                 PluginRoute(HttpMethod.POST, "mined/review", self._review),
                 PluginRoute(HttpMethod.GET, "physics", lambda r: Response.of_json(self._physics())),
@@ -356,6 +357,22 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
             except Exception as e2:  # noqa: BLE001
                 return dict(error=f"no lab ({type(e).__name__}) and no theory module ({type(e2).__name__}: {e2})")
             return dict(d, live=False, note="the lab is not running: axioms and the stored audit only")
+
+    def _aicor(self) -> dict:
+        """The AICOR account of the meal (cram/avocado_aicor.py) with the lab's live episode; without a lab, the static
+        account (no decision, no verdicts)."""
+        import urllib.request
+        lab = f"http://127.0.0.1:{os.environ.get('AVOCADO_PANEL_PORT', '8773')}"
+        try:
+            with urllib.request.urlopen(lab + "/api/aicor", timeout=8) as r:
+                return dict(json.loads(r.read()), from_lab=True)
+        except Exception as e:  # noqa: BLE001
+            try:
+                sys.path.insert(0, str(EXPLORER.parent / "cram"))
+                import avocado_aicor
+                return dict(avocado_aicor.account(None), from_lab=False)
+            except Exception as e2:  # noqa: BLE001
+                return dict(error=f"no lab ({type(e).__name__}) and no account ({type(e2).__name__}: {e2})")
 
     # %% knowledge mined from biology and health sources, with the review gate (knowledge/mined/)
 
