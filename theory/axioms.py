@@ -46,7 +46,8 @@ AXIOMS = {
                            {"Whole(Avocado)", "Scored(Avocado)", "PartlyScored(Avocado)", "SeedIn(Avocado)"}),
                   "stuck": (set(), set())},
         text="occurs(TwistApart, j) & holds(Scored, i) -> Apart; TornFlesh unless the flesh releases at the seed "
-             "(p_clean(stage)); Stuck if bridges + adhesion exceed the torque limit"),
+             "(p_clean(stage)); Stuck if bridges + adhesion exceed the torque limit; Bruised(Mesocarp) iff a grip "
+             "force exceeds that instrument's bruise force (end-effector term, food/end_effector.py; 2026-11-28)"),
     "RemoveSeed": dict(
         pre=lambda S: "Apart(HalfA,HalfB)" in S and "SeedIn(HalfA)" in S,
         branches={f"out{t}{g}{k}": ({"SeedOut(HalfA)"} | ({"TestaIn(Cavity)"} if t else set())
@@ -150,3 +151,9 @@ def audit_trace_stagewise(plant, res, seen):
                   * float(penetrometer_force(st["stage"])))
         audit_trace([dict(facts=sorted(S))] + [st], th, res, seen)
         S = set(st["facts"])
+
+
+# the grip that holds and twists the halves can bruise them (end-effector terms, TW-05; found by the live audit
+# 2026-11-28: the Franka Hand's 30 N minimum grasp force): each TwistApart branch has a "+grip bruise" variant
+for _b, (_A, _R) in list(AXIOMS["TwistApart"]["branches"].items()):
+    AXIOMS["TwistApart"]["branches"][f"{_b}+grip bruise"] = (_A | {"Bruised(Mesocarp)"}, _R | {"Intact(Mesocarp)"})

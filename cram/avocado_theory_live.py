@@ -37,7 +37,7 @@ PRE_TEXT = {
 }
 GUARD_TEXT = {
     "Squeeze": "bruise iff F > F_bruise(stage) = bruise_force_ratio x penetrometer_N(stage)",
-    "TwistApart": "clean w.p. p_clean(stage); stuck if seed bridges + adhesion exceed the torque limit",
+    "TwistApart": "clean w.p. p_clean(stage); stuck if seed bridges + adhesion exceed the torque limit; Bruised iff a grip force > the instrument's bruise force (end-effector term)",
     "RemoveSeed": "TestaIn(Cavity) iff the seed coat adheres to the flesh; UnsafeToolUse iff method = knife strike",
     "CutRoundSeed": "Scored iff the blade's force suffices all round",
 }
@@ -94,6 +94,15 @@ def check(event, S0, S1, attrs):
     guard = None
     if event == "Squeeze" and attrs.get("F") is not None:
         guard = ax["guard"](dict(F=attrs["F"]), dict(bruise_threshold=attrs["F_bruise"]))
+    if event == "TwistApart" and "grip_bruise" in attrs:   # the guard decides only the bruise part of the branch
+        guard = "grip bruise" if attrs["grip_bruise"] else "no grip bruise"
+        guard_ok = any(("+grip bruise" in b) == attrs["grip_bruise"] for b in match)
+        match = [b for b in match if ("+grip bruise" in b) == attrs["grip_bruise"]] or match
+        return dict(pre_ok=pre_ok, branches=match, guard=guard, guard_ok=guard_ok, frame_ok=bool(match),
+                    added=sorted(add), removed=sorted(rem),
+                    verdict=("precondition violated" if not pre_ok else "no branch explains the change" if not match
+                             else f"the guard selects '{guard}', another branch was taken" if not guard_ok
+                             else "holds"))
     guard_ok = guard is None or guard in match
     if not pre_ok:
         verdict = "precondition violated"
@@ -146,6 +155,11 @@ class TheoryAudit:
             finally:
                 self.depth -= 1
             S1 = facts(k)
+            if event == "TwistApart":                     # the grips' forces against the instruments' bruise forces
+                tw = (getattr(k, "ee_terms", {}) or {}).get("twist") or {}
+                grips = {r: t for r, t in tw.items() if isinstance(t, dict) and "grip_N" in t}
+                attrs = dict(grips={r: (t["instrument"], t["grip_N"]) for r, t in grips.items()},
+                             grip_bruise=any(t.get("bruised") for t in grips.values()))
             if event == "Squeeze" and attrs.get("F") is None:
                 return out                                  # not squeezed (every force risked a bruise)
             row = dict(n=len(self.steps) + 1, event=event, designator=DESIGNATOR[event], clock_h=round(k.clock_h, 1),
