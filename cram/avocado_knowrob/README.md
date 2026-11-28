@@ -112,6 +112,34 @@ the realization binds the one to the other.
 - The strategies, causal laws and effect-to-tissue mappings are tables in `avocado_structure.py`, read from the
   agent and mechanics code, not inferred.
 
+## Avocado perception (tab)
+
+You upload an image of an avocado: a file, a drop, or one of four test images (a photo, and three renders of the twin
+in `samples/`). You then ask questions about it, in two modes (`cram/avocado_perception.py`):
+- **Image only:**
+  - a whole fruit goes through the photo-to-node estimator `food/avocado_vision.py`: silhouette aspect and neck,
+    white-balanced skin colour, ripeness posterior from colour, pebbles, stem button, pose;
+  - halves lying cut face up go through the new cut-face analyser `food/avocado_cut_face.py` with generic colour
+    ranges: seed in, seed coat left, cavity rim, browning;
+  - register priors fill in what is not visible. For example, size has no scale reference and stays PRIOR.
+- **Guided by designator, intention and causal structure:** the chosen designator and the lab's live structure
+  decide what to perceive and simplify it:
+  - **what:** only the cues the designator's goals and risks need, each shown with the goal or risk, its bound and
+    why. RemoveSeed, for example, needs seed out, seed coat, gouge and browning;
+  - **where:** the cavity the SDT template predicts from the belief (seed length / fruit length, seed width, seed
+    offset towards the wide end), instead of the whole image;
+  - **expect:** the twin's colours at the believed ripeness as four prototypes, instead of generic colour ranges;
+  - **context:** the causal state (seed out) or a loose seed in the image settles seed against seed coat, which
+    colour alone confuses;
+  - **prior:** the ripeness read from colour is combined with the belief (precision-weighted); the pane says how far
+    the photo moves it.
+
+Every answer carries OBSERVED, ESTIMATED or PRIOR and what it rests on. Free-text questions are matched to the
+listed ones. A question about something not visible ("how firm is it?") says which measurement would answer it.
+
+Tests: `tests/test_perception.py`, 4 tests. All thresholds and prototype colours are ILLUSTRATIVE: they are tuned on
+the twin's renders and one photo and need real photos of halves for calibration.
+
 ## Install and run
 
 `cram/avocado_lab.sh` installs the plugin into the lab's environment once

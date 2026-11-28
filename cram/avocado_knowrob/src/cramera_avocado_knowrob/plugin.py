@@ -14,6 +14,10 @@ Routes (below /api/plugins/avocado-knowrob/):
   POST designators/perform {name}   perform a designator in the live lab
   GET  structure         the lab's intentional, realization and causal structure, the live questions of each pane, and
                          which version the knowledge base has loaded (live A-box: avocado_explorer/live_kb.py)
+  GET  perception/samples           test images (a photo, rendered halves, a pitted fruit) as data URLs
+  POST perception/analyze {image, mode, designator}   perceive an image (cram/avocado_perception.py): image only, or
+                         guided by the designator and the lab's intentional and causal structure
+  POST perception/ask {id, mode, designator, question}  a free-text question about the analysed image
 """
 from __future__ import annotations
 
@@ -259,7 +263,71 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
                 PluginRoute(HttpMethod.GET, "designators", lambda r: Response.of_json(self.designators().library())),
                 PluginRoute(HttpMethod.GET, "designators/state", lambda r: Response.of_json(self.designators().state())),
                 PluginRoute(HttpMethod.POST, "designators/perform", self._perform),
-                PluginRoute(HttpMethod.GET, "structure", lambda r: Response.of_json(self._structure()))]
+                PluginRoute(HttpMethod.GET, "structure", lambda r: Response.of_json(self._structure())),
+                PluginRoute(HttpMethod.GET, "perception/samples", lambda r: Response.of_json(self._samples())),
+                PluginRoute(HttpMethod.POST, "perception/analyze", self._analyze),
+                PluginRoute(HttpMethod.POST, "perception/ask", self._perception_ask)]
+
+    # %% perception
+
+    SAMPLES = [("photo: whole Hass", "inbox/avocado_on_burlap.jpg"),          # renders of the twin, copied (1000 px)
+               ("render: halves after the twist", "cram/avocado_knowrob/samples/render_halves.jpg"),
+               ("render: seed in its half", "cram/avocado_knowrob/samples/render_seed_in_half.jpg"),
+               ("render: pitted, seed coat left", "cram/avocado_knowrob/samples/render_pitted_coat_left.jpg")]
+
+    def _samples(self) -> list:
+        import base64
+        import cv2
+        out = []
+        for label, rel in self.SAMPLES:
+            f = EXPLORER.parent / rel
+            img = cv2.imread(str(f))
+            if img is None:
+                continue
+            s = 900.0 / max(img.shape[:2])
+            img = cv2.resize(img, None, fx=min(s, 1.0), fy=min(s, 1.0), interpolation=cv2.INTER_AREA)
+            ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 88])
+            out.append(dict(label=label, image="data:image/jpeg;base64," + base64.b64encode(buf.tobytes()).decode()))
+        return out
+
+    def _perception(self):
+        sys.path.insert(0, str(EXPLORER.parent / "cram"))
+        import avocado_perception
+        return avocado_perception
+
+    def _analyze(self, request: Request) -> Response:
+        import base64
+        import hashlib
+        b = request.json() or {}
+        data = str(b.get("image") or "")
+        if "," not in data:
+            raise BadRequest("image: a data URL")
+        raw = base64.b64decode(data.split(",", 1)[1])
+        if len(raw) > 20_000_000:
+            raise BadRequest("image too large (20 MB)")
+        iid = hashlib.sha1(raw).hexdigest()[:16]
+        d = self.service.layer.BUILD / "perception"
+        d.mkdir(parents=True, exist_ok=True)
+        path = d / f"{iid}.img"
+        path.write_bytes(raw)
+        mode = "guided" if b.get("mode") == "guided" else "image"
+        des = str(b.get("designator") or "") or None
+        try:
+            res = self._perception().perceive(str(path), mode, des, self.service.structure if mode == "guided" else None)
+        except Exception as e:  # noqa: BLE001 - shown in the pane
+            return Response.of_json(dict(error=f"{type(e).__name__}: {e}", id=iid))
+        res["id"] = iid
+        self._last = getattr(self, "_last", {})
+        self._last[(iid, mode, des)] = res
+        return Response.of_json(res)
+
+    def _perception_ask(self, request: Request) -> Response:
+        b = request.json() or {}
+        key = (str(b.get("id")), "guided" if b.get("mode") == "guided" else "image", str(b.get("designator") or "") or None)
+        res = getattr(self, "_last", {}).get(key)
+        if res is None:
+            raise BadRequest("analyse the image first")
+        return Response.of_json(self._perception().ask(str(b.get("question") or ""), res))
 
     def _structure(self) -> dict:
         s = self.service

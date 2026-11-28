@@ -16,6 +16,7 @@ import { ownMeshes } from '../../scene/scene-highlights.js';
 import { layersInFooter } from './layers-button.js';
 import { DesignatorPane, LabLayout } from './designator-pane.js';
 import { StructurePanes } from './structure-panes.js';
+import { PerceptionPane } from './perception-pane.js';
 
 const NAME = 'avocado-knowrob';
 const STYLE_SHEET = new URL('avocado-knowrob.css', import.meta.url).href;
@@ -402,6 +403,8 @@ export function register(context) {
     context.panels.add(new SidePanel(`${NAME}-${key}`, label, structure.panes[key].element));
   }
   pane.showPane = (key) => context.panels.show(`${NAME}-${key}`);
+  const perception = new PerceptionPane(document, context);
+  context.panels.add(new SidePanel(`${NAME}-perception`, 'Avocado perception', perception.element));
   context.panels.add(new SidePanel(`${NAME}-eql`, 'EQL', layout.eql));
   context.bus.subscribe(ViewerEvent.SCENE_LOADED, (scene) => {
     pane.sceneShown();
