@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 SCENES = HERE / "cramera_data_lab" / "scenes"
 OUT = HERE.parent / "data" / "robot_time.json"
 DESCRIPTION = HERE / "robots"
-DEFAULT = ["avocado_halve_pit", "garmi_hybrid_halve_pit", "garmi_toolchanger_halve_pit", "garmi_hands_halve_pit"]
+DEFAULT = ["garmi_hybrid_halve_pit", "garmi_toolchanger_halve_pit", "garmi_hands_halve_pit"]   # GARMI only (2026-11-28)
 BASE_V, BASE_W = 0.5, 1.0           # m/s, rad/s (ILLUSTRATIVE)
 SKIP = ("wheel", "finger", "caster", "gripper", "_hand_", "L_", "R_")   # passive or end-effector joints: not path effort
 

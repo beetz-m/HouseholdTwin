@@ -267,6 +267,7 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
                 PluginRoute(HttpMethod.GET, "theory", lambda r: Response.of_json(self._theory())),
                 PluginRoute(HttpMethod.GET, "aicor", lambda r: Response.of_json(self._aicor())),
                 PluginRoute(HttpMethod.GET, "mined", lambda r: Response.of_json(self._mined())),
+                PluginRoute(HttpMethod.GET, "vignette", self._vignette),
                 PluginRoute(HttpMethod.POST, "mined/review", self._review),
                 PluginRoute(HttpMethod.GET, "physics", lambda r: Response.of_json(self._physics())),
                 PluginRoute(HttpMethod.GET, "perception/samples", lambda r: Response.of_json(self._samples())),
@@ -341,6 +342,21 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
                     error=getattr(s, "structure_error", None), questions=q,
                     live_ns=s.layer.questions()["prefixes"]["live"], inst_ns=s.layer.questions()["prefixes"]["inst"])
 
+    def _vignette(self, request: Request) -> Response:
+        """The ten-scene scenario of a recording (scene.json 'vignette', written by cram/avocado_vignette_run.py)."""
+        from urllib.parse import parse_qs
+        name = (parse_qs(request.query).get("scene") or [""])[0]
+        if not name or "/" in name or ".." in name:
+            return Response.of_json(dict(error="no scene given (open a recording: ?scene=vignette_...)"))
+        f = EXPLORER.parent / "cram" / "cramera_data_lab" / "scenes" / name / "scene.json"
+        if not f.is_file():
+            return Response.of_json(dict(error=f"no recording {name}"))
+        d = json.loads(f.read_text())
+        if not d.get("vignette"):
+            return Response.of_json(dict(error=f"{name} is not a scenario run (cram/avocado_lab.sh --do vignette)"))
+        return Response.of_json(dict(scene=name, robot=d.get("robotVariant", "pr2"), task=d.get("task"),
+                                     vignette=d["vignette"], endEffectorTerms=d.get("endEffectorTerms", {})))
+
     def _theory(self) -> dict:
         """The axioms and their live audit from the lab (cram/avocado_theory_live.py); without a running lab, the axioms
         and the stored audit only."""
@@ -377,7 +393,16 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
     # %% knowledge mined from biology and health sources, with the review gate (knowledge/mined/)
 
     MINED = "knowledge/mined/avocado_candidates.json"
+    MINED_MORE = ("knowledge/mined/end_effector_candidates.json",)   # robotics sources (TW-05), same review gate
     REVIEWS = "knowledge/mined/reviews.json"
+
+    def _candidates(self) -> list:
+        root = EXPLORER.parent
+        out = []
+        for rel in (self.MINED,) + self.MINED_MORE:
+            if (root / rel).is_file():
+                out += json.loads((root / rel).read_text())["candidates"]
+        return out
 
     def _mined(self) -> dict:
         root = EXPLORER.parent
@@ -385,6 +410,7 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
         if not f.is_file():
             return dict(error=f"no candidates: {self.MINED} is missing")
         d = json.loads(f.read_text())
+        d["candidates"] = self._candidates()
         return dict(d, reviews=json.loads(r.read_text()) if r.is_file() else {})
 
     def _review(self, request: Request) -> Response:
@@ -393,7 +419,7 @@ class AvocadoKnowRobPlugin(ViewerPlugin):
         separate step, never automatically)."""
         b = request.json() or {}
         cid, decision = str(b.get("id") or ""), str(b.get("decision") or "")
-        ids = {c["id"] for c in json.loads((EXPLORER.parent / self.MINED).read_text())["candidates"]}
+        ids = {c["id"] for c in self._candidates()}
         if cid not in ids or decision not in ("accept", "reject", "check", "undecided"):
             return Response.of_json(dict(ok=False, message="unknown candidate or decision"))
         r = EXPLORER.parent / self.REVIEWS

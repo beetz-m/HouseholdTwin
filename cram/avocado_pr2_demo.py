@@ -96,23 +96,32 @@ class TrueAvocado:
         self.sensor = np.random.default_rng(11)          # squeeze sensor noise (not the emulator's stream)
         self.truth = dict(stage=self.stage, seed_length=hp["seed_length"], testa_adheres_to=hp["testa_adheres_to"])
 
-    def squeeze(self, force_N):
+    def bruise_force(self, instrument="thumb"):
+        from food.end_effector import bruise_force
         P = {k: np.array([float(self.hp[k])]) for k in AB.RANDOM}
         P["bruised"] = np.array([False])
         P["testa_flesh"] = np.array([self.hp["testa_adheres_to"] == "flesh"])
         D = AB.derived(P)
-        k = float(D["squeeze_k_N_per_mm"][0]) * (1 + self.sensor.normal(0, 0.1 * 4.0 / force_N))
-        bruised = force_N > AB.PR.AVOCADO["bruise_force_ratio"][1] * float(D["penetrometer_N"][0])
-        return k, bruised
+        return float(bruise_force(D["penetrometer_N"], D["flesh_E_MPa"], P["diameter_D"], instrument)[0])
 
-    def cut_round_seed(self):
-        return PRC.cut_round_seed(self.avo, self.plane, self.rng, self.stage, 40.0)
+    def squeeze(self, force_N, instrument="thumb"):
+        P = {k: np.array([float(self.hp[k])]) for k in AB.RANDOM}
+        P["bruised"] = np.array([False])
+        P["testa_flesh"] = np.array([self.hp["testa_adheres_to"] == "flesh"])
+        D = AB.derived(P)
+        from food.end_effector import squeeze_rel_sd
+        k0 = float(D["squeeze_k_N_per_mm"][0])
+        k = k0 * (1 + self.sensor.normal(0, squeeze_rel_sd(instrument, force_N, k0)))
+        return k, force_N > self.bruise_force(instrument)
 
-    def twist_apart(self):
-        return PRC.twist_apart(self.avo, self.plane, self.rng, self.stage, self.plane.coverage_deg, 1.5)
+    def cut_round_seed(self, F_max=40.0):
+        return PRC.cut_round_seed(self.avo, self.plane, self.rng, self.stage, F_max)
 
-    def remove_seed(self, method="spoon"):
-        return PRC.remove_seed(self.avo, self.rng, self.stage, method, 25.0, 1.0)
+    def twist_apart(self, T_max=1.5):
+        return PRC.twist_apart(self.avo, self.plane, self.rng, self.stage, self.plane.coverage_deg, T_max)
+
+    def remove_seed(self, method="spoon", F_max=25.0):
+        return PRC.remove_seed(self.avo, self.rng, self.stage, method, F_max, 1.0)
 
 
 # %% the query panel

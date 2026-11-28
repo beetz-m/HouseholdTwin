@@ -1,0 +1,532 @@
+"""The report's ten-scene breakfast scenario ("A robot agent that understands what it is doing", sections/01-vignette.tex)
+run in the avocado lab, scene by scene, on the kitchen's own steps, beliefs and process models.
+
+Each scene records its window (wall clock -> frames of the recording), what the robot says and hears, the decision it
+takes and why, what it monitored, and the scene's verdict: SHOWN (the behaviour runs and is driven by the twin's
+models), PARTLY (runs, with a named simplification) or NOT (cannot run yet: what is missing). The record goes into the
+recording's scene.json ("vignette") and the CRAMERA Vignette pane.
+
+Fruits (AVOCADO_FRUIT): lab (the instance, stage 2.96), firm (stage 2.0: scene 3 declines), soft (stage 4.9: scene 4
+judges itself and slices). The person's answers are scripted (AVOCADO_PERSON, e.g. "format=halves,offer=wait"); the
+robot asks only what changes its plan.
+
+The robot's experience (self model) is kept in cram/cramera_data_lab/self_model.json: the ripeness range it has handled
+and the commitments it announced ("with one like this I will slice from the start"), which the next fruit tests.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+def self_model_path():
+    """Per robot; the benchmark gives each run its own file (AVOCADO_SELF_MODEL)."""
+    return Path(os.environ.get("AVOCADO_SELF_MODEL") or
+                HERE / "cramera_data_lab" / f"self_model_{os.environ.get('AVOCADO_ROBOT', 'pr2')}.json")
+FRUITS = {"lab": None, "firm": 2.0, "soft": 4.9}
+EE_NAMES = {"gripper_module": "parallel gripper (30 N minimum grasp force)", "finray": "Fin Ray fingers (30 N minimum)",
+            "pr2_gripper": "gripper", "hand": "hand"}
+TITLES = {
+    "S1": "The request", "S2": "Examining the fruit", "S3": "A firm avocado: whether to start at all",
+    "S4": "An unusual avocado: judging itself", "S5": "Halving", "S6": "The halves tear", "S7": "Recovery",
+    "S8": "Pit and seed coat", "S9": "Skin", "S10": "Serving, and accounting for it"}
+
+
+def person_answers():
+    out = {}
+    for kv in os.environ.get("AVOCADO_PERSON", "format=halves,offer=wait").split(","):
+        if "=" in kv:
+            k, v = kv.split("=", 1)
+            out[k.strip()] = v.strip()
+    return out
+
+
+def load_self_model():
+    try:
+        return json.loads(self_model_path().read_text())
+    except (OSError, ValueError):
+        return dict(handled=[], commitments=[])
+
+
+def save_self_model(m):
+    p = self_model_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(m, indent=1))
+
+
+class Scenes:
+    """The scene log of one run."""
+
+    def __init__(self, k):
+        self.k, self.rows, self.cur = k, [], None
+
+    def open(self, sid):
+        self.close()
+        self.cur = dict(id=sid, title=TITLES[sid], t0=time.time(), lines=[], facts=[], verdict="SHOWN", note="")
+        self.k.node and self.k.node.monitoring  # noqa: B018 (keeps the node alive in the log)
+        return self.cur
+
+    def say(self, text, who="robot"):
+        self.cur["lines"].append(dict(who=who, text=text, t=time.time()))
+        from avocado_kitchen import say as ksay
+        ksay(f"{'ROBOT' if who == 'robot' else 'PERSON'}: {text}")
+        if self.k.node is not None and who == "robot":
+            self.k.node._answer(f"[{self.cur['id']}] what the robot says", text, "the scenario runner", "dialogue")
+
+    def fact(self, text):
+        self.cur["facts"].append(text)
+
+    def mark(self, verdict, note):
+        order = ["SHOWN", "PARTLY", "NOT"]
+        if order.index(verdict) > order.index(self.cur["verdict"]):
+            self.cur["verdict"] = verdict
+        self.cur["note"] = (self.cur["note"] + "; " if self.cur["note"] else "") + note
+
+    def close(self):
+        if self.cur is not None:
+            self.cur["t1"] = time.time()
+            self.rows.append(self.cur)
+            self.cur = None
+
+    def skip(self, sid, why):
+        self.open(sid)
+        self.cur["verdict"] = "NOT REACHED"
+        self.cur["note"] = why
+        self.close()
+
+
+def p_halving(node, wait_h=0.0, n=120):
+    """Imagined outcome of halving now (cut round the seed, twist, spoon) over the belief."""
+    r = node.imagine({"halve": "spoon"}, n=n, wait_h=wait_h)[0]
+    return dict(torn=float(r.p_torn), stuck=float(r.p_stuck), clean=float(r.p_clean_halves), ok=float(r.p_success))
+
+
+def run(k):
+    """The scenario on the kitchen ``k`` (an AvocadoKitchen with a fresh fruit)."""
+    S = Scenes(k)
+    k.vignette = S.rows
+    for a in ("decision_stage", "route_taken", "decision_limits", "truth_stage_at_decision", "belief_q05", "belief_q95",
+              "experience_hi", "peel_ok", "peel_n", "route_reason", "last_twist", "truth_stage_at_exam"):
+        setattr(k, a, None)                          # per fruit (the benchmark runs many fruits in one kitchen)
+    ans = person_answers()
+    me = load_self_model()
+    fruit = os.environ.get("AVOCADO_FRUIT", "lab")
+
+    # S1 the request ---------------------------------------------------------------------------------------------
+    S.open("S1")
+    S.say("Breakfast: an avocado on toast.", who="person")
+    S.fact("request: avocado on toast; format (halves or slices) not given; serve at once")
+    S.fact("considered questions and whether the answer changes the plan: format halves vs slices -> yes (halving = "
+           "cut, twist, spoon; slicing = quarter, peel, slice); which plate -> no; how many pieces -> no")
+    S.say("Halves or slices?")
+    fmt = ans.get("format", "halves")
+    S.say(fmt.capitalize() + ", please.", who="person")
+    S.fact(f"asked before the first irreversible action (the cut); answer: {fmt}")
+    S.mark("PARTLY", "the question set and their effect on the plan are scripted, not derived by the planner")
+
+    # S2 examining -------------------------------------------------------------------------------------------------
+    S.open("S2")
+    k.do_detect()
+    import avocado_sdt as SDT
+    S.fact(f"after looking: {SDT.summary_line(k.node.belief)}")
+    sd0 = k.node.belief.summary()["ripeness_stage"]["sd"]
+    squeezes = 0
+    while squeezes < 2:
+        force, p = k.node.squeeze_force()
+        if force is None:
+            S.fact(f"no bruise-safe squeeze for the {k.node.squeeze_instrument} (P(bruise) >= {p:.2f} at every force)")
+            S.say("I will not press it: with this instrument any useful press could bruise it.")
+            S.mark("PARTLY", "no bruise-safe squeeze with this end effector")
+            break
+        txt = k.do_squeeze()
+        squeezes += 1
+        S.fact(f"squeeze {squeezes} ({k.node.squeeze_instrument}): {txt}")
+        sd = k.node.belief.summary()["ripeness_stage"]["sd"]
+        if sd < 0.35 or squeezes == 2:
+            break
+        S.fact(f"ripeness still uncertain (sd {sd:.2f} > 0.35): pressing again")
+    S.fact(f"ripeness sd {sd0:.2f} -> {k.node.belief.summary()['ripeness_stage']['sd']:.2f}")
+    P_, w_ = k.node.belief.particles["ripeness_stage"], k.node.belief.weights
+    o_ = np.argsort(P_)
+    c_ = np.cumsum(w_[o_]) / np.sum(w_)
+    k.belief_q05, k.belief_q95 = float(np.interp(0.05, c_, P_[o_])), float(np.interp(0.95, c_, P_[o_]))
+    k.truth_stage_at_exam = float(k.truth.stage)
+    st = k.node.belief.summary()["ripeness_stage"]
+    S.say(f"It is about stage {st['mean']:.1f} of 5 (+-{st['sd']:.1f}); the pit is about "
+          f"{k.node.belief.summary()['seed_length']['mean']:.0f} mm long.")
+
+    # S3 whether to start: which plan clears the margin now, which after two days -----------------------------------
+    S.open("S3")
+    S.fact(f"the robot's own limits (end effectors, belief): {k.node.ee_limits}")
+    k.decision_limits = dict(k.node.ee_limits or {})
+    route = choose_route(k, S)
+    if route is None:
+        later_h, later_q = p_halving(k.node, wait_h=48.0), p_quartering(k.node, wait_h=48.0)
+        S.fact(f"after two days on the counter: halving P(torn) {later_h['torn']:.2f}, P(stuck) {later_h['stuck']:.2f}"
+               f"; quartering P(torn) {later_q['torn']:.2f}, P(stuck) {later_q['stuck']:.2f}")
+        S.say(f"Cutting it now could {S.cur['cause']}. Shall I check again in two days, or make "
+              "something else?")
+        offer = ans.get("offer", "wait")
+        S.say("Check again in two days." if offer == "wait" else "Make something else.", who="person")
+        if offer != "wait":
+            S.fact("declined; the fruit stays whole")
+            S.close()
+            for sid in ("S4", "S5", "S6", "S7", "S8", "S9"):
+                S.skip(sid, "the person chose something else")
+            return finish(k, S, me, fruit, fmt, "declined")
+        k.advance_time(48.0, "counter")
+        k.decision_limits = None
+        if k.node.squeeze_force()[0] is not None:
+            S.fact("two days later, pressed again: " + k.do_squeeze())
+        route = choose_route(k, S)
+        S.mark("PARTLY", "two days pass in simulation (no storage motion)")
+        if route is None:
+            S.say("Two days later it is still outside the margin. I keep it whole and check again tomorrow; for "
+                  "breakfast today I suggest something else.")
+            S.fact("declined again: no plan clears the margin after two days")
+            S.close()
+            for sid in ("S4", "S5", "S6", "S7", "S8", "S9"):
+                S.skip(sid, "declined: the fruit stays whole")
+            return finish(k, S, me, fruit, fmt, "declined")
+        S.say("Two days later it is within the margin.")
+    elif route == "quarter" and fmt == "halves":
+        S.say(f"With a grip gentle enough not to bruise it, the halves could {S.cur['cause']}. Quartering "
+              "needs a quarter of the twist, so I will quarter it and serve slices instead of halves.")
+        S.fact("deviation from the request announced before the first cut")
+    else:
+        S.say("It is ripe enough to halve." if route == "halve" else "I will quarter it and slice the quarters.")
+
+    # S4 judging itself --------------------------------------------------------------------------------------------
+    S.open("S4")
+    handled = [h["stage"] for h in me.get("handled", [])] + [2.5, 4.2]   # + seed experience (ILLUSTRATIVE range)
+    lo, hi = min(handled), max(handled)
+    k.experience_hi = hi
+    k.truth_stage_at_decision = float(k.truth.stage)
+    m = k.node.belief.summary()["ripeness_stage"]["mean"]
+    k.decision_stage = m
+    w = k.node.belief.weights
+    p_softer = float(np.sum(w * (k.node.belief.particles["ripeness_stage"] > hi)) / np.sum(w))
+    S.fact(f"belief mass beyond the softest fruit handled ({hi:.1f}): P = {p_softer:.2f}")
+    commit = next((c for c in me.get("commitments", []) if c["lo"] <= m <= c["hi"]), None)
+    method = "halve" if (fmt == "halves" and route == "halve") else "slice"
+    k.route_reason = "grip" if route == "quarter" else None
+    if p_softer > 0.5:                                # more likely than not beyond what it has handled
+        k.route_reason = "novel"
+        S.say(f"This one is probably softer than any I have handled (P {p_softer:.2f} that it is past stage {hi:.1f}). "
+              + ("Quartering is also the gentler way, so I keep to it, working slower." if route == "quarter" else
+                 "It may tear, so I will quarter and slice it instead of halving, slower and gentler. That is not "
+                 "what you asked for: halves would likely tear."))
+        method = "slice"
+        S.fact(f"out of experience: belief stage {m:.2f}, P(beyond {hi:.1f}) {p_softer:.2f}")
+    elif commit is not None:
+        S.say(f"Last time one like this tore ({commit['why']}); as I said then, I slice it from the start.")
+        method = "slice"
+        k.route_reason = "commitment"
+        S.fact(f"commitment applied: {commit}")
+    else:
+        S.fact(f"within experience (stage {m:.2f} in {lo:.1f}..{hi:.1f}); no commitment applies")
+        S.say("I have handled fruit like this before.")
+    if method == "slice" and fmt == "halves":
+        S.fact("deviation from the request announced before the first cut")
+    S.mark("PARTLY", "experience = the ripeness range handled (self_model.json); no other novelty cues")
+
+    k.route_taken = "halve" if method == "halve" else "quarter"
+    # S5 halving / slicing -----------------------------------------------------------------------------------------
+    S.open("S5")
+    if method == "halve":
+        exp_cut = k.node.expect("CutRoundSeed")
+        txt = k.do_cut()
+        S.fact("cut: " + txt)
+        if k.integrity() == "partly_scored":
+            S.fact("re-cut: " + k.do_cut())
+        cut_events = k.node.monitoring[-1].measured if k.node.monitoring else ""
+        S.fact(f"the blade met the pit and paused there (stop depths measured round the seed): {cut_events[:120]}")
+        S.say("The blade is at the pit; turning the fruit and twisting gently.")
+        S.mark("PARTLY", "cut and twist are kinematic motions; the pause at the pit is the process model's stop depth, "
+                         "not a force-controlled stop")
+        S.open("S6")
+        txt = k.do_twist()
+        rec = k.node.monitoring[-1]
+        S.fact(f"twist: {txt}")
+        S.fact(f"twist monitor: predicted {rec.expected}; measured {rec.measured}; {rec.verdict}")
+        tw = k.ee_terms.get("twist")
+        if tw:
+            S.fact(f"end-effector terms: {tw}")
+        torn = k.integrity() == "halved_torn"
+        stuck = k.integrity() in ("scored", "partly_scored")
+        if stuck:
+            S.say("They do not come apart with a grip that is safe for the flesh.")
+            S.fact(f"stuck: the twist torque cap ({(tw or {}).get('T_max_Nm')} Nm) is below what the pit holds; a "
+                   "harder grip would bruise (belief)")
+            S.mark("PARTLY", "the scene's tear did not occur: the twist stalled under the bruise-safe grip")
+        elif torn:
+            lm = getattr(k.node, "last_monitor", {}) or {}
+            higher = (lm.get("quantile") or 0.0) > 0.5
+            S.fact(f"measured twist torque at quantile {lm.get('quantile')} of the imagined range")
+            S.say("It tore. I stopped twisting. It held to the pit more firmly than I estimated."
+                  if higher else "It tore; the flesh gave way before the pit let go.")
+            S.fact(f"belief after the tear: {SDT.summary_line(k.node.belief)}")
+            S.mark("PARTLY", "the tear is detected from the twist outcome and its torque quantile; the twist is not "
+                             "stopped mid-motion by a force signal (no torque trace in the kinematic run)")
+        else:
+            S.say("The halves came apart cleanly.")
+            S.mark("PARTLY", "no tear on this fruit: the scene's surprise did not occur")
+        S.open("S7")
+        if stuck:
+            S.say("Same breakfast, different means: I cut it once more, across, and lift the quarters off one by one; "
+                  "each needs a quarter of the twist.")
+            S.fact(slice_route(k, S, recut=True))
+            method = "recover_quarters"
+        elif torn:
+            S.say("Halves would come out ragged. Same breakfast, different means: I will cut the torn halves into "
+                  "slices.")
+            method = "recover_slices"
+            S.fact("recovery chosen: slice the torn halves (keeps the goal 'avocado on toast', changes the means); "
+                   "the pit and seed coat first (S8), then the slices")
+        else:
+            S.fact("no recovery needed")
+            S.mark("PARTLY", "not needed on this fruit")
+        S.open("S8")
+        if method == "recover_quarters":
+            S.fact("the pit stays on the last quarter and is lifted off with it (see S7)")
+            S.mark("PARTLY", "no spoon on the quartering route")
+        elif k.integrity() in ("halved", "halved_torn"):
+            S.fact("spoon: " + k.do_spoon())
+            passes = 0
+            while k.node.seed == "out" and k.remnant > 0.05 and passes < 2:
+                S.fact("looked into the cavity: seed coat left; scraping: " + str(k.do_peel_coat()))
+                passes += 1
+            if k.node.seed == "out" and k.remnant > 0.05:
+                S.say("One piece still has seed coat on it; I set it aside.")
+                S.fact(f"withheld: half_a (seed-coat remnant {k.remnant:.2f})")
+            else:
+                S.fact("cavity clean after the last look")
+            if k.spoon_in_hand:
+                k.put_spoon_back()
+        else:
+            S.mark("NOT", f"not reached: the fruit is {k.integrity()}")
+    else:
+        S.say("Quartering it round the pit, then lifting the quarters off one by one.")
+        cut_done = False
+        try:
+            S.fact("first cut (planned motion): " + k.do_cut())
+            cut_done = True
+        except Exception as e:                       # noqa: BLE001 - a stalled motion is reported, the scenario goes on
+            S.fact(f"first cut motion failed ({type(e).__name__}: {str(e)[:100]}); the cut is taken from the process "
+                   "model without motion")
+            S.mark("PARTLY", "the cut motion stalled (motion planner); the scene continues on the process model")
+            S.say("My cutting motion stalled; I continue.")
+        S.fact(slice_route(k, S, recut=cut_done))
+        for sid in ("S6",):
+            S.skip(sid, "no twist: the fruit is quartered, nothing can tear in a twist")
+        S.open("S7")
+        S.fact("recovery not needed: the fruit was sliced from the start")
+        S.mark("PARTLY", "not needed")
+        S.open("S8")
+        S.fact("the pit came off with the quarters (see S5)")
+        S.mark("PARTLY", "no spoon and no cavity look on the quartering route")
+    if method == "recover_slices":                    # the recovery's slicing, after the pit (back in scene 7's record)
+        S.close()
+        s7 = next(r for r in S.rows if r["id"] == "S7")
+        S.cur = s7
+        S.rows.remove(s7)
+        s7["facts"].append(slice_pieces(k, S, ["avocado_half_b", "avocado_half_a_pitted"]))
+        S.close()
+        S.rows.sort(key=lambda r: int(r["id"][1:]))
+
+    # S9 skin ---------------------------------------------------------------------------------------------------------
+    S.open("S9")
+    S.fact(peel(k, S, method, fmt))
+
+    # S10 serve and account ------------------------------------------------------------------------------------------
+    return finish(k, S, me, fruit, fmt, method)
+
+
+def _vig():
+    try:
+        from food import avocado_vignette as V
+        return V
+    except ImportError:
+        return None
+
+
+def p_quartering(node, wait_h=0.0, n=80, seed=5):
+    """Imagined outcome of quartering now (two cuts round the seed, lift the quarters off) over the belief, with the
+    robot's own limits."""
+    V = _vig()
+    import avocado_sdt as SDT
+    from food import avocado_process as PRC
+    rng = np.random.default_rng(seed)
+    w = node.belief.weights
+    L = node.ee_limits or {}
+    torn = stuck = 0
+    for i in rng.choice(node.belief.n, n, p=w / w.sum()):
+        avo = SDT.particle_avocado(node.belief, i, wait_h)
+        st, plane = avo.p["ripeness_stage"], PRC.CutPlane(0.0, 360.0)
+        c1 = PRC.cut_round_seed(avo, plane, rng, st, L.get("cut", 40.0))
+        c2 = V.quarter_cut(avo, plane, rng, st, L.get("cut", 40.0)) if c1.ok else None
+        if c2 is None or not c2.ok:
+            stuck += 1
+            continue
+        outs = [V.pull_quarter(avo, rng, st, q, T_max=L.get("twist", 1.0), plane=plane, removed=tuple(range(q)))
+                for q in range(3)]
+        stuck += any(o.outcome == "stuck" for o in outs)
+        torn += any(o.outcome == "torn" for o in outs)
+    return dict(torn=torn / n, stuck=stuck / n)
+
+
+def choose_route(k, S):
+    """The plan that clears the margin now (halve first, then quarter), or None. Margin: P(stuck) <= 0.05 and
+    P(torn) <= 0.6 (the mission's bounds on halves apart and torn flesh)."""
+    ph, pq = p_halving(k.node), p_quartering(k.node)
+    S.fact(f"imagined halving: P(clean) {ph['clean']:.2f}, P(torn) {ph['torn']:.2f}, P(stuck) {ph['stuck']:.2f}")
+    S.fact(f"imagined quartering: P(torn) {pq['torn']:.2f}, P(stuck) {pq['stuck']:.2f}")
+    ok = lambda p: p["stuck"] <= 0.05 and p["torn"] <= 0.6   # noqa: E731
+    S.cur["cleared"] = ok(ph) or ok(pq)
+    def why(p):                                       # the bound that fails, in words of the right strength
+        if p["stuck"] > 0.05:
+            return (f"{'most likely ' if p['stuck'] >= 0.5 else ''}not come apart (P {p['stuck']:.2f}; I accept at most "
+                    "0.05)")
+        return f"{'most likely ' if p['torn'] >= 0.5 else ''}tear the flesh (P {p['torn']:.2f}; I accept at most 0.6)"
+    S.cur["cause"] = why(ph if ph["torn"] + ph["stuck"] <= pq["torn"] + pq["stuck"] else pq)
+    if ok(ph):
+        return "halve"
+    if ok(pq):
+        S.cur["cause"] = why(ph)
+        return "quarter"
+    return None
+
+
+def swap(k, old_tags, new_pieces, T=None):
+    """Visual state: drop pieces, spawn new ones (same asset frame) at T (default: the whole fruit's pose)."""
+    if T is None:
+        T = k.T_whole
+    for tag in old_tags:
+        if tag in k.pieces:
+            k.drop_piece(tag)
+    for piece in new_pieces:
+        k.add_piece(piece, T, f"avocado_{piece}", annotate=False)
+
+
+def slice_route(k, S, recut=False):
+    """Quarter the fruit (a second cut round the seed, perpendicular) and lift the quarters off the seed."""
+    V = _vig()
+    t = k.truth
+    L = k.node.ee_limits or {}
+    lines = []
+    if not recut:
+        c1 = t.cut_round_seed(L.get("cut", 40.0))
+        lines.append(f"first cut: {c1.outcome}")
+    out = V.quarter_cut(t.avo, t.plane, t.rng, t.stage, L.get("cut", 40.0))
+    lines.append(f"second cut (perpendicular): {out.outcome}")
+    swap(k, [x for x in list(k.pieces) if x.startswith("avocado_")],
+         [f"quarter_{q + 1}" for q in range(4)] + ["seed"])
+    k.quarters = []
+    for q in range(4):
+        o = V.pull_quarter(t.avo, t.rng, t.stage, q, T_max=L.get("twist", 1.0), plane=t.plane,
+                           removed=tuple(range(q)))
+        k.quarters.append(o)
+        lines.append(f"quarter {q + 1}: {o.outcome} (T {o.measured.get('T_peak_Nm', 0):.3f} Nm)")
+        if o.outcome == "torn":
+            S.say(f"Quarter {q + 1} tore at the pit; the others come off one at a time.")
+    k.node.integrity = "quartered"
+    k.node.seed = "out"
+    S.mark("PARTLY", "quartering runs on the process model and the pieces are shown; the second cut and the lifts "
+                     "are not planned motions yet")
+    k.sliced = "quarters"
+    return "; ".join(lines)
+
+
+def slice_pieces(k, S, tags):
+    """Cut the (torn) halves into four slices each."""
+    V = _vig()
+    t = k.truth
+    res = []
+    for tag, piece, prefix in (("avocado_half_b", "torn_half", "half_b"), ("avocado_half_a_pitted", "half", "half_a")):
+        if tag not in k.pieces:
+            continue
+        T = k.pieces[tag].global_pose.to_np()
+        o = V.slice_piece(t.avo, t.rng, t.stage, piece, 4, (k.node.ee_limits or {}).get("cut", 40.0))
+        res.append(f"{prefix}: {o.outcome}, {o.measured.get('mean_thickness_mm', 0):.1f} mm slices")
+        if o.outcome == "mashed":
+            S.say(f"The {prefix.replace('_', ' ')} mashes under the knife; it is too soft for clean slices.")
+        swap(k, [tag], [f"{prefix}_slice_{i + 1}" for i in range(4)], T)
+    k.sliced = "slices"
+    S.mark("PARTLY", "slicing runs on the process model and the slices are shown; knife strokes are not planned "
+                     "motions yet")
+    return "sliced: " + "; ".join(res)
+
+
+def peel(k, S, method, fmt):
+    V = _vig()
+    if method == "halve":
+        S.mark("PARTLY", "halves are served in the skin: nothing to peel on this route")
+        return "halves served in the skin"
+    t = k.truth
+    kind = "quarter" if getattr(k, "sliced", "") == "quarters" else "slice"
+    n = 4 if kind == "quarter" else 8
+    lost, switches, ok = 0.0, 0, 0
+    for i in range(n):
+        o = V.peel_skin(t.avo, t.rng, t.stage, kind, feedback=True, plane=t.plane, k=i % 4)
+        lost += o.truth.get("flesh_lost_ml", 0.0)
+        ok += bool(o.ok)
+        for sw in o.measured.get("switches", []):
+            switches += 1
+            S.say(f"Flesh is coming away on {kind} {i + 1} (segment {sw['segment'] + 1}): "
+                  + ("lowering the angle." if sw["to"] != "spoon" else "finishing it with the spoon."))
+        if kind == "quarter":
+            swap(k, [f"avocado_quarter_{i + 1}"], [f"quarter_{i + 1}_peeled"])
+    k.peel_ok, k.peel_n = ok, n
+    S.mark("PARTLY", "peeling runs on the process model with feedback (ILLUSTRATIVE laws); peeled quarters are shown, "
+                     "no peeling motion yet")
+    return f"peeled {n} {kind}s from the stem end: {ok}/{n} clean, {switches} switches, flesh lost {lost:.1f} ml (truth)"
+
+
+def finish(k, S, me, fruit, fmt, method):
+    S.open("S10")
+    m = getattr(k, "decision_stage", None) or (k.node.belief.summary()["ripeness_stage"]["mean"] if k.node else None)
+    if method != "declined":
+        browned = any(c.browned for c, _ in k.half_clocks.values()) if k.half_clocks else False
+        S.fact(f"final look: browned {browned}; minutes since the first cut: emulated time")
+        served = {"halve": "halves", "recover_slices": "slices", "slice": "quarters, peeled",
+                  "recover_quarters": "quarters, sliced"}[method]
+        S.say(f"Here is your avocado on toast: {served}.")
+        why = {"halve": "as you asked.",
+               "recover_slices": "I sliced instead of halving because the halves tore. With one like this I will "
+                                 "slice from the start.",
+               "slice": "I quartered it instead of halving because " + (
+                   "it was probably softer than any I have handled." if getattr(k, "route_reason", None) == "novel"
+                   else "one like this tore last time, and I said I would slice it from the start." if
+                   getattr(k, "route_reason", None) == "commitment"
+                   else "halves would not have come apart with a grip that keeps the flesh unbruised."),
+               "recover_quarters": "I quartered it instead of halving because the halves would not twist apart "
+                                   "with a grip that keeps the flesh unbruised. With one like this I will quarter "
+                                   "it from the start."}[method]
+        S.say(why)
+        if k.bruised:
+            hurt = [r for r, t in (k.ee_terms.get("twist") or {}).items() if isinstance(t, dict) and t.get("bruised")]
+            sq = (k.ee_terms.get("squeeze") or {}).get("bruised")
+            cause = (f"my {' and '.join(EE_NAMES.get(k.ee_terms['twist'][r]['instrument'], r) for r in hurt)} cannot "
+                     "grip as gently as this fruit needs" if hurt else
+                     "I pressed it harder than it could take: it was softer than I believed" if sq else "")
+            S.say("One more thing: " + (cause + ", so " if cause else "") + "the flesh may show bruises in a day.")
+            S.fact(f"bruised (truth): {k.ee_terms.get('twist') or k.ee_terms.get('squeeze')}")
+        S.fact("account generated from the run's own events (decision, monitor verdicts, recovery)")
+        if method in ("recover_slices", "recover_quarters") and m is not None:
+            c = dict(lo=round(m - 0.4, 2), hi=round(m + 0.4, 2), action="slice from the start",
+                     why=f"halves {'tore' if method == 'recover_slices' else 'stuck'} at stage {m:.1f}",
+                     t=time.strftime("%Y-%m-%d %H:%M"))
+            me.setdefault("commitments", []).append(c)
+            S.fact(f"commitment stored for the next fruit: {c}")
+    if m is not None and method != "declined":
+        me.setdefault("handled", []).append(dict(stage=round(m, 2), fruit=fruit, outcome=method,
+                                                t=time.strftime("%Y-%m-%d %H:%M")))
+    save_self_model(me)
+    S.mark("PARTLY", "the account is a template filled from the run's events; spoken text, not speech")
+    S.close()
+    v = [f"{r['id']}:{r['verdict']}" for r in S.rows]
+    return "scenario: " + " ".join(v)

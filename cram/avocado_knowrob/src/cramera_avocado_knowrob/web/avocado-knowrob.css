@@ -169,3 +169,19 @@
 .aai-diagram svg.gl { display: block; width: 100%; min-width: 520px; height: auto; }
 .aai-diagram svg.gl text { font-family: inherit; }
 .aai-diagram svg.gl .t { fill: var(--ink); } .aai-diagram svg.gl .q { fill: var(--g-line); }
+
+/* Scenario pane (scenario-pane.js) */
+.asc-list { display: flex; flex-direction: column; gap: 8px; }
+.asc-scene { border: 1px solid var(--line, #3a4038); border-radius: 6px; padding: 8px 10px; }
+.asc-scene.asc-current { border-color: #7fbf5a; box-shadow: 0 0 0 1px #7fbf5a inset; }
+.asc-top { display: flex; align-items: center; gap: 8px; }
+.asc-top strong { flex: 1; }
+.asc-verdict { font: 600 10.5px/1 ui-monospace, monospace; padding: 3px 6px; border-radius: 3px; border: 1px solid currentColor; }
+.asc-shown { color: #6cc06c; } .asc-partly { color: #d6b24a; } .asc-not { color: #d07a6a; }
+.asc-go { font-size: 12px; padding: 2px 10px; cursor: pointer; }
+.asc-line { margin: 4px 0 0; font-size: 13px; display: flex; gap: 6px; }
+.asc-who { font-weight: 600; min-width: 48px; }
+.asc-person .asc-who { color: #8fb4e0; } .asc-robot .asc-who { color: #a9c24a; }
+.asc-note { margin: 4px 0 0; font-size: 12px; opacity: 0.75; font-style: italic; }
+.asc-facts summary { font-size: 12px; cursor: pointer; margin-top: 4px; }
+.asc-facts li { font-size: 11.5px; margin: 2px 0; overflow-wrap: anywhere; }

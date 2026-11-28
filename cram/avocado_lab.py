@@ -171,8 +171,13 @@ class RemovedPieces:
         scene["task"] = scene.get("task") or f"{ROBOT_LABEL} prepares an avocado: detect, squeeze, cut round the seed, twist, spoon"
         scene["environmentName"] = scene.get("environmentName") or ENVIRONMENT
         scene["robotVariant"] = K.ROBOT
-        for key, attr in (("labSteps", "lab_steps"), ("toolExchanges", "exchanges"), ("baseMoves", "base_moves")):
+        for key, attr in (("labSteps", "lab_steps"), ("toolExchanges", "exchanges"), ("baseMoves", "base_moves"), ("endEffectorTerms", "ee_terms"), ("vignette", "vignette")):
             scene[key] = getattr(self.k, attr, [])
+        at = traj.get("at") or []
+        for row in scene.get("vignette") or []:          # each scene's frames, for the Vignette pane and task cards
+            row["f0"] = next((i for i, t in enumerate(at) if t >= row["t0"]), max(len(at) - 1, 0))
+            row["f1"] = max((i for i, t in enumerate(at) if t <= row.get("t1", row["t0"])), default=row["f0"])
+            row["frames"] = len(at)
         (bundle / "scene.json").write_text(json.dumps(scene))
         (bundle / "trajectory.json").write_text(json.dumps(traj))
         K.say(f"recording completed: {len(added)} removed pieces added, {len(scene['objects'])} objects")
@@ -339,6 +344,9 @@ def main():
         k.perform = _perform
     else:
         k.perform = lambda steps: perform_steps(k.world, k.pr2, steps, extensions=[viz.progress()])
+    if os.environ.get("AVOCADO_NO_MOTION"):          # decision benchmark: no motion planning (vignette_bench.py)
+        k.perform = lambda steps: None
+        K.say("AVOCADO_NO_MOTION: motions are not planned (decision mode)")
     serve_lab(k, viz)
     viz.publisher.pacing.interval = 1 / 120        # the kinematic simulation runs faster than real time: denser frames
     RemovedPieces(k, viz.publisher)

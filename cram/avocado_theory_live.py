@@ -80,14 +80,9 @@ def facts(k):
 
 
 def bruise_threshold(k):
-    """F_bruise of the hidden avocado (as TrueAvocado.squeeze decides it)."""
-    import numpy as np
-    from food import avocado_belief as AB
-    hp = k.truth.hp
-    P = {n: np.array([float(hp[n])]) for n in AB.RANDOM}
-    P["bruised"] = np.array([False])
-    P["testa_flesh"] = np.array([hp["testa_adheres_to"] == "flesh"])
-    return AB.PR.AVOCADO["bruise_force_ratio"][1] * float(AB.derived(P)["penetrometer_N"][0])
+    """F_bruise of the hidden avocado under the squeezing instrument (as TrueAvocado.squeeze decides it)."""
+    node = getattr(k, "node", None)
+    return k.truth.bruise_force(getattr(node, "squeeze_instrument", "thumb"))
 
 
 def check(event, S0, S1, attrs):

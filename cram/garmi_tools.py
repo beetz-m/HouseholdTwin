@@ -6,7 +6,8 @@ GARMI variants; the PR2 lab is the fourth, unchanged case).
   hybrid       left: Fin Ray soft gripper (fixed); right: tool changer with a rack of tools
   toolchanger  tool changers on both arms; the left arm couples a Fin Ray module before it holds anything
 
-Tools of the changer rack (right arm): squeeze probe (force-sensing plunger, 12 mm, hemispherical 8 mm tip), knife
+Tools of the changer rack (right arm): squeeze probe (force-sensing plunger with a 30 mm silicone-padded disc; until
+2026-11-28 a hemispherical 8 mm tip, which could not press bruise-safely: food/end_effector.py), knife
 (the lab's knife on a tool plate), spoon (on a tool plate), gripper module (a parallel gripper on a tool plate, for
 twisting the halves apart and squeezing the lemon). Left arm in 'toolchanger': Fin Ray module. A tool lies in its rack
 slot; equipping it is the move to the slot and the coupling (a rigid attachment to the arm's tool frame), unequipping
@@ -59,8 +60,11 @@ def tool_world(name, parts):
 
 
 TOOLS = {
-    "probe": [("cyl", (0.012, 0.07), (0, 0, -0.024), (0.25, 0.26, 0.28)),
-              ("sphere", (0.008,), (0, 0, 0.012), (0.85, 0.85, 0.86))],
+    # redesigned 2026-11-28 (user decision): a 30 mm disc with an 8 mm silicone pad on the load cell; the pad's face lies
+    # where the first probe's 8 mm hemispherical tip ended (z = 0.020), so the squeeze motions are unchanged
+    "probe": [("cyl", (0.012, 0.06), (0, 0, -0.029), (0.25, 0.26, 0.28)),
+              ("cyl", (0.015, 0.006), (0, 0, 0.007), (0.62, 0.63, 0.65)),
+              ("cyl", (0.015, 0.008), (0, 0, 0.016), (0.93, 0.55, 0.30))],
     "gripper": [("box", (0.20, 0.055, 0.05), (0, 0, -0.035), (0.92, 0.92, 0.92)),
                 ("box", (0.018, 0.012, 0.05), (0, 0.03, 0.012), (0.2, 0.2, 0.22)),
                 ("box", (0.018, 0.012, 0.05), (0, -0.03, 0.012), (0.2, 0.2, 0.22))],

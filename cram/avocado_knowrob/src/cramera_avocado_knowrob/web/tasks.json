@@ -197,6 +197,106 @@
    "tab": "knowrob",
    "frame": "end",
    "query": "entity(S, [a, 'PreparationStep', ['stepIndex', I], ['usesInstrument', T]]), show(T), label(T, S)"
+  },
+  {
+   "id": "scene_1",
+   "group": "Scenario",
+   "title": "Scene 1. The request",
+   "question": "What does the robot ask before the first irreversible cut, and why only that?",
+   "source": "recording",
+   "scene": "vignette_hybrid_lab",
+   "tab": "scenario",
+   "vignette_scene": "S1"
+  },
+  {
+   "id": "scene_2",
+   "group": "Scenario",
+   "title": "Scene 2. Examining the fruit",
+   "question": "How does it form a belief about ripeness, size and pit without bruising the fruit, and when does it press twice? (a firm fruit: no photo, two gentle squeezes)",
+   "source": "recording",
+   "scene": "vignette_hybrid_firm",
+   "tab": "scenario",
+   "vignette_scene": "S2"
+  },
+  {
+   "id": "scene_3",
+   "group": "Scenario",
+   "title": "Scene 3. A firm avocado: whether to start at all",
+   "question": "On a firm fruit: which plan clears the margin, and what does it offer when none does?",
+   "source": "recording",
+   "scene": "vignette_hybrid_firm",
+   "tab": "scenario",
+   "vignette_scene": "S3"
+  },
+  {
+   "id": "scene_4",
+   "group": "Scenario",
+   "title": "Scene 4. An unusual avocado: judging itself",
+   "question": "Faced with a fruit probably softer than any it has handled, how does it judge its own reliability and change the means? (the commitment from scene 10 is applied in the recording vignette_hybrid_lab_again, GARMI Fin Ray + tool changer)",
+   "source": "recording",
+   "scene": "vignette_hybrid_soft",
+   "tab": "scenario",
+   "vignette_scene": "S4"
+  },
+  {
+   "id": "scene_5",
+   "group": "Scenario",
+   "title": "Scene 5. Halving",
+   "question": "Holding, cutting round the pit and twisting within the force windows its end effectors allow.",
+   "source": "recording",
+   "scene": "vignette_hybrid_lab",
+   "tab": "scenario",
+   "vignette_scene": "S5"
+  },
+  {
+   "id": "scene_6",
+   "group": "Scenario",
+   "title": "Scene 6. The halves tear",
+   "question": "The halves tear: what did it predict, what did it measure, and what does it conclude about the pit?",
+   "source": "recording",
+   "scene": "vignette_hybrid_lab",
+   "tab": "scenario",
+   "vignette_scene": "S6"
+  },
+  {
+   "id": "scene_7",
+   "group": "Scenario",
+   "title": "Scene 7. Recovery",
+   "question": "Recovery: which means does it change to keep the goal?",
+   "source": "recording",
+   "scene": "vignette_hybrid_lab",
+   "tab": "scenario",
+   "vignette_scene": "S7"
+  },
+  {
+   "id": "scene_8",
+   "group": "Scenario",
+   "title": "Scene 8. Pit and seed coat",
+   "question": "Pit and seed coat: the spoon, the look into the cavity, the scraping, the piece set aside.",
+   "source": "recording",
+   "scene": "vignette_hybrid_lab",
+   "tab": "scenario",
+   "vignette_scene": "S8"
+  },
+  {
+   "id": "scene_9",
+   "group": "Scenario",
+   "title": "Scene 9. Skin",
+   "question": "Peeling with feedback: when flesh comes away, it lowers the angle or finishes with a spoon.",
+   "source": "recording",
+   "scene": "vignette_hybrid_soft",
+   "tab": "scenario",
+   "vignette_scene": "S9"
+  },
+  {
+   "id": "scene_10",
+   "group": "Scenario",
+   "title": "Scene 10. Serving, and accounting for it",
+   "question": "Serving and the account: what it explains, the bruise it names and its cause, and the commitment the next fruit tests (vignette_hybrid_lab_again, GARMI Fin Ray + tool changer).",
+   "source": "recording",
+   "scene": "vignette_hybrid_lab",
+   "tab": "scenario",
+   "vignette_scene": "S10"
   }
  ]
 }

@@ -65,6 +65,8 @@ import avocado_agent as AG  # noqa: E402
 import avocado_sdt as SDT  # noqa: E402
 from plan_running import perform_steps  # noqa: E402
 from food import avocado_process as PRC  # noqa: E402
+from food.avocado import Avocado as AvocadoModel  # noqa: E402
+import food.end_effector as EE  # noqa: E402  (end-effector terms of the process model, TW-05)
 from food.avocado_lifetime import FruitClock  # noqa: E402
 from avocado_pr2_demo import (BASE_XYZ, CAMERA_IMAGE, HALF_ASIDE, INSTANCE, KNIFE_REST, SEED_DROP, X, Y,  # noqa: E402
                               Live, TrueAvocado)
@@ -130,6 +132,11 @@ ACTIONS = [
     ("spoon", "Spoon out the seed", "take the spoon, slide it under the seed, lever it out, put it on the board"),
     ("reset", "Reset the kitchen", "knife back in the hand, spoon back on the counter, a fresh avocado, belief "
      "forgotten"),
+    ("vignette", "Breakfast scenario (ten scenes)", "the report's scenario: request, examining, whether to start, "
+     "judging itself, halving, tear, recovery, pit and seed coat, skin, serving and the account "
+     "(cram/avocado_vignette_run.py; AVOCADO_FRUIT=lab|firm|soft)"),
+    ("bench", "Scenario benchmark (many fruits)", "the scenario on fruits drawn from the register, scored against the "
+     "hidden truth (cram/vignette_bench.py; AVOCADO_BENCH_SEEDS, AVOCADO_NO_MOTION=1 for decisions only)"),
     ("mission_now", "Make guacamole now", "the agent: squeeze if worth it, plan (goals to enforce, risks to prevent), "
      "execute with repairs, audit the effects"),
     ("mission_half", "Half now, half for tomorrow's breakfast", "as above; the other half is kept so that it is "
@@ -338,6 +345,34 @@ class AvocadoKitchen:
                     dof.limits.lower.position = q - 1e-4
                     dof.limits.upper.position = q + 1e-4
 
+    def ee_limits(self):
+        """The caps the end effectors put on cut, twist and spoon under the current belief (the robot's own model of
+        itself; the mental simulation uses them)."""
+        D = EE.DESIGNS[ROBOT]
+        r = self.node.belief.summary()["diameter_D"]["mean"] * 0.5e-3
+        twist = min([1.5] + [EE.grasp_capacity(D[role], bruise_N=self.node.safe_grip(D[role]), r_m=r)[1]
+                             for role in ("hold", "twist")])
+        L = dict(cut=min(40.0, EE.tool_capacity(D["knife"])), twist=twist, spoon=min(25.0, EE.tool_capacity(D["spoon"])))
+        self.node.ee_limits = L
+        return L
+
+    def twist_limit(self, g):
+        """Torque the two grasps on the halves transmit: friction grasps gripping at the strongest force the belief
+        says will not bruise (capped by the device's grip force); a grip above the true bruise force bruises."""
+        r = g.diameter_m / 2
+        caps, terms = [1.5], {}
+        for role in ("hold", "twist"):
+            inst = EE.DESIGNS[ROBOT][role]
+            safe = self.node.safe_grip(inst)
+            _, T = EE.grasp_capacity(inst, bruise_N=safe, r_m=r)
+            grip = EE.grip_force(inst, safe)
+            hurt = grip > self.truth.bruise_force(inst)
+            self.bruised = self.bruised or hurt
+            caps.append(T)
+            terms[role] = dict(instrument=inst, grip_N=round(grip, 2), T_cap_Nm=round(T, 3), bruised=hurt)
+        self.ee_terms["twist"] = dict(terms, T_max_Nm=round(min(caps), 3))
+        return min(caps)
+
     def holding_hand(self):
         """The left arm's holding end effector ready (Fin Ray module in the full tool-changer variant)."""
         self.exchange("left", "finray")
@@ -345,11 +380,26 @@ class AvocadoKitchen:
     # %% scene
     def new_avocado(self):
         self.truth = TrueAvocado(INSTANCE)
+        fseed = os.environ.get("AVOCADO_FRUIT_SEED")
+        if fseed:                        # a fruit drawn from the register (vignette_bench.py): new hidden truth, same mesh
+            from food.params import sample
+            hp = {k_: v for k_, v in sample("avocado", int(fseed)).items() if not k_.startswith("_")}
+            self.truth.hp = hp
+            self.truth.avo = AvocadoModel(int(fseed), overrides=hp)
+            self.truth.stage = float(hp["ripeness_stage"])
+            self.truth.truth = dict(stage=self.truth.stage, seed_length=hp["seed_length"],
+                                    testa_adheres_to=hp["testa_adheres_to"])
+        stage = __import__("avocado_vignette_run").FRUITS.get(os.environ.get("AVOCADO_FRUIT", "lab"))
+        if stage is not None:            # the scenario's fruits: the instance at another ripeness (hidden truth only)
+            self.truth.hp["ripeness_stage"] = stage
+            self.truth.stage = stage
+            self.truth.avo.p["ripeness_stage"] = stage
         self.truth_clock = FruitClock.of(self.truth.hp)
         self.half_clocks = {}            # tag -> (FruitClock of the cut half, storage treatment)
         self.clock_h = 0.0
         self.remnant = 0.0
         self.bruised = False
+        self.ee_terms = {}               # step -> the end-effector terms applied (food/end_effector.py, TW-05)
         self.gouged = False              # per fruit (the live axiom audit found it carried over a reset)
         self.node = None
         self.T_whole = resting(self.meshes, "whole", X, Y, self.top, R=FRUIT_CUT_HORIZONTAL)
@@ -426,7 +476,7 @@ class AvocadoKitchen:
     def refusal(self, name):
         if name == "reset":
             return None
-        if name.startswith("mission_"):
+        if name.startswith("mission_") or name in ("vignette", "bench"):
             if self.node is not None and self.integrity() != "whole":
                 return f"the avocado is already cut ({self.integrity()}): reset for a fresh one"
             return None if (self.knife_in_hand or self.ee is not None) else "the knife is not in my hand (reset)"
@@ -551,10 +601,14 @@ class AvocadoKitchen:
         self.pin_lift()
         self.at_counter = True
         self.node = SDT.AvocadoSDT.on_detection("avocado_1")
+        self.node.squeeze_instrument = EE.DESIGNS[ROBOT]["squeeze"]
+        self.ee_limits()
         for a in self.world.get_semantic_annotations_by_type(Avocado):
             a.sdt = self.node
         txt = f"SDT node created ({SDT.summary_line(self.node.belief)})"
-        if os.path.exists(CAMERA_IMAGE):
+        if (os.path.exists(CAMERA_IMAGE) and os.environ.get("AVOCADO_FRUIT", "lab") == "lab"
+                and not os.environ.get("AVOCADO_FRUIT_SEED")):   # the photo shows the lab
+            # fruit; another scenario fruit (firm, soft) has no photo of its own, so the robot only presses it
             obs, _ = SDT.photo_observations(CAMERA_IMAGE, self.node.belief.time_h)
             self.node.perceive(obs)
             txt += f"; head camera image: {SDT.summary_line(self.node.belief)}"
@@ -575,9 +629,14 @@ class AvocadoKitchen:
                           M.move(self.world, self.R, c - [0, 0, depth * 1e-3], Rp), M.move(self.world, self.R, c + [0, 0, 0.06], Rp)])
         else:
             self.perform(M.squeeze_steps(self.world, self.L, g, depth))
-        k, bruised = self.truth.squeeze(force)
+        inst = EE.DESIGNS[ROBOT]["squeeze"]
+        k, bruised = self.truth.squeeze(force, inst)
+        self.ee_terms["squeeze"] = dict(instrument=inst, force_N=force,
+                                        rel_sd=round(EE.squeeze_rel_sd(inst, force, k), 3),
+                                        bruise_force_true_N=round(self.truth.bruise_force(inst), 2), bruised=bruised)
         self.bruised = self.bruised or bruised
         rec = self.node.monitor_squeeze(k, force)
+        self.ee_limits()                                 # a narrower belief allows a firmer safe grip
         return f"{force:.0f} N, {rec.measured}: {rec.verdict}; ripeness {SDT.summary_line(self.node.belief, ('ripeness_stage',))}"
 
     def do_wait(self):
@@ -642,7 +701,9 @@ class AvocadoKitchen:
                                  seed_semi_axes=(g.seed_length_m / 2, g.seed_width_m / 2), pointer_stride=5)])
         tcp = self.L.end_effector.tool_frame.global_pose.to_np()[:3, 3]
         self.clearance_mm = 1e3 * (tcp[2] - g.cut_z - AG.PAD_HALF_HEIGHT - AG.BLADE_HALF_THICKNESS)
-        out = self.truth.cut_round_seed()
+        F_max = min(40.0, EE.tool_capacity(EE.DESIGNS[ROBOT]["knife"]))
+        self.ee_terms["cut"] = dict(knife=EE.DESIGNS[ROBOT]["knife"], F_max_N=round(F_max, 1))
+        out = self.truth.cut_round_seed(F_max)
         rec = self.node.monitor("CutRoundSeed", out, expected)
         if "avocado_whole" in self.pieces:
             self.drop_piece("avocado_whole")
@@ -672,7 +733,8 @@ class AvocadoKitchen:
         self.go("fruit")
         grasp, c = M.twist_steps(self.world, self.R, g)
         self.perform(M.hold_steps(self.world, self.L, g, dz=-0.012) + grasp)
-        out = self.truth.twist_apart()
+        out = self.truth.twist_apart(self.twist_limit(g))
+        self.last_twist = out
         rec = self.node.monitor("TwistApart", out, expected)
         if not out.ok:
             self.perform([M.gripper(self.R, True), M.move(self.world, self.R, c + [0, 0, 0.12], M.TOP_ACROSS)] +
@@ -709,7 +771,9 @@ class AvocadoKitchen:
         under, lift = M.scoop_waypoints(g)
         self.go("fruit")
         self.perform(M.spoon_moves(self.world, self.R, under, self.tool_T_spoon))
-        out = self.truth.remove_seed("spoon")
+        F_max = min(25.0, EE.tool_capacity(EE.DESIGNS[ROBOT]["spoon"]))
+        self.ee_terms["spoon"] = dict(spoon=EE.DESIGNS[ROBOT]["spoon"], F_max_N=round(F_max, 1))
+        out = self.truth.remove_seed("spoon", F_max)
         rec = self.node.monitor("RemoveSeed", out, expected)
         self.remnant = out.truth.get("testa_remnant_fraction", 0.0) if out.ok else self.remnant
         self.gouged = bool(out.truth.get("gouges")) if out.ok else False
@@ -834,6 +898,14 @@ class AvocadoKitchen:
         return out
 
     # %% the agent's missions
+    def do_bench(self):
+        import vignette_bench as VB
+        return VB.bench(self)
+
+    def do_vignette(self):
+        import avocado_vignette_run as V
+        return V.run(self)
+
     def do_mission_now(self):
         return self.run_mission("guacamole_now")
 

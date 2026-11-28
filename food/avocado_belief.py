@@ -188,7 +188,8 @@ class AvocadoBelief:
             sd = math.hypot(v.get("sd", 0.1 * v["k"]), 0.2 * v["k"])
             lik = np.exp(-0.5 * ((pred - v["k"]) / sd) ** 2)
             f = v.get("force_N", 4.0)                         # transition: a hard squeeze bruises soft fruit
-            thr = PR.AVOCADO["bruise_force_ratio"][1] * Dv["penetrometer_N"]
+            from food.end_effector import bruise_force     # pressure-based, per instrument (TW-05)
+            thr = bruise_force(Dv["penetrometer_N"], Dv["flesh_E_MPa"], P["diameter_D"], v.get("instrument", "thumb"))
             P["bruised"] = P["bruised"] | (f > thr)
         elif k == "stem_button":
             seen = v["present"]

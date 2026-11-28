@@ -264,10 +264,12 @@ class AvocadoSDT:
             avo = particle_avocado(self.belief, i, wait_h)
             stage = avo.p["ripeness_stage"]
             plane = PRC.CutPlane(0.0, 360.0)
-            cut = PRC.cut_round_seed(avo, plane, rng, stage)
-            tw = PRC.twist_apart(avo, plane, rng, stage, plane.coverage_deg) if cut.ok else None
+            L = self.ee_limits or {}
+            cut = PRC.cut_round_seed(avo, plane, rng, stage, L.get("cut", 40.0))
+            tw = PRC.twist_apart(avo, plane, rng, stage, plane.coverage_deg, L.get("twist", 1.5)) if cut.ok else None
             for o, method in options.items():
-                rm = PRC.remove_seed(avo, rng, stage, method) if tw is not None and tw.ok else None
+                rm = (PRC.remove_seed(avo, rng, stage, method, L.get("spoon", 25.0)) if tw is not None and tw.ok
+                      else None)
                 rows[o].append((cut, tw, rm))
         out = []
         for o, method in options.items():
@@ -314,10 +316,26 @@ class AvocadoSDT:
         """How well the flesh mashes for guacamole: 0 below stage 2.5, 1 from stage 4 (ILLUSTRATIVE)."""
         return np.clip((np.asarray(stage) - 2.5) / 1.5, 0.0, 1.0)
 
-    def squeeze_force(self, forces=(4.0, 3.0, 2.0), max_p_bruise=0.02):
-        """The strongest squeeze whose bruise risk under the belief stays below ``max_p_bruise``."""
+    squeeze_instrument = "thumb"        # the end effector that squeezes (food/end_effector.py; set by the kitchen)
+    ee_limits = None                    # dict: force / torque caps of the robot's end effectors (cut, twist, spoon): the
+                                        # mental simulation uses the limits the robot acts with (set by the kitchen)
+
+    def bruise_forces(self, instrument):
+        """Per particle: the force per contact at which ``instrument`` bruises the fruit."""
+        from food.end_effector import bruise_force
         Dv = AB.derived(self.belief.particles)
-        thr = AB.PR.AVOCADO["bruise_force_ratio"][1] * Dv["penetrometer_N"]
+        return bruise_force(Dv["penetrometer_N"], Dv["flesh_E_MPa"], self.belief.particles["diameter_D"], instrument)
+
+    def safe_grip(self, instrument, max_p_bruise=0.02):
+        """The strongest grip force per contact whose bruise risk under the belief stays below ``max_p_bruise``."""
+        thr = self.bruise_forces(instrument)
+        o = np.argsort(thr)
+        c = np.cumsum(self.belief.weights[o])
+        return float(np.interp(max_p_bruise, c / c[-1], thr[o]))
+
+    def squeeze_force(self, forces=(4.0, 3.0, 2.0, 1.5, 1.0), max_p_bruise=0.02):
+        """The strongest squeeze whose bruise risk under the belief stays below ``max_p_bruise``."""
+        thr = self.bruise_forces(self.squeeze_instrument)
         w = self.belief.weights
         for f in forces:
             p = float(np.sum(w * (f > thr)))
@@ -399,11 +417,12 @@ class AvocadoSDT:
 
     def monitor_squeeze(self, k_meas, force_N=4.0):
         mean, lo, hi = self.expected_squeeze(force_N)
-        rel = 0.1 * 4.0 / force_N
+        from food.end_effector import squeeze_rel_sd
+        rel = squeeze_rel_sd(self.squeeze_instrument, force_N, float(k_meas))
         before = summary_line(self.belief, ("ripeness_stage", "penetrometer_N"))
-        self.perceive([AB.Observation("squeeze", dict(k=float(k_meas), sd=rel * float(k_meas), force_N=force_N),
-                                      self.belief.time_h,
-                                      "PR2 gripper squeeze")])
+        self.perceive([AB.Observation("squeeze", dict(k=float(k_meas), sd=rel * float(k_meas), force_N=force_N,
+                                                      instrument=self.squeeze_instrument),
+                                      self.belief.time_h, f"squeeze ({self.squeeze_instrument})")])
         after = summary_line(self.belief, ("ripeness_stage", "penetrometer_N"))
         verdict = "as expected" if lo <= k_meas <= hi else "surprising"
         rec = MonitoringRecord("SqueezeTest", f"stiffness {lo:.2f}..{hi:.2f} N/mm (95 %), mean {mean:.2f}",
@@ -456,12 +475,13 @@ class AvocadoSDT:
         for i in idx:
             avo = particle_avocado(self.belief, i)
             stage, plane = avo.p["ripeness_stage"], PRC.CutPlane(0.0, covered_deg)
+            L = self.ee_limits or {}
             if task == "CutRoundSeed":
-                outs.append(PRC.cut_round_seed(avo, plane, rng, stage))
+                outs.append(PRC.cut_round_seed(avo, plane, rng, stage, L.get("cut", 40.0)))
             elif task == "TwistApart":
-                outs.append(PRC.twist_apart(avo, plane, rng, stage, covered_deg))
+                outs.append(PRC.twist_apart(avo, plane, rng, stage, covered_deg, L.get("twist", 1.5)))
             else:
-                outs.append(PRC.remove_seed(avo, rng, stage, "spoon"))
+                outs.append(PRC.remove_seed(avo, rng, stage, "spoon", L.get("spoon", 25.0)))
         return outs
 
     def monitor(self, task, outcome, expected):
@@ -472,8 +492,11 @@ class AvocadoSDT:
         m = outcome.measured.get(key)
         surprising = p_out < 0.05
         q_txt = ""
+        self.last_monitor = dict(task=task, key=key, measured=m, quantile=None)
         if m is not None and len(vals):
             q = float(np.mean(vals <= m))
+            self.last_monitor.update(quantile=round(q, 3), p5=float(np.percentile(vals, 5)),
+                                     p95=float(np.percentile(vals, 95)))
             surprising |= q < 0.025 or q > 0.975
             q_txt = (f"; {key} imagined {np.percentile(vals, 5):.2f}..{np.percentile(vals, 95):.2f}, measured "
                      f"{m:.2f} (quantile {q:.2f})")
