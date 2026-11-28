@@ -369,9 +369,12 @@ class AvocadoKitchen:
             _, T = EE.grasp_capacity(inst, bruise_N=safe, r_m=r)
             grip = EE.grip_force(inst, safe)
             hurt = grip > self.truth.bruise_force(inst)
+            if grip > safe * 1.001:                  # the robot KNOWS it grips above what its belief calls safe
+                self.expected_bruise = True
             self.bruised = self.bruised or hurt
             caps.append(T)
-            terms[role] = dict(instrument=inst, grip_N=round(grip, 2), T_cap_Nm=round(T, 3), bruised=hurt)
+            terms[role] = dict(instrument=inst, grip_N=round(grip, 2), safe_N=round(safe, 2), T_cap_Nm=round(T, 3),
+                               bruised=hurt)
         self.ee_terms["twist"] = dict(terms, T_max_Nm=round(min(caps), 3))
         return min(caps)
 
@@ -400,7 +403,8 @@ class AvocadoKitchen:
         self.half_clocks = {}            # tag -> (FruitClock of the cut half, storage treatment)
         self.clock_h = 0.0
         self.remnant = 0.0
-        self.bruised = False
+        self.bruised = False                 # hidden truth (simulator)
+        self.expected_bruise = False         # what the robot itself expects (grip above its believed safe force)
         self.ee_terms = {}               # step -> the end-effector terms applied (food/end_effector.py, TW-05)
         self.gouged = False              # per fruit (the live axiom audit found it carried over a reset)
         self.node = None
@@ -616,8 +620,11 @@ class AvocadoKitchen:
             txt += f"; head camera image: {SDT.summary_line(self.node.belief)}"
         return txt
 
-    def do_squeeze(self):
-        force, p = self.node.squeeze_force()
+    def do_squeeze(self, force=None):
+        """``force``: from the resolved SqueezeTest designator (KnowRob: AdmissibleSqueeze); else the belief's own."""
+        p = None
+        if force is None:
+            force, p = self.node.squeeze_force()
         if force is None:
             return f"not squeezed: every force risks a bruise (P >= {p:.2f})"
         g = self.geometry()

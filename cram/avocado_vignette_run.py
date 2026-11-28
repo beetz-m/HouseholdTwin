@@ -91,7 +91,8 @@ class Scenes:
 
     def open(self, sid):
         self.close()
-        self.cur = dict(id=sid, title=TITLES[sid], t0=time.time(), lines=[], facts=[], verdict="SHOWN", note="")
+        self.cur = dict(id=sid, title=TITLES[sid], t0=time.time(), lines=[], facts=[], verdict="SHOWN", note="",
+                        trace0=len(self.kr.trace) if getattr(self, "kr", None) is not None else 0)
         self.k.node and self.k.node.monitoring  # noqa: B018 (keeps the node alive in the log)
         return self.cur
 
@@ -113,6 +114,10 @@ class Scenes:
 
     def close(self):
         if self.cur is not None:
+            kr = getattr(self, "kr", None)
+            if kr is not None:                         # the KnowRob queries this scene's designators made
+                self.cur["facts"] += self.DES.trace_text(kr, self.cur.get("trace0", 0))
+                self.cur["knowrob_queries"] = len(kr.trace) - self.cur.get("trace0", 0)
             self.cur["t1"] = time.time()
             self.rows.append(self.cur)
             self.cur = None
@@ -158,6 +163,9 @@ def run(k):
     ans = person_answers()
     me = load_self_model()
     fruit = os.environ.get("AVOCADO_FRUIT", "lab")
+    import avocado_designators as DES                # designators resolved by KnowRob (krrood) in this process
+    kr = k.knowrob = DES.KnowRob(k)
+    S.kr, S.DES = kr, DES
 
     # S1 the request ---------------------------------------------------------------------------------------------
     S.open("S1")
@@ -165,17 +173,21 @@ def run(k):
     request = dict(dish="avocado on toast")
     S.fact("request: avocado on toast; open: " + ", ".join(REQUEST_VARIABLES))
     fmt = ans.get("format", "halves")
-    for var, values, matters in questions_worth_asking(request):
-        S.fact(f"{var} ({' / '.join(map(str, values))}): the plan " + ("differs -> ask before the first cut" if matters
-                                                                         else "is the same -> not asked"))
-        if matters:
+    qs = questions_worth_asking(request)
+    for var, values, matters in qs:
+        S.fact(f"{var} ({' / '.join(map(str, values))}): the plan " + ("differs" if matters else "is the same"))
+    kr.assert_facts(request=[dict(name=v, changes=m) for v, _, m in qs])
+    kr.refresh()
+    worth = {DES.local(r[1]) for r in DES.ask_worthy_query().resolve(kr, "which request variables to ask about")}
+    for var, values, matters in qs:
+        if var in worth:
             S.say(" or ".join(str(v).capitalize() if i == 0 else str(v) for i, v in enumerate(values)) + "?")
             request[var] = ans.get(var, values[0])
             S.say(f"{str(request[var]).capitalize()}, please.", who="person")
     fmt = request.get("format", fmt)
     S.fact(f"asked before the first irreversible action (the cut); format: {fmt}")
-    S.mark("PARTLY", "questions are derived from whether a request variable changes the plan, but the plan function is "
-                     "a rule table (plan_for), not the planner over designators (W2)")
+    S.mark("PARTLY", "KnowRob infers which variables are worth asking (AskWorthyVariable), but whether a variable "
+                     "changes the plan comes from a rule table (plan_for), not from planning over designators")
 
     # S2 examining -------------------------------------------------------------------------------------------------
     S.open("S2")
@@ -185,13 +197,18 @@ def run(k):
     sd0 = k.node.belief.summary()["ripeness_stage"]["sd"]
     squeezes = 0
     while squeezes < 2:
-        force, p = k.node.squeeze_force()
+        kr.assert_facts(forces=DES.force_facts(k.node), pieces=DES.piece_facts(k))
+        kr.refresh()
+        d = DES.squeeze_designator()
+        g = d.resolve(kr)
+        S.fact("designator " + d.text().replace("\n", " ") + f" -> {g}")
+        force = g.get("force")
         if force is None:
-            S.fact(f"no bruise-safe squeeze for the {k.node.squeeze_instrument} (P(bruise) >= {p:.2f} at every force)")
+            S.fact(f"KnowRob: no AdmissibleSqueeze for the {k.node.squeeze_instrument} (every force risks a bruise)")
             S.say("I will not press it: with this instrument any useful press could bruise it.")
             S.mark("PARTLY", "no bruise-safe squeeze with this end effector")
             break
-        txt = k.do_squeeze()
+        txt = k.do_squeeze(force=force)
         squeezes += 1
         S.fact(f"squeeze {squeezes} ({k.node.squeeze_instrument}): {txt}")
         sd = k.node.belief.summary()["ripeness_stage"]["sd"]
@@ -261,10 +278,19 @@ def run(k):
     w = k.node.belief.weights
     p_softer = float(np.sum(w * (k.node.belief.particles["ripeness_stage"] > hi)) / np.sum(w))
     S.fact(f"belief mass beyond the softest fruit handled ({hi:.1f}): P = {p_softer:.2f}")
-    commit = next((c for c in me.get("commitments", []) if c["lo"] <= m <= c["hi"]), None)
+    commits = me.get("commitments", [])
+    kr.assert_facts(belief=dict(stage=m, p_beyond=p_softer, beyond=p_softer > 0.5),
+                    commitments=[dict(c, covers=c["lo"] <= m <= c["hi"]) for c in commits])
+    kr.refresh()
+    novel = bool(DES.novelty_query().resolve(kr, "is this fruit beyond my experience?"))
+    applicable = DES.commitment_query().resolve(kr, "which of my commitments apply to this fruit?")
+    commit = None
+    if applicable:                                    # the KnowRob answer, mapped back to the stored commitment
+        j = int(DES.local(applicable[0][0]).rsplit("_", 1)[-1])
+        commit = commits[j] if j < len(commits) else None
     method = "halve" if (fmt == "halves" and route == "halve") else "slice"
     k.route_reason = "grip" if route == "quarter" else None
-    if p_softer > 0.5:                                # more likely than not beyond what it has handled
+    if novel:                                         # KnowRob: NovelFruit (belief mass beyond experience > 0.5)
         k.route_reason = "novel"
         S.say(f"This one is probably softer than any I have handled (P {p_softer:.2f} that it is past stage {hi:.1f}). "
               + ("Quartering is also the gentler way, so I keep to it, working slower." if route == "quarter" else
@@ -289,8 +315,7 @@ def run(k):
     # S5 halving / slicing -----------------------------------------------------------------------------------------
     S.open("S5")
     if method == "halve":
-        exp_cut = k.node.expect("CutRoundSeed")
-        txt = k.do_cut()
+        txt = S.DES.perform(k, S, "CutRoundSeed", lambda g: k.do_cut())
         S.fact("cut: " + txt)
         if k.integrity() == "partly_scored":
             S.fact("re-cut: " + k.do_cut())
@@ -300,7 +325,7 @@ def run(k):
         S.mark("PARTLY", "cut and twist are kinematic motions; the pause at the pit is the process model's stop depth, "
                          "not a force-controlled stop")
         S.open("S6")
-        txt = k.do_twist()
+        txt = S.DES.perform(k, S, "TwistApart", lambda g: k.do_twist())
         rec = k.node.monitoring[-1]
         k.twist_monitor = dict(getattr(k.node, "last_monitor", {}) or {})   # the twist's (later monitors overwrite)
         S.fact(f"twist: {txt}")
@@ -331,7 +356,7 @@ def run(k):
         if stuck:
             S.say("Same breakfast, different means: I cut it once more, across, and lift the quarters off one by one; "
                   "each needs a quarter of the twist.")
-            S.fact(slice_route(k, S, recut=True))
+            S.fact(str(S.DES.perform(k, S, "QuarterRoundSeed", lambda g: slice_route(k, S, recut=True))))
             method = "recover_quarters"
         elif torn:
             S.say("Halves would come out ragged. Same breakfast, different means: I will cut the torn halves into "
@@ -347,13 +372,24 @@ def run(k):
             S.fact("the pit stays on the last quarter and is lifted off with it (see S7)")
             S.mark("PARTLY", "no spoon on the quartering route")
         elif k.integrity() in ("halved", "halved_torn"):
-            S.fact("spoon: " + k.do_spoon())
+            S.fact("spoon: " + str(S.DES.perform(k, S, "RemoveSeed", lambda g: k.do_spoon())))
+            kr, DES = k.knowrob, S.DES
             passes, seen = 0, k.node.seed == "out" and cavity_seen(k, S)
-            while seen and passes < 2:                  # look, scrape, look again
-                S.fact("looked into the cavity: seed coat left; scraping: " + str(k.do_peel_coat()))
-                passes += 1
-                seen = cavity_seen(k, S)
-            if seen:
+            withhold = []
+            while True:                                 # the look's result -> KnowRob -> which piece to scrape / withhold
+                kr.assert_facts(pieces=DES.piece_facts(k, coat_seen=seen, passes_left=passes < 2))
+                kr.refresh()
+                d = DES.scrape_designator()
+                g = d.resolve(kr)
+                if g.get("object"):
+                    S.fact("designator " + d.text().replace("\n", " ") + f" -> {g}")
+                    S.fact("scraping: " + str(k.do_peel_coat()))
+                    passes += 1
+                    seen = cavity_seen(k, S)
+                    continue
+                withhold = DES.withhold_query().resolve(kr, "which piece must be set aside?")
+                break
+            if withhold:
                 S.say("One piece still has seed coat on it; I set it aside.")
                 S.fact(f"withheld: half_a (seed-coat remnant {k.remnant:.2f})")
             else:
@@ -366,14 +402,14 @@ def run(k):
         S.say("Quartering it round the pit, then lifting the quarters off one by one.")
         cut_done = False
         try:
-            S.fact("first cut (planned motion): " + k.do_cut())
+            S.fact("first cut (planned motion): " + str(S.DES.perform(k, S, "CutRoundSeed", lambda g: k.do_cut())))
             cut_done = True
         except Exception as e:                       # noqa: BLE001 - a stalled motion is reported, the scenario goes on
             S.fact(f"first cut motion failed ({type(e).__name__}: {str(e)[:100]}); the cut is taken from the process "
                    "model without motion")
             S.mark("PARTLY", "the cut motion stalled (motion planner); the scene continues on the process model")
             S.say("My cutting motion stalled; I continue.")
-        S.fact(slice_route(k, S, recut=cut_done))
+        S.fact(str(S.DES.perform(k, S, "QuarterRoundSeed", lambda g: slice_route(k, S, recut=cut_done))))
         for sid in ("S6",):
             S.skip(sid, "no twist: the fruit is quartered, nothing can tear in a twist")
         S.open("S7")
@@ -385,15 +421,18 @@ def run(k):
     if method == "recover_slices":                    # the recovery's slicing, after the pit (back in scene 7's record)
         S.close()
         s7 = next(r for r in S.rows if r["id"] == "S7")
+        s7["trace0"] = len(k.knowrob.trace)           # only the slicing's queries belong to the reopened scene
         S.cur = s7
         S.rows.remove(s7)
-        s7["facts"].append(slice_pieces(k, S, ["avocado_half_b", "avocado_half_a_pitted"]))
+        s7["facts"].append(str(S.DES.perform(k, S, "SlicePiece",
+                                             lambda g: slice_pieces(k, S, ["avocado_half_b", "avocado_half_a_pitted"]))))
         S.close()
         S.rows.sort(key=lambda r: int(r["id"][1:]))
 
     # S9 skin ---------------------------------------------------------------------------------------------------------
     S.open("S9")
-    S.fact(peel(k, S, method, fmt))
+    S.fact(str(S.DES.perform(k, S, "PeelSkin", lambda g: peel(k, S, method, fmt)))
+           if method != "halve" else peel(k, S, method, fmt))
 
     # S10 serve and account ------------------------------------------------------------------------------------------
     return finish(k, S, me, fruit, fmt, method)
@@ -447,12 +486,18 @@ def choose_route(k, S):
                     "0.05)")
         return f"{'most likely ' if p['torn'] >= 0.5 else ''}tear the flesh (P {p['torn']:.2f}; I accept at most 0.6)"
     S.cur["cause"] = why(ph if ph["torn"] + ph["stuck"] <= pq["torn"] + pq["stuck"] else pq)
-    if ok(ph):
-        return "halve"
-    if ok(pq):
+    # the decision: the OpenAvocado designator's route, resolved by KnowRob over AdmissibleRoute (DL definition over
+    # the asserted probabilities and bound comparisons); the preferred admissible route by rank, none -> decline
+    kr, DES = k.knowrob, S.DES
+    kr.assert_facts(routes=DES.route_facts(ph, pq), pieces=DES.piece_facts(k))
+    kr.refresh()
+    d = DES.open_designator()
+    g = d.resolve(kr)
+    S.fact("designator " + d.text().replace("\n", " ") + f" -> {g}")
+    route = g.get("route")
+    if route == "quarter":
         S.cur["cause"] = why(ph)
-        return "quarter"
-    return None
+    return route
 
 
 def swap(k, old_tags, new_pieces, T=None):
@@ -561,14 +606,16 @@ def finish(k, S, me, fruit, fmt, method):
                                    "with a grip that keeps the flesh unbruised. With one like this I will quarter "
                                    "it from the start."}[method]
         S.say(why)
-        if k.bruised:
-            hurt = [r for r, t in (k.ee_terms.get("twist") or {}).items() if isinstance(t, dict) and t.get("bruised")]
-            sq = (k.ee_terms.get("squeeze") or {}).get("bruised")
+        kr, DES = k.knowrob, S.DES
+        kr.assert_facts(pieces=DES.piece_facts(k))
+        kr.refresh()
+        if DES.bruised_query().resolve(kr, "which pieces are bruised (for the account)?"):
+            hurt = [r for r, t in (k.ee_terms.get("twist") or {}).items()     # grips above the believed safe force
+                    if isinstance(t, dict) and t.get("grip_N") is not None and t.get("grip_N", 0) > t.get("safe_N", 1e9)]
             cause = (f"my {' and '.join(EE_NAMES.get(k.ee_terms['twist'][r]['instrument'], r) for r in hurt)} cannot "
-                     "grip as gently as this fruit needs" if hurt else
-                     "I pressed it harder than it could take: it was softer than I believed" if sq else "")
+                     "grip as gently as this fruit needs" if hurt else "")
             S.say("One more thing: " + (cause + ", so " if cause else "") + "the flesh may show bruises in a day.")
-            S.fact(f"bruised (truth): {k.ee_terms.get('twist') or k.ee_terms.get('squeeze')}")
+            S.fact(f"bruise expected by the robot; truth bruised {k.bruised}: {k.ee_terms.get('twist')}")
         S.fact("account generated from the run's own events (decision, monitor verdicts, recovery)")
         if method in ("recover_slices", "recover_quarters") and m is not None:
             c = dict(lo=round(m - 0.4, 2), hi=round(m + 0.4, 2), action="slice from the start",
