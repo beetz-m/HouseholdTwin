@@ -13,7 +13,23 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-IAI_APARTMENT = Path.home() / "ros_ws/install/share/iai_apartment/urdf/apartment.urdf"
+def _iai_apartment() -> Path:
+    """the iai_apartment URDF of the sourced ROS workspace (ament index), else of $ROS_WORKSPACE, ~/ros_ws or
+    ~/WORK/ros2_ws (the laptop's)"""
+    try:
+        from ament_index_python.packages import get_package_share_directory
+        p = Path(get_package_share_directory("iai_apartment")) / "urdf/apartment.urdf"
+        if p.exists():
+            return p
+    except Exception:  # noqa: BLE001 - no ament index or package: try the known workspaces
+        pass
+    for ws in (os.environ.get("ROS_WORKSPACE"), Path.home() / "ros_ws", Path.home() / "WORK/ros2_ws"):
+        if ws and (Path(ws) / "install/share/iai_apartment/urdf/apartment.urdf").exists():
+            return Path(ws) / "install/share/iai_apartment/urdf/apartment.urdf"
+    return Path.home() / "ros_ws/install/share/iai_apartment/urdf/apartment.urdf"
+
+
+IAI_APARTMENT = _iai_apartment()
 
 
 def apartment_name() -> str:

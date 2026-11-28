@@ -13,7 +13,11 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
 > build the assist stack as described there; don't switch or reset checkouts other sessions work in. Find free ports
 > (never stop another session's viewer). Run the scripted check and compare its four STEP lines with the doc. Then
 > start the lab and open the lab page in my browser. Also unpack the avocado explorer's data from lab-data, start
-> avocado_explorer/run.sh (check that it prints 22/22 agree with the gold) and open the explorer.
+> avocado_explorer/run.sh (check that it prints 22/22 agree with the gold) and open the explorer. If a lab or a
+> viewer of an older version is still running, stop exactly those processes by PID first (only the lab's own: ports
+> 8714, 8772, 8773, 8774), so the new look and the KnowRob pane load. Open CRAMERA at
+> http://127.0.0.1:8714/?live=http://127.0.0.1:8772 and check that the kitchen shows wood, white fronts, a steel sink,
+> a black glass hob and a sky behind the windows, and that the lab log says "appearance: {'enabled': True ...".
 
 ## Steps
 
@@ -94,6 +98,25 @@ avocado_explorer/run.sh                    # http://127.0.0.1:8774/ (AVOCADO_EXP
 ```
 
 `run.sh` prints `22/22 agree with the gold` before it starts the server. See `avocado_explorer/README.md`.
+
+## Realistic look in CRAMERA
+
+`cram/appearance.py` gives the kitchen, the tools and the avocado physically based materials and lights the kitchen.
+`cram/avocado_lab.sh` applies it automatically; nothing extra needs to be downloaded:
+- **Textures:** they are procedural and are generated on the first lab start, in a few seconds, into
+  `cram/appearance_build/` (gitignored).
+- **Materials:** the kitchen has white matte lacquer fronts, an oiled oak worktop and island, a brushed stainless sink
+  and handles, a chrome tap, a black glass-ceramic hob and oven, plaster walls, and an oak floor. The window panes are
+  glass with a daylight sky behind them. The tools are a steel knife with a black handle, a steel spoon and a beech
+  board. The avocado has a pebbled Hass skin (its colour from the twin's ripeness model), flesh bands from green to
+  yellow, endocarp and seed coat textures. The lemon has a pored peel.
+- **Lighting:** daylight through the north windows is the key light, with warm ceiling panels over the kitchen;
+  exposure, ambient occlusion and the shadow box are set too.
+- **What is changed:** only the visual shapes. Collisions, planning and the four STEP lines are unchanged (checked:
+  same results).
+- **Switching off:** `AVOCADO_APPEARANCE=plain cram/avocado_lab.sh` gives the old flat colours.
+- **ROS workspace:** the launcher now finds `~/WORK/ros2_ws` by itself when `~/ros_ws` does not exist, and the
+  apartment is looked up through the sourced workspace, so `ROS_WORKSPACE` is only needed for other places.
 
 ## KnowRob queries in CRAMERA
 

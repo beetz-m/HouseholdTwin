@@ -101,10 +101,14 @@ class AvocadoMeshes:
         return v.min(0), v.max(0)
 
 
-def _body(name, path, rgb, collision, origin):
-    shape = Mesh(origin=HomogeneousTransformationMatrix(origin), filename=path)
-    visual = ShapeCollection([shape])
-    visual.dye_shapes(rgb_color(*rgb))
+def _body(name, path, rgb, collision, origin, part=None):
+    import appearance                       # textured visual (origin baked into a glTF); flat colour when switched off
+    textured = appearance.piece_visual(path, part, origin) if part else None
+    if textured is not None:
+        visual = ShapeCollection([textured])
+    else:
+        visual = ShapeCollection([Mesh(origin=HomogeneousTransformationMatrix(origin), filename=path)])
+        visual.dye_shapes(rgb_color(*rgb))
     coll = ShapeCollection([Mesh(origin=HomogeneousTransformationMatrix(origin), filename=path)]) \
         if collision else ShapeCollection([])
     return Body(name=PrefixedName(name), visual=visual, collision=coll)
@@ -120,7 +124,7 @@ def spawn_piece(world, meshes, piece, world_T_piece, tag, local=None):
     """
     origin = (np.eye(4) if local is None else local) @ meshes.frame_of(piece)
     parts = meshes.manifest["pieces"][piece]["parts"]
-    bodies = [_body(f"{tag}_{p['part']}", os.path.join(meshes.root, p["file"]), p["rgb"], i == 0, origin)
+    bodies = [_body(f"{tag}_{p['part']}", os.path.join(meshes.root, p["file"]), p["rgb"], i == 0, origin, p["part"])
               for i, p in enumerate(parts)]
     piece_world = World()
     with piece_world.modify_world():

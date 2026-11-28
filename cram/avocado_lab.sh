@@ -8,6 +8,10 @@
 #   cram/avocado_lab.sh --do detect,squeeze,cut,twist,spoon     scripted run, recorded, exits
 set -eo pipefail
 cd "$(dirname "$0")"
+# the ROS workspace with iai_pr2_description and iai_apartment: $ROS_WORKSPACE, else ~/ros_ws, else ~/WORK/ros2_ws
+if [ -z "${ROS_WORKSPACE:-}" ] && [ ! -d "$HOME/ros_ws/install" ] && [ -d "$HOME/WORK/ros2_ws/install" ]; then
+  ROS_WORKSPACE="$HOME/WORK/ros2_ws"
+fi
 ROS_WS="${ROS_WORKSPACE:-$HOME/ros_ws}"
 source /opt/ros/jazzy/setup.bash; source "$ROS_WS/install/setup.bash"
 set -u
