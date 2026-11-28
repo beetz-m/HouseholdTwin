@@ -7,17 +7,16 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
 
 ## Prompt for a Claude session on the laptop
 
-> Set up and start the CRAMERA lab "Preparing an avocado" from beetz-m/HouseholdTwin, following
-> docs/AVOCADO_LAB_LAPTOP.md in that repo. Clone or pull the repo to ~/Documents/HouseholdTwin. Unpack the lab data
-> from branch lab-data and check its checksum. If ~/.virtualenvs/cramera-assist is missing or fails the import check,
-> build the assist stack as described there; don't switch or reset checkouts other sessions work in. Find free ports
-> (never stop another session's viewer). Run the scripted check and compare its four STEP lines with the doc. Then
-> start the lab and open the lab page in my browser. Also unpack the avocado explorer's data from lab-data, start
-> avocado_explorer/run.sh (check that it prints 22/22 agree with the gold) and open the explorer. If a lab or a
-> viewer of an older version is still running, stop exactly those processes by PID first (only the lab's own: ports
-> 8714, 8772, 8773, 8774), so the new look and the KnowRob pane load. Open CRAMERA at
-> http://127.0.0.1:8714/?live=http://127.0.0.1:8772 and check that the kitchen shows wood, white fronts, a steel sink,
-> a black glass hob and a sky behind the windows, and that the lab log says "appearance: {'enabled': True ...".
+> Update and start the avocado lab from beetz-m/HouseholdTwin following docs/AVOCADO_LAB_LAPTOP.md. Pull
+> ~/Documents/HouseholdTwin (clone it if missing); unpack avocado_lab_data.tar.gz and avocado_explorer_data.tar.gz from
+> branch lab-data. If ~/.virtualenvs/cramera-assist is missing or fails the import check, build the assist stack as
+> described (don't switch or reset checkouts other sessions work in). Stop only an old avocado lab, its viewer and
+> its knowledge-base sidecars (cram/avocado_lab.sh, cramera on the lab's viewer port, avocado_explorer/server.py), by
+> PID. If 8714/8772/8773 belong to someone else, use free ports via AVOCADO_VIEWER_PORT/AVOCADO_LIVE_PORT/
+> AVOCADO_PANEL_PORT. Run the scripted check (four STEP lines as in the doc; it also writes the recording
+> avocado_halve_pit), then start the lab and the avocado explorer. Check: the lab log says "appearance: {'enabled':
+> True"; curl the plugin's /api/plugins/avocado-knowrob/status (ready) and /structure; open the hub
+> https://claude.ai/artifact/AJA2U4fHk3H4qzGR58jPMc in my browser and tell me which ports to enter there if they differ.
 
 ## Steps
 
@@ -98,6 +97,19 @@ avocado_explorer/run.sh                    # http://127.0.0.1:8774/ (AVOCADO_EXP
 ```
 
 `run.sh` prints `22/22 agree with the gold` before it starts the server. See `avocado_explorer/README.md`.
+
+## The hub (top-level interface)
+
+**https://claude.ai/artifact/AJA2U4fHk3H4qzGR58jPMc** (private). Each card opens CRAMERA configured for one research
+task (`?task=<id>`, defined in `cram/avocado_knowrob/src/cramera_avocado_knowrob/web/tasks.json`). The tasks:
+- prepare with designators;
+- why this plan (intention), how it is carried out (realization), what the robot believes (causal);
+- perception guided by the task, and perception from the image alone;
+- replay the halve-and-pit run, and the anatomy;
+- the standalone avocado explorer.
+
+Enter the laptop's ports on the hub if they are not 8714/8772/8773/8774. Live tasks need the running lab. The replay
+and anatomy tasks need the recording `avocado_halve_pit`, which the scripted check writes.
 
 ## Realistic look in CRAMERA
 
