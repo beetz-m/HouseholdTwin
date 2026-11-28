@@ -161,6 +161,42 @@
     "view": "claims"
    },
    "question": "Which entries [ME] solves [MP] on [BWS] are corroborated, refuted or undecided, and what does layer 1 leave open?"
+  },
+  {
+   "id": "garmi_hybrid",
+   "group": "Compare",
+   "robot": "hybrid",
+   "title": "GARMI at the counter: Fin Ray gripper + tool changer",
+   "question": "GARMI's upper body on a compact omnidirectional base at one countertop, with a Fin Ray gripper on the left, a tool changer on the right: the knife, probe and spoon are fetched from a rack. Which instruments does each step use, and where do they lie?",
+   "source": "recording",
+   "scene": "garmi_hybrid_halve_pit",
+   "tab": "knowrob",
+   "frame": "end",
+   "query": "entity(S, [a, 'PreparationStep', ['stepIndex', I], ['usesInstrument', T]]), show(T), label(T, S)"
+  },
+  {
+   "id": "garmi_toolchanger",
+   "group": "Compare",
+   "robot": "toolchanger",
+   "title": "GARMI at the counter: Two tool changers",
+   "question": "GARMI's upper body on a compact omnidirectional base at one countertop, with a tool changer on both arms: every instrument, the gripper included, is fetched from the rack. Which instruments does each step use, and where do they lie?",
+   "source": "recording",
+   "scene": "garmi_toolchanger_halve_pit",
+   "tab": "knowrob",
+   "frame": "end",
+   "query": "entity(S, [a, 'PreparationStep', ['stepIndex', I], ['usesInstrument', T]]), show(T), label(T, S)"
+  },
+  {
+   "id": "garmi_hands",
+   "group": "Compare",
+   "robot": "hands",
+   "title": "GARMI at the counter: Two dexterous hands",
+   "question": "GARMI's upper body on a compact omnidirectional base at one countertop, with a dexterous hand on both arms, holding the knife and spoon like a person (fingers not actuated in the twin). Which instruments does each step use, and where do they lie?",
+   "source": "recording",
+   "scene": "garmi_hands_halve_pit",
+   "tab": "knowrob",
+   "frame": "end",
+   "query": "entity(S, [a, 'PreparationStep', ['stepIndex', I], ['usesInstrument', T]]), show(T), label(T, S)"
   }
  ]
 }
