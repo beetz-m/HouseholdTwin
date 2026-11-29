@@ -34,9 +34,13 @@ Best practices (the ontology module states them as placement norms; numbers from
   P13 working height suits the robot: the work surface relative to the shoulders and the head camera (counter height,
       lift setting) gives a collision-free start posture, reach in the use orientations and a steep enough view;
       chosen in investigation setups, given in a kitchen and compensated by the lift (and the base).
-  P14 approach direction is chosen for the lowest expected failure under the robot's belief (Bayesian risk): e.g. a
-      grasp from the side tolerates height error and avoids reaching over items; the layout keeps the approach side
-      of every item free (lateral clearance), not only the space above it.
+  P14 approach direction is chosen for the lowest expected failure under the robot's belief (Bayesian risk). In
+      perception-guided manipulation under uncertainty a grasp from the side lets the robot SEE how close the hand is:
+      the closing distance runs across the image instead of along the camera's depth axis (the noisiest direction),
+      and the hand does not cover the object (user, 2026-11-29). Measured at CT1's stance: towards the avocado, an
+      approach from above is 26 deg off the line of sight (mostly depth), from the right side 88 deg (in the image
+      plane), from the front 64 deg. The layout keeps every item's approach side free (lateral clearance) and in view.
+      A heuristic: the twin compares approach directions by expected failure over the belief.
   P15 end-state comfort: an item lies and is oriented so that the grasp taken at pick-up ends, at its use, in a
       comfortable posture (away from joint limits, no regrasp): the knife's handle points to the tool hand, its blade
       such that the grasp from the holder is already the cutting grasp.
