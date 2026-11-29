@@ -1,0 +1,140 @@
+{
+ "instance": "3",
+ "instances": [
+  3
+ ],
+ "surface": "oak_board",
+ "trials": 300,
+ "rows": [
+  {
+   "v": 0.2,
+   "outcomes": {
+    "intact": 300
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  },
+  {
+   "v": 0.3,
+   "outcomes": {
+    "intact": 190,
+    "microcracked": 110
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  },
+  {
+   "v": 0.4,
+   "outcomes": {
+    "check": 300
+   },
+   "clean_open": 0.797,
+   "mean_shards_in_cup": 0.2
+  },
+  {
+   "v": 0.5,
+   "outcomes": {
+    "check": 300
+   },
+   "clean_open": 0.74,
+   "mean_shards_in_cup": 0.25
+  },
+  {
+   "v": 0.6,
+   "outcomes": {
+    "cracked_open": 300
+   },
+   "clean_open": 0.817,
+   "mean_shards_in_cup": 0.17
+  },
+  {
+   "v": 0.7,
+   "outcomes": {
+    "cracked_open": 300
+   },
+   "clean_open": 0.767,
+   "mean_shards_in_cup": 0.22
+  },
+  {
+   "v": 0.8,
+   "outcomes": {
+    "cracked_open": 300
+   },
+   "clean_open": 0.723,
+   "mean_shards_in_cup": 0.27
+  },
+  {
+   "v": 0.9,
+   "outcomes": {
+    "shattered": 300
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  },
+  {
+   "v": 1.0,
+   "outcomes": {
+    "shattered": 300
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  },
+  {
+   "v": 1.1,
+   "outcomes": {
+    "shattered": 300
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  },
+  {
+   "v": 1.2,
+   "outcomes": {
+    "shattered": 300
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  },
+  {
+   "v": 1.3,
+   "outcomes": {
+    "shattered": 300
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  },
+  {
+   "v": 1.4,
+   "outcomes": {
+    "shattered": 300
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  },
+  {
+   "v": 1.5,
+   "outcomes": {
+    "shattered": 300
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  },
+  {
+   "v": 1.6,
+   "outcomes": {
+    "shattered": 300
+   },
+   "clean_open": 0.0,
+   "mean_shards_in_cup": null
+  }
+ ],
+ "best": {
+  "v": 0.6,
+  "outcomes": {
+   "cracked_open": 300
+  },
+  "clean_open": 0.817,
+  "mean_shards_in_cup": 0.17
+ },
+ "status": "SIMULATION (food/egg_crack.py; strike-model constants ILLUSTRATIVE)"
+}

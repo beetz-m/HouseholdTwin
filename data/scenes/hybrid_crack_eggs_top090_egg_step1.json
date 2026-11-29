@@ -11,46 +11,46 @@
   {
    "step": "pre-grasp above egg_1",
    "result": "ok",
-   "seconds": 1.3
+   "seconds": 1.5
   },
   {
    "step": "to the equator",
    "result": "ok",
-   "seconds": 1.2
+   "seconds": 0.8
   },
   {
    "step": "close on the egg",
    "result": "ok",
    "grip": {
     "ok": true,
-    "width_mm": 42.5,
-    "finger_mm": 20.77,
+    "width_mm": 41.2,
+    "finger_mm": 20.11,
     "squeeze_mm": 0.5,
     "commanded_force_N": 5.0,
     "status": "kinematic closure; force commanded, not simulated",
     "finger_distance_mm": {
-     "rightfinger": -0.24,
-     "leftfinger": 2.48
+     "rightfinger": -1.12,
+     "leftfinger": 2.32
     },
     "settle": {
      "final_mm": {
-      "rightfinger": -0.5,
-      "leftfinger": -0.5
+      "rightfinger": -0.44,
+      "leftfinger": -0.55
      },
-     "per_finger_mm": 19.15,
+     "per_finger_mm": 19.01,
      "rounds": [
       {
-       "per_finger_mm": 20.77,
+       "per_finger_mm": 20.11,
        "distances_mm": {
-        "rightfinger": -0.24,
-        "leftfinger": 2.48
+        "rightfinger": -1.12,
+        "leftfinger": 2.32
        }
       },
       {
-       "per_finger_mm": 19.15,
+       "per_finger_mm": 19.01,
        "distances_mm": {
-        "rightfinger": -0.5,
-        "leftfinger": -0.5
+        "rightfinger": -0.44,
+        "leftfinger": -0.55
        }
       }
      ]
@@ -69,16 +69,73 @@
   {
    "step": "carry over the strike spot",
    "result": "ok",
-   "seconds": 0.9
+   "seconds": 1.0
   },
   {
    "step": "lower to strike height",
    "result": "ok",
    "seconds": 0.8
+  },
+  {
+   "step": "turn the egg +45 deg",
+   "result": "ok",
+   "seconds": 1.0
+  },
+  {
+   "step": "shell protrudes below the hand",
+   "result": "ok",
+   "protrusion_mm": 7.0
+  },
+  {
+   "step": "contact height from the shell",
+   "result": "ok",
+   "lowest_point_above_board_mm": 38.1
+  },
+  {
+   "step": "strike 1 at 0.50 m/s (commanded)",
+   "result": "ok",
+   "seconds": 0.8
+  },
+  {
+   "step": "strike outcome 1",
+   "result": "check",
+   "crack_model": {
+    "attempt": 1,
+    "v": 0.5,
+    "polar_deg": 45.0,
+    "state": "check",
+    "F_peak_N": 66.5,
+    "F_crack_N": 37.5,
+    "shards_inside": 0
+   }
+  },
+  {
+   "step": "back up",
+   "result": "ok",
+   "seconds": 0.8
+  },
+  {
+   "step": "over the catch cup",
+   "result": "ok",
+   "seconds": 1.0
+  },
+  {
+   "step": "open over the cup (EMULATED)",
+   "result": "ok",
+   "open_up": {
+    "ok": true,
+    "yolk": "whole",
+    "shards_in_cup": 1
+   }
+  },
+  {
+   "step": "fish the shell piece out with a half shell (EMULATED)",
+   "result": "ok",
+   "shards_left": 0
   }
  ],
  "physics": {
-  "states_checked": 66,
+  "states_checked": 101,
   "violations": 0,
   "worst": [],
   "allowed_max_mm": {},
