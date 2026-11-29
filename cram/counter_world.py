@@ -29,14 +29,18 @@ sys.path.insert(0, str(HERE))
 URDF = HERE / "robots/garmi_hybrid/garmi_hybrid.urdf"
 
 COUNTER_TOP = 0.90                      # standard kitchen worktop height (DIN EN 1116 range 0.85-0.95; here 0.90)
-COUNTER_FRONT_X = 2.07                  # the board (X = 2.4) lies 0.33 m behind the front edge
+# the BWS layout (2026-11-29, measured with cram/bws_physics.py): the counter's front edge 0.20 m from the board (X 2.4;
+# the board's near edge 0.03 m inside the counter) and the base 0.15 m further back than at first, so that GARMI's body
+# clears the worktop (29 mm) and the cabinet (52 mm) with the arms parked and the lift at mid height, and the arms still
+# reach the board; looking at the board needs a step back (avocado_kitchen WORK_POSE 'look')
+COUNTER_FRONT_X = float(os.environ.get("GARMI_COUNTER_FRONT_X", "2.20"))
 COUNTER_SIZE = (0.65, 1.40, COUNTER_TOP)  # depth (x), width (y), height (z)
 WORKTOP_THICKNESS = 0.04                # oak worktop slab on the cabinet (the apartment's kitchen; ILLUSTRATIVE)
 BASE_GAP = 0.04                        # between the base's front face and the counter
 BASE_HALF = 0.26                        # half the compact base's size (garmi_compact.BASE_SIZE)
 
 
-BASE_DX = float(os.environ.get("GARMI_BASE_DX", "0"))   # shift of the base from its default (front edge, centred on the
+BASE_DX = float(os.environ.get("GARMI_BASE_DX", "-0.15"))   # shift of the base from its default (front edge, centred on the
 BASE_DY = float(os.environ.get("GARMI_BASE_DY", "0"))   # board): tuning the work place into the arms' best region
 
 

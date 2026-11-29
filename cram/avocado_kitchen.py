@@ -76,13 +76,21 @@ from avocado_world import (FRUIT_CUT_HORIZONTAL, Avocado, AvocadoMeshes, resting
 logger = logging.getLogger("avocado_kitchen")
 
 ROBOT = os.environ.get("AVOCADO_ROBOT", "pr2")        # pr2 (apartment) | hybrid | toolchanger | hands (GARMI, counter)
+# GARMI's lift for the work at the counter: the head tilts at most 45 deg (o1_motor_2), so from mid height the board
+# lies at the edge of the gaze and a look leans the body forward into the counter; GARMI_LIFT=MID restores the former
+GARMI_LIFT = getattr(__import__("semantic_digital_twin.datastructures.definitions", fromlist=["TorsoState"]).TorsoState,
+                     os.environ.get("GARMI_LIFT", "MID"))   # LOW puts the parked arms into the counter
 GARMI = ROBOT != "pr2"
 # GARMI at the countertop (cram/counter_world.py): the rack holds the changer tools right of the work place; slots from
 # the reach map (data/garmi_reach.json). The knife rest, spoon home, lemon, seed drop and half-aside places stay as in
 # the apartment lab (all within reach of the right arm, resp. the left arm, with the base standing still).
 # Work poses of the omni base (offsets from its standard pose at the counter's front edge, centred on the board): the
 # base drives between them; during a step it stands still. CUT: the fruit in the right arm's knife-flat region.
-WORK_POSE = {"standard": (0.0, 0.0), "fruit": tuple(float(v) for v in os.environ.get("GARMI_CUT_OFFSET", "-0.06,-0.20").split(","))}
+WORK_POSE = {"standard": (0.0, 0.0),
+             # step back 0.10 m to look at the board: the head tilts at most 45 deg (o1_motor_2); from the work pose
+             # the gaze would need ~44 deg + the camera offset, and the look leaned the body into the counter
+             "look": (-0.10, 0.0),
+             "fruit": tuple(float(v) for v in os.environ.get("GARMI_CUT_OFFSET", "-0.06,-0.20").split(","))}
 RACK_Y = 1.62                                          # the tool rack: a strip along the counter's right part
 SLOTS = {"probe": (2.30, RACK_Y), "gripper": (2.42, RACK_Y), "finray": (2.25, 2.72)}
 
@@ -141,6 +149,10 @@ ACTIONS = [
     ("rk_detect", "RoboKudo: detect Avocado", "Query(query='detect', obj.type='Avocado', obj.location='cutting_board')"),
     ("rk_examine", "RoboKudo: examine Avocado", "Query(query='examine', obj.type='Avocado'): size, visible tissues; "
      "updates the avocado's SDT node"),
+    ("bws_layout", "BWS layout check (scene template)", "clearance between items at rest; reach of every place"),
+    ("bws_ca", "BWS collision-avoidance view", "pairs Giskard's collision avoidance sees within their buffer now"),
+    ("bws_self", "BWS self distances (physics check)", "robot self-distances below 2 cm (not parent-child)"),
+    ("bws_clearance", "BWS clearance (physics check)", "the robot's closest distance to every other body now"),
     ("look", "Look with RoboKudo", "RoboKudo through the head camera: which avocado tissues are visible "
      "(cram/avocado_robokudo.py)"),
     ("bench", "Scenario benchmark (many fruits)", "the scenario on fruits drawn from the register, scored against the "
@@ -202,16 +214,43 @@ class AvocadoKitchen:
             self.world = setup_world()
         self.meshes = AvocadoMeshes()
         self.counter = surface_height_below(self.world, (X, Y))
-        self.top = spawn_board(self.world, (X, Y + 0.02), self.counter)
+        self.scene = None
+        if GARMI:                       # the scene template (cram/scene_templates.py): places per item and design
+            import scene_templates as ST
+            import counter_world as CW
+            self.scene = ST.layout(os.environ.get("AVOCADO_SCENE_TEMPLATE", "CT1_dual_arm_prep"), ROBOT, (X, Y + 0.02))
+            self.top = spawn_board(self.world, (X, Y + 0.02), self.counter, size=self.scene["board"]["size"])
+            P = self.scene["places"]
+            if self.scene.get("plate"):                   # the plate in the staging zone (a flat disc as a thin box)
+                d = 2 * self.scene["plate"]["radius"]
+                px, py, _ = P["plate"]
+                self.world.merge_world_at_pose(CW._box_world("plate", (d, d, 0.015), (0.93, 0.93, 0.92)),
+                                               HomogeneousTransformationMatrix.from_xyz_rpy(
+                                                   px, py, self.counter + 0.0075, reference_frame=self.world.root))
+        else:
+            self.top = spawn_board(self.world, (X, Y + 0.02), self.counter)
+        if GARMI:
+            P = self.scene["places"]
+            hs = self.scene["holder"]["size"]
+            for name in ("knife_holder", "spoon_holder"):
+                x_, y_, _ = P[name]
+                self.world.merge_world_at_pose(CW._box_world(name, hs, self.scene["holder"]["color"]),
+                                               HomogeneousTransformationMatrix.from_xyz_rpy(
+                                                   x_, y_, self.counter + hs[2] / 2, reference_frame=self.world.root))
+            sx, sy, sh = P["spoon"]
+        else:
+            sx, sy, sh = X - 0.02, Y - 0.26, 0.0
         self.world.merge_world_at_pose(parse_object("spoon.stl"), HomogeneousTransformationMatrix.from_xyz_rpy(
-            X - 0.02, Y - 0.26, self.counter + 0.006, reference_frame=self.world.root))
+            sx, sy, self.counter + sh + 0.006, reference_frame=self.world.root))
         self.spoon = self.world.get_body_by_name("spoon.stl")
         self.spoon_home = self.spoon.global_pose.to_np()
         if GARMI:
             import counter_world as CW
             from garmi_tools import EndEffectors
             self.pr2 = Garmi.from_world(self.world)            # the robot (attribute name kept from the PR2 lab)
-            self.pr2.mobile_base.full_body_controlled = False  # the base stands still while the arms work
+            # full-body motion (user decision 2026-11-29): the base moves with the arms, at a higher cost (plan_running
+            # NaturalMotionExecutor); GARMI_FULL_BODY=0 locks the base as before
+            self.pr2.mobile_base.full_body_controlled = os.environ.get("GARMI_FULL_BODY", "1") == "1"
             self.L, self.R = CW.garmi_arms(self.pr2)
             HANDS_PARK_J6 = float(os.environ.get("GARMI_HANDS_PARK_J6", "2.0"))
             if ROBOT == "hands":    # CRAM's park leaves the dexterous hands hovering over the board (lowest hand mesh
@@ -239,6 +278,8 @@ class AvocadoKitchen:
             z = self.counter + 0.10                           # tools stand in a raised rack (plate on a 30 mm block)
             Rd = M.TOP_ALONG_Y @ M.TOOL_C                     # tool frame: approach (z) straight down
             import counter_world as CW
+            slots_xy = self.scene["slots"] if self.scene is not None else SLOTS
+            SLOTS.clear(); SLOTS.update(slots_xy)              # the design's stations (template overlay)
             for name, (sx, sy) in SLOTS.items():
                 if name in ("probe", "gripper") or (name == "finray" and "left" in self.ee.changer):
                     self.world.merge_world_at_pose(CW._box_world(f"rack_{name}", (0.09, 0.09, 0.03), (0.45, 0.33, 0.22)),
@@ -251,7 +292,7 @@ class AvocadoKitchen:
             self.ee.spawn(self.world, slots)
         self.align = M.cut_alignment_frame(self.world, np.array([X, Y, self.top + 0.03]))
         Rx = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)            # lemon lying, long axis along y
-        self.lemon = spawn_piece(self.world, self.meshes, "lemon", resting(self.meshes, "lemon", *LEMON_HOME,
+        self.lemon = spawn_piece(self.world, self.meshes, "lemon", resting(self.meshes, "lemon", *self.place("lemon", LEMON_HOME),
                                                                             self.counter, R=Rx), "lemon")
         self.lemon_home = self.lemon.global_pose.to_np()
         lo, hi = self.meshes.bounds("lemon", np.c_[np.r_[Rx, [[0, 0, 0]]], [0, 0, 0, 1]])
@@ -300,14 +341,15 @@ class AvocadoKitchen:
         self.__dict__.setdefault("exchanges", []).append(dict(t=time.time(), side=side, off=cur, on=tool))
         self.go("standard")
         if cur == "knife":
-            rest = (KNIFE_REST[0], KNIFE_REST[1], self.counter + 0.007)
-            self.perform(M.lay_down_tool_steps(self.world, arm, rest))
+            rest = self.knife_rest_xyz()
+            self.near(self.knife_rest_xyz()[1]); self.perform(M.lay_down_tool_steps(self.world, arm, rest))
             M.release(self.world, self.knife.root)
             self.knife_in_hand = False
             self.perform(M.back_off_flat_steps(self.world, arm, rest))
         elif cur == "spoon":
             self.put_spoon_back()
         elif cur in ee.slots:
+            self.go_slot(cur, side)
             T = ee.slots[cur]
             Rp = T[:3, :3] @ M.TOOL_C.T                       # the PR2-convention orientation move() expects
             self.perform([ParkArmsAction(arms=[arm]), M.move(self.world, arm, T[:3, 3] + [0, 0, 0.08], Rp),
@@ -317,6 +359,7 @@ class AvocadoKitchen:
             ee.log.append(f"{side}: {cur} back in the rack")
         ee.held[side] = None
         if tool in ee.slots:
+            self.go_slot(tool, side)
             T = ee.slots[tool]
             Rp = T[:3, :3] @ M.TOOL_C.T                       # transfer pose (park), above the slot, down, couple, up
             self.perform([ParkArmsAction(arms=[arm]), M.move(self.world, arm, T[:3, 3] + [0, 0, 0.08], Rp),
@@ -325,6 +368,43 @@ class AvocadoKitchen:
             self.perform([M.move(self.world, arm, T[:3, 3] + [0, 0, 0.08], Rp), ParkArmsAction(arms=[arm])])
             ee.held[side] = tool
             ee.log.append(f"{side}: {tool} coupled")
+        self.go("standard")
+
+    def knife_rest_xyz(self):
+        """where the knife is laid down: the template's knife holder (GARMI), the bare counter (PR2 apartment)"""
+        if self.scene is not None:
+            x_, y_, h = self.scene["places"]["knife"]
+            return (x_, y_, self.counter + h + 0.007)
+        return (KNIFE_REST[0], KNIFE_REST[1], self.counter + 0.007)
+
+    def place(self, name, default):
+        """an (x, y) place of the scene template, or the former constant"""
+        if self.scene is not None and name in self.scene["places"]:
+            return self.scene["places"][name][:2]
+        return default
+
+    def near(self, y, side="right"):
+        """Step sideways so the acting arm's shoulder is beside a place at lateral position ``y`` (knife rest, spoon
+        home, rack): the arm stretched across the worktop otherwise meets the counter (physics monitor, 2026-11-29)."""
+        if not GARMI or os.environ.get("GARMI_NEAR", "0") == "0":
+            return
+        shoulder = -0.20 if side == "right" else 0.20
+        dy = y - shoulder - Y + (0.08 if side == "right" else -0.08)
+        if abs(dy) < 0.12:                                   # close enough: stay
+            return
+        key = f"near_{round(dy, 2)}"
+        WORK_POSE[key] = (0.0, dy)
+        self.go(key)
+
+    def go_slot(self, tool, side):
+        """Step sideways to a rack slot: the exchanging arm's shoulder beside the slot (a stretched arm over the worktop
+        meets the counter; found with the physics monitor and collision avoidance, 2026-11-29)."""
+        if not GARMI or tool not in SLOTS:
+            return
+        sy = SLOTS[tool][1]
+        shoulder = -0.20 if side == "right" else 0.20       # shoulders ~0.2 m beside the base centre (FR3 mounts)
+        WORK_POSE[f"slot_{tool}"] = (0.0, sy - shoulder - Y + (0.08 if side == "right" else -0.08))
+        self.go(f"slot_{tool}")
 
     def go(self, name):
         """Drive the omni base to one of its work poses at the counter (GARMI only)."""
@@ -488,6 +568,8 @@ class AvocadoKitchen:
     def refusal(self, name):
         if name == "reset":
             return None
+        if name in ("bws_ca", "bws_self", "bws_clearance", "bws_layout"):
+            return None
         if name.startswith("mission_") or name in ("vignette", "bench"):
             if self.node is not None and self.integrity() != "whole":
                 return f"the avocado is already cut ({self.integrity()}): reset for a fresh one"
@@ -602,7 +684,10 @@ class AvocadoKitchen:
     def do_detect(self):
         target = Pose.from_xyz_rpy(X, Y, self.top + 0.03, reference_frame=self.world.root)
         if GARMI:          # GARMI stands at the counter already; the lift at mid height puts the shoulders ~0.3 m above it
-            steps = [ParkArmsAction(arms=self.pr2.all_arms), MoveTorsoAction(torso_state=TorsoState.MID)]
+            self.perform([ParkArmsAction(arms=self.pr2.all_arms), MoveTorsoAction(torso_state=GARMI_LIFT)])
+            if os.environ.get("GARMI_LOOK_POSE", "0") == "1":   # a fixed step back to look (with a locked base);
+                self.go("look")                   # with full-body motion the look steps back by itself if it must
+            steps = []
         else:
             steps = [ParkArmsAction(arms=self.pr2.all_arms), MoveTorsoAction(torso_state=TorsoState.HIGH),
                      NavigateAction(target_location=Pose.from_xyz_rpy(*BASE_XYZ, reference_frame=self.world.root))]
@@ -610,6 +695,8 @@ class AvocadoKitchen:
                  LookAtAction(target=target),
                  DetectAction(technique=DetectionTechnique.TYPES, object_sem_annotation=Avocado)]
         self.perform(steps)
+        if GARMI:
+            self.go("standard")
         self.pin_lift()
         self.at_counter = True
         self.node = SDT.AvocadoSDT.on_detection("avocado_1")
@@ -682,7 +769,7 @@ class AvocadoKitchen:
 
     def take_knife(self):
         """Pick the knife up again where it lies (a repair needs it)."""
-        rest = (KNIFE_REST[0], KNIFE_REST[1], self.counter + 0.007)
+        rest = self.knife_rest_xyz()
         self.go("standard")
         if self.spoon_in_hand:
             self.put_spoon_back()
@@ -728,10 +815,10 @@ class AvocadoKitchen:
                 c = self.truth_clock
                 self.half_clocks[tag] = (FruitClock(c.stage, c.rate_per_day, c.hours_ripe, c.ripe_window_h,
                                                     c.spoil_days, cut=True), "none")
-        rest = (KNIFE_REST[0], KNIFE_REST[1], self.counter + 0.007)
+        rest = self.knife_rest_xyz()
         self.perform(M.let_go_at_steps(self.world, self.L, g, self.hold))
         self.go("standard")
-        self.perform(M.lay_down_tool_steps(self.world, self.R, rest))
+        self.near(self.knife_rest_xyz()[1]); self.perform(M.lay_down_tool_steps(self.world, self.R, rest))
         M.release(self.world, self.knife.root)
         self.knife_in_hand = False
         if self.ee is not None:
@@ -752,14 +839,34 @@ class AvocadoKitchen:
             self.qalign = M.quarter_alignment_frame(self.world, np.array([X, Y, self.top + 0.03]))
 
     def _knife_away(self):
-        rest = (KNIFE_REST[0], KNIFE_REST[1], self.counter + 0.007)
+        rest = self.knife_rest_xyz()
         self.go("standard")
-        self.perform(M.lay_down_tool_steps(self.world, self.R, rest))
+        self.near(self.knife_rest_xyz()[1]); self.perform(M.lay_down_tool_steps(self.world, self.R, rest))
         M.release(self.world, self.knife.root)
         self.knife_in_hand = False
         if self.ee is not None:
             self.ee.held["right"] = None
         self.perform(M.back_off_flat_steps(self.world, self.R, rest))
+
+    def _held_bodies(self):
+        """bodies the robot holds or has coupled now (for the physics monitor: contact with the hand is intended)"""
+        out = []
+        if self.knife_in_hand:
+            out += list(self.knife.bodies) if hasattr(self.knife, "bodies") else [self.knife.root]
+        if self.spoon_in_hand:
+            out.append(self.spoon)
+        ee = getattr(self, "ee", None)
+        if ee is not None:
+            for side in ("left", "right"):
+                t = ee.held.get(side)
+                b = getattr(ee, "bodies", {}).get(t) if t else None
+                if b is not None:
+                    out.append(b)
+        for tag, body in self.pieces.items():                 # pieces attached to a gripper (twist, lift)
+            if body.parent_connection is not None and body.parent_connection.parent is not self.world.root and \
+                    "map" not in str(body.parent_connection.parent.name):
+                out.append(body)
+        return out
 
     def do_qcut(self):
         return self.do_quarter_cut()
@@ -807,7 +914,7 @@ class AvocadoKitchen:
         if not self.spoon_in_hand:
             self.go("standard")
             self.perform([ParkArmsAction(arms=self.pr2.all_arms)])   # from the knife work's end pose to a clean start
-            self.perform(M.spoon_grasp_steps(self.world, self.R, self.spoon))
+            self.near(self.spoon_home[1, 3]); self.perform(M.spoon_grasp_steps(self.world, self.R, self.spoon))
             M.attach(self.world, self.spoon, self.R)
             self.spoon_in_hand = True
             if self.ee is not None:
@@ -852,9 +959,9 @@ class AvocadoKitchen:
         hb = self.pieces["avocado_half_b"]
         M.attach(self.world, hb, self.R)
         self.perform(M.twist_motion(self.world, self.R, c))
-        self.perform(M.put_aside_steps(self.world, self.R, HALF_ASIDE, self.top, c[2] - g.cut_z))
+        self.perform(M.put_aside_steps(self.world, self.R, self.place("half_aside", HALF_ASIDE), self.top, c[2] - g.cut_z))
         M.release(self.world, hb)
-        self.perform([M.gripper(self.R, True), M.move(self.world, self.R, (HALF_ASIDE[0], HALF_ASIDE[1], self.top + 0.15),
+        self.perform([M.gripper(self.R, True), M.move(self.world, self.R, (*self.place("half_aside", HALF_ASIDE), self.top + 0.15),
                                                       M.rot_z(90) @ M.TOP_ACROSS)] + M.let_go_steps(self.world, self.L, g))
         return f"{rec.verdict}: {rec.measured}"
 
@@ -866,7 +973,7 @@ class AvocadoKitchen:
             self.exchange("right", None)
         if not self.spoon_in_hand:
             self.go("standard")
-            self.perform(M.spoon_grasp_steps(self.world, self.R, self.spoon))
+            self.near(self.spoon_home[1, 3]); self.perform(M.spoon_grasp_steps(self.world, self.R, self.spoon))
             M.attach(self.world, self.spoon, self.R)
             self.spoon_in_hand = True
             if self.ee is not None:
@@ -891,7 +998,7 @@ class AvocadoKitchen:
         self.half_clocks["avocado_half_a_pitted"] = self.half_clocks.pop("avocado_half_a")
         seed = self.add_piece("seed", T, "avocado_seed", annotate=False)
         M.attach(self.world, seed, self.R)
-        drop = (SEED_DROP[0], SEED_DROP[1], self.top + 0.022)
+        drop = (*self.place("seed_drop", SEED_DROP), self.top + 0.022)
         self.perform(M.spoon_moves(self.world, self.R, lift + M.seed_drop_waypoints(drop), self.tool_T_spoon))
         p = seed.global_pose.to_np()[:3, 3]
         self.drop_piece("avocado_seed")                              # the seed rolls off the spoon onto the board
@@ -908,7 +1015,7 @@ class AvocadoKitchen:
         if self.spoon_in_hand:                                       # put the spoon back where it was
             self.put_spoon_back()
         if not self.knife_in_hand:                                   # take the knife up again where it lies
-            rest = (KNIFE_REST[0], KNIFE_REST[1], self.counter + 0.007)
+            rest = self.knife_rest_xyz()
             self.perform(steps + [M.gripper(self.R, True)] + M.lay_down_tool_steps(self.world, self.R, rest) +
                          [M.gripper(self.R, False)])
             M.attach(self.world, self.knife.root, self.R)
@@ -925,6 +1032,7 @@ class AvocadoKitchen:
 
     def put_spoon_back(self):
         self.go("standard")
+        self.near(self.spoon_home[1, 3])
         steps, p, Rm = M.spoon_back_steps(self.world, self.R, self.spoon_home, self.tool_T_spoon)
         self.perform(steps)
         M.release(self.world, self.spoon)
@@ -938,7 +1046,7 @@ class AvocadoKitchen:
         """Lift the seed-coat sheets left in the cavity with the spoon tip (enforces 'cavity clean')."""
         g = self.geometry()
         if not self.spoon_in_hand:
-            self.perform(M.spoon_grasp_steps(self.world, self.R, self.spoon))
+            self.near(self.spoon_home[1, 3]); self.perform(M.spoon_grasp_steps(self.world, self.R, self.spoon))
             M.attach(self.world, self.spoon, self.R)
             self.spoon_in_hand = True
             self.tool_T_spoon = (np.linalg.inv(self.R.end_effector.tool_frame.global_pose.to_np()) @
@@ -1023,6 +1131,77 @@ class AvocadoKitchen:
         after = SDT.summary_line(self.node.belief, ("length_L", "diameter_D")) if self.node else ""
         return (f"{r.text_result}: " + "; ".join(f"{o.uid}: {', '.join(o.attribute)}" for o in r.res)
                 + f" | SDT belief {before} -> {after} (truth L {self.truth.hp['length_L']:.1f}, D {self.truth.hp['diameter_D']:.1f})")
+
+    def do_bws_self(self):
+        """robot self-distances below 2 cm between bodies that are not parent and child"""
+        from semantic_digital_twin.collision_checking.collision_matrix import CollisionCheck, CollisionMatrix
+        rb = [b for b in self.pr2.bodies if b.has_collision()]
+        adj = set()
+        for b in rb:
+            pc = b.parent_connection
+            if pc is not None:
+                adj.add(frozenset((id(b), id(pc.parent))))
+        checks = {CollisionCheck.create_and_validate(a, b, 0.02) for i, a in enumerate(rb) for b in rb[i + 1:]
+                  if frozenset((id(a), id(b))) not in adj}
+        res = self.world.collision_manager.collision_detector.check_collisions(CollisionMatrix(checks))
+        worst = sorted(res.contacts, key=lambda c: c.distance)[:12]
+        return f"{len(res.contacts)} self pairs < 2 cm: " + "; ".join(
+            f"{c.body_a.name.name}/{c.body_b.name.name} {1e3 * c.distance:.0f} mm" for c in worst)
+
+    def do_bws_layout(self):
+        """Check the scene template (P4, P8, P10): clearance between all items at rest, and reach of each place by the
+        hand that uses it (collision avoidance on, from the parked pose, base costed)."""
+        from semantic_digital_twin.collision_checking.collision_matrix import CollisionCheck, CollisionMatrix
+        robot = {id(b) for b in self.pr2.bodies}
+        ob = [b for b in self.world.bodies if b.has_collision() and id(b) not in robot
+              and str(b.name.name) not in ("countertop", "counter_cabinet", "map")]
+        res = self.world.collision_manager.collision_detector.check_collisions(CollisionMatrix(
+            {CollisionCheck.create_and_validate(a, b, 0.05) for i, a in enumerate(ob) for b in ob[i + 1:]}))
+        close = sorted((c for c in res.contacts if not ({str(c.body_a.name.name), str(c.body_b.name.name)} & {
+            "cutting_board"} and any(t in str(c.body_a.name.name) + str(c.body_b.name.name) for t in ("avocado",)))
+            and not any(h in str(c.body_a.name.name) + "|" + str(c.body_b.name.name) for h in ("holder|", "|holder"))),
+            key=lambda c: c.distance)
+        gaps = [f"{c.body_a.name.name}/{c.body_b.name.name} {1e3 * c.distance:.0f} mm" for c in close[:10]]
+        reach = {}
+        if self.scene is not None:
+            P = self.scene["places"]
+            targets = {k: (P[k][0], P[k][1], self.counter + P[k][2] + 0.08) for k in ("knife", "spoon", "lemon",
+                                                                                     "half_aside", "seed_drop")}
+            for t, (sx, sy) in self.scene["slots"].items():
+                targets[f"slot_{t}"] = (sx, sy, self.counter + self.scene["station"]["slot_height"] + 0.08)
+            for name, p in targets.items():
+                arm = self.L if name == "slot_finray" else self.R
+                try:
+                    self.perform([ParkArmsAction(arms=[arm]), M.move(self.world, arm, np.array(p), M.TOP_ALONG_Y)])
+                    tcp = arm.end_effector.tool_frame.global_pose.to_np()[:3, 3]
+                    reach[name] = f"ok ({1e3 * float(np.linalg.norm(tcp - np.array(p))):.0f} mm)"
+                except Exception as e:  # noqa: BLE001
+                    reach[name] = f"FAILED ({type(e).__name__})"
+            self.perform([ParkArmsAction(arms=self.pr2.all_arms)])
+        return f"gaps < 50 mm: {gaps or 'none'} | reach from above: {reach}"
+
+    def do_bws_ca(self):
+        """what Giskard's collision avoidance sees now: the active matrix's pairs within their buffer zone"""
+        cm = self.world.collision_manager
+        with self.world.modify_world():
+            cm.update_collision_matrix()
+        res = cm.compute_collisions()
+        rows = sorted([c for c in res.contacts if c.distance < cm.get_buffer_zone_distance(c.body_a, c.body_b) - 1e-4],
+                      key=lambda c: c.distance - cm.get_buffer_zone_distance(c.body_a, c.body_b))
+        return f"{len(rows)} pairs inside their buffer: " + "; ".join(
+            f"{c.body_a.name.name}/{c.body_b.name.name} {1e3 * c.distance:.0f} mm "
+            f"(buffer {1e3 * cm.get_buffer_zone_distance(c.body_a, c.body_b):.0f}, violated "
+            f"{1e3 * cm.get_violated_distance(c.body_a, c.body_b):.0f})" for c in rows[:30])
+
+    def do_bws_clearance(self):
+        from semantic_digital_twin.collision_checking.collision_matrix import CollisionCheck, CollisionMatrix
+        robot = {id(b) for b in self.pr2.bodies}
+        rb = [b for b in self.world.bodies if b.has_collision() and id(b) in robot]
+        ob = [b for b in self.world.bodies if b.has_collision() and id(b) not in robot]
+        res = self.world.collision_manager.collision_detector.check_collisions(
+            CollisionMatrix({CollisionCheck.create_and_validate(a, b, 0.3) for a in rb for b in ob}))
+        worst = sorted(res.contacts, key=lambda c: c.distance)[:8]
+        return "; ".join(f"{c.body_a.name.name}/{c.body_b.name.name} {1e3 * c.distance:.0f} mm" for c in worst)
 
     def do_look(self):
         import avocado_robokudo as RK

@@ -178,6 +178,8 @@ class RemovedPieces:
             row["f0"] = next((i for i, t in enumerate(at) if t >= row["t0"]), max(len(at) - 1, 0))
             row["f1"] = max((i for i, t in enumerate(at) if t <= row.get("t1", row["t0"])), default=row["f0"])
             row["frames"] = len(at)
+        if getattr(self.k, "physics", None) is not None:   # the BWS physics over the whole recording
+            scene["physics"] = self.k.physics.summary()
         if scene.get("vignette"):                         # the route decision of the scenario (KB: RouteDecision)
             scene["vignetteRoute"] = dict(chosen=getattr(self.k, "route_taken", None),
                                           reason=getattr(self.k, "route_reason", None),
@@ -329,6 +331,10 @@ class ControlPage:
 PANEL_HTML = (Path(HERE) / "avocado_lab.html").read_text() if (Path(HERE) / "avocado_lab.html").is_file() else ""
 
 
+# the BWS invariant: the robot avoids its surroundings and itself while it moves (Giskard collision avoidance);
+# AVOCADO_COLLISION_AVOIDANCE=0 switches it off (the former kinematic runs)
+COLLISION_AVOIDANCE = os.environ.get("AVOCADO_COLLISION_AVOIDANCE", "1") == "1"
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--do", default="", help="comma-separated commands to run, then save the recording and exit")
@@ -345,14 +351,44 @@ def main():
     viz = LiveVisualization(world=k.world, port=LIVE_PORT, read_ros_markers=False, read_robokudo_images=False).start()
     if K.GARMI:     # GARMI: each action as its own plan (a combined plan stalls GARMI's arm goals; found 2026-11-28)
         def _perform(steps):
-            for st in steps:
-                perform_steps(k.world, k.pr2, [st], extensions=[viz.progress()])
+            for i, st in enumerate(steps):
+                try:
+                    perform_steps(k.world, k.pr2, [st], extensions=[viz.progress()],
+                                  collision_avoidance=COLLISION_AVOIDANCE, natural_base=True)
+                except Exception as e:                    # name the failed step (diagnosis of motion failures)
+                    tgt = getattr(st, "target_pose", None) or getattr(st, "target_location", None)
+                    K.say(f"STEP FAILED {i + 1}/{len(steps)}: {type(st).__name__} "
+                          f"{getattr(getattr(st, 'arm', None), 'name', '')} target {tgt}: {type(e).__name__}")
+                    raise
         k.perform = _perform
     else:
-        k.perform = lambda steps: perform_steps(k.world, k.pr2, steps, extensions=[viz.progress()])
+        k.perform = lambda steps: perform_steps(k.world, k.pr2, steps, extensions=[viz.progress()],
+                                                collision_avoidance=COLLISION_AVOIDANCE)
     if os.environ.get("AVOCADO_NO_MOTION"):          # decision benchmark: no motion planning (vignette_bench.py)
         k.perform = lambda steps: None
         K.say("AVOCADO_NO_MOTION: motions are not planned (decision mode)")
+    if K.GARMI:     # the episode starts with GARMI parked, lift at mid height: the spawn configuration (all arm joints
+        # zero, arms stretched forward) lies inside the counter, and collision-avoiding motions cannot start from it.
+        # This sets the initial condition once, before the physics monitor watches; it is not a motion of the episode.
+        from coraplex.robot_plans.actions.core.robot_body import MoveTorsoAction, ParkArmsAction
+        from semantic_digital_twin.datastructures.definitions import TorsoState
+        perform_steps(k.world, k.pr2, [ParkArmsAction(arms=k.pr2.all_arms), MoveTorsoAction(torso_state=K.GARMI_LIFT)],
+                      collision_avoidance=False)
+        K.say("initial condition: GARMI parked, lift at mid height")
+        import bws_physics
+        pairs = bws_physics.allow_structural_self_overlaps(k)
+        K.say(f"structural self-overlaps allowed ({len(pairs)}): {'; '.join(pairs)}")
+        bws_physics.allow_task_contacts(k)
+        if os.environ.get("AVOCADO_CA_ALLOW_ALL") == "1":        # diagnosis: collision avoidance on, every pair allowed
+            from semantic_digital_twin.collision_checking.collision_rules import AllowAllCollisions
+            with k.world.modify_world():
+                k.world.collision_manager.add_ignore_collision_rule(AllowAllCollisions())
+        K.say(f"work-surface margin {bws_physics.WORK_SURFACE_BUFFER * 1e3:.0f} mm: {bws_physics.work_surface_margin(k)}")
+        K.say("task contacts declared to collision avoidance: tools and hands with the avocado, hands with tools")
+    if os.environ.get("AVOCADO_PHYSICS_CHECK", "1") == "1":   # the BWS invariant: no penetration (cram/bws_physics.py)
+        import bws_physics
+        bws_physics.attach(k)
+        K.say("physics monitor: penetration checks on every 4th simulated state")
     serve_lab(k, viz)
     viz.publisher.pacing.interval = 1 / 120        # the kinematic simulation runs faster than real time: denser frames
     RemovedPieces(k, viz.publisher)
