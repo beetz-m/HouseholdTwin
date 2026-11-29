@@ -82,9 +82,27 @@ def pose(world, p, R):
     return Pose.from_xyz_rpy(*map(float, p), roll=r, pitch=pi, yaw=y, reference_frame=world.root)
 
 
+HOLD_LIFT = [False]          # set True to keep a lift (GARMI) where it is during arm motions
+
+
+@dataclass(kw_only=True, eq=False, repr=False)
+class MoveManipulatorLiftHeld(MoveManipulatorAction):
+    """MoveManipulatorAction that also holds the torso (the lift's top, body_link) still relative to the robot root,
+    the way coraplex holds the base: without it the planner lowers GARMI's lift during a reach until the torso meets
+    the counter (working-height sweep, sandwich step 1)."""
+
+    def create_goal(self):
+        from giskardpy.motion_statechart.tasks.cartesian_tasks import HoldPose
+        goal = super().create_goal()
+        torso = next((b for b in self.robot.bodies if str(b.name.name) == "body_link"), None)
+        if torso is not None:
+            goal.add_node(HoldPose(name="hold lift", root_link=self.robot.root, tip_link=torso))
+        return goal
+
+
 def move(world, arm, p, R):
-    return MoveManipulatorAction(target_pose=pose(world, p, R), end_effector=arm.end_effector,
-                                 allow_gripper_collision=True)
+    cls = MoveManipulatorLiftHeld if HOLD_LIFT[0] else MoveManipulatorAction
+    return cls(target_pose=pose(world, p, R), end_effector=arm.end_effector, allow_gripper_collision=True)
 
 
 def gripper(arm, open_):

@@ -23,6 +23,7 @@ says so.
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import math
 import sys
@@ -134,7 +135,21 @@ class Reach:
 class Capability:
     """capability maps (cram/capability_maps.py) for one lift: reachability index per arm and task perceivability,
     in the world frame of the working stance; a step back by s m reads the maps at x + s"""
+    _cache = {}
+
+    def __new__(cls, lift, top):            # the maps are loaded once per (lift, counter height)
+        key = (lift.lower(), round(top, 3))
+        if key not in cls._cache:
+            obj = super().__new__(cls)
+            obj._ax = {}
+            obj._init(lift, top)
+            cls._cache[key] = obj
+        return cls._cache[key]
+
     def __init__(self, lift, top):
+        pass
+
+    def _init(self, lift, top):
         C = DATA / "capability"
         self.lift, self.top = lift.lower(), top
         self.reach = {}
@@ -153,13 +168,25 @@ class Capability:
     def _index(d, key="index"):
         return {(round(v["x"], 3), round(v["y"], 3), round(v["z"], 3)): (v[key] if key else v) for v in d["voxels"]}
 
+    @staticmethod
+    def _axes(m):
+        return [sorted({k[i] for k in m}) for i in range(3)]
+
     def _near(self, m, x, y, z):
+        """the voxel of the regular grid nearest to (x, y, z), None outside the map (bisect on the grid axes)"""
         if not m:
             return None
-        k = min(m, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2 + 4 * (q[2] - z) ** 2)
-        if abs(k[0] - x) > 0.026 or abs(k[1] - y) > 0.026 or abs(k[2] - z) > 0.026:
-            return None
-        return m[k]
+        ax = self._ax.get(id(m))
+        if ax is None:
+            ax = self._ax[id(m)] = self._axes(m)
+        k = []
+        for a, v in zip(ax, (x, y, z)):
+            i = bisect.bisect_left(a, v)
+            c = min((a[j] for j in (i - 1, i) if 0 <= j < len(a)), key=lambda q: abs(q - v))
+            if abs(c - v) > 0.026:
+                return None
+            k.append(c)
+        return m.get(tuple(k))
 
     def index(self, hand, x, y, h):
         return self._near(self.reach.get(hand), x, y, self.top + h)
@@ -178,15 +205,15 @@ class Capability:
 def visible(cam, target_fp, target_top, others):
     tx, ty = target_fp[1], target_fp[2]
     for o_fp, o_top in others:
-        for i in range(1, 100):
-            s = i / 100
+        for i in range(1, 40):
+            s = i / 40
             x, y = cam[0] + s * (tx - cam[0]), cam[1] + s * (ty - cam[1])
             if inside(o_fp, x, y) and o_top > cam[2] + s * (target_top - cam[2]) + 0.005:
                 return False
     return True
 
 
-def generate(counter: Counter, design: str, tasks: list[str], step=0.025, promote=()):
+def generate(counter: Counter, design: str, tasks: list[str], step=0.025, promote=(), order_seed=None):
     req = MT.requirements(tasks)
     R = Reach(counter.top)
     CAP = Capability(R.lift, counter.top)
@@ -241,6 +268,12 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025, promot
     # tall, one-hand, immovable items first (stations right after the tool homes), flexible ones last
     todo.sort(key=lambda t: (prio.get(MT.CATALOGUE.get(t[0], (None, "Station"))[1], 5) if not t[0].startswith(
         "station") else 0.5, -req["uses"].get(t[1] or t[0], 0)))
+    if order_seed is not None:        # search: a random placement order (stations keep going first)
+        import random
+        rng = random.Random(order_seed)
+        st_, rest = [t for t in todo if t[0].startswith("station")], [t for t in todo if not t[0].startswith("station")]
+        rng.shuffle(rest)
+        todo = st_ + rest
     if promote:                       # repair: items that found no place in an earlier attempt go first (after stations)
         todo.sort(key=lambda t: 0 if t[0] in promote else 1)
     if first:
@@ -413,18 +446,37 @@ if __name__ == "__main__":
     a.add_argument("--tasks", default="avocado_prep")
     a.add_argument("--counter-top", type=float, default=0.90)
     a.add_argument("--name", default=None)
+    a.add_argument("--search", type=int, default=0, help="random placement orders to try (0: deterministic only)")
     o = a.parse_args()
     tasks = o.tasks.split(",")
-    L, promote = generate(Counter(top=o.counter_top), o.design, tasks), []
-    for attempt in range(3):          # repair by reordering: no backtracking search, a few re-runs
-        failed = [n for n, e in L["explanation"].items() if e["reason"].startswith("NO")]
-        if not failed:
-            break
-        promote = list(dict.fromkeys(promote + failed))
-        L2 = generate(Counter(top=o.counter_top), o.design, tasks, promote=promote)
-        if sum(e["reason"].startswith("NO") for e in L2["explanation"].values()) <= len(failed):
-            L = L2
-            L["repair"] = dict(promoted=promote, attempt=attempt + 1)
+    def objective(L):
+        """lower is better: 100 per item without a place, 1 per place of unknown reach, plus the heuristic scores"""
+        E = L["explanation"].values()
+        return (100 * sum(e["reason"].startswith("NO") for e in E) + sum("UNKNOWN" in e["reason"] for e in E)
+                + sum(e.get("score", 0) for e in E))
+
+    def run(seed=None):
+        L, promote = generate(Counter(top=o.counter_top), o.design, tasks, order_seed=seed), []
+        for attempt in range(3):      # repair by reordering
+            failed = [n for n, e in L["explanation"].items() if e["reason"].startswith("NO")]
+            if not failed:
+                break
+            promote = list(dict.fromkeys(promote + failed))
+            L2 = generate(Counter(top=o.counter_top), o.design, tasks, promote=promote, order_seed=seed)
+            if sum(e["reason"].startswith("NO") for e in L2["explanation"].values()) <= len(failed):
+                L = L2
+                L["repair"] = dict(promoted=promote, attempt=attempt + 1)
+        return L
+
+    L = run()
+    base = objective(L)
+    best_seed = None
+    for seed in range(o.search):      # random-restart search over placement orders
+        L2 = run(seed)
+        if objective(L2) < objective(L) - 1e-9:
+            L, best_seed = L2, seed
+    L["search"] = dict(runs=1 + o.search, objective_deterministic=round(base, 3), objective=round(objective(L), 3),
+                       best_seed=best_seed, method="random-restart over placement orders, greedy placement + repair")
     name = o.name or f"{o.design}_{'+'.join(tasks)}_top{int(round(o.counter_top * 100)):03d}"
     out = DATA / "scenes"
     out.mkdir(exist_ok=True)

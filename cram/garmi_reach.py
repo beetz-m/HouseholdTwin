@@ -46,6 +46,7 @@ if os.environ.get("REACH_GRID") == "work":       # the work region only (board, 
     xs, ys = np.arange(COUNTER_FRONT_X + 0.08, COUNTER_FRONT_X + 0.50, 0.1), np.arange(Y - 0.55, Y + 0.56, 0.1)
 t0 = time.time()
 GL, GR = garmi_arms(g)
+M.HOLD_LIFT[0] = os.environ.get("REACH_HOLD_LIFT") == "1"   # the arms alone: the planner may not lower the lift
 ARMS = os.environ.get("REACH_ARMS", "right,left").split(",")   # one arm per run avoids the other arm's last pose
 for arm_name, arm in (("right", GR), ("left", GL)):
     if arm_name not in ARMS:
@@ -72,6 +73,6 @@ SUFFIX = ("" if "REACH_ARMS" not in os.environ else "_" + "_".join(ARMS)) + (
     "" if "REACH_TAG" not in os.environ else "_" + os.environ["REACH_TAG"])
 (HERE.parent / ("data/garmi_reach_bws%s.json" % SUFFIX if CA else "data/garmi_reach%s.json" % SUFFIX)).write_text(json.dumps(dict(arms=ARMS,
                                                                    collision_avoidance=CA, counter_top=COUNTER_TOP, front_x=COUNTER_FRONT_X,
-                                                                   board=(X, Y), torso=LIFT.lower(), base="locked", criterion="TCP within 1 cm and 5 deg", points=out,
+                                                                   board=(X, Y), torso=LIFT.lower(), lift_held=M.HOLD_LIFT[0], base="locked", criterion="TCP within 1 cm and 5 deg", points=out,
                                                                    seconds=round(time.time() - t0)), indent=1))
 print("done", sum(r["ok"] for r in out), "of", len(out))

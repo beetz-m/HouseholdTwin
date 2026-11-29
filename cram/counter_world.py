@@ -103,3 +103,4 @@ def garmi_arms(g):
     left = next(a for a in g.all_arms if isinstance(a, GarmiLeftArm))
     right = next(a for a in g.all_arms if isinstance(a, GarmiRightArm))
     return left, right
+
