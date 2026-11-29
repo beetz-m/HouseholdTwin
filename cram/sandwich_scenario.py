@@ -106,13 +106,30 @@ if not ok:
     for b in extra:
         print(str(b.name.name), bb(b))
 if ok:
+    import grip
+    rec = grip.close_on(world, hand, slice_, grip.finger_axis(g, hand), z=grasp[2], squeeze=0.0015,
+                        force_N=3.0)          # bread: a light pinch (ILLUSTRATIVE)
+    mon.step = "close on the slice"
+    mon.check()
+    rec["finger_distance_mm"] = grip.finger_contacts(world, g, hand, slice_)
+    _tcp = [np.array(grasp, float)]
+
+    def _recentre(v):                     # object compliance: it yields opposite to the hand's needed shift
+        grip.shift_body(world, slice_, -np.asarray(v))
+
+    rec["settle"] = grip.settle(world, g, hand, slice_, grip.finger_axis(g, hand), rec["finger_mm"] / 1e3,
+                                rec["squeeze_mm"] / 1e3, _recentre)
+    print("[settle]", rec["settle"]["final_mm"], "per finger", rec["settle"]["per_finger_mm"], flush=True)
+    log.append(dict(step="close on the slice", result="ok" if rec["ok"] else "FAILED", grip=rec))
+    print(f"[close on the slice] {rec}", flush=True)
     M.attach(world, slice_, arm)
     held.append(slice_)
-    log.append(dict(step="grasp (kinematic attach)", result="ok"))
+    log.append(dict(step="grasp (attach after closing)", result="ok"))
 ok = ok and step("lift out of the rack", [M.move(world, arm, grasp + [0, 0, 0.15], R_PICK)])
 ok = ok and step("carry upright over the board", [M.move(world, arm, over_board, R_PICK)])
 ok = ok and step("lower: edge 1 cm above the board", [M.move(world, arm, over_board - [0, 0, 0.10], R_PICK)])
 if ok:                                 # EMULATED lay-flat: release and set the slice flat on the board's centre
+    grip.set_opening(world, hand, 0.012)   # open to the pre-shape before letting go
     M.release(world, slice_)
     held.clear()
     con = slice_.parent_connection

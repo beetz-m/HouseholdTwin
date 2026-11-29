@@ -94,9 +94,25 @@ if os.environ.get("EGG_DEBUG"):
             print(nm, T[:3, 3].round(4), "bbox x0 x1 y0 y1 z0 z1", box)
 ok = ok and step("to the equator", [M.move(world, arm, grasp, R_PICK)])
 if ok:
+    import grip
+    rec = grip.close_on(world, egg_hand, egg, grip.finger_axis(g, egg_hand), z=grasp[2], squeeze=0.0005,
+                        force_N=5.0)          # inside the egg corridor 1-15 N (food/egg_tasks.py PickUpEgg; ILLUSTRATIVE)
+    mon.step = "close on the egg"
+    mon.check()
+    rec["finger_distance_mm"] = grip.finger_contacts(world, g, egg_hand, egg)
+    _tcp = [np.array(grasp, float)]
+
+    def _recentre(v):                     # object compliance: it yields opposite to the hand's needed shift
+        grip.shift_body(world, egg, -np.asarray(v))
+
+    rec["settle"] = grip.settle(world, g, egg_hand, egg, grip.finger_axis(g, egg_hand), rec["finger_mm"] / 1e3,
+                                rec["squeeze_mm"] / 1e3, _recentre)
+    print("[settle]", rec["settle"]["final_mm"], "per finger", rec["settle"]["per_finger_mm"], flush=True)
+    log.append(dict(step="close on the egg", result="ok" if rec["ok"] else "FAILED", grip=rec))
+    print(f"[close on the egg] {rec}", flush=True)
     M.attach(world, egg, arm)
     held.append(egg)
-    log.append(dict(step="grasp (kinematic attach)", result="ok"))
+    log.append(dict(step="grasp (attach after closing)", result="ok"))
 ok = ok and step("lift", [M.move(world, arm, grasp + [0, 0, 0.12], R_PICK)])
 ok = ok and step("carry over the strike spot", [M.move(world, arm, over_spot, M.TOP_ALONG_Y)])
 ok = ok and step("lower to strike height", [M.move(world, arm, over_spot - [0, 0, 0.08], M.TOP_ALONG_Y)])

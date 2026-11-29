@@ -15,21 +15,60 @@
   {
    "step": "down to the top edge",
    "result": "ok",
-   "seconds": 0.9
+   "seconds": 0.8
   },
   {
-   "step": "grasp (kinematic attach)",
+   "step": "close on the slice",
+   "result": "ok",
+   "grip": {
+    "ok": true,
+    "width_mm": 13.1,
+    "finger_mm": 5.04,
+    "squeeze_mm": 1.5,
+    "commanded_force_N": 3.0,
+    "status": "kinematic closure; force commanded, not simulated",
+    "finger_distance_mm": {
+     "leftfinger": 1.1,
+     "rightfinger": 2.74
+    },
+    "settle": {
+     "final_mm": {
+      "leftfinger": -1.5,
+      "rightfinger": -1.5
+     },
+     "per_finger_mm": 1.62,
+     "rounds": [
+      {
+       "per_finger_mm": 5.04,
+       "distances_mm": {
+        "leftfinger": 1.1,
+        "rightfinger": 2.74
+       }
+      },
+      {
+       "per_finger_mm": 1.62,
+       "distances_mm": {
+        "leftfinger": -1.5,
+        "rightfinger": -1.5
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "grasp (attach after closing)",
    "result": "ok"
   },
   {
    "step": "lift out of the rack",
    "result": "ok",
-   "seconds": 0.9
+   "seconds": 0.8
   },
   {
    "step": "carry upright over the board",
    "result": "ok",
-   "seconds": 1.3
+   "seconds": 1.2
   },
   {
    "step": "lower: edge 1 cm above the board",
@@ -43,11 +82,11 @@
   {
    "step": "hand back up",
    "result": "ok",
-   "seconds": 0.9
+   "seconds": 0.8
   }
  ],
  "physics": {
-  "states_checked": 67,
+  "states_checked": 69,
   "violations": 0,
   "worst": [],
   "allowed_max_mm": {},

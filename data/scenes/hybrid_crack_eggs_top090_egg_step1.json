@@ -11,7 +11,7 @@
   {
    "step": "pre-grasp above egg_1",
    "result": "ok",
-   "seconds": 1.4
+   "seconds": 1.3
   },
   {
    "step": "to the equator",
@@ -19,7 +19,46 @@
    "seconds": 1.3
   },
   {
-   "step": "grasp (kinematic attach)",
+   "step": "close on the egg",
+   "result": "ok",
+   "grip": {
+    "ok": true,
+    "width_mm": 42.5,
+    "finger_mm": 20.77,
+    "squeeze_mm": 0.5,
+    "commanded_force_N": 5.0,
+    "status": "kinematic closure; force commanded, not simulated",
+    "finger_distance_mm": {
+     "rightfinger": -0.79,
+     "leftfinger": 3.02
+    },
+    "settle": {
+     "final_mm": {
+      "rightfinger": -0.5,
+      "leftfinger": -0.5
+     },
+     "per_finger_mm": 19.15,
+     "rounds": [
+      {
+       "per_finger_mm": 20.77,
+       "distances_mm": {
+        "rightfinger": -0.79,
+        "leftfinger": 3.02
+       }
+      },
+      {
+       "per_finger_mm": 19.15,
+       "distances_mm": {
+        "rightfinger": -0.5,
+        "leftfinger": -0.5
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "grasp (attach after closing)",
    "result": "ok"
   },
   {
@@ -39,7 +78,7 @@
   }
  ],
  "physics": {
-  "states_checked": 65,
+  "states_checked": 66,
   "violations": 0,
   "worst": [],
   "allowed_max_mm": {},

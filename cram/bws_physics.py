@@ -25,6 +25,13 @@ from dataclasses import dataclass, field
 TOL = 0.003               # m: deeper than this is a penetration (meshes, contact resolution)
 REST_TOL = 0.004          # m: resting contact of an object on its support
 SQUEEZE_TOL = 0.012       # m: pads pressing into the fruit while squeezing / holding (the indentation)
+# per food: how far pads may press in before it is damage, not a grasp (egg shell: stiff; bread: soft crumb)
+SQUEEZE_TOL_BY_FOOD = (("egg_", 0.001), ("bread_slice", 0.004))
+
+
+def squeeze_tol(name: str) -> float:
+    n = name.lower()
+    return next((t for p, t in SQUEEZE_TOL_BY_FOOD if n.startswith(p)), SQUEEZE_TOL)
 
 ROBOT_GRIP = ("finger", "hand", "gripper", "tool_plate", "finray", "probe", "_tcp", "palm", "thumb", "index", "middle",
               "ring", "pinky", "link8", "flange")
@@ -110,7 +117,7 @@ def _monitor_class():
                 grip = any(g in r_name.lower() for g in ROBOT_GRIP)
                 if id(o) in held and grip:
                     return "held"
-                if ko == "fruit" and grip and depth <= SQUEEZE_TOL:
+                if ko == "fruit" and grip and depth <= squeeze_tol(_name(o)):
                     return "grasp"
                 if ko in ("knife", "spoon") and grip:
                     return "held"
