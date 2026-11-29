@@ -85,10 +85,11 @@ PERCEPTION_TASKS = [  # (individual, class, requirement) - cram/capability_maps.
     ("task_examine", "ExamineTask", "size measurement: depth noise <= 2 mm and <= 2 mm per pixel"),
     ("task_inspect", "InspectTask", "look into a cavity facing up: examine + line of sight <= 45 deg from the vertical")]
 HAND_RADIUS_M = 0.05                   # ILLUSTRATIVE: the hand as a sphere (Franka Hand ~0.2 m wide, fingers ~0.1 m)
-START_POSTURE_FINDING = dict(          # workbench scene_principles P13 (2026-11-29); not yet in layout_facts.json
-    counter_top=0.90, lift="MID", result="failed",
-    label="REPORTED (workbench P13 finding, 2026-11-29: the parked torso and both arms' first links lie up to 8 cm "
-          "inside the planner's counter margin; not yet in data/layout_facts.json)")
+START_POSTURE_FINDING = dict(          # scene check 2026-11-29 (cram/scene_world.py, data/scenes/*_check.json)
+    counter_top=0.90, lift="MID", result="passed",
+    label="SIMULATION (scene check 2026-11-29: parked at 0.90 m / MID every robot body is >= 10 cm from the counter; "
+          "reach failures came from the planner lowering the lift during a motion until the torso met the 15 mm "
+          "counter margin, not from the start posture; the earlier workbench reading was wrong)")
 APPROACHES = {"from_above": (0.0, 0.0, -1.0), "from_front": (1.0, 0.0, 0.0), "from_right_side": (0.0, 1.0, 0.0),
               "from_left_side": (0.0, -1.0, 0.0)}
 
@@ -106,11 +107,12 @@ CLASSES = [
     ("SqueezeProbe", "Tool"), ("ParallelGripper", "Instrument"), ("FinRayGripper", "Instrument"),
     ("Berry", DUL.PhysicalObject), ("Avocado", "Berry"), ("Lemon", "Berry"), ("FruitHalf", DUL.PhysicalObject),
     ("ServingPlate", DUL.PhysicalObject), ("ToolHolder", DUL.PhysicalObject),
+    ("KitchenBowl", DUL.PhysicalObject), ("EggCarton", DUL.PhysicalObject), ("Tomato", "Berry"),
     ("ToolChangerStation", DUL.PhysicalObject), ("StationSlot", DUL.PhysicalObject),
     ("SceneTemplate", DUL.Description), ("TemplateVariant", DUL.Description),
     ("AsDesignedVariant", "TemplateVariant"), ("AblationVariant", "TemplateVariant"),
     ("RobotDesign", DUL.Description), ("DesignOverlay", DUL.Description),
-    ("SceneLayout", DUL.Description), ("LayoutElement", DUL.Entity), ("ItemRole", DUL.Role),
+    ("SceneLayout", DUL.Description), ("GeneratedLayout", "SceneLayout"), ("LayoutElement", DUL.Entity), ("ItemRole", DUL.Role),
     ("Hand", DUL.PhysicalObject), ("LeftHand", "Hand"), ("RightHand", "Hand"),
     ("HeadCamera", DUL.PhysicalObject), ("WorkingStance", DUL.SpaceRegion),
     ("TorsoLiftSetting", DUL.Region), ("WorkingHeightMode", DUL.Concept),
@@ -290,7 +292,8 @@ ROLE = {"WorkSurface": "work_surface", "Ingredient": "ingredient", "Tool": "tool
         "ToolChangerStation": "tool_changer_station"}
 KIND = {"CuttingBoard": "CuttingBoard", "Avocado": "Avocado", "ToolHolder": "ToolHolder", "Knife": "Knife",
         "Spoon": "Spoon", "SeedPlace": "SeedPlace", "Plate": "ServingPlate", "AvocadoHalf": "FruitHalf",
-        "Lemon": "Lemon", "ProbeModule": "StationSlot", "GripperModule": "StationSlot", "FinrayModule": "StationSlot"}
+        "Lemon": "Lemon", "Bowl": "KitchenBowl", "EggCarton": "EggCarton", "Tomato": "Tomato",
+        "ProbeModule": "StationSlot", "GripperModule": "StationSlot", "FinrayModule": "StationSlot"}
 MODULE = {"ProbeModule": ("module_probe", "SqueezeProbe"), "GripperModule": ("module_gripper", "ParallelGripper"),
           "FinrayModule": ("module_finray", "FinRayGripper")}
 ZONE_CLASS = {"work_place": "WorkPlaceZone", "tool_zone_right": "ToolZone", "staging_left": "StagingZone",
@@ -335,7 +338,7 @@ MEASURES = {
     "hand_sides": ("available (zones and using hands of the template)", "res_passed"),
     "physics_monitor_episode": ("not run (stage 2)", "res_pending"),
     "motion_stall_episode": ("not run (stage 2)", "res_pending"),
-    "start_posture_clearance": ("REPORTED failed at 0.90 m / MID (workbench P13), not in the facts", "res_failed"),
+    "start_posture_clearance": ("SIMULATION passed at 0.90 m / MID (scene check)", "res_passed"),
     "shoulder_height": ("not measured", "res_pending"),
     "manipulability": ("not measured", "res_pending"),
     "joint_limit_margin": ("not measured", "res_pending"),
@@ -667,6 +670,8 @@ def build(facts_path: Path = FACTS) -> dict:
     for L in F["layouts"]:
         ln = lname(L)
         lay = ind(ln, "SceneLayout", label=f"{L['variant']} / {L['design']}")
+        if L.get("generated_from"):
+            A.add((lay, RDF.type, V("GeneratedLayout"))), lit(lay, "evidenceLabel", f"generated: {L['generated_from']}")
         rel(lay, "realizesVariant", variants[L["variant"]]), rel(lay, "forDesign", designs[L["design"]])
         rel(lay, "fromStance", stance), rel(lay, "atWorkingHeight", whc)
         E = {}
@@ -799,8 +804,8 @@ def build(facts_path: Path = FACTS) -> dict:
     # ablation layouts -> base layout, elements -> counterparts
     base_variant = next(n for n in F["variants"] if not re.search(r"-noP\d+$", n))
     for L in F["layouts"]:
-        if L["variant"] == base_variant:
-            continue
+        if L["variant"] == base_variant or not re.search(r"-noP\d+$", L["variant"]):
+            continue                    # only ablations have a base layout (generated layouts stand alone)
         ln, bn = lname(L), f"{safe(base_variant)}_{L['design']}"
         rel(LAY[ln], "baseLayout", LAY[bn])
         for name in L["items"]:

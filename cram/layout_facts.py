@@ -172,6 +172,44 @@ def build(name, t, design):
                            "left": dict(status="not measured (left-arm map rerun pending)")}
         items[n] = it
     fps = {n: footprint(n, t, places, slots) for n in names}
+    return relations(name, design, names, items, fps, wx, wy)
+
+
+PERCEIVE = {}
+_pf = ROOT / "data/capability/perceive_mid.json"          # the facts' stance: counter 0.90 m, lift MID
+if _pf.is_file():
+    PERCEIVE = {(round(v["x"], 3), round(v["y"], 3), round(v["z"], 3)): v
+                for v in json.loads(_pf.read_text())["voxels"]}
+
+
+STEP_BACK_MAX = 0.15        # P2 with natural base motion: the robot may step back this far to look (scene generator)
+
+
+def head_view(x, y, top_m):
+    """the perceivability map at the item's top (in the field of some head pose, not hidden by the robot's own body),
+    from the working stance or after the smallest step back (0.05 m steps up to STEP_BACK_MAX: the map read at x + s)"""
+    if not PERCEIVE:
+        return None
+    first = None
+    for sb in (0.0, 0.05, 0.10, 0.15):
+        v = _head_view_at(x + sb, y, top_m)
+        first = first or v
+        if v.get("in_view") and not v.get("self_occluded"):
+            return dict(v, step_back_m=sb)
+    return dict(first, step_back_m=None)
+
+
+def _head_view_at(x, y, top_m):
+    z = TOP + max(top_m, 0.02)
+    k = min(PERCEIVE, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2 + 4 * (q[2] - z) ** 2)
+    if abs(k[0] - x) > 0.026 or abs(k[1] - y) > 0.026:
+        return dict(in_view=None, self_occluded=None, examine=None, inspect=None, note="outside the map")
+    v = PERCEIVE[k]
+    return dict(in_view="pan" in v, self_occluded=bool(v.get("self_occluded")), examine=bool(v.get("examine")),
+                inspect=bool(v.get("inspect")), voxel=list(k))
+
+
+def relations(name, design, names, items, fps, wx, wy):
     # gaps between items that do not rest on one another
     gaps = []
     for a, b in itertools.combinations(names, 2):
@@ -195,7 +233,10 @@ def build(name, t, design):
                 if inside(fps[o], x, y) and items[o]["top_m"] > z + SIGHT_MARGIN:
                     occ.append(o)
                     break
-        sight.append(dict(target=n, occluded_by=occ, visible=not occ,
+        hv = head_view(tx, ty, tz)
+        by_robot = bool(hv and hv.get("step_back_m") is None and hv.get("in_view") is not None)
+        sight.append(dict(target=n, occluded_by=occ, visible=not occ and not by_robot, head_view=hv,
+                          hidden_by_robot=by_robot,
                           depression_deg=round(math.degrees(math.atan2(CAMERA[2] - tz, math.hypot(tx - CAMERA[0],
                                                                                                   ty - CAMERA[1]))), 1)))
     # P12: a taller item nearer the work place than a lower one in the same direction (left / right / back)
@@ -222,6 +263,52 @@ for vname, (t, desc) in variants().items():
                                                     long_side_across=w_ >= d_))
     for design in ("hybrid", "toolchanger", "hands"):
         out["layouts"].append(build(vname, t, design))
+ROLE_MAP = {"Container": "ServingPlace", "WastePlace": "ResultPlace", "Supply": "Ingredient"}
+
+
+def build_generated(path):
+    """a layout made by cram/scene_generator.py (same counter and stance as the facts), as facts of a variant
+    GEN-<tasks>: zones derived from the position relative to its board (DERIVED), the planner's reach as for CT1"""
+    G = json.loads(path.read_text())
+    if abs(G["counter"]["top"] - TOP) > 1e-6 or G["working_height"]["lift"] != "MID":
+        return None, None
+    b = G["items"]["board"]
+    wx, wy = b["x"], b["y"]
+    items, fps = {}, {}
+    for n, it in G["items"].items():
+        fp = (it["shape"], it["x"], it["y"], tuple(it["size"]))
+        dx, dy = it["x"] - wx, it["y"] - wy
+        zone = ("work_place" if n == "board" or it.get("rests_on") == "board" else "tool_zone_right" if dy < -0.25
+                else "staging_left" if dy > 0.25 else "supply_back" if dx > 0.18 else "free_front" if dx < -0.16
+                else "work_place")
+        hand = it["hand"] if it["hand"] in ("left", "right") else None
+        e = dict(kind=it["kind"], role=ROLE_MAP.get(it["role"], it["role"]), zone=zone,
+                 footprint=dict(shape=fp[0], x=fp[1], y=fp[2], size=list(fp[3])), top_m=it["top_m"],
+                 rests_on=it.get("rests_on"), hand=hand, status="DESIGN (generated; zone DERIVED)",
+                 distance_from_work_place_m=round(math.hypot(dx, dy), 3))
+        if hand:
+            e["reach"] = {"right": reach("right", fp[1], fp[2]),
+                          "left": dict(status="not measured (left-arm map rerun pending)")}
+        items[n], fps[n] = e, fp
+    names = list(items)
+    vname = "GEN-" + "+".join(G["tasks"])
+    L = relations(vname, G["design"], names, items, fps, wx, wy)
+    L["generated_from"] = str(path.relative_to(ROOT))
+    d_, w_ = b["size"]
+    var = dict(description=f"generated by cram/scene_generator.py for {', '.join(G['tasks'])}",
+               board_size=(d_, w_, 0.04), board_zones=ST.TEMPLATES["CT1_dual_arm_prep"]["board"]["zones"],
+               board_budget=dict(BOARD_BUDGET, across_ok=w_ >= BOARD_BUDGET["across_min_m"],
+                                 depth_ok=d_ >= BOARD_BUDGET["depth_min_m"], long_side_across=w_ >= d_))
+    return vname, (var, L)
+
+
+for f in sorted((ROOT / "data/scenes").glob("*.json")):
+    if f.stem.endswith("_check"):
+        continue
+    vname, r = build_generated(f)
+    if r:
+        out["variants"].setdefault(vname, r[0])
+        out["layouts"].append(r[1])
 out["zones"] = ST.ZONES
 (ROOT / "data/layout_facts.json").write_text(json.dumps(out, indent=1))
 for L in out["layouts"]:

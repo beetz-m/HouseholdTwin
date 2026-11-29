@@ -460,6 +460,47 @@
    ],
    "gold": "SELECT ?X ?N ?V ?I WHERE { ?X avo:inLayout lay:CT1_hybrid ; avo:elementName ?N ; avo:usedByHand ?h ; avo:inUsingHandReachVoxel ?V . ?V avo:reachabilityIndex ?I . FILTER(?I < 0.25) }",
    "say": "{N}: index {I}"
+  },
+  {
+   "id": "L28",
+   "level": "hard",
+   "text": "Which hard constraints do the layouts the robot generated violate?",
+   "why": "GeneratedLayout (cram/scene_generator.py) with a ViolatedAssessment, as in L04",
+   "query": "entity(L, [a, 'GeneratedLayout']), entity(A, [a, 'ViolatedAssessment', ['assessmentOf', L], ['assessesConstraint', C]])",
+   "columns": [
+    "L",
+    "A",
+    "C"
+   ],
+   "gold": "SELECT DISTINCT ?L ?A ?C WHERE { ?L a avo:GeneratedLayout .  ?L avo:hasAssessment ?A . ?A avo:assessesConstraint ?C . { ?A a avo:ReachAssessment ; avo:assessesElement ?X . ?X avo:usedByHand ?h ; avo:usingHandReach ?r . ?r avo:hasReachResult ?s . ?s a avo:NotReachableResult } UNION { ?A a avo:VisibilityAssessment ; avo:assessesSightLine ?v . ?v avo:hasSightResult ?o . ?o a avo:OccludedSight } UNION { ?A a avo:PenetrationAssessment ; avo:assessesPair ?p . ?p avo:hasClearanceResult ?o . ?o a avo:Interpenetration } UNION { ?A avo:assessesEpisodeCheck ?e . ?e avo:hasCheckResult ?k . ?k a avo:CheckFailed }  }",
+   "say": "{L}: violates {C}"
+  },
+  {
+   "id": "L29",
+   "level": "hard",
+   "text": "Which generated layouts violate none of the hard constraints decided so far?",
+   "why": "GeneratedLayout and not LayoutViolatingHardConstraint (undecided constraints - episodes, the left arm - remain: not yet admissible)",
+   "query": "entity(L, [a, 'GeneratedLayout']), not(entity(L, [a, 'LayoutViolatingHardConstraint']))",
+   "columns": [
+    "L"
+   ],
+   "gold": "SELECT ?L WHERE { ?L a avo:GeneratedLayout . FILTER NOT EXISTS {  ?L avo:hasAssessment ?A . ?A avo:assessesConstraint ?C . { ?A a avo:ReachAssessment ; avo:assessesElement ?X . ?X avo:usedByHand ?h ; avo:usingHandReach ?r . ?r avo:hasReachResult ?s . ?s a avo:NotReachableResult } UNION { ?A a avo:VisibilityAssessment ; avo:assessesSightLine ?v . ?v avo:hasSightResult ?o . ?o a avo:OccludedSight } UNION { ?A a avo:PenetrationAssessment ; avo:assessesPair ?p . ?p avo:hasClearanceResult ?o . ?o a avo:Interpenetration } UNION { ?A avo:assessesEpisodeCheck ?e . ?e avo:hasCheckResult ?k . ?k a avo:CheckFailed }  } }",
+   "say": "{L}: no decided hard constraint violated"
+  },
+  {
+   "id": "L30",
+   "level": "medium",
+   "text": "Which height-order heuristic (P12) do the generated layouts still break: which taller item stands inside which lower one?",
+   "why": "HeightOrderInversion measured in a GeneratedLayout: the generator ranks by heuristics, it does not enforce them",
+   "query": "entity(L, [a, 'GeneratedLayout']), entity(O, [a, 'HeightOrderInversion', ['measuredIn', L], ['tallerInner', A], ['lowerOuter', B]])",
+   "columns": [
+    "L",
+    "O",
+    "A",
+    "B"
+   ],
+   "gold": "SELECT ?L ?O ?A ?B WHERE { ?L a avo:GeneratedLayout . ?O avo:measuredIn ?L ; avo:tallerInner ?A ; avo:lowerOuter ?B }",
+   "say": "{L}: {A} taller inside {B}"
   }
  ]
 }

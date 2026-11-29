@@ -83,7 +83,7 @@ TEMPLATES = {
             "spoon": ("tool_zone_right", 0.12, -0.45, 0.045, "right"),
             "seed_drop": ("work_place", -0.12, -0.20, 0.04, "right"),         # the seed corner of the board
             "plate": ("staging_left", 0.0, 0.48, 0.0, "right"),              # slices and halves are served here
-            "half_aside": ("staging_left", 0.20, 0.40, 0.0, "right"),
+            "half_aside": ("staging_left", 0.20, 0.40, 0.0, "left"),   # P6: the holding hand receives
             "lemon": ("supply_back", 0.26, -0.16, 0.0, "right"),
         },
         overlays={  # robot design -> tool-changer stations: tool -> (zone, dx, dy) of its slot
