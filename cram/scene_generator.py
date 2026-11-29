@@ -216,8 +216,8 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
                                                                                             R.base_y)
     # the first task's ingredient starts on the board (it is worked there)
     on_board = MT.TASKS[tasks[0]].get("on_board")
-    first = on_board[0] if on_board else next((i for i in MT.TASKS[tasks[0]]["order"]
-                                               if MT.CATALOGUE[i][1] == "Ingredient"), None)
+    first = None if on_board is False else on_board[0] if on_board else next(
+        (i for i in MT.TASKS[tasks[0]]["order"] if MT.CATALOGUE[i][1] == "Ingredient"), None)
     ox, oy = (on_board[1], on_board[2]) if on_board else (0.0, 0.0)
     # 4. the other items: holders (with their tools), containers / serving places, ingredients, supplies, stations
     todo = []
@@ -231,7 +231,7 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
                 if k != "probe" or "avocado_prep" in tasks}
     for s in stations:
         todo.append((f"station_{s}", None))
-    prio = {"ToolHome": 0, "ServingPlace": 1, "Container": 1, "WastePlace": 2, "Ingredient": 3, "Supply": 4}
+    prio = {"ToolHome": 0, "ServingPlace": 1, "Container": 1, "WastePlace": 2, "Ingredient": 3, "Supply": 3}   # within a class: most used first
     # tall, one-hand, immovable items first (stations right after the tool homes), flexible ones last
     todo.sort(key=lambda t: (prio.get(MT.CATALOGUE.get(t[0], (None, "Station"))[1], 5) if not t[0].startswith(
         "station") else 0.5, -req["uses"].get(t[1] or t[0], 0)))

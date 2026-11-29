@@ -55,7 +55,12 @@ def base_of(n):
 
 import numpy as np  # noqa: E402
 from egg_kitchen import _mesh_body, _place, egg_mesh, vessel_mesh  # noqa: E402
+from egg_kitchen import disc_mesh  # noqa: E402
 VESSEL_RGB = {"cup": (0.95, 0.95, 0.93), "bowl": (0.80, 0.86, 0.92), "waste_bowl": (0.62, 0.62, 0.62)}
+KIND_RGB = {"BreadSlices": (0.86, 0.72, 0.50), "ButterDish": (0.97, 0.93, 0.70), "Cheese": (0.98, 0.80, 0.30),
+            "Lettuce": (0.40, 0.70, 0.30), "Tomato": (0.85, 0.20, 0.15), "Lemon": (0.95, 0.85, 0.25),
+            "Avocado": (0.25, 0.35, 0.18), "Knife": (0.75, 0.76, 0.78), "Spoon": (0.75, 0.76, 0.78),
+            "Plate": (0.96, 0.96, 0.95)}
 bodies, extra = {}, []
 for n in sorted(items, key=lambda k: items[k].get("rests_on") is not None):
     it = items[n]
@@ -83,7 +88,11 @@ for n in sorted(items, key=lambda k: items[k].get("rests_on") is not None):
             Te[:3, 3] = (it["x"] + dx, it["y"] + dy, z0 + tray_h)
             extra.append(_place(world, _mesh_body(f"egg_{i + 1}", egg_mesh(3), (0.93, 0.91, 0.86)), Te))
         continue
-    world.merge_world_at_pose(CW._box_world(n, size, RGB.get(it["role"], (0.8, 0.8, 0.8))),
+    if it["shape"] == "circle" and it["kind"] in KIND_RGB:  # round food and plates as discs of their diameter
+        path = disc_mesh(f"scene_disc_{int(1000 * it['size'][0])}_{int(1000 * h)}", it["size"][0], h)
+        bodies[n] = _place(world, _mesh_body(n, path, KIND_RGB[it["kind"]]), T)
+        continue
+    world.merge_world_at_pose(CW._box_world(n, size, KIND_RGB.get(it["kind"], RGB.get(it["role"], (0.8, 0.8, 0.8)))),
                               HomogeneousTransformationMatrix.from_xyz_rpy(it["x"], it["y"], z0 + h / 2,
                                                                            reference_frame=world.root))
     bodies[n] = world.get_body_by_name(n)

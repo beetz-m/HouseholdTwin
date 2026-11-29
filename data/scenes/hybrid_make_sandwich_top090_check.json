@@ -1,0 +1,11 @@
+{
+ "layout": "data/scenes/hybrid_make_sandwich_top090.json",
+ "counter_top": 0.9,
+ "lift": "MID",
+ "bodies": 91,
+ "items_spawned": 12,
+ "penetrations": [],
+ "robot_closest": [],
+ "start_posture_clear": true,
+ "status": "SIMULATION (kinematic world, Bullet closest points)"
+}

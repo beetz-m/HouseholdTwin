@@ -23,6 +23,12 @@ CATALOGUE = {
     "lemon": ("Lemon", "Ingredient", ("circle", 0.03), 0.06, "from the side", "SOURCED-VERIFY"),
     "tomato": ("Tomato", "Ingredient", ("circle", 0.035), 0.06, "from the side", "ILLUSTRATIVE"),
     "egg_carton": ("EggCarton", "Supply", ("rect", 0.11, 0.18), 0.07, "from above", "ILLUSTRATIVE"),
+    "bread_slices": ("BreadSlices", "Supply", ("rect", 0.11, 0.11), 0.06, "from the side", "ILLUSTRATIVE (stack of 4 slices)"),
+    "butter_dish": ("ButterDish", "Ingredient", ("rect", 0.09, 0.13), 0.05, "from above", "ILLUSTRATIVE"),
+    "butter_knife": ("Knife", "Tool", ("rect", 0.03, 0.20), 0.02, "from above", "ILLUSTRATIVE (spreading knife)"),
+    "butter_knife_holder": ("ToolHolder", "ToolHome", ("rect", 0.09, 0.30), 0.045, None, "DESIGN"),
+    "cheese": ("Cheese", "Ingredient", ("rect", 0.10, 0.10), 0.02, "from the side", "ILLUSTRATIVE (2 slices)"),
+    "lettuce": ("Lettuce", "Ingredient", ("circle", 0.06), 0.02, "from above", "ILLUSTRATIVE (leaves)"),
     "cup": ("Cup", "Container", ("circle", 0.045), 0.08, "from the side", "ILLUSTRATIVE (small catch cup)"),
 }
 
@@ -44,6 +50,17 @@ TASKS = {
         items={"egg_carton": "either", "cup": "both", "bowl": "either", "waste_bowl": "either"},
         on_board=("cup", 0.0, 0.10),            # the catch cup on the board's left half, the right half to crack on
         tools_on_holders=[], order=["egg_carton", "cup", "cup", "bowl", "waste_bowl"], board_budget=(0.25, 0.40)),
+    "make_sandwich": dict(
+        description="take two bread slices, butter the first on the board (the holding hand steadies it, the tool hand "
+                    "spreads), layer cheese, tomato slices and lettuce, put the second slice on top, cut diagonally, plate "
+                    "both halves; the tomato is sliced on the board first",
+        items={"bread_slices": "left", "butter_dish": "left", "butter_knife": "right", "cheese": "left",
+               "tomato": "left", "lettuce": "left", "knife": "right", "plate": "either"},
+        on_board=False,                         # the board stays free: the sandwich is built on it
+        tools_on_holders=["butter_knife", "knife"],
+        order=["bread_slices", "butter_knife", "butter_dish", "tomato", "knife", "cheese", "lettuce", "bread_slices",
+               "knife", "plate", "plate"],
+        board_budget=(0.30, 0.45)),
     "tomato_slices": dict(
         description="slice a tomato and plate the slices",
         items={"tomato": "left", "knife": "right", "plate": "either"},
@@ -67,6 +84,7 @@ def requirements(task_names):
 
 # the perception task (RoboKudo query type) each item is involved in: the layout must make it achievable (P2)
 PERCEIVE = {"board": "inspect", "avocado": "inspect", "lemon": "detect", "tomato": "detect", "egg_carton": "examine",
-            "cup": "inspect",
+            "cup": "inspect", "bread_slices": "detect", "butter_dish": "examine", "cheese": "detect",
+            "lettuce": "detect", "butter_knife": "detect", "butter_knife_holder": None,
             "knife": "detect", "spoon": "detect", "plate": "examine", "bowl": "examine", "waste_bowl": "detect",
             "knife_holder": None, "spoon_holder": None}
