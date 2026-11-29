@@ -20,6 +20,7 @@ import copy
 import itertools
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -128,7 +129,22 @@ def gap(a, b):
     return math.hypot(max(dx, 0), max(dy, 0)) if (dx > 0 or dy > 0) else max(dx, dy)
 
 
+_GEN_REACH = None
+
+
 def reach(arm, x, y):
+    """one reach model for the facts and the scene generator (cram/scene_generator.Reach: the counter-height sweep's
+    map of the chosen lift, the full-counter map outside its grid)"""
+    global _GEN_REACH
+    if os.environ.get("FACTS_REACH", "generator") == "generator":
+        if _GEN_REACH is None:
+            import scene_generator as SG
+            _GEN_REACH = SG.Reach(TOP)
+        st = _GEN_REACH.status("right", x, y)
+        return dict(status={"reachable": "reachable", "unreachable": "not reachable",
+                            "unknown": "outside the measured grid"}[st], grid_point=None,
+                    measured=f"SIMULATION (planner, collision avoidance on; map {_GEN_REACH.tag}, the full-counter map "
+                             f"outside its grid; shared with cram/scene_generator.py)")
     pts = [p for p in REACH["points"] if p["arm"] == arm and p["orient"] == "from above"]
     best = min(pts, key=lambda p: math.hypot(p["x"] - x, p["y"] - y))
     d = math.hypot(best["x"] - x, best["y"] - y)
@@ -217,7 +233,7 @@ def relations(name, design, names, items, fps, wx, wy):
                 items[a]["rests_on"] == "board" or items[b]["rests_on"] == "board"):
             continue
         g = gap(fps[a], fps[b])
-        gaps.append(dict(a=a, b=b, gap_m=round(g, 3), below_margin=g < GAP_MIN))
+        gaps.append(dict(a=a, b=b, gap_m=round(g, 3), below_margin=g < GAP_MIN - 1e-6))
     # sight lines from the camera to each item's top centre
     sight = []
     for n in names:
@@ -270,6 +286,8 @@ def build_generated(path):
     """a layout made by cram/scene_generator.py (same counter and stance as the facts), as facts of a variant
     GEN-<tasks>: zones derived from the position relative to its board (DERIVED), the planner's reach as for CT1"""
     G = json.loads(path.read_text())
+    if "counter" not in G or "items" not in G:          # scene checks and scenario results live beside the layouts
+        return None, None
     if abs(G["counter"]["top"] - TOP) > 1e-6 or G["working_height"]["lift"] != "MID":
         return None, None
     b = G["items"]["board"]

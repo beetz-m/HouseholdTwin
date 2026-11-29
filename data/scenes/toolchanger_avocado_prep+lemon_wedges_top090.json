@@ -28,6 +28,7 @@
    0.3,
    0.45
   ],
+  "kits": {},
   "items": {
    "avocado": [
     "left"
@@ -57,12 +58,20 @@
     "reach_from_above": 41,
     "inspectable": 0.0
    },
+   "top090_high_held": {
+    "reach_from_above": 22,
+    "inspectable": 0.0
+   },
    "top090_low": {
     "reach_from_above": 0,
     "inspectable": 0.043
    },
    "top090_mid": {
     "reach_from_above": 40,
+    "inspectable": 0.367
+   },
+   "top090_mid_held": {
+    "reach_from_above": 42,
     "inspectable": 0.367
    }
   },
@@ -71,26 +80,15 @@
    "left_mirrored": false,
    "perceivability": true
   },
-  "reach_map": "top090_mid",
+  "reach_map": "top090_mid_held",
   "reach_map_exact": true,
-  "reach_points_from_above": 40,
+  "reach_points_from_above": 42,
   "camera_above_counter": [
    2.0394,
    2.166,
    0.8324999999999999
   ],
-  "shoulders": {
-   "left": [
-    2.0067,
-    2.2611,
-    1.0378
-   ],
-   "right": [
-    2.0067,
-    2.1389,
-    1.0378
-   ]
-  },
+  "shoulders": null,
   "left_arm": "mirrored from the right arm (assumption)"
  },
  "items": {
@@ -120,6 +118,74 @@
    ],
    "top_m": 0.105,
    "rests_on": "board"
+  },
+  "waste_bowl": {
+   "kind": "Bowl",
+   "role": "WastePlace",
+   "hand": "left",
+   "shape": "circle",
+   "x": 2.63,
+   "y": 2.555,
+   "size": [
+    0.06
+   ],
+   "top_m": 0.05,
+   "rests_on": null
+  },
+  "station_probe": {
+   "kind": "ProbeModule",
+   "role": "ToolChangerStation",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.655,
+   "y": 1.68,
+   "size": [
+    0.09,
+    0.09
+   ],
+   "top_m": 0.17,
+   "rests_on": null
+  },
+  "station_gripper": {
+   "kind": "GripperModule",
+   "role": "ToolChangerStation",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.605,
+   "y": 1.83,
+   "size": [
+    0.09,
+    0.09
+   ],
+   "top_m": 0.17,
+   "rests_on": null
+  },
+  "station_finray": {
+   "kind": "FinrayModule",
+   "role": "ToolChangerStation",
+   "hand": "left",
+   "shape": "rect",
+   "x": 2.655,
+   "y": 2.755,
+   "size": [
+    0.09,
+    0.09
+   ],
+   "top_m": 0.17,
+   "rests_on": null
+  },
+  "lemon": {
+   "kind": "Lemon",
+   "role": "Ingredient",
+   "hand": "left",
+   "shape": "circle",
+   "x": 2.73,
+   "y": 2.43,
+   "size": [
+    0.03
+   ],
+   "top_m": 0.06,
+   "rests_on": null
   },
   "knife_holder": {
    "kind": "ToolHolder",
@@ -154,7 +220,7 @@
    "role": "ToolHome",
    "hand": "right",
    "shape": "rect",
-   "x": 2.63,
+   "x": 2.455,
    "y": 1.755,
    "size": [
     0.09,
@@ -168,7 +234,7 @@
    "role": "Tool",
    "hand": "right",
    "shape": "rect",
-   "x": 2.63,
+   "x": 2.455,
    "y": 1.755,
    "size": [
     0.04,
@@ -177,85 +243,17 @@
    "top_m": 0.065,
    "rests_on": "spoon_holder"
   },
-  "station_probe": {
-   "kind": "ProbeModule",
-   "role": "ToolChangerStation",
-   "hand": "right",
-   "shape": "rect",
-   "x": 2.48,
-   "y": 1.605,
-   "size": [
-    0.09,
-    0.09
-   ],
-   "top_m": 0.17,
-   "rests_on": null
-  },
-  "station_gripper": {
-   "kind": "GripperModule",
-   "role": "ToolChangerStation",
-   "hand": "right",
-   "shape": "rect",
-   "x": 2.48,
-   "y": 1.83,
-   "size": [
-    0.09,
-    0.09
-   ],
-   "top_m": 0.17,
-   "rests_on": null
-  },
-  "station_finray": {
-   "kind": "FinrayModule",
-   "role": "ToolChangerStation",
-   "hand": "left",
-   "shape": "rect",
-   "x": 2.655,
-   "y": 2.655,
-   "size": [
-    0.09,
-    0.09
-   ],
-   "top_m": 0.17,
-   "rests_on": null
-  },
   "plate": {
    "kind": "Plate",
    "role": "ServingPlace",
    "hand": "left",
    "shape": "circle",
    "x": 2.43,
-   "y": 2.605,
+   "y": 2.68,
    "size": [
     0.12
    ],
    "top_m": 0.015,
-   "rests_on": null
-  },
-  "waste_bowl": {
-   "kind": "Bowl",
-   "role": "WastePlace",
-   "hand": "left",
-   "shape": "circle",
-   "x": 2.305,
-   "y": 1.755,
-   "size": [
-    0.06
-   ],
-   "top_m": 0.05,
-   "rests_on": null
-  },
-  "lemon": {
-   "kind": "Lemon",
-   "role": "Ingredient",
-   "hand": "left",
-   "shape": "circle",
-   "x": 2.73,
-   "y": 2.48,
-   "size": [
-    0.03
-   ],
-   "top_m": 0.06,
    "rests_on": null
   }
  },
@@ -264,10 +262,129 @@
    "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.72; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
   },
   "avocado": {
-   "reason": "worked on the board first (avocado_prep)"
+   "reason": "worked on the board (avocado_prep)"
+  },
+  "waste_bowl": {
+   "reason": "best of 328 admissible places",
+   "score": 0.748,
+   "terms": {
+    "hand": "left",
+    "distance": 0.381,
+    "wrong_side": 0.0,
+    "tall_near": 0.018,
+    "reach_index": 0.88,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.74
+   },
+   "rejected": {
+    "off_counter": 346,
+    "gap": 322,
+    "reach": 0,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "too_near_body": 300
+   }
+  },
+  "station_probe": {
+   "reason": "best of 237 admissible places",
+   "score": 0.897,
+   "terms": {
+    "hand": "right",
+    "distance": 0.553,
+    "wrong_side": 0.0,
+    "tall_near": 0.013,
+    "reach_index": 0.82,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.65
+   },
+   "rejected": {
+    "off_counter": 276,
+    "gap": 391,
+    "reach": 61,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "too_near_body": 306,
+    "low_index": 25
+   }
+  },
+  "station_gripper": {
+   "reason": "best of 127 admissible places",
+   "score": 0.969,
+   "terms": {
+    "hand": "right",
+    "distance": 0.395,
+    "wrong_side": 0.0,
+    "tall_near": 0.058,
+    "reach_index": 0.82,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.71
+   },
+   "rejected": {
+    "off_counter": 276,
+    "gap": 501,
+    "reach": 61,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "too_near_body": 306,
+    "low_index": 25
+   }
+  },
+  "station_finray": {
+   "reason": "best of 125 admissible places",
+   "score": 0.88,
+   "terms": {
+    "hand": "left",
+    "distance": 0.577,
+    "wrong_side": 0.0,
+    "tall_near": 0.006,
+    "reach_index": 0.82,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.61
+   },
+   "rejected": {
+    "off_counter": 276,
+    "gap": 547,
+    "reach": 28,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "too_near_body": 306,
+    "low_index": 14
+   }
+  },
+  "lemon": {
+   "reason": "best of 189 admissible places",
+   "score": 0.578,
+   "terms": {
+    "hand": "left",
+    "distance": 0.336,
+    "wrong_side": 0.0,
+    "tall_near": 0.026,
+    "reach_index": 0.77,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.0
+   },
+   "rejected": {
+    "off_counter": 204,
+    "gap": 701,
+    "reach": 138,
+    "reach_unknown": 0,
+    "hidden": 2,
+    "hides": 0,
+    "side_blocked": 5,
+    "low_index": 51,
+    "not_perceivable": 6
+   }
   },
   "knife_holder": {
-   "reason": "best of 143 admissible places",
+   "reason": "best of 51 admissible places",
    "score": 1.131,
    "terms": {
     "hand": "right",
@@ -280,179 +397,62 @@
    },
    "rejected": {
     "off_counter": 436,
-    "gap": 576,
-    "reach": 108,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "low_index": 33
-   }
-  },
-  "knife": {
-   "reason": "on its holder knife_holder (P5)"
-  },
-  "spoon_holder": {
-   "reason": "best of 76 admissible places",
-   "score": 0.666,
-   "terms": {
-    "hand": "right",
-    "distance": 0.474,
-    "wrong_side": 0.0,
-    "tall_near": 0.009,
-    "reach_index": 0.71,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.0
-   },
-   "rejected": {
-    "off_counter": 436,
-    "gap": 662,
-    "reach": 97,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "low_index": 25
-   }
-  },
-  "spoon": {
-   "reason": "on its holder spoon_holder (P5)"
-  },
-  "station_probe": {
-   "reason": "best of 119 admissible places",
-   "score": 1.069,
-   "terms": {
-    "hand": "right",
-    "distance": 0.6,
-    "wrong_side": 0.0,
-    "tall_near": 0.0,
-    "reach_index": 0.47,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.68
-   },
-   "rejected": {
-    "off_counter": 276,
-    "gap": 623,
-    "reach": 217,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "low_index": 61
-   }
-  },
-  "station_gripper": {
-   "reason": "best of 77 admissible places",
-   "score": 1.111,
-   "terms": {
-    "hand": "right",
-    "distance": 0.375,
-    "wrong_side": 0.0,
-    "tall_near": 0.064,
-    "reach_index": 0.59,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.77
-   },
-   "rejected": {
-    "off_counter": 276,
-    "gap": 665,
-    "reach": 217,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "low_index": 61
-   }
-  },
-  "station_finray": {
-   "reason": "best of 280 admissible places",
-   "score": 0.862,
-   "terms": {
-    "hand": "left",
-    "distance": 0.483,
-    "wrong_side": 0.0,
-    "tall_near": 0.033,
-    "reach_index": 0.94,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.64
-   },
-   "rejected": {
-    "off_counter": 276,
-    "gap": 701,
-    "reach": 25,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "low_index": 14
-   }
-  },
-  "plate": {
-   "reason": "best of 21 admissible places",
-   "score": 1.379,
-   "terms": {
-    "hand": "left",
-    "distance": 0.403,
-    "wrong_side": 0.0,
-    "tall_near": 0.005,
-    "reach_index": 0.59,
-    "step_back_to_perceive": 0.05,
-    "approach_along_sight": 0.81
-   },
-   "rejected": {
-    "off_counter": 666,
-    "gap": 609,
-    "reach": 0,
+    "gap": 770,
+    "reach": 39,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0
    }
   },
-  "waste_bowl": {
-   "reason": "best of 7 admissible places",
-   "score": 2.036,
-   "terms": {
-    "hand": "left",
-    "distance": 0.483,
-    "wrong_side": 1.0,
-    "tall_near": 0.01,
-    "reach_index": 0.29,
-    "step_back_to_perceive": 0.15,
-    "approach_along_sight": 0.85
-   },
-   "rejected": {
-    "off_counter": 346,
-    "gap": 932,
-    "reach": 7,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "not_perceivable": 4
-   }
+  "knife": {
+   "reason": "on its holder knife_holder (P5)"
   },
-  "lemon": {
-   "reason": "best of 81 admissible places",
-   "score": 0.567,
+  "spoon_holder": {
+   "reason": "best of 24 admissible places",
+   "score": 0.856,
    "terms": {
-    "hand": "left",
-    "distance": 0.372,
+    "hand": "right",
+    "distance": 0.451,
     "wrong_side": 0.0,
-    "tall_near": 0.023,
-    "reach_index": 0.82,
+    "tall_near": 0.011,
+    "reach_index": 0.29,
     "step_back_to_perceive": 0.0,
     "approach_along_sight": 0.0
    },
    "rejected": {
-    "off_counter": 204,
-    "gap": 959,
-    "reach": 12,
+    "off_counter": 436,
+    "gap": 797,
+    "reach": 39,
     "reach_unknown": 0,
-    "hidden": 4,
+    "hidden": 0,
     "hides": 0,
-    "side_blocked": 5,
-    "low_index": 31
+    "side_blocked": 0
+   }
+  },
+  "spoon": {
+   "reason": "on its holder spoon_holder (P5)"
+  },
+  "plate": {
+   "reason": "best of 18 admissible places",
+   "score": 1.411,
+   "terms": {
+    "hand": "left",
+    "distance": 0.478,
+    "wrong_side": 0.0,
+    "tall_near": 0.003,
+    "reach_index": 0.59,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.78
+   },
+   "rejected": {
+    "off_counter": 666,
+    "gap": 612,
+    "reach": 0,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0
    }
   }
  },
@@ -463,5 +463,18 @@
   "observe": 0.3,
   "dexterity": 0.5,
   "step_back": 2.0
+ },
+ "repair": {
+  "promoted": [
+   "waste_bowl"
+  ],
+  "attempt": 1
+ },
+ "search": {
+  "runs": 41,
+  "objective_deterministic": 8.725,
+  "objective": 7.47,
+  "best_seed": 9,
+  "method": "random-restart over placement orders, greedy placement + repair"
  }
 }

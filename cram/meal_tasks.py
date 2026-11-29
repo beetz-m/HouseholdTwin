@@ -32,7 +32,9 @@ CATALOGUE = {
     "butter_knife_holder": ("ToolHolder", "ToolHome", ("rect", 0.09, 0.30), 0.045, None, "DESIGN"),
     "cheese": ("Cheese", "Ingredient", ("rect", 0.10, 0.10), 0.02, "from the side", "ILLUSTRATIVE (2 slices)"),
     "lettuce": ("Lettuce", "Ingredient", ("circle", 0.06), 0.02, "from above", "ILLUSTRATIVE (leaves)"),
-    "ingredient_tray": ("Tray", "Container", ("rect", 0.14, 0.32), 0.015, "from the side",
+    # wide enough for cheese, tomato and lettuce side by side with the 5 cm planner margin between them (0.29 m of
+    # food + 2 x 0.05 m + edges): a cost of the tray the first P17 comparison did not see
+    "ingredient_tray": ("Tray", "Container", ("rect", 0.14, 0.42), 0.015, "from the side",
                         "ILLUSTRATIVE (mise en place tray)"),
     "cup": ("Cup", "Container", ("circle", 0.045), 0.08, "from the side", "ILLUSTRATIVE (small catch cup)"),
 }

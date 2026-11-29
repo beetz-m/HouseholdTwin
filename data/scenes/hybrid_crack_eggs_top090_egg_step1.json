@@ -11,12 +11,12 @@
   {
    "step": "pre-grasp above egg_1",
    "result": "ok",
-   "seconds": 2.1
+   "seconds": 1.4
   },
   {
    "step": "to the equator",
    "result": "ok",
-   "seconds": 1.7
+   "seconds": 1.3
   },
   {
    "step": "grasp (kinematic attach)",
@@ -25,12 +25,12 @@
   {
    "step": "lift",
    "result": "ok",
-   "seconds": 1.0
+   "seconds": 0.9
   },
   {
    "step": "carry over the strike spot",
    "result": "ok",
-   "seconds": 1.1
+   "seconds": 0.9
   },
   {
    "step": "lower to strike height",
@@ -39,7 +39,7 @@
   }
  ],
  "physics": {
-  "states_checked": 73,
+  "states_checked": 65,
   "violations": 0,
   "worst": [],
   "allowed_max_mm": {},

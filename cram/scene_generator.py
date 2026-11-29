@@ -123,11 +123,23 @@ class Reach:
         self.camera = (xyz[0], xyz[1], xyz[2] - top)
         self.shoulders = c.get("shoulders")
 
+    _full = None
+
     def status(self, hand, x, y):
         if hand == "left":
             y = 2 * self.base_y - y
         p = min(self.pts, key=lambda q: math.hypot(q["x"] - x, q["y"] - y))
         if math.hypot(p["x"] - x, p["y"] - y) > 0.075:
+            # outside the sweep's work grid: the full-counter map of the same setting (0.90 m, MID), if it covers it
+            if self.tag == "top090_mid":
+                if Reach._full is None:
+                    f = DATA / "garmi_reach_bws.json"
+                    Reach._full = [q for q in json.loads(f.read_text())["points"] if q["arm"] == "right"
+                                   and q["orient"] == "from above"] if f.is_file() else []
+                if Reach._full:
+                    q = min(Reach._full, key=lambda q: math.hypot(q["x"] - x, q["y"] - y))
+                    if math.hypot(q["x"] - x, q["y"] - y) <= 0.075:
+                        return "reachable" if q["ok"] else "unreachable"
             return "unknown"
         return "reachable" if p["ok"] else "unreachable"
 
@@ -364,11 +376,21 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025, promot
                          if unknown else ""), score=round(score, 3), terms=terms, rejected=rej)
         if name in req.get("kits", {}):                  # the kit's members wait on it, in a row, first used nearest
             members = req["kits"][name]
-            along = fp[3][1] / len(members)
-            y0 = fp[2] + (1 if fp[2] < wy else -1) * (fp[3][1] / 2 - along / 2)
+            widths = [2 * MT.CATALOGUE[m][2][1] if MT.CATALOGUE[m][2][0] == "circle" else MT.CATALOGUE[m][2][2]
+                      for m in members]
+            need = sum(widths) + GAP * (len(members) - 1)
+            if need > fp[3][1] + 1e-9:
+                log[name + "_kit_warning"] = dict(reason=f"kit needs {need:.2f} m, tray is {fp[3][1]:.2f} m wide: "
+                                                         f"members closer than the planner margin")
+            towards = -1 if fp[2] > wy else 1                  # +1: towards larger y
+            edge = fp[2] - towards * need / 2                  # the member nearest the board first
+            pos, cur = [], edge
+            for w_ in widths:
+                pos.append(cur + towards * w_ / 2)
+                cur += towards * (w_ + GAP)
             for i, m in enumerate(members):
                 km = MT.CATALOGUE[m]
-                my = y0 - (1 if fp[2] < wy else -1) * i * along
+                my = pos[i]
                 placed[m] = dict(fp=(km[2][0], fp[1], my, (km[2][1],)) if km[2][0] == "circle" else
                                  (km[2][0], fp[1], my, km[2][1:]), top=h + km[3], hand=sorted(req["items"][m])[0],
                                  role=km[1], kind=km[0], rests_on=name)

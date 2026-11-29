@@ -28,6 +28,7 @@
    0.3,
    0.45
   ],
+  "kits": {},
   "items": {
    "avocado": [
     "left"
@@ -57,12 +58,20 @@
     "reach_from_above": 41,
     "inspectable": 0.0
    },
+   "top090_high_held": {
+    "reach_from_above": 22,
+    "inspectable": 0.0
+   },
    "top090_low": {
     "reach_from_above": 0,
     "inspectable": 0.043
    },
    "top090_mid": {
     "reach_from_above": 40,
+    "inspectable": 0.367
+   },
+   "top090_mid_held": {
+    "reach_from_above": 42,
     "inspectable": 0.367
    }
   },
@@ -71,26 +80,15 @@
    "left_mirrored": false,
    "perceivability": true
   },
-  "reach_map": "top090_mid",
+  "reach_map": "top090_mid_held",
   "reach_map_exact": true,
-  "reach_points_from_above": 40,
+  "reach_points_from_above": 42,
   "camera_above_counter": [
    2.0394,
    2.166,
    0.8324999999999999
   ],
-  "shoulders": {
-   "left": [
-    2.0067,
-    2.2611,
-    1.0378
-   ],
-   "right": [
-    2.0067,
-    2.1389,
-    1.0378
-   ]
-  },
+  "shoulders": null,
   "left_arm": "mirrored from the right arm (assumption)"
  },
  "items": {
@@ -177,30 +175,30 @@
    "top_m": 0.065,
    "rests_on": "spoon_holder"
   },
-  "plate": {
-   "kind": "Plate",
-   "role": "ServingPlace",
-   "hand": "left",
-   "shape": "circle",
-   "x": 2.63,
-   "y": 2.605,
-   "size": [
-    0.12
-   ],
-   "top_m": 0.015,
-   "rests_on": null
-  },
   "waste_bowl": {
    "kind": "Bowl",
    "role": "WastePlace",
    "hand": "left",
    "shape": "circle",
-   "x": 2.38,
-   "y": 2.63,
+   "x": 2.63,
+   "y": 2.555,
    "size": [
     0.06
    ],
    "top_m": 0.05,
+   "rests_on": null
+  },
+  "plate": {
+   "kind": "Plate",
+   "role": "ServingPlace",
+   "hand": "left",
+   "shape": "circle",
+   "x": 2.43,
+   "y": 2.68,
+   "size": [
+    0.12
+   ],
+   "top_m": 0.015,
    "rests_on": null
   },
   "lemon": {
@@ -209,7 +207,7 @@
    "hand": "left",
    "shape": "circle",
    "x": 2.73,
-   "y": 2.355,
+   "y": 2.43,
    "size": [
     0.03
    ],
@@ -222,10 +220,10 @@
    "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.72; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
   },
   "avocado": {
-   "reason": "worked on the board first (avocado_prep)"
+   "reason": "worked on the board (avocado_prep)"
   },
   "knife_holder": {
-   "reason": "best of 143 admissible places",
+   "reason": "best of 147 admissible places",
    "score": 1.131,
    "terms": {
     "hand": "right",
@@ -239,12 +237,12 @@
    "rejected": {
     "off_counter": 436,
     "gap": 576,
-    "reach": 108,
+    "reach": 107,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0,
-    "low_index": 33
+    "low_index": 30
    }
   },
   "knife": {
@@ -265,32 +263,55 @@
    "rejected": {
     "off_counter": 436,
     "gap": 662,
-    "reach": 97,
+    "reach": 100,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0,
-    "low_index": 25
+    "low_index": 22
    }
   },
   "spoon": {
    "reason": "on its holder spoon_holder (P5)"
   },
-  "plate": {
-   "reason": "best of 112 admissible places",
-   "score": 1.157,
+  "waste_bowl": {
+   "reason": "best of 163 admissible places",
+   "score": 0.748,
    "terms": {
     "hand": "left",
-    "distance": 0.427,
+    "distance": 0.381,
     "wrong_side": 0.0,
-    "tall_near": 0.004,
+    "tall_near": 0.018,
     "reach_index": 0.88,
     "step_back_to_perceive": 0.0,
     "approach_along_sight": 0.74
    },
    "rejected": {
+    "off_counter": 346,
+    "gap": 487,
+    "reach": 0,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "too_near_body": 300
+   }
+  },
+  "plate": {
+   "reason": "best of 38 admissible places",
+   "score": 1.411,
+   "terms": {
+    "hand": "left",
+    "distance": 0.478,
+    "wrong_side": 0.0,
+    "tall_near": 0.003,
+    "reach_index": 0.59,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.78
+   },
+   "rejected": {
     "off_counter": 666,
-    "gap": 518,
+    "gap": 592,
     "reach": 0,
     "reach_unknown": 0,
     "hidden": 0,
@@ -298,51 +319,28 @@
     "side_blocked": 0
    }
   },
-  "waste_bowl": {
-   "reason": "best of 129 admissible places",
-   "score": 0.948,
-   "terms": {
-    "hand": "left",
-    "distance": 0.437,
-    "wrong_side": 0.0,
-    "tall_near": 0.014,
-    "reach_index": 0.59,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.81
-   },
-   "rejected": {
-    "off_counter": 346,
-    "gap": 801,
-    "reach": 16,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "not_perceivable": 4
-   }
-  },
   "lemon": {
-   "reason": "best of 79 admissible places",
-   "score": 0.643,
+   "reason": "best of 91 admissible places",
+   "score": 0.578,
    "terms": {
     "hand": "left",
-    "distance": 0.292,
+    "distance": 0.336,
     "wrong_side": 0.0,
-    "tall_near": 0.031,
-    "reach_index": 0.59,
+    "tall_near": 0.026,
+    "reach_index": 0.77,
     "step_back_to_perceive": 0.0,
     "approach_along_sight": 0.0
    },
    "rejected": {
     "off_counter": 204,
-    "gap": 850,
-    "reach": 104,
+    "gap": 847,
+    "reach": 105,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
-    "side_blocked": 11,
-    "low_index": 40,
-    "not_perceivable": 8
+    "side_blocked": 5,
+    "low_index": 38,
+    "not_perceivable": 6
    }
   }
  },
@@ -353,5 +351,12 @@
   "observe": 0.3,
   "dexterity": 0.5,
   "step_back": 2.0
+ },
+ "search": {
+  "runs": 41,
+  "objective_deterministic": 4.594,
+  "objective": 4.534,
+  "best_seed": 5,
+  "method": "random-restart over placement orders, greedy placement + repair"
  }
 }

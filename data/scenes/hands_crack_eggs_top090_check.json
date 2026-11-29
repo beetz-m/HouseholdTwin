@@ -2,7 +2,7 @@
  "layout": "data/scenes/hands_crack_eggs_top090.json",
  "counter_top": 0.9,
  "lift": "MID",
- "bodies": 84,
+ "bodies": 90,
  "items_spawned": 5,
  "penetrations": [],
  "robot_closest": [],

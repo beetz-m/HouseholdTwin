@@ -108,6 +108,9 @@ CLASSES = [
     ("Berry", DUL.PhysicalObject), ("Avocado", "Berry"), ("Lemon", "Berry"), ("FruitHalf", DUL.PhysicalObject),
     ("ServingPlate", DUL.PhysicalObject), ("ToolHolder", DUL.PhysicalObject),
     ("KitchenBowl", DUL.PhysicalObject), ("EggCarton", DUL.PhysicalObject), ("Tomato", "Berry"),
+    ("CatchCup", DUL.PhysicalObject), ("BreadRack", DUL.PhysicalObject), ("ButterDish", DUL.PhysicalObject),
+    ("IngredientTray", DUL.PhysicalObject), ("CheeseSlices", DUL.PhysicalObject), ("LettuceLeaves", DUL.PhysicalObject),
+    ("StrikeSpot", "LayoutRegion"),
     ("ToolChangerStation", DUL.PhysicalObject), ("StationSlot", DUL.PhysicalObject),
     ("SceneTemplate", DUL.Description), ("TemplateVariant", DUL.Description),
     ("AsDesignedVariant", "TemplateVariant"), ("AblationVariant", "TemplateVariant"),
@@ -292,7 +295,9 @@ ROLE = {"WorkSurface": "work_surface", "Ingredient": "ingredient", "Tool": "tool
         "ToolChangerStation": "tool_changer_station"}
 KIND = {"CuttingBoard": "CuttingBoard", "Avocado": "Avocado", "ToolHolder": "ToolHolder", "Knife": "Knife",
         "Spoon": "Spoon", "SeedPlace": "SeedPlace", "Plate": "ServingPlate", "AvocadoHalf": "FruitHalf",
-        "Lemon": "Lemon", "Bowl": "KitchenBowl", "EggCarton": "EggCarton", "Tomato": "Tomato",
+        "Lemon": "Lemon", "Bowl": "KitchenBowl", "EggCarton": "EggCarton", "Tomato": "Tomato", "Cup": "CatchCup",
+        "BreadRack": "BreadRack", "ButterDish": "ButterDish", "Tray": "IngredientTray", "Cheese": "CheeseSlices",
+        "Lettuce": "LettuceLeaves", "StrikeSpot": "StrikeSpot", "BreadSlices": "BreadRack",
         "ProbeModule": "StationSlot", "GripperModule": "StationSlot", "FinrayModule": "StationSlot"}
 MODULE = {"ProbeModule": ("module_probe", "SqueezeProbe"), "GripperModule": ("module_gripper", "ParallelGripper"),
           "FinrayModule": ("module_finray", "FinRayGripper")}

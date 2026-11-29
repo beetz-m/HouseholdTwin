@@ -75,12 +75,20 @@
     "reach_from_above": 41,
     "inspectable": 0.0
    },
+   "top090_high_held": {
+    "reach_from_above": 22,
+    "inspectable": 0.0
+   },
    "top090_low": {
     "reach_from_above": 0,
     "inspectable": 0.043
    },
    "top090_mid": {
     "reach_from_above": 40,
+    "inspectable": 0.367
+   },
+   "top090_mid_held": {
+    "reach_from_above": 42,
     "inspectable": 0.367
    }
   },
@@ -89,26 +97,15 @@
    "left_mirrored": false,
    "perceivability": true
   },
-  "reach_map": "top090_mid",
+  "reach_map": "top090_mid_held",
   "reach_map_exact": true,
-  "reach_points_from_above": 40,
+  "reach_points_from_above": 42,
   "camera_above_counter": [
    2.0394,
    2.166,
    0.8324999999999999
   ],
-  "shoulders": {
-   "left": [
-    2.0067,
-    2.2611,
-    1.0378
-   ],
-   "right": [
-    2.0067,
-    2.1389,
-    1.0378
-   ]
-  },
+  "shoulders": null,
   "left_arm": "mirrored from the right arm (assumption)"
  },
  "items": {
@@ -126,73 +123,19 @@
    "top_m": 0.04,
    "rests_on": null
   },
-  "butter_dish": {
-   "kind": "ButterDish",
-   "role": "Ingredient",
+  "bread_rack": {
+   "kind": "BreadRack",
+   "role": "Supply",
    "hand": "left",
    "shape": "rect",
-   "x": 2.63,
+   "x": 2.58,
    "y": 2.555,
    "size": [
-    0.09,
+    0.12,
     0.13
    ],
-   "top_m": 0.05,
+   "top_m": 0.13,
    "rests_on": null
-  },
-  "ingredient_tray": {
-   "kind": "Tray",
-   "role": "Container",
-   "hand": "left",
-   "shape": "rect",
-   "x": 2.455,
-   "y": 2.68,
-   "size": [
-    0.14,
-    0.32
-   ],
-   "top_m": 0.015,
-   "rests_on": null
-  },
-  "cheese": {
-   "kind": "Cheese",
-   "role": "Ingredient",
-   "hand": "left",
-   "shape": "rect",
-   "x": 2.455,
-   "y": 2.573,
-   "size": [
-    0.1,
-    0.1
-   ],
-   "top_m": 0.035,
-   "rests_on": "ingredient_tray"
-  },
-  "tomato": {
-   "kind": "Tomato",
-   "role": "Ingredient",
-   "hand": "left",
-   "shape": "circle",
-   "x": 2.455,
-   "y": 2.68,
-   "size": [
-    0.035
-   ],
-   "top_m": 0.075,
-   "rests_on": "ingredient_tray"
-  },
-  "lettuce": {
-   "kind": "Lettuce",
-   "role": "Ingredient",
-   "hand": "left",
-   "shape": "circle",
-   "x": 2.455,
-   "y": 2.787,
-   "size": [
-    0.06
-   ],
-   "top_m": 0.035,
-   "rests_on": "ingredient_tray"
   },
   "plate": {
    "kind": "Plate",
@@ -207,19 +150,33 @@
    "top_m": 0.015,
    "rests_on": null
   },
-  "bread_rack": {
-   "kind": "BreadRack",
-   "role": "Supply",
-   "hand": "left",
+  "butter_knife_holder": {
+   "kind": "ToolHolder",
+   "role": "ToolHome",
+   "hand": "right",
    "shape": "rect",
-   "x": 2.655,
-   "y": 2.755,
+   "x": 2.73,
+   "y": 2.205,
    "size": [
-    0.12,
-    0.13
+    0.09,
+    0.3
    ],
-   "top_m": 0.13,
+   "top_m": 0.045,
    "rests_on": null
+  },
+  "butter_knife": {
+   "kind": "Knife",
+   "role": "Tool",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.73,
+   "y": 2.205,
+   "size": [
+    0.03,
+    0.2
+   ],
+   "top_m": 0.065,
+   "rests_on": "butter_knife_holder"
   },
   "station_gripper": {
    "kind": "GripperModule",
@@ -240,8 +197,8 @@
    "role": "ToolChangerStation",
    "hand": "left",
    "shape": "rect",
-   "x": 2.73,
-   "y": 2.38,
+   "x": 2.655,
+   "y": 2.755,
    "size": [
     0.09,
     0.09
@@ -254,8 +211,8 @@
    "role": "ToolHome",
    "hand": "right",
    "shape": "rect",
-   "x": 2.73,
-   "y": 2.13,
+   "x": 2.355,
+   "y": 1.755,
    "size": [
     0.09,
     0.3
@@ -268,8 +225,8 @@
    "role": "Tool",
    "hand": "right",
    "shape": "rect",
-   "x": 2.73,
-   "y": 2.13,
+   "x": 2.355,
+   "y": 1.755,
    "size": [
     0.03,
     0.24
@@ -277,95 +234,48 @@
    "top_m": 0.065,
    "rests_on": "knife_holder"
   },
-  "butter_knife_holder": {
-   "kind": "ToolHolder",
-   "role": "ToolHome",
-   "hand": "right",
+  "butter_dish": {
+   "kind": "ButterDish",
+   "role": "Ingredient",
+   "hand": "left",
    "shape": "rect",
-   "x": 2.355,
-   "y": 1.755,
+   "x": 2.505,
+   "y": 2.755,
    "size": [
     0.09,
-    0.3
+    0.13
    ],
-   "top_m": 0.045,
+   "top_m": 0.05,
    "rests_on": null
-  },
-  "butter_knife": {
-   "kind": "Knife",
-   "role": "Tool",
-   "hand": "right",
-   "shape": "rect",
-   "x": 2.355,
-   "y": 1.755,
-   "size": [
-    0.03,
-    0.2
-   ],
-   "top_m": 0.065,
-   "rests_on": "butter_knife_holder"
   }
  },
  "explanation": {
   "board": {
    "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.72; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
   },
-  "butter_dish": {
-   "reason": "best of 208 admissible places",
-   "score": 0.748,
+  "bread_rack": {
+   "reason": "best of 167 admissible places",
+   "score": 1.245,
    "terms": {
     "hand": "left",
-    "distance": 0.381,
+    "distance": 0.364,
     "wrong_side": 0.0,
-    "tall_near": 0.018,
+    "tall_near": 0.051,
     "reach_index": 0.88,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.74
+    "approach_along_sight": 0.73
    },
    "rejected": {
-    "off_counter": 316,
-    "gap": 297,
-    "reach": 145,
+    "off_counter": 365,
+    "gap": 322,
+    "reach": 133,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0,
     "too_near_body": 294,
-    "low_index": 34,
-    "not_perceivable": 2
+    "low_index": 15
    }
-  },
-  "ingredient_tray": {
-   "reason": "best of 18 admissible places",
-   "score": 1.648,
-   "terms": {
-    "hand": "left",
-    "distance": 0.476,
-    "wrong_side": 0.0,
-    "tall_near": 0.003,
-    "reach_index": 0.59,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.0
-   },
-   "rejected": {
-    "off_counter": 540,
-    "gap": 644,
-    "reach": 69,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 11,
-    "low_index": 14
-   }
-  },
-  "cheese": {
-   "reason": "on the ingredient_tray (P17 kit), position 1 in the order of use"
-  },
-  "tomato": {
-   "reason": "on the ingredient_tray (P17 kit), position 2 in the order of use"
-  },
-  "lettuce": {
-   "reason": "on the ingredient_tray (P17 kit), position 3 in the order of use"
   },
   "plate": {
    "reason": "best of 98 admissible places",
@@ -389,31 +299,46 @@
     "side_blocked": 0
    }
   },
-  "bread_rack": {
-   "reason": "best of 28 admissible places",
-   "score": 1.456,
+  "butter_knife_holder": {
+   "reason": "best of 35 admissible places",
+   "score": 0.668,
    "terms": {
-    "hand": "left",
-    "distance": 0.577,
+    "hand": "right",
+    "distance": 0.25,
     "wrong_side": 0.0,
-    "tall_near": 0.005,
-    "reach_index": 0.82,
+    "tall_near": 0.026,
+    "reach_index": 0.41,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.64
+    "approach_along_sight": 0.0
    },
    "rejected": {
-    "off_counter": 365,
-    "gap": 609,
-    "reach": 0,
+    "off_counter": 436,
+    "gap": 765,
+    "reach": 30,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0,
-    "too_near_body": 294
+    "low_index": 30
+   }
+  },
+  "butter_knife": {
+   "reason": "on its holder butter_knife_holder (P5)"
+  },
+  "ingredient_tray": {
+   "reason": "NO admissible place",
+   "rejected": {
+    "off_counter": 612,
+    "gap": 684,
+    "reach": 0,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0
    }
   },
   "station_gripper": {
-   "reason": "best of 51 admissible places",
+   "reason": "best of 15 admissible places",
    "score": 0.985,
    "terms": {
     "hand": "right",
@@ -426,32 +351,32 @@
    },
    "rejected": {
     "off_counter": 276,
-    "gap": 646,
-    "reach": 8,
+    "gap": 607,
+    "reach": 49,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0,
     "too_near_body": 306,
-    "low_index": 9
+    "low_index": 43
    }
   },
   "station_finray": {
-   "reason": "best of 47 admissible places",
-   "score": 1.018,
+   "reason": "best of 93 admissible places",
+   "score": 0.88,
    "terms": {
     "hand": "left",
-    "distance": 0.305,
+    "distance": 0.577,
     "wrong_side": 0.0,
-    "tall_near": 0.084,
-    "reach_index": 0.77,
+    "tall_near": 0.006,
+    "reach_index": 0.82,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.68
+    "approach_along_sight": 0.61
    },
    "rejected": {
     "off_counter": 276,
-    "gap": 656,
-    "reach": 10,
+    "gap": 617,
+    "reach": 3,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
@@ -461,33 +386,8 @@
    }
   },
   "knife_holder": {
-   "reason": "best of 11 admissible places",
-   "score": 0.936,
-   "terms": {
-    "hand": "right",
-    "distance": 0.261,
-    "wrong_side": 0.0,
-    "tall_near": 0.025,
-    "reach_index": 0.41,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.0
-   },
-   "rejected": {
-    "off_counter": 436,
-    "gap": 845,
-    "reach": 4,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0
-   }
-  },
-  "knife": {
-   "reason": "on its holder knife_holder (P5)"
-  },
-  "butter_knife_holder": {
    "reason": "best of 8 admissible places",
-   "score": 0.896,
+   "score": 1.364,
    "terms": {
     "hand": "right",
     "distance": 0.467,
@@ -499,16 +399,39 @@
    },
    "rejected": {
     "off_counter": 436,
-    "gap": 848,
-    "reach": 4,
+    "gap": 823,
+    "reach": 29,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0
    }
   },
-  "butter_knife": {
-   "reason": "on its holder butter_knife_holder (P5)"
+  "knife": {
+   "reason": "on its holder knife_holder (P5)"
+  },
+  "butter_dish": {
+   "reason": "best of 20 admissible places",
+   "score": 0.992,
+   "terms": {
+    "hand": "left",
+    "distance": 0.551,
+    "wrong_side": 0.0,
+    "tall_near": 0.004,
+    "reach_index": 0.59,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.72
+   },
+   "rejected": {
+    "off_counter": 316,
+    "gap": 666,
+    "reach": 0,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "too_near_body": 294
+   }
   }
  },
  "weights": {
@@ -521,18 +444,18 @@
  },
  "repair": {
   "promoted": [
-   "plate",
+   "butter_knife_holder",
+   "ingredient_tray",
    "bread_rack",
-   "butter_dish",
-   "ingredient_tray"
+   "plate"
   ],
   "attempt": 3
  },
  "search": {
   "runs": 41,
-  "objective_deterministic": 12.549,
-  "objective": 8.886,
-  "best_seed": 17,
+  "objective_deterministic": 108.856,
+  "objective": 107.333,
+  "best_seed": 7,
   "method": "random-restart over placement orders, greedy placement + repair"
  }
 }
