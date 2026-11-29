@@ -35,9 +35,16 @@ def _name(b) -> str:
     return str(b.name.name if hasattr(b.name, "name") else b.name)
 
 
+def is_food(name: str) -> bool:
+    """a food piece the hands and tools may touch: avocado pieces, eggs (egg_<n>, not the carton), bread slices"""
+    import re
+    n = name.lower()
+    return n.startswith("avocado") or n.startswith("bread_slice") or re.match(r"egg_\d", n) is not None
+
+
 def _kind(name: str) -> str:
     n = name.lower()
-    if n.startswith("avocado"):
+    if is_food(n):
         return "fruit"
     if "knife" in n:
         return "knife"
@@ -203,7 +210,7 @@ def allow_task_contacts(k):
     class AllowTaskContacts(AllowCollisionRule):
         def _update(self, world):
             bodies = [b for b in world.bodies if b.has_collision()]
-            fruit = [b for b in bodies if _name(b).startswith("avocado")]
+            fruit = [b for b in bodies if is_food(_name(b))]
             tools = [b for b in bodies if id(b) not in robot and "rack" not in _name(b).lower() and "holder" not in _name(b).lower() and any(
                 t in _name(b).lower() for t in ("knife", "spoon", "tool_", "probe"))]
             grip = [b for b in bodies if id(b) in robot and any(g in _name(b).lower() for g in ROBOT_GRIP)]

@@ -1,0 +1,57 @@
+{
+ "layout": "data/scenes/hybrid_make_sandwich_top090.json",
+ "design": "hybrid",
+ "hand": "left",
+ "steps": [
+  {
+   "step": "pre-shape hand to 24 mm",
+   "result": "ok"
+  },
+  {
+   "step": "pre-grasp above the front slice",
+   "result": "ok",
+   "seconds": 1.0
+  },
+  {
+   "step": "down to the top edge",
+   "result": "ok",
+   "seconds": 0.8
+  },
+  {
+   "step": "grasp (kinematic attach)",
+   "result": "ok"
+  },
+  {
+   "step": "lift out of the rack",
+   "result": "ok",
+   "seconds": 0.8
+  },
+  {
+   "step": "carry upright over the board",
+   "result": "ok",
+   "seconds": 0.9
+  },
+  {
+   "step": "lower: edge 1 cm above the board",
+   "result": "ok",
+   "seconds": 0.8
+  },
+  {
+   "step": "lay flat on the board (EMULATED)",
+   "result": "ok"
+  },
+  {
+   "step": "hand back up",
+   "result": "ok",
+   "seconds": 0.8
+  }
+ ],
+ "physics": {
+  "states_checked": 46,
+  "violations": 0,
+  "worst": [],
+  "allowed_max_mm": {},
+  "errors": 0
+ },
+ "status": "SIMULATION (kinematic grasp, emulated lay-flat; collision avoidance on for every arm motion)"
+}

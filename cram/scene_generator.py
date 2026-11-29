@@ -42,7 +42,12 @@ FRONT_STRIP = 0.04          # P8 the counter's front strip stays free
 SIDE_CLEAR = 0.08           # P14 free strip on the approach side of a side-grasped item
 STATION_TOP = 0.17          # tool-changer station height (ILLUSTRATIVE)
 W = dict(dist=1.0, side=0.6, height=0.8, observe=0.3, dexterity=0.5, step_back=2.0)
-MIN_INDEX = 0.2             # hard: reachability index of the using hand at the item (share of 17 approach directions)    # heuristic weights (stage 1; to be tuned by stage 2 episodes)
+MIN_INDEX = 0.2 
+# hard: a pick from above must lie this far behind the counter front - nearer the body the planner lowers the lift and
+# the torso meets the counter (sandwich step 1, 2026-11-29: the bread rack at +0.18 m stalled, at +0.28 m it worked;
+# DERIVED from one experiment, to be replaced by reach maps measured with the lift locked)
+MIN_PICK_DEPTH = 0.25
+            # hard: reachability index of the using hand at the item (share of 17 approach directions)    # heuristic weights (stage 1; to be tuned by stage 2 episodes)
 
 
 class Counter:
@@ -181,7 +186,7 @@ def visible(cam, target_fp, target_top, others):
     return True
 
 
-def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
+def generate(counter: Counter, design: str, tasks: list[str], step=0.025, promote=()):
     req = MT.requirements(tasks)
     R = Reach(counter.top)
     CAP = Capability(R.lift, counter.top)
@@ -223,8 +228,9 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
     todo = []
     for it in req["holders"]:
         todo.append((f"{it}_holder", it))
+    in_kit = {m for ms in req.get("kits", {}).values() for m in ms}
     for it, hands in req["items"].items():
-        if it in req["holders"] or it == first:
+        if it in req["holders"] or it == first or it in in_kit:
             continue
         todo.append((it, None))
     stations = {k: v for k, v in ST.TEMPLATES["CT1_dual_arm_prep"]["overlays"].get(design, {}).items()
@@ -235,6 +241,8 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
     # tall, one-hand, immovable items first (stations right after the tool homes), flexible ones last
     todo.sort(key=lambda t: (prio.get(MT.CATALOGUE.get(t[0], (None, "Station"))[1], 5) if not t[0].startswith(
         "station") else 0.5, -req["uses"].get(t[1] or t[0], 0)))
+    if promote:                       # repair: items that found no place in an earlier attempt go first (after stations)
+        todo.sort(key=lambda t: 0 if t[0] in promote else 1)
     if first:
         k = MT.CATALOGUE[first]
         fx, fy = wx + ox, wy + oy
@@ -259,6 +267,9 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
             fp = (fp0[0], x, y, (fp0[1],)) if fp0[0] == "circle" else (fp0[0], x, y, fp0[1:])
             if not counter.contains(fp):
                 rej["off_counter"] += 1
+                continue
+            if approach == "from above" and h >= 0.05 and x - counter.front_x < MIN_PICK_DEPTH:
+                rej["too_near_body"] = rej.get("too_near_body", 0) + 1     # tall items picked from above
                 continue
             if any(gap(fp, p["fp"]) < GAP for n, p in placed.items() if p.get("rests_on") is None):
                 rej["gap"] += 1
@@ -318,6 +329,17 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
         placed[name] = dict(fp=fp, top=h, hand=terms["hand"], role=role, kind=kind)
         log[name] = dict(reason=f"best of {len(cands)} admissible places" + (" (reach UNKNOWN: no measured place fits)"
                          if unknown else ""), score=round(score, 3), terms=terms, rejected=rej)
+        if name in req.get("kits", {}):                  # the kit's members wait on it, in a row, first used nearest
+            members = req["kits"][name]
+            along = fp[3][1] / len(members)
+            y0 = fp[2] + (1 if fp[2] < wy else -1) * (fp[3][1] / 2 - along / 2)
+            for i, m in enumerate(members):
+                km = MT.CATALOGUE[m]
+                my = y0 - (1 if fp[2] < wy else -1) * i * along
+                placed[m] = dict(fp=(km[2][0], fp[1], my, (km[2][1],)) if km[2][0] == "circle" else
+                                 (km[2][0], fp[1], my, km[2][1:]), top=h + km[3], hand=sorted(req["items"][m])[0],
+                                 role=km[1], kind=km[0], rests_on=name)
+                log[m] = dict(reason=f"on the {name} (P17 kit), position {i + 1} in the order of use")
         if tool:
             k = MT.CATALOGUE[tool]
             placed[tool] = dict(fp=(k[2][0], fp[1], fp[2], k[2][1:]), top=h + k[3], hand=sorted(req["items"][tool])[0],
@@ -393,7 +415,16 @@ if __name__ == "__main__":
     a.add_argument("--name", default=None)
     o = a.parse_args()
     tasks = o.tasks.split(",")
-    L = generate(Counter(top=o.counter_top), o.design, tasks)
+    L, promote = generate(Counter(top=o.counter_top), o.design, tasks), []
+    for attempt in range(3):          # repair by reordering: no backtracking search, a few re-runs
+        failed = [n for n, e in L["explanation"].items() if e["reason"].startswith("NO")]
+        if not failed:
+            break
+        promote = list(dict.fromkeys(promote + failed))
+        L2 = generate(Counter(top=o.counter_top), o.design, tasks, promote=promote)
+        if sum(e["reason"].startswith("NO") for e in L2["explanation"].values()) <= len(failed):
+            L = L2
+            L["repair"] = dict(promoted=promote, attempt=attempt + 1)
     name = o.name or f"{o.design}_{'+'.join(tasks)}_top{int(round(o.counter_top * 100)):03d}"
     out = DATA / "scenes"
     out.mkdir(exist_ok=True)

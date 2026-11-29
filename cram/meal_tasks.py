@@ -24,11 +24,16 @@ CATALOGUE = {
     "tomato": ("Tomato", "Ingredient", ("circle", 0.035), 0.06, "from the side", "ILLUSTRATIVE"),
     "egg_carton": ("EggCarton", "Supply", ("rect", 0.11, 0.18), 0.07, "from above", "ILLUSTRATIVE"),
     "bread_slices": ("BreadSlices", "Supply", ("rect", 0.11, 0.11), 0.06, "from the side", "ILLUSTRATIVE (stack of 4 slices)"),
+    # presented for a gripper: slices stand upright in a rack and are taken from above by their top edge (a lying slice is
+    # 110 mm wide, wider than the hand's 80 mm opening, and its underside rests on the next slice)
+    "bread_rack": ("BreadRack", "Supply", ("rect", 0.12, 0.13), 0.13, "from above", "ILLUSTRATIVE (3 slices upright)"),
     "butter_dish": ("ButterDish", "Ingredient", ("rect", 0.09, 0.13), 0.05, "from above", "ILLUSTRATIVE"),
     "butter_knife": ("Knife", "Tool", ("rect", 0.03, 0.20), 0.02, "from above", "ILLUSTRATIVE (spreading knife)"),
     "butter_knife_holder": ("ToolHolder", "ToolHome", ("rect", 0.09, 0.30), 0.045, None, "DESIGN"),
     "cheese": ("Cheese", "Ingredient", ("rect", 0.10, 0.10), 0.02, "from the side", "ILLUSTRATIVE (2 slices)"),
     "lettuce": ("Lettuce", "Ingredient", ("circle", 0.06), 0.02, "from above", "ILLUSTRATIVE (leaves)"),
+    "ingredient_tray": ("Tray", "Container", ("rect", 0.14, 0.32), 0.015, "from the side",
+                        "ILLUSTRATIVE (mise en place tray)"),
     "cup": ("Cup", "Container", ("circle", 0.045), 0.08, "from the side", "ILLUSTRATIVE (small catch cup)"),
 }
 
@@ -54,11 +59,20 @@ TASKS = {
         description="take two bread slices, butter the first on the board (the holding hand steadies it, the tool hand "
                     "spreads), layer cheese, tomato slices and lettuce, put the second slice on top, cut diagonally, plate "
                     "both halves; the tomato is sliced on the board first",
-        items={"bread_slices": "left", "butter_dish": "left", "butter_knife": "right", "cheese": "left",
+        items={"bread_rack": "left", "butter_dish": "left", "butter_knife": "right", "cheese": "left",
                "tomato": "left", "lettuce": "left", "knife": "right", "plate": "either"},
         on_board=False,                         # the board stays free: the sandwich is built on it
         tools_on_holders=["butter_knife", "knife"],
-        order=["bread_slices", "butter_knife", "butter_dish", "tomato", "knife", "cheese", "lettuce", "bread_slices",
+        order=["bread_rack", "butter_knife", "butter_dish", "tomato", "knife", "cheese", "lettuce", "bread_rack",
+               "knife", "plate", "plate"],
+        board_budget=(0.30, 0.45)),
+    "make_sandwich_tray": dict(            # heuristic P17 candidate: the prepared ingredients on one tray (mise en place)
+        description="as make_sandwich, but cheese, tomato and lettuce wait on one tray in the order they are used",
+        items={"bread_rack": "left", "butter_dish": "left", "butter_knife": "right", "cheese": "left",
+               "tomato": "left", "lettuce": "left", "knife": "right", "plate": "either"},
+        kit=("ingredient_tray", "left", ["cheese", "tomato", "lettuce"]),   # nearest the board first
+        on_board=False, tools_on_holders=["butter_knife", "knife"],
+        order=["bread_rack", "butter_knife", "butter_dish", "tomato", "knife", "cheese", "lettuce", "bread_rack",
                "knife", "plate", "plate"],
         board_budget=(0.30, 0.45)),
     "tomato_slices": dict(
@@ -80,11 +94,18 @@ def requirements(task_names):
         holders |= set(T["tools_on_holders"])
         if T["board_budget"]:
             budget = (max(budget[0], T["board_budget"][0]), max(budget[1], T["board_budget"][1]))
-    return dict(items=items, uses=uses, holders=sorted(holders), board=budget if budget[0] else None)
+    kits = {}
+    for t in task_names:
+        if TASKS[t].get("kit"):
+            tray, hand, members = TASKS[t]["kit"]
+            kits[tray] = members
+            items.setdefault(tray, set()).add(hand)
+            uses[tray] = uses.get(tray, 0) + sum(uses.get(m, 0) for m in members)
+    return dict(items=items, uses=uses, holders=sorted(holders), board=budget if budget[0] else None, kits=kits)
 
 # the perception task (RoboKudo query type) each item is involved in: the layout must make it achievable (P2)
 PERCEIVE = {"board": "inspect", "avocado": "inspect", "lemon": "detect", "tomato": "detect", "egg_carton": "examine",
-            "cup": "inspect", "bread_slices": "detect", "butter_dish": "examine", "cheese": "detect",
+            "cup": "inspect", "ingredient_tray": "detect", "bread_rack": "examine", "bread_slices": "detect", "butter_dish": "examine", "cheese": "detect",
             "lettuce": "detect", "butter_knife": "detect", "butter_knife_holder": None,
             "knife": "detect", "spoon": "detect", "plate": "examine", "bowl": "examine", "waste_bowl": "detect",
             "knife_holder": None, "spoon_holder": None}
