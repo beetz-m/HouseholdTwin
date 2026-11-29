@@ -42,12 +42,18 @@ GAP = 0.05                  # P4 planner margin between objects
 FRONT_STRIP = 0.04          # P8 the counter's front strip stays free
 SIDE_CLEAR = 0.08           # P14 free strip on the approach side of a side-grasped item
 STATION_TOP = 0.17          # tool-changer station height (ILLUSTRATIVE)
-W = dict(dist=1.0, side=0.6, height=0.8, observe=0.3, dexterity=0.5, step_back=2.0)
+W = dict(dist=1.0, side=0.6, height=0.8, observe=0.3, dexterity=0.5, step_back=2.0, base_shift=3.0)
+# base motion: allowed and wanted, costlier than arm motion (user decision 2026-11-29); sideways along the counter
+MAX_BASE_SHIFT = 0.2
+# which hands grasp objects directly in each GARMI design (hybrid: the right arm carries a tool changer, it holds tools,
+# grasping needs the gripper module coupled first; toolchanger: both arms couple modules; hands: both)
+GRASP_HANDS = {"hybrid": ("left",), "toolchanger": ("left", "right"), "hands": ("left", "right")}
+BASE_SHIFTS = (0.0, 0.1, -0.1, 0.2, -0.2)
 MIN_INDEX = 0.2 
 # hard: a pick from above must lie this far behind the counter front - nearer the body the planner lowers the lift and
 # the torso meets the counter (sandwich step 1, 2026-11-29: the bread rack at +0.18 m stalled, at +0.28 m it worked;
 # DERIVED from one experiment, to be replaced by reach maps measured with the lift locked)
-MIN_PICK_DEPTH = 0.25
+MIN_PICK_DEPTH = float(__import__("os").environ.get("MIN_PICK_DEPTH", "0.25"))
             # hard: reachability index of the using hand at the item (share of 17 approach directions)    # heuristic weights (stage 1; to be tuned by stage 2 episodes)
 
 
@@ -96,7 +102,11 @@ class Reach:
     left = mirrored right about the base axis"""
     def __init__(self, top):
         cands = []
-        for f in sorted(DATA.glob("garmi_reach_bws_right_top*.json")):
+        files = sorted(DATA.glob("garmi_reach_bws_right_top*.json"))
+        held = [f for f in files if f.stem.endswith("_held")]
+        if held:                      # measured with the lift held (the arms alone): these supersede the older maps
+            files = held
+        for f in files:
             tag = f.stem.split("_right_")[1]
             h = int(tag[3:6]) / 100
             d = json.loads(f.read_text())
@@ -117,6 +127,9 @@ class Reach:
         self.n_ok = -best[1]
         self.base_y = 2.2
         self.pts = [p for p in d["points"] if p["orient"] == "from above"]
+        fl = DATA / f"garmi_reach_bws_left_{self.tag}.json"     # the left arm's own map, if measured
+        self.pts_left = [p for p in json.loads(fl.read_text())["points"] if p["orient"] == "from above"] \
+            if fl.is_file() else None
         cam = DATA / f"garmi_camera_pose_{self.tag}.json"
         c = json.loads((cam if cam.is_file() else DATA / "garmi_camera_pose.json").read_text())
         xyz = next(iter(c["cameras"].values()))["xyz"]
@@ -126,12 +139,16 @@ class Reach:
     _full = None
 
     def status(self, hand, x, y):
+        pts = self.pts
         if hand == "left":
-            y = 2 * self.base_y - y
-        p = min(self.pts, key=lambda q: math.hypot(q["x"] - x, q["y"] - y))
+            if self.pts_left:
+                pts = self.pts_left
+            else:                      # no left map: mirrored from the right arm (symmetric arms)
+                y = 2 * self.base_y - y
+        p = min(pts, key=lambda q: math.hypot(q["x"] - x, q["y"] - y))
         if math.hypot(p["x"] - x, p["y"] - y) > 0.075:
             # outside the sweep's work grid: the full-counter map of the same setting (0.90 m, MID), if it covers it
-            if self.tag == "top090_mid":
+            if self.tag in ("top090_mid", "top090_mid_held") and hand != "left":
                 if Reach._full is None:
                     f = DATA / "garmi_reach_bws.json"
                     Reach._full = [q for q in json.loads(f.read_text())["points"] if q["arm"] == "right"
@@ -321,16 +338,36 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025, promot
                 continue
             either = "either" in hands
             need = ["left", "right"] if (either or "both" in hands) else sorted(hands)
-            st = {hd: R.status(hd, x, y) for hd in need}
-            idx = {hd: CAP.index(hd, x, y, h / 2) for hd in need}
+            if either and role not in ("ToolChangerStation",):   # "either": only a hand that can grasp in this design
+                need = [hd for hd in need if hd in GRASP_HANDS.get(design, ("left", "right"))]
+            # natural full-body motion (user decision): the base may step sideways along the counter (<= MAX_BASE_SHIFT)
+            # to reach an item; the maps move with the base, so the item is read at y - shift; the smallest shift wins
+            shift_of, st, idx = {}, {}, {}
+            for hd in need:
+                best_ = None
+                for sh in BASE_SHIFTS:
+                    s_ = R.status(hd, x, y - sh)
+                    i_ = CAP.index(hd, x, y - sh, h / 2)
+                    # a base step counts only if it makes the item reachable; "unknown" is tolerated at the stance
+                    good = (s_ == "reachable" or (sh == 0.0 and s_ == "unknown")) and not (
+                        i_ is not None and i_ < MIN_INDEX)
+                    if good and (best_ is None or (best_[0] == "unknown" and s_ == "reachable")):
+                        best_ = (s_, i_, sh)
+                        if s_ == "reachable":
+                            break
+                if best_ is None:
+                    best_ = (R.status(hd, x, y), CAP.index(hd, x, y, h / 2), 0.0)
+                st[hd], idx[hd], shift_of[hd] = best_
             ok_h = [hd for hd in need if st[hd] != "unreachable" and not (idx[hd] is not None and idx[hd] < MIN_INDEX)]
             if (either and not ok_h) or (not either and len(ok_h) < len(need)):
                 rej["reach" if any(v == "unreachable" for v in st.values()) else "low_index"] = rej.get(
                     "reach" if any(v == "unreachable" for v in st.values()) else "low_index", 0) + 1
                 continue
-            use = max(ok_h, key=lambda hd: idx[hd] or 0) if either else None
+            use = min(ok_h, key=lambda hd: (abs(shift_of[hd]), -(idx[hd] or 0))) if either else None
             if either:
                 st, idx = {use: st[use]}, {use: idx[use]}
+            base_shift_signed = max((shift_of[hd] for hd in ([use] if either else need)), key=abs)
+            base_shift = abs(base_shift_signed)
             unknown = "unknown" in st.values()
             idx = list(idx.values())
             sback = CAP.perceive(MT.PERCEIVE.get(name if not name.startswith("station") else None), x, y, h)
@@ -362,9 +399,10 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025, promot
                 obs = abs(l[2]) / n                     # cos of the angle between the vertical approach and the sight line
             dex = min((i for i in idx if i is not None), default=0.5)
             score = (W["dist"] * d * uses + W["side"] * side + W["height"] * tall / 0.17 + W["observe"] * obs
-                     + W["dexterity"] * (1 - dex) + W["step_back"] * sback)
+                     + W["dexterity"] * (1 - dex) + W["step_back"] * sback + W["base_shift"] * base_shift * uses)
             cands.append((unknown, score, fp, dict(hand=use or "/".join(sorted(hands)), distance=round(d, 3), wrong_side=side, tall_near=round(tall, 3),
                                                    reach_index=round(dex, 2), step_back_to_perceive=sback,
+                                                   base_shift_m=round(base_shift_signed, 2),
                                                    approach_along_sight=round(obs, 2))))
         if not cands:
             log[name] = dict(reason="NO admissible place", rejected=rej)
@@ -417,7 +455,8 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025, promot
                                     capability_maps=dict(lift=CAP.lift, left_mirrored=CAP.left_mirrored,
                                                          perceivability=CAP.per is not None), reach_map=R.tag, reach_map_exact=R.exact,
                                     reach_points_from_above=R.n_ok, camera_above_counter=R.camera,
-                                    shoulders=R.shoulders, left_arm="mirrored from the right arm (assumption)"),
+                                    shoulders=R.shoulders, left_arm="measured" if R.pts_left else
+                                    "mirrored from the right arm (assumption)"),
                 items={n: dict(kind=p["kind"], role=p["role"], hand=p["hand"], shape=p["fp"][0],
                                x=round(p["fp"][1], 3), y=round(p["fp"][2], 3), size=[round(v, 3) for v in p["fp"][3]],
                                top_m=round(p["top"], 3), rests_on=p.get("rests_on")) for n, p in placed.items()},

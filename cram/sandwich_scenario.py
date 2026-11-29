@@ -58,7 +58,8 @@ board = L["items"]["board"]
 board_top = top + board["top_m"]
 c90, s90 = 0.0, float(__import__("os").environ.get("RZ_SIGN", "1"))
 RZ90 = np.array([[c90, -s90, 0], [s90, c90, 0], [0, 0, 1.0]])
-R_PICK = RZ90 @ np.asarray(M.TOP_ALONG_Y)      # fingers close along x, across the slice's 12 mm thickness
+R_PICK = np.asarray(M.TOP_ALONG_Y)             # the measured standard orientation: fingers close along y, across the
+                                               # slice's 12 mm thickness (slices stand with their thickness along y)
 over_board = np.array([board["x"], board["y"], board_top + 0.010 + 0.055 + (0.055 - EDGE_GRIP) + 0.10])
 log = []
 
@@ -86,12 +87,26 @@ def preshape(opening_per_finger):
                 print("preshape:", str(con.name), type(e).__name__, str(e)[:100], flush=True)
 
 
+# the layout's base step for the rack (natural full-body motion: the base steps sideways along the counter)
+SHIFT = float(L["explanation"].get("bread_rack", {}).get("terms", {}).get("base_shift_m", 0.0))
+BASE0 = g.root.global_pose.to_np()[:3, 3].copy()
+
+
+def drive_base(dy, name):
+    from coraplex.robot_plans.actions.core.navigation import NavigateAction
+    target = M.pose(world, BASE0 + np.array([0.0, dy, 0.0]), np.eye(3))
+    return step(name, [NavigateAction(target_location=target)])
+
+
 preshape(0.012)                        # 24 mm: 6 mm each side of the 12 mm slice, 19 mm to the neighbour
 bws_physics.allow_task_contacts(k)       # food pieces (bread slices) are the grasp's task contacts
 print("fingers:", [(str(con.name).split("/")[-1], round(float(con.position), 4)) for con in world.connections
                    if "fr3_finger_joint" in str(con.name) and hasattr(con, "position")], flush=True)
 log.append(dict(step="pre-shape hand to 24 mm", result="ok"))
-ok = step("pre-grasp above the front slice", [M.move(world, arm, grasp + [0, 0, 0.10], R_PICK)])
+ok = True
+if abs(SHIFT) > 1e-6:
+    ok = drive_base(SHIFT, f"base steps {SHIFT:+.2f} m along the counter")
+ok = ok and step("pre-grasp above the front slice", [M.move(world, arm, grasp + [0, 0, 0.10], R_PICK)])
 ok = ok and step("down to the top edge", [M.move(world, arm, grasp, R_PICK)], ca=__import__("os").environ.get("DESCENT_CA", "1") == "1")
 if not ok:
     def bb(b):
@@ -126,6 +141,8 @@ if ok:
     held.append(slice_)
     log.append(dict(step="grasp (attach after closing)", result="ok"))
 ok = ok and step("lift out of the rack", [M.move(world, arm, grasp + [0, 0, 0.15], R_PICK)])
+if ok and abs(SHIFT) > 1e-6:
+    ok = drive_base(0.0, "base steps back to the work stance")
 ok = ok and step("carry upright over the board", [M.move(world, arm, over_board, R_PICK)])
 ok = ok and step("lower: edge 1 cm above the board", [M.move(world, arm, over_board - [0, 0, 0.10], R_PICK)])
 if ok:                                 # EMULATED lay-flat: release and set the slice flat on the board's centre
@@ -134,7 +151,7 @@ if ok:                                 # EMULATED lay-flat: release and set the 
     held.clear()
     con = slice_.parent_connection
     T = np.eye(4)
-    T[:3, :3] = np.array([[0, 0, 1.0], [0, 1.0, 0], [-1.0, 0, 0]])     # 90 deg about y: thickness vertical
+    T[:3, :3] = np.array([[1.0, 0, 0], [0, 0, -1.0], [0, 1.0, 0]])     # 90 deg about x: thickness (y) vertical
     T[:3, 3] = (board["x"], board["y"], board_top + 0.006)
     with world.modify_world():
         world.remove_connection(con)

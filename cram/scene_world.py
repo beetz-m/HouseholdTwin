@@ -78,15 +78,18 @@ for n in sorted(items, key=lambda k: items[k].get("rests_on") is not None):
         bodies[n] = _place(world, _mesh_body(n, path, VESSEL_RGB.get(n, (0.9, 0.9, 0.9))), T)
         continue
     if it["kind"] == "BreadRack":                          # a rack base with three slices standing across y
-        base_h, sl = 0.02, (0.012, 0.11, 0.11)               # slice: 12 mm thick, 110 x 110 mm (ILLUSTRATIVE)
+        # slices stand with their thickness along y (pitch along y), so the hand takes one in its measured standard
+        # orientation (fingers closing along y, the reach map's "from above"); a turned hand stalled (sandwich step 1)
+        base_h, sl = 0.02, (0.11, 0.012, 0.11)               # slice: 12 mm thick, 110 x 110 mm (ILLUSTRATIVE)
         world.merge_world_at_pose(CW._box_world(n, (size[0], size[1], base_h), (0.55, 0.40, 0.25)),
                                   HomogeneousTransformationMatrix.from_xyz_rpy(it["x"], it["y"], z0 + base_h / 2,
                                                                                reference_frame=world.root))
         bodies[n] = world.get_body_by_name(n)
-        for i, dx in enumerate((-0.05, 0.0, 0.05)):      # 50 mm pitch: a pre-shaped hand (40 mm) fits between
+        toward = -1 if it["y"] > items["board"]["y"] else 1    # slice 1 is the one nearest the board
+        for i, dy in enumerate((0.05 * toward, 0.0, -0.05 * toward)):   # 50 mm pitch
             world.merge_world_at_pose(CW._box_world(f"bread_slice_{i + 1}", sl, (0.86, 0.72, 0.50)),
                                       HomogeneousTransformationMatrix.from_xyz_rpy(
-                                          it["x"] + dx, it["y"], z0 + base_h + sl[2] / 2, reference_frame=world.root))
+                                          it["x"], it["y"] + dy, z0 + base_h + sl[2] / 2, reference_frame=world.root))
             extra.append(world.get_body_by_name(f"bread_slice_{i + 1}"))
         continue
     if it["kind"] == "EggCarton":                          # a carton tray with six eggs standing in two rows

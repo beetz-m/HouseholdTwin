@@ -140,9 +140,15 @@ def reach(arm, x, y):
         if _GEN_REACH is None:
             import scene_generator as SG
             _GEN_REACH = SG.Reach(TOP)
-        st = _GEN_REACH.status("right", x, y)
+        import scene_generator as SG
+        st, shift = _GEN_REACH.status(arm, x, y), 0.0
+        if st != "reachable":                  # natural full-body motion: a base step along the counter counts only
+            for sh in SG.BASE_SHIFTS:          # if it makes the item reachable (the generator's rule)
+                if sh != 0.0 and _GEN_REACH.status(arm, x, y - sh) == "reachable":
+                    st, shift = "reachable", sh
+                    break
         return dict(status={"reachable": "reachable", "unreachable": "not reachable",
-                            "unknown": "outside the measured grid"}[st], grid_point=None,
+                            "unknown": "outside the measured grid"}[st], grid_point=None, base_shift_m=shift,
                     measured=f"SIMULATION (planner, collision avoidance on; map {_GEN_REACH.tag}, the full-counter map "
                              f"outside its grid; shared with cram/scene_generator.py)")
     pts = [p for p in REACH["points"] if p["arm"] == arm and p["orient"] == "from above"]
@@ -184,8 +190,7 @@ def build(name, t, design):
                   hand=HAND_FOR[design].get(n), status=status,
                   distance_from_work_place_m=round(math.hypot(fp[1] - wx, fp[2] - wy), 3))
         if it["hand"]:
-            it["reach"] = {"right": reach("right", fp[1], fp[2]),
-                           "left": dict(status="not measured (left-arm map rerun pending)")}
+            it["reach"] = {"right": reach("right", fp[1], fp[2]), "left": reach("left", fp[1], fp[2])}
         items[n] = it
     fps = {n: footprint(n, t, places, slots) for n in names}
     return relations(name, design, names, items, fps, wx, wy)
@@ -305,8 +310,7 @@ def build_generated(path):
                  rests_on=it.get("rests_on"), hand=hand, status="DESIGN (generated; zone DERIVED)",
                  distance_from_work_place_m=round(math.hypot(dx, dy), 3))
         if hand:
-            e["reach"] = {"right": reach("right", fp[1], fp[2]),
-                          "left": dict(status="not measured (left-arm map rerun pending)")}
+            e["reach"] = {"right": reach("right", fp[1], fp[2]), "left": reach("left", fp[1], fp[2])}
         items[n], fps[n] = e, fp
     names = list(items)
     vname = "GEN-" + "+".join(G["tasks"])

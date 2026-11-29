@@ -54,24 +54,12 @@
   "counter_top": 0.9,
   "lift": "MID",
   "lift_choice": {
-   "top090_high": {
-    "reach_from_above": 41,
-    "inspectable": 0.0
-   },
    "top090_high_held": {
-    "reach_from_above": 22,
+    "reach_from_above": 45,
     "inspectable": 0.0
-   },
-   "top090_low": {
-    "reach_from_above": 0,
-    "inspectable": 0.043
-   },
-   "top090_mid": {
-    "reach_from_above": 40,
-    "inspectable": 0.367
    },
    "top090_mid_held": {
-    "reach_from_above": 42,
+    "reach_from_above": 55,
     "inspectable": 0.367
    }
   },
@@ -82,14 +70,14 @@
   },
   "reach_map": "top090_mid_held",
   "reach_map_exact": true,
-  "reach_points_from_above": 42,
+  "reach_points_from_above": 55,
   "camera_above_counter": [
    2.0394,
    2.166,
    0.8324999999999999
   ],
   "shoulders": null,
-  "left_arm": "mirrored from the right arm (assumption)"
+  "left_arm": "measured"
  },
  "items": {
   "board": {
@@ -97,8 +85,8 @@
    "role": "WorkSurface",
    "hand": null,
    "shape": "rect",
-   "x": 2.48,
-   "y": 2.205,
+   "x": 2.53,
+   "y": 2.23,
    "size": [
     0.3,
     0.45
@@ -111,21 +99,34 @@
    "role": "Ingredient",
    "hand": "left",
    "shape": "circle",
-   "x": 2.48,
-   "y": 2.205,
+   "x": 2.53,
+   "y": 2.23,
    "size": [
     0.033
    ],
    "top_m": 0.105,
    "rests_on": "board"
   },
+  "plate": {
+   "kind": "Plate",
+   "role": "ServingPlace",
+   "hand": "right",
+   "shape": "circle",
+   "x": 2.58,
+   "y": 1.83,
+   "size": [
+    0.12
+   ],
+   "top_m": 0.015,
+   "rests_on": null
+  },
   "knife_holder": {
    "kind": "ToolHolder",
    "role": "ToolHome",
    "hand": "right",
    "shape": "rect",
-   "x": 2.73,
-   "y": 2.105,
+   "x": 2.78,
+   "y": 2.23,
    "size": [
     0.09,
     0.3
@@ -138,8 +139,8 @@
    "role": "Tool",
    "hand": "right",
    "shape": "rect",
-   "x": 2.73,
-   "y": 2.105,
+   "x": 2.78,
+   "y": 2.23,
    "size": [
     0.03,
     0.24
@@ -152,8 +153,8 @@
    "role": "ToolHome",
    "hand": "right",
    "shape": "rect",
-   "x": 2.63,
-   "y": 1.755,
+   "x": 2.355,
+   "y": 1.78,
    "size": [
     0.09,
     0.3
@@ -166,8 +167,8 @@
    "role": "Tool",
    "hand": "right",
    "shape": "rect",
-   "x": 2.63,
-   "y": 1.755,
+   "x": 2.355,
+   "y": 1.78,
    "size": [
     0.04,
     0.18
@@ -175,172 +176,162 @@
    "top_m": 0.065,
    "rests_on": "spoon_holder"
   },
-  "waste_bowl": {
-   "kind": "Bowl",
-   "role": "WastePlace",
-   "hand": "left",
-   "shape": "circle",
-   "x": 2.63,
-   "y": 2.555,
-   "size": [
-    0.06
-   ],
-   "top_m": 0.05,
-   "rests_on": null
-  },
-  "plate": {
-   "kind": "Plate",
-   "role": "ServingPlace",
-   "hand": "left",
-   "shape": "circle",
-   "x": 2.43,
-   "y": 2.68,
-   "size": [
-    0.12
-   ],
-   "top_m": 0.015,
-   "rests_on": null
-  },
   "lemon": {
    "kind": "Lemon",
    "role": "Ingredient",
    "hand": "left",
    "shape": "circle",
-   "x": 2.73,
-   "y": 2.43,
+   "x": 2.63,
+   "y": 2.58,
    "size": [
     0.03
    ],
    "top_m": 0.06,
    "rests_on": null
+  },
+  "waste_bowl": {
+   "kind": "Bowl",
+   "role": "WastePlace",
+   "hand": "right",
+   "shape": "circle",
+   "x": 2.755,
+   "y": 1.68,
+   "size": [
+    0.06
+   ],
+   "top_m": 0.05,
+   "rests_on": null
   }
  },
  "explanation": {
   "board": {
-   "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.72; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
+   "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.69; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
   },
   "avocado": {
    "reason": "worked on the board (avocado_prep)"
   },
-  "knife_holder": {
-   "reason": "best of 147 admissible places",
-   "score": 1.131,
+  "plate": {
+   "reason": "best of 174 admissible places",
+   "score": 1.213,
    "terms": {
     "hand": "right",
-    "distance": 0.269,
+    "distance": 0.403,
     "wrong_side": 0.0,
-    "tall_near": 0.025,
-    "reach_index": 0.59,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.0
-   },
-   "rejected": {
-    "off_counter": 436,
-    "gap": 576,
-    "reach": 107,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "low_index": 30
-   }
-  },
-  "knife": {
-   "reason": "on its holder knife_holder (P5)"
-  },
-  "spoon_holder": {
-   "reason": "best of 76 admissible places",
-   "score": 0.666,
-   "terms": {
-    "hand": "right",
-    "distance": 0.474,
-    "wrong_side": 0.0,
-    "tall_near": 0.009,
+    "tall_near": 0.005,
     "reach_index": 0.71,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.0
-   },
-   "rejected": {
-    "off_counter": 436,
-    "gap": 662,
-    "reach": 100,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "low_index": 22
-   }
-  },
-  "spoon": {
-   "reason": "on its holder spoon_holder (P5)"
-  },
-  "waste_bowl": {
-   "reason": "best of 163 admissible places",
-   "score": 0.748,
-   "terms": {
-    "hand": "left",
-    "distance": 0.381,
-    "wrong_side": 0.0,
-    "tall_near": 0.018,
-    "reach_index": 0.88,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.74
-   },
-   "rejected": {
-    "off_counter": 346,
-    "gap": 487,
-    "reach": 0,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "too_near_body": 300
-   }
-  },
-  "plate": {
-   "reason": "best of 38 admissible places",
-   "score": 1.411,
-   "terms": {
-    "hand": "left",
-    "distance": 0.478,
-    "wrong_side": 0.0,
-    "tall_near": 0.003,
-    "reach_index": 0.59,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.78
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.79
    },
    "rejected": {
     "off_counter": 666,
-    "gap": 592,
-    "reach": 0,
+    "gap": 434,
+    "reach": 22,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0
    }
   },
-  "lemon": {
-   "reason": "best of 91 admissible places",
-   "score": 0.578,
+  "knife_holder": {
+   "reason": "best of 56 admissible places",
+   "score": 1.168,
    "terms": {
-    "hand": "left",
-    "distance": 0.336,
+    "hand": "right",
+    "distance": 0.25,
     "wrong_side": 0.0,
     "tall_near": 0.026,
-    "reach_index": 0.77,
+    "reach_index": 0.41,
     "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.0
+   },
+   "rejected": {
+    "off_counter": 436,
+    "gap": 757,
+    "reach": 44,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "low_index": 3
+   }
+  },
+  "knife": {
+   "reason": "on its holder knife_holder (P5)"
+  },
+  "spoon_holder": {
+   "reason": "best of 41 admissible places",
+   "score": 0.877,
+   "terms": {
+    "hand": "right",
+    "distance": 0.483,
+    "wrong_side": 0.0,
+    "tall_near": 0.009,
+    "reach_index": 0.29,
+    "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.0
+   },
+   "rejected": {
+    "off_counter": 436,
+    "gap": 775,
+    "reach": 41,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "low_index": 3
+   }
+  },
+  "spoon": {
+   "reason": "on its holder spoon_holder (P5)"
+  },
+  "lemon": {
+   "reason": "best of 148 admissible places",
+   "score": 0.834,
+   "terms": {
+    "hand": "left",
+    "distance": 0.364,
+    "wrong_side": 0.0,
+    "tall_near": 0.024,
+    "reach_index": 0.88,
+    "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.1,
     "approach_along_sight": 0.0
    },
    "rejected": {
     "off_counter": 204,
-    "gap": 847,
-    "reach": 105,
+    "gap": 738,
+    "reach": 202,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
-    "side_blocked": 5,
-    "low_index": 38,
-    "not_perceivable": 6
+    "side_blocked": 4
+   }
+  },
+  "waste_bowl": {
+   "reason": "best of 48 admissible places",
+   "score": 1.062,
+   "terms": {
+    "hand": "right",
+    "distance": 0.594,
+    "wrong_side": 0.0,
+    "tall_near": 0.0,
+    "reach_index": 0.47,
+    "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.67
+   },
+   "rejected": {
+    "off_counter": 346,
+    "gap": 551,
+    "reach": 51,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "too_near_body": 300
    }
   }
  },
@@ -350,13 +341,14 @@
   "height": 0.8,
   "observe": 0.3,
   "dexterity": 0.5,
-  "step_back": 2.0
+  "step_back": 2.0,
+  "base_shift": 3.0
  },
  "search": {
   "runs": 41,
-  "objective_deterministic": 4.594,
-  "objective": 4.534,
-  "best_seed": 5,
+  "objective_deterministic": 5.682,
+  "objective": 5.154,
+  "best_seed": 11,
   "method": "random-restart over placement orders, greedy placement + repair"
  }
 }

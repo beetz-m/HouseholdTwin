@@ -239,6 +239,8 @@ def perform(k, S, dtype: str, execute, refresh=True):
         kr.refresh()
     d = step_designator(dtype)
     g = d.resolve(kr)
+    if getattr(k, "physics", None) is not None:
+        k.physics.step = dtype
     S.fact("designator " + d.text().replace("\n", " ") + f" -> {g}")
     if any(v is None for v in g.values()):
         S.fact(f"{dtype}: a role has no referent in the knowledge base ({g}); not performed")

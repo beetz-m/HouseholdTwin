@@ -16,7 +16,7 @@
   {
    "step": "to the equator",
    "result": "ok",
-   "seconds": 1.3
+   "seconds": 1.2
   },
   {
    "step": "close on the egg",
@@ -29,8 +29,8 @@
     "commanded_force_N": 5.0,
     "status": "kinematic closure; force commanded, not simulated",
     "finger_distance_mm": {
-     "rightfinger": -0.79,
-     "leftfinger": 3.02
+     "rightfinger": -0.24,
+     "leftfinger": 2.48
     },
     "settle": {
      "final_mm": {
@@ -42,8 +42,8 @@
       {
        "per_finger_mm": 20.77,
        "distances_mm": {
-        "rightfinger": -0.79,
-        "leftfinger": 3.02
+        "rightfinger": -0.24,
+        "leftfinger": 2.48
        }
       },
       {

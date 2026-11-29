@@ -42,24 +42,12 @@
   "counter_top": 0.9,
   "lift": "MID",
   "lift_choice": {
-   "top090_high": {
-    "reach_from_above": 41,
-    "inspectable": 0.0
-   },
    "top090_high_held": {
-    "reach_from_above": 22,
+    "reach_from_above": 45,
     "inspectable": 0.0
-   },
-   "top090_low": {
-    "reach_from_above": 0,
-    "inspectable": 0.043
-   },
-   "top090_mid": {
-    "reach_from_above": 40,
-    "inspectable": 0.367
    },
    "top090_mid_held": {
-    "reach_from_above": 42,
+    "reach_from_above": 55,
     "inspectable": 0.367
    }
   },
@@ -70,14 +58,14 @@
   },
   "reach_map": "top090_mid_held",
   "reach_map_exact": true,
-  "reach_points_from_above": 42,
+  "reach_points_from_above": 55,
   "camera_above_counter": [
    2.0394,
    2.166,
    0.8324999999999999
   ],
   "shoulders": null,
-  "left_arm": "mirrored from the right arm (assumption)"
+  "left_arm": "measured"
  },
  "items": {
   "board": {
@@ -85,8 +73,8 @@
    "role": "WorkSurface",
    "hand": null,
    "shape": "rect",
-   "x": 2.48,
-   "y": 2.205,
+   "x": 2.53,
+   "y": 2.23,
    "size": [
     0.3,
     0.45
@@ -99,8 +87,8 @@
    "role": "Container",
    "hand": "both",
    "shape": "circle",
-   "x": 2.48,
-   "y": 2.305,
+   "x": 2.53,
+   "y": 2.33,
    "size": [
     0.045
    ],
@@ -110,10 +98,10 @@
   "waste_bowl": {
    "kind": "Bowl",
    "role": "WastePlace",
-   "hand": "left",
+   "hand": "right",
    "shape": "circle",
-   "x": 2.63,
-   "y": 2.555,
+   "x": 2.605,
+   "y": 1.88,
    "size": [
     0.06
    ],
@@ -125,8 +113,8 @@
    "role": "Supply",
    "hand": "right",
    "shape": "rect",
-   "x": 2.605,
-   "y": 1.805,
+   "x": 2.655,
+   "y": 1.68,
    "size": [
     0.11,
     0.18
@@ -137,10 +125,10 @@
   "bowl": {
    "kind": "Bowl",
    "role": "Container",
-   "hand": "left",
+   "hand": "right",
    "shape": "circle",
-   "x": 2.58,
-   "y": 2.755,
+   "x": 2.43,
+   "y": 1.805,
    "size": [
     0.08
    ],
@@ -152,8 +140,8 @@
    "role": "WorkSurface",
    "hand": "right",
    "shape": "rect",
-   "x": 2.48,
-   "y": 2.105,
+   "x": 2.53,
+   "y": 2.13,
    "size": [
     0.1,
     0.1
@@ -164,27 +152,28 @@
  },
  "explanation": {
   "board": {
-   "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.72; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
+   "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.69; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
   },
   "cup": {
    "reason": "worked on the board (crack_eggs), offset (+0.00, +0.10) m from its centre"
   },
   "waste_bowl": {
-   "reason": "best of 328 admissible places",
-   "score": 0.748,
+   "reason": "best of 242 admissible places",
+   "score": 0.833,
    "terms": {
-    "hand": "left",
-    "distance": 0.381,
+    "hand": "right",
+    "distance": 0.358,
     "wrong_side": 0.0,
-    "tall_near": 0.018,
-    "reach_index": 0.88,
+    "tall_near": 0.02,
+    "reach_index": 0.71,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.74
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.78
    },
    "rejected": {
     "off_counter": 346,
-    "gap": 322,
-    "reach": 0,
+    "gap": 351,
+    "reach": 57,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
@@ -193,21 +182,22 @@
    }
   },
   "egg_carton": {
-   "reason": "best of 163 admissible places",
-   "score": 0.861,
+   "reason": "best of 99 admissible places",
+   "score": 0.969,
    "terms": {
     "hand": "right",
-    "distance": 0.419,
+    "distance": 0.564,
     "wrong_side": 0.0,
-    "tall_near": 0.021,
-    "reach_index": 0.77,
+    "tall_near": 0.004,
+    "reach_index": 0.65,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.75
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.7
    },
    "rejected": {
     "off_counter": 403,
-    "gap": 448,
-    "reach": 0,
+    "gap": 468,
+    "reach": 44,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
@@ -216,25 +206,26 @@
    }
   },
   "bowl": {
-   "reason": "best of 121 admissible places",
-   "score": 0.67,
+   "reason": "best of 144 admissible places",
+   "score": 0.891,
    "terms": {
-    "hand": "left",
-    "distance": 0.559,
+    "hand": "right",
+    "distance": 0.437,
     "wrong_side": 0.0,
-    "tall_near": 0.005,
-    "reach_index": 0.82,
-    "step_back_to_perceive": 0.0,
+    "tall_near": 0.019,
+    "reach_index": 0.47,
+    "step_back_to_perceive": 0.05,
+    "base_shift_m": 0.0,
     "approach_along_sight": 0.0
    },
    "rejected": {
     "off_counter": 480,
-    "gap": 693,
-    "reach": 0,
+    "gap": 620,
+    "reach": 38,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
-    "side_blocked": 2
+    "side_blocked": 14
    }
   },
   "strike_spot": {
@@ -247,12 +238,13 @@
   "height": 0.8,
   "observe": 0.3,
   "dexterity": 0.5,
-  "step_back": 2.0
+  "step_back": 2.0,
+  "base_shift": 3.0
  },
  "search": {
   "runs": 41,
-  "objective_deterministic": 3.282,
-  "objective": 2.279,
+  "objective_deterministic": 2.954,
+  "objective": 2.693,
   "best_seed": 1,
   "method": "random-restart over placement orders, greedy placement + repair"
  }

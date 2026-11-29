@@ -98,12 +98,12 @@ def test_abox_reproduces_the_facts(graphs):
 
 def test_unmeasured_is_never_unreachable(graphs):
     g, _ = graphs
-    # every reading of an unmeasured arm has the result "not measured", never "not reachable"
+    # the left arm is measured since 2026-11-29 (lift-held map): its readings are measured results
     rows = ask(g, "SELECT ?m ?r WHERE { ?m a avo:ReachMeasurement ; avo:reachByHand lay:hand_left ; avo:hasReachResult ?r }")
-    assert rows and all(r.endswith("res_not_measured") for _, r in rows)
-    # no left-hand item has a using-hand reading that says not reachable
-    assert not ask(g, "SELECT ?x WHERE { ?x avo:usedByHand lay:hand_left ; avo:usingHandReach ?m . "
-                      "?m avo:hasReachResult lay:res_not_reachable }")
+    allowed = ("res_reachable", "res_not_reachable", "res_outside_grid", "res_not_measured")
+    assert rows and all(r.endswith(allowed) for _, r in rows)
+    # a reading is never both "not measured" and "not reachable" (open-world honesty: unknown is not unreachable)
+    assert not ask(g, "SELECT ?m WHERE { ?m avo:hasReachResult lay:res_not_measured , lay:res_not_reachable }")
     # and the module's theorem T1 holds by construction: usingHandReach and hasReachResult are functional in the KB
     for p in ("usingHandReach", "hasReachResult"):
         assert (K.AVO[p], K.RDF.type, K.OWL.FunctionalProperty) in g

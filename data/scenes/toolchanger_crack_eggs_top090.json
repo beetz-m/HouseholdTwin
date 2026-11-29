@@ -42,24 +42,12 @@
   "counter_top": 0.9,
   "lift": "MID",
   "lift_choice": {
-   "top090_high": {
-    "reach_from_above": 41,
-    "inspectable": 0.0
-   },
    "top090_high_held": {
-    "reach_from_above": 22,
+    "reach_from_above": 45,
     "inspectable": 0.0
-   },
-   "top090_low": {
-    "reach_from_above": 0,
-    "inspectable": 0.043
-   },
-   "top090_mid": {
-    "reach_from_above": 40,
-    "inspectable": 0.367
    },
    "top090_mid_held": {
-    "reach_from_above": 42,
+    "reach_from_above": 55,
     "inspectable": 0.367
    }
   },
@@ -70,14 +58,14 @@
   },
   "reach_map": "top090_mid_held",
   "reach_map_exact": true,
-  "reach_points_from_above": 42,
+  "reach_points_from_above": 55,
   "camera_above_counter": [
    2.0394,
    2.166,
    0.8324999999999999
   ],
   "shoulders": null,
-  "left_arm": "mirrored from the right arm (assumption)"
+  "left_arm": "measured"
  },
  "items": {
   "board": {
@@ -85,8 +73,8 @@
    "role": "WorkSurface",
    "hand": null,
    "shape": "rect",
-   "x": 2.48,
-   "y": 2.205,
+   "x": 2.53,
+   "y": 2.23,
    "size": [
     0.3,
     0.45
@@ -99,8 +87,8 @@
    "role": "Container",
    "hand": "both",
    "shape": "circle",
-   "x": 2.48,
-   "y": 2.105,
+   "x": 2.53,
+   "y": 2.33,
    "size": [
     0.045
    ],
@@ -126,8 +114,8 @@
    "role": "ToolChangerStation",
    "hand": "left",
    "shape": "rect",
-   "x": 2.655,
-   "y": 2.655,
+   "x": 2.78,
+   "y": 2.38,
    "size": [
     0.09,
     0.09
@@ -135,27 +123,13 @@
    "top_m": 0.17,
    "rests_on": null
   },
-  "egg_carton": {
-   "kind": "EggCarton",
-   "role": "Supply",
-   "hand": "left",
-   "shape": "rect",
-   "x": 2.505,
-   "y": 2.58,
-   "size": [
-    0.11,
-    0.18
-   ],
-   "top_m": 0.07,
-   "rests_on": null
-  },
   "bowl": {
    "kind": "Bowl",
    "role": "Container",
    "hand": "right",
    "shape": "circle",
-   "x": 2.48,
-   "y": 1.83,
+   "x": 2.53,
+   "y": 1.855,
    "size": [
     0.08
    ],
@@ -167,21 +141,35 @@
    "role": "WastePlace",
    "hand": "right",
    "shape": "circle",
-   "x": 2.68,
-   "y": 1.855,
+   "x": 2.73,
+   "y": 1.88,
    "size": [
     0.06
    ],
    "top_m": 0.05,
    "rests_on": null
   },
+  "egg_carton": {
+   "kind": "EggCarton",
+   "role": "Supply",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.505,
+   "y": 1.63,
+   "size": [
+    0.11,
+    0.18
+   ],
+   "top_m": 0.07,
+   "rests_on": null
+  },
   "strike_spot": {
    "kind": "StrikeSpot",
    "role": "WorkSurface",
-   "hand": "left",
+   "hand": "right",
    "shape": "rect",
-   "x": 2.48,
-   "y": 2.305,
+   "x": 2.53,
+   "y": 2.13,
    "size": [
     0.1,
     0.1
@@ -192,120 +180,100 @@
  },
  "explanation": {
   "board": {
-   "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.72; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
+   "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.69; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
   },
   "cup": {
    "reason": "worked on the board (crack_eggs), offset (+0.00, +0.10) m from its centre"
   },
   "station_gripper": {
-   "reason": "best of 240 admissible places",
-   "score": 0.897,
+   "reason": "best of 315 admissible places",
+   "score": 0.894,
    "terms": {
     "hand": "right",
-    "distance": 0.553,
+    "distance": 0.564,
     "wrong_side": 0.0,
-    "tall_near": 0.013,
+    "tall_near": 0.01,
     "reach_index": 0.82,
     "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.0,
     "approach_along_sight": 0.65
    },
    "rejected": {
     "off_counter": 276,
-    "gap": 275,
-    "reach": 153,
+    "gap": 325,
+    "reach": 73,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0,
     "too_near_body": 306,
-    "low_index": 46
+    "low_index": 1
    }
   },
   "station_finray": {
-   "reason": "best of 241 admissible places",
-   "score": 0.862,
+   "reason": "best of 187 admissible places",
+   "score": 1.045,
    "terms": {
     "hand": "left",
-    "distance": 0.483,
+    "distance": 0.292,
     "wrong_side": 0.0,
-    "tall_near": 0.033,
-    "reach_index": 0.94,
+    "tall_near": 0.087,
+    "reach_index": 0.71,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.64
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.65
    },
    "rejected": {
     "off_counter": 276,
-    "gap": 385,
-    "reach": 74,
+    "gap": 435,
+    "reach": 92,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0,
-    "too_near_body": 306,
-    "low_index": 14
-   }
-  },
-  "egg_carton": {
-   "reason": "best of 78 admissible places",
-   "score": 0.908,
-   "terms": {
-    "hand": "left",
-    "distance": 0.376,
-    "wrong_side": 0.0,
-    "tall_near": 0.026,
-    "reach_index": 0.65,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.77
-   },
-   "rejected": {
-    "off_counter": 403,
-    "gap": 533,
-    "reach": 0,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "too_near_body": 282
+    "too_near_body": 306
    }
   },
   "bowl": {
-   "reason": "best of 68 admissible places",
-   "score": 0.763,
+   "reason": "best of 163 admissible places",
+   "score": 0.705,
    "terms": {
     "hand": "right",
     "distance": 0.375,
     "wrong_side": 0.0,
     "tall_near": 0.026,
-    "reach_index": 0.47,
+    "reach_index": 0.59,
     "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.0,
     "approach_along_sight": 0.0
    },
    "rejected": {
     "off_counter": 480,
-    "gap": 746,
-    "reach": 0,
+    "gap": 593,
+    "reach": 38,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
-    "side_blocked": 2
+    "side_blocked": 22
    }
   },
   "waste_bowl": {
-   "reason": "best of 41 admissible places",
-   "score": 0.879,
+   "reason": "best of 86 admissible places",
+   "score": 0.903,
    "terms": {
     "hand": "right",
     "distance": 0.403,
     "wrong_side": 0.0,
     "tall_near": 0.016,
-    "reach_index": 0.65,
+    "reach_index": 0.59,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.74
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.72
    },
    "rejected": {
     "off_counter": 346,
-    "gap": 609,
-    "reach": 0,
+    "gap": 507,
+    "reach": 57,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
@@ -313,8 +281,32 @@
     "too_near_body": 300
    }
   },
+  "egg_carton": {
+   "reason": "best of 63 admissible places",
+   "score": 1.114,
+   "terms": {
+    "hand": "right",
+    "distance": 0.601,
+    "wrong_side": 0.0,
+    "tall_near": 0.0,
+    "reach_index": 0.41,
+    "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.73
+   },
+   "rejected": {
+    "off_counter": 403,
+    "gap": 504,
+    "reach": 44,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "too_near_body": 282
+   }
+  },
   "strike_spot": {
-   "reason": "flat strike place on the board's left half, the egg hand (left) does not cross; the cup on the other half (P6)"
+   "reason": "flat strike place on the board's right half, the egg hand (right) does not cross; the cup on the other half (P6)"
   }
  },
  "weights": {
@@ -323,13 +315,14 @@
   "height": 0.8,
   "observe": 0.3,
   "dexterity": 0.5,
-  "step_back": 2.0
+  "step_back": 2.0,
+  "base_shift": 3.0
  },
  "search": {
   "runs": 41,
-  "objective_deterministic": 4.375,
-  "objective": 4.309,
-  "best_seed": 7,
+  "objective_deterministic": 4.661,
+  "objective": 4.661,
+  "best_seed": null,
   "method": "random-restart over placement orders, greedy placement + repair"
  }
 }

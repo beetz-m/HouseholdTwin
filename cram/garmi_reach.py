@@ -58,7 +58,8 @@ for arm_name, arm in (("right", GR), ("left", GL)):
             if hasattr(c, "position") and "fr3_joint" in str(c.name) and "finger" not in str(c.name)]
     for x in xs:
         for y in ys:
-            for orient, R in (("from above", M.TOP_ALONG_Y), ("knife flat", M.KNIFE_FLAT)):
+            for orient, R in [o for o in (("from above", M.TOP_ALONG_Y), ("knife flat", M.KNIFE_FLAT))
+                              if o[0] in os.environ.get("REACH_ORIENTS", "from above,knife flat").split(",")]:
                 p = np.array([x, y, COUNTER_TOP + 0.08])
                 try:
                     for c, v in park:

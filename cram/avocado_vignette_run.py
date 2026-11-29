@@ -91,6 +91,8 @@ class Scenes:
 
     def open(self, sid):
         self.close()
+        if getattr(self.k, "physics", None) is not None:
+            self.k.physics.step = sid
         self.cur = dict(id=sid, title=TITLES[sid], t0=time.time(), lines=[], facts=[], verdict="SHOWN", note="",
                         trace0=len(self.kr.trace) if getattr(self, "kr", None) is not None else 0)
         self.k.node and self.k.node.monitoring  # noqa: B018 (keeps the node alive in the log)
@@ -114,6 +116,14 @@ class Scenes:
 
     def close(self):
         if self.cur is not None:
+            ph = getattr(self.k, "physics", None)
+            if ph is not None:                         # the BWS invariant over this scene's simulated states
+                s = ph.summary(self.cur["t0"], time.time())
+                self.cur["physics"] = s
+                if s["violations"]:
+                    w = s["worst"][0]
+                    self.mark("PARTLY", f"physics: {s['violations']} penetrations (worst {w['a']} in {w['b']} "
+                                        f"{w['depth_mm']} mm during {w['step'] or 'a motion'})")
             kr = getattr(self, "kr", None)
             if kr is not None:                         # the KnowRob queries this scene's designators made
                 self.cur["facts"] += self.DES.trace_text(kr, self.cur.get("trace0", 0))

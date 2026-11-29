@@ -61,24 +61,12 @@
   "counter_top": 0.9,
   "lift": "MID",
   "lift_choice": {
-   "top090_high": {
-    "reach_from_above": 41,
-    "inspectable": 0.0
-   },
    "top090_high_held": {
-    "reach_from_above": 22,
+    "reach_from_above": 45,
     "inspectable": 0.0
-   },
-   "top090_low": {
-    "reach_from_above": 0,
-    "inspectable": 0.043
-   },
-   "top090_mid": {
-    "reach_from_above": 40,
-    "inspectable": 0.367
    },
    "top090_mid_held": {
-    "reach_from_above": 42,
+    "reach_from_above": 55,
     "inspectable": 0.367
    }
   },
@@ -89,14 +77,14 @@
   },
   "reach_map": "top090_mid_held",
   "reach_map_exact": true,
-  "reach_points_from_above": 42,
+  "reach_points_from_above": 55,
   "camera_above_counter": [
    2.0394,
    2.166,
    0.8324999999999999
   ],
   "shoulders": null,
-  "left_arm": "mirrored from the right arm (assumption)"
+  "left_arm": "measured"
  },
  "items": {
   "board": {
@@ -104,8 +92,8 @@
    "role": "WorkSurface",
    "hand": null,
    "shape": "rect",
-   "x": 2.48,
-   "y": 2.205,
+   "x": 2.53,
+   "y": 2.23,
    "size": [
     0.3,
     0.45
@@ -113,13 +101,69 @@
    "top_m": 0.04,
    "rests_on": null
   },
+  "butter_dish": {
+   "kind": "ButterDish",
+   "role": "Ingredient",
+   "hand": "left",
+   "shape": "rect",
+   "x": 2.78,
+   "y": 2.28,
+   "size": [
+    0.09,
+    0.13
+   ],
+   "top_m": 0.05,
+   "rests_on": null
+  },
+  "bread_rack": {
+   "kind": "BreadRack",
+   "role": "Supply",
+   "hand": "left",
+   "shape": "rect",
+   "x": 2.63,
+   "y": 2.58,
+   "size": [
+    0.12,
+    0.13
+   ],
+   "top_m": 0.13,
+   "rests_on": null
+  },
+  "knife_holder": {
+   "kind": "ToolHolder",
+   "role": "ToolHome",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.78,
+   "y": 2.005,
+   "size": [
+    0.09,
+    0.3
+   ],
+   "top_m": 0.045,
+   "rests_on": null
+  },
+  "knife": {
+   "kind": "Knife",
+   "role": "Tool",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.78,
+   "y": 2.005,
+   "size": [
+    0.03,
+    0.24
+   ],
+   "top_m": 0.065,
+   "rests_on": "knife_holder"
+  },
   "cheese": {
    "kind": "Cheese",
    "role": "Ingredient",
    "hand": "left",
    "shape": "rect",
-   "x": 2.63,
-   "y": 2.53,
+   "x": 2.455,
+   "y": 2.555,
    "size": [
     0.1,
     0.1
@@ -132,94 +176,25 @@
    "role": "Ingredient",
    "hand": "left",
    "shape": "circle",
-   "x": 2.63,
-   "y": 2.705,
+   "x": 2.405,
+   "y": 2.805,
    "size": [
     0.06
    ],
    "top_m": 0.02,
    "rests_on": null
   },
-  "tomato": {
-   "kind": "Tomato",
-   "role": "Ingredient",
-   "hand": "left",
-   "shape": "circle",
-   "x": 2.48,
-   "y": 2.53,
-   "size": [
-    0.035
-   ],
-   "top_m": 0.06,
-   "rests_on": null
-  },
-  "butter_dish": {
-   "kind": "ButterDish",
-   "role": "Ingredient",
-   "hand": "left",
-   "shape": "rect",
-   "x": 2.73,
-   "y": 2.33,
-   "size": [
-    0.09,
-    0.13
-   ],
-   "top_m": 0.05,
-   "rests_on": null
-  },
-  "knife_holder": {
-   "kind": "ToolHolder",
-   "role": "ToolHome",
-   "hand": "right",
-   "shape": "rect",
-   "x": 2.73,
-   "y": 2.055,
-   "size": [
-    0.09,
-    0.3
-   ],
-   "top_m": 0.045,
-   "rests_on": null
-  },
-  "knife": {
-   "kind": "Knife",
-   "role": "Tool",
-   "hand": "right",
-   "shape": "rect",
-   "x": 2.73,
-   "y": 2.055,
-   "size": [
-    0.03,
-    0.24
-   ],
-   "top_m": 0.065,
-   "rests_on": "knife_holder"
-  },
   "plate": {
    "kind": "Plate",
    "role": "ServingPlace",
    "hand": "right",
    "shape": "circle",
-   "x": 2.505,
-   "y": 1.805,
+   "x": 2.555,
+   "y": 1.83,
    "size": [
     0.12
    ],
    "top_m": 0.015,
-   "rests_on": null
-  },
-  "bread_rack": {
-   "kind": "BreadRack",
-   "role": "Supply",
-   "hand": "left",
-   "shape": "rect",
-   "x": 2.455,
-   "y": 2.68,
-   "size": [
-    0.12,
-    0.13
-   ],
-   "top_m": 0.13,
    "rests_on": null
   },
   "butter_knife_holder": {
@@ -227,8 +202,8 @@
    "role": "ToolHome",
    "hand": "right",
    "shape": "rect",
-   "x": 2.73,
-   "y": 1.705,
+   "x": 2.33,
+   "y": 1.78,
    "size": [
     0.09,
     0.3
@@ -241,132 +216,100 @@
    "role": "Tool",
    "hand": "right",
    "shape": "rect",
-   "x": 2.73,
-   "y": 1.705,
+   "x": 2.33,
+   "y": 1.78,
    "size": [
     0.03,
     0.2
    ],
    "top_m": 0.065,
    "rests_on": "butter_knife_holder"
+  },
+  "tomato": {
+   "kind": "Tomato",
+   "role": "Ingredient",
+   "hand": "left",
+   "shape": "circle",
+   "x": 2.78,
+   "y": 2.48,
+   "size": [
+    0.035
+   ],
+   "top_m": 0.06,
+   "rests_on": null
   }
  },
  "explanation": {
   "board": {
-   "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.72; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
-  },
-  "cheese": {
-   "reason": "best of 305 admissible places",
-   "score": 0.455,
-   "terms": {
-    "hand": "left",
-    "distance": 0.358,
-    "wrong_side": 0.0,
-    "tall_near": 0.008,
-    "reach_index": 0.88,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.0
-   },
-   "rejected": {
-    "off_counter": 276,
-    "gap": 441,
-    "reach": 218,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 12,
-    "not_perceivable": 3,
-    "low_index": 41
-   }
-  },
-  "lettuce": {
-   "reason": "best of 153 admissible places",
-   "score": 0.778,
-   "terms": {
-    "hand": "left",
-    "distance": 0.522,
-    "wrong_side": 0.0,
-    "tall_near": 0.003,
-    "reach_index": 0.94,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.71
-   },
-   "rejected": {
-    "off_counter": 346,
-    "gap": 563,
-    "reach": 208,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "not_perceivable": 3,
-    "low_index": 23
-   }
-  },
-  "tomato": {
-   "reason": "best of 177 admissible places",
-   "score": 0.601,
-   "terms": {
-    "hand": "left",
-    "distance": 0.325,
-    "wrong_side": 0.0,
-    "tall_near": 0.027,
-    "reach_index": 0.71,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.0
-   },
-   "rejected": {
-    "off_counter": 204,
-    "gap": 591,
-    "reach": 251,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 5,
-    "low_index": 62,
-    "not_perceivable": 6
-   }
+   "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.69; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
   },
   "butter_dish": {
-   "reason": "best of 53 admissible places",
-   "score": 0.833,
+   "reason": "best of 192 admissible places",
+   "score": 0.842,
    "terms": {
     "hand": "left",
-    "distance": 0.28,
+    "distance": 0.255,
     "wrong_side": 0.0,
-    "tall_near": 0.027,
-    "reach_index": 0.59,
+    "tall_near": 0.029,
+    "reach_index": 0.53,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.74
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.72
    },
    "rejected": {
     "off_counter": 316,
-    "gap": 458,
+    "gap": 351,
     "reach": 141,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
     "side_blocked": 0,
     "too_near_body": 294,
-    "low_index": 34
+    "low_index": 2
+   }
+  },
+  "bread_rack": {
+   "reason": "best of 175 admissible places",
+   "score": 1.837,
+   "terms": {
+    "hand": "left",
+    "distance": 0.364,
+    "wrong_side": 0.0,
+    "tall_near": 0.051,
+    "reach_index": 0.88,
+    "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.1,
+    "approach_along_sight": 0.7
+   },
+   "rejected": {
+    "off_counter": 365,
+    "gap": 351,
+    "reach": 110,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "too_near_body": 294,
+    "low_index": 1
    }
   },
   "knife_holder": {
-   "reason": "best of 114 admissible places",
-   "score": 0.898,
+   "reason": "best of 141 admissible places",
+   "score": 1.001,
    "terms": {
     "hand": "right",
-    "distance": 0.292,
+    "distance": 0.336,
     "wrong_side": 0.0,
-    "tall_near": 0.023,
-    "reach_index": 0.59,
+    "tall_near": 0.02,
+    "reach_index": 0.53,
     "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.0,
     "approach_along_sight": 0.0
    },
    "rejected": {
     "off_counter": 436,
-    "gap": 732,
-    "reach": 14,
+    "gap": 709,
+    "reach": 10,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
@@ -376,21 +319,72 @@
   "knife": {
    "reason": "on its holder knife_holder (P5)"
   },
+  "cheese": {
+   "reason": "best of 160 admissible places",
+   "score": 0.822,
+   "terms": {
+    "hand": "left",
+    "distance": 0.334,
+    "wrong_side": 0.0,
+    "tall_near": 0.009,
+    "reach_index": 0.71,
+    "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.1,
+    "approach_along_sight": 0.0
+   },
+   "rejected": {
+    "off_counter": 276,
+    "gap": 638,
+    "reach": 158,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 56,
+    "low_index": 2,
+    "not_perceivable": 6
+   }
+  },
+  "lettuce": {
+   "reason": "best of 160 admissible places",
+   "score": 1.166,
+   "terms": {
+    "hand": "left",
+    "distance": 0.588,
+    "wrong_side": 0.0,
+    "tall_near": 0.0,
+    "reach_index": 0.29,
+    "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.74
+   },
+   "rejected": {
+    "off_counter": 346,
+    "gap": 673,
+    "reach": 109,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "low_index": 2,
+    "not_perceivable": 6
+   }
+  },
   "plate": {
-   "reason": "best of 77 admissible places",
-   "score": 1.333,
+   "reason": "best of 76 admissible places",
+   "score": 1.271,
    "terms": {
     "hand": "right",
     "distance": 0.401,
     "wrong_side": 0.0,
     "tall_near": 0.005,
-    "reach_index": 0.47,
+    "reach_index": 0.59,
     "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.81
+    "base_shift_m": 0.0,
+    "approach_along_sight": 0.8
    },
    "rejected": {
     "off_counter": 666,
-    "gap": 553,
+    "gap": 554,
     "reach": 0,
     "reach_unknown": 0,
     "hidden": 0,
@@ -398,46 +392,23 @@
     "side_blocked": 0
    }
   },
-  "bread_rack": {
-   "reason": "best of 6 admissible places",
-   "score": 1.503,
-   "terms": {
-    "hand": "left",
-    "distance": 0.476,
-    "wrong_side": 0.0,
-    "tall_near": 0.027,
-    "reach_index": 0.59,
-    "step_back_to_perceive": 0.0,
-    "approach_along_sight": 0.73
-   },
-   "rejected": {
-    "off_counter": 365,
-    "gap": 623,
-    "reach": 0,
-    "reach_unknown": 0,
-    "hidden": 0,
-    "hides": 0,
-    "side_blocked": 0,
-    "too_near_body": 294,
-    "low_index": 8
-   }
-  },
   "butter_knife_holder": {
    "reason": "best of 6 admissible places",
-   "score": 0.838,
+   "score": 0.883,
    "terms": {
     "hand": "right",
-    "distance": 0.559,
+    "distance": 0.492,
     "wrong_side": 0.0,
-    "tall_near": 0.003,
-    "reach_index": 0.47,
+    "tall_near": 0.008,
+    "reach_index": 0.29,
     "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.0,
     "approach_along_sight": 0.0
    },
    "rejected": {
     "off_counter": 436,
-    "gap": 854,
-    "reach": 0,
+    "gap": 848,
+    "reach": 6,
     "reach_unknown": 0,
     "hidden": 0,
     "hides": 0,
@@ -446,6 +417,29 @@
   },
   "butter_knife": {
    "reason": "on its holder butter_knife_holder (P5)"
+  },
+  "tomato": {
+   "reason": "best of 21 admissible places",
+   "score": 1.005,
+   "terms": {
+    "hand": "left",
+    "distance": 0.354,
+    "wrong_side": 0.0,
+    "tall_near": 0.025,
+    "reach_index": 0.53,
+    "step_back_to_perceive": 0.0,
+    "base_shift_m": 0.1,
+    "approach_along_sight": 0.0
+   },
+   "rejected": {
+    "off_counter": 204,
+    "gap": 927,
+    "reach": 141,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 3
+   }
   }
  },
  "weights": {
@@ -454,13 +448,21 @@
   "height": 0.8,
   "observe": 0.3,
   "dexterity": 0.5,
-  "step_back": 2.0
+  "step_back": 2.0,
+  "base_shift": 3.0
+ },
+ "repair": {
+  "promoted": [
+   "bread_rack",
+   "butter_dish"
+  ],
+  "attempt": 2
  },
  "search": {
   "runs": 41,
-  "objective_deterministic": 10.066,
-  "objective": 7.239,
-  "best_seed": 6,
+  "objective_deterministic": 12.287,
+  "objective": 8.827,
+  "best_seed": 3,
   "method": "random-restart over placement orders, greedy placement + repair"
  }
 }
