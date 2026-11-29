@@ -1,0 +1,465 @@
+{
+ "about": "Competency questions of the scene-arrangement knowledge base (layout_kb.py over data/layout_facts.json and the CRAM L2 module scene-arrangement). query: a KnowRob entity query answered by krrood in both worlds over build/layout-tbox.ttl + layout-abox.ttl with the declared closure build/layout-closure.ttl; gold: a SPARQL query over the same Turtle (rdflib), written independently of the engine, with the defined classes spelled out by their definitions (or, where noted, by the facts' numbers instead of the classified labels); the decided world's rows must equal it (run_layout_queries.py). A negation marked closure must stay undetermined in the open world.",
+ "prefixes": {
+  "avo": "https://aicor.knowledge/household/avocado#",
+  "lay": "https://aicor.knowledge/household/scene/avocado-prep#",
+  "inst": "https://aicor.knowledge/household/food/avocado_4#"
+ },
+ "default_namespace": "avo",
+ "pending": [
+  {
+   "id": "P-L1",
+   "text": "Which items can the left hand reach, and which layouts become admissible once it is measured?",
+   "waits_for": "left-arm reach map (rerun pending)"
+  },
+  {
+   "id": "P-L2",
+   "text": "At which counter height and lift setting is the start posture collision-free, and what reach and view does it give?",
+   "waits_for": "sweep counter 0.80-0.95 m x lift LOW/MID/HIGH in layout_facts.json"
+  },
+  {
+   "id": "P-L3",
+   "text": "What is the shoulder height above the work surface at each lift setting?",
+   "waits_for": "shoulder height per lift"
+  },
+  {
+   "id": "P-L4",
+   "text": "Which items' approach side is blocked (ItemWithBlockedApproachSide)?",
+   "waits_for": "lateral clearance per (item, approach)"
+  },
+  {
+   "id": "P-L5",
+   "text": "Which picks need a regrasp before use (PickRequiringRegrasp), and which end uncomfortably (PickEndingUncomfortably)?",
+   "waits_for": "pick and use poses, joint-limit margins"
+  },
+  {
+   "id": "P-L6",
+   "text": "Where does the tool hand have high manipulability and force transmission in the task direction?",
+   "waits_for": "manipulability / force transmission at the tool's working point"
+  },
+  {
+   "id": "P-L7",
+   "text": "Which approach to each item has the lowest expected failure under the belief?",
+   "waits_for": "expected failure per approach (mental simulation)"
+  },
+  {
+   "id": "P-L8",
+   "text": "Which layouts pass the physics monitor and run without a motion stall?",
+   "waits_for": "stage-2 episodes"
+  }
+ ],
+ "questions": [
+  {
+   "id": "L01",
+   "level": "hard",
+   "text": "Which items of CT1 (hybrid GARMI) cannot be reached by the hand that uses them?",
+   "why": "defined class ItemOutOfReach: a required item whose using hand's reach reading is 'not reachable' (right arm map, SIMULATION)",
+   "query": "entity(X, [a, 'ItemOutOfReach', ['inLayout', 'lay:CT1_hybrid'], ['elementName', N], ['usedByHand', H]])",
+   "columns": [
+    "X",
+    "N",
+    "H"
+   ],
+   "gold": "SELECT ?X ?N ?H WHERE { ?X avo:inLayout lay:CT1_hybrid ; avo:elementName ?N ; avo:usedByHand ?H ; avo:usingHandReach ?R . ?R avo:hasReachResult ?S . ?S a avo:NotReachableResult }",
+   "say": "{N}: out of reach of the {H}"
+  },
+  {
+   "id": "L02",
+   "level": "hard",
+   "text": "Across all layouts, which items are out of reach of their hand, and what does the reading rest on?",
+   "why": "ItemOutOfReach across the 3 variants x 3 designs, with the reading's evidence label and the distance to the nearest reach-grid point",
+   "query": "entity(X, [a, 'ItemOutOfReach', ['inLayout', L], ['elementName', N], ['usingHandReach', R]]), entity(R, [['evidenceLabel', E], ['gridDistanceM', G]])",
+   "columns": [
+    "X",
+    "L",
+    "N",
+    "R",
+    "E",
+    "G"
+   ],
+   "gold": "SELECT ?X ?L ?N ?R ?E ?G WHERE { ?X avo:inLayout ?L ; avo:elementName ?N ; avo:usedByHand ?h ; avo:usingHandReach ?R . ?R avo:hasReachResult ?S ; avo:evidenceLabel ?E ; avo:gridDistanceM ?G . ?S a avo:NotReachableResult }",
+   "say": "{L}: {N} ({E}; grid point {G} m away)"
+  },
+  {
+   "id": "L03",
+   "level": "hard",
+   "text": "Which layouts are admissible (no hard constraint violated, none undecided)?",
+   "why": "admissibility needs both negations. Expected: none - every layout has the plate out of reach (a witness), the left arm is unmeasured and no episode has been run. Refuting needs one witness, so the open world already decides it (every layout is a LayoutViolatingHardConstraint); proving a layout admissible would need the closure",
+   "query": "entity(L, [a, 'SceneLayout']), not(entity(L, [a, 'LayoutViolatingHardConstraint'])), not(entity(L, [a, 'LayoutWithUndecidedHardConstraint']))",
+   "columns": [
+    "L"
+   ],
+   "gold": "SELECT ?L WHERE { ?L a avo:SceneLayout . FILTER NOT EXISTS { ?L avo:hasLayoutElement ?X . ?X avo:usedByHand ?h ; avo:usingHandReach ?r . ?r avo:hasReachResult ?s . ?s a/rdfs:subClassOf* ?c . FILTER(?c IN (avo:NotReachableResult, avo:UnknownReachResult)) } FILTER NOT EXISTS { ?L avo:hasLayoutElement ?X . ?X avo:usedByHand ?h . ?v avo:sightTarget ?X ; avo:hasSightResult ?o . ?o a avo:OccludedSight } FILTER NOT EXISTS { ?p avo:measuredIn ?L ; avo:hasClearanceResult ?o . ?o a avo:Interpenetration } FILTER NOT EXISTS { ?e a avo:EpisodeCheck ; avo:measuredIn ?L ; avo:hasCheckResult ?k . ?k a ?kc . FILTER(?kc IN (avo:CheckFailed, avo:CheckPending)) } }",
+   "say": "{L*}",
+   "negation": "witness"
+  },
+  {
+   "id": "L04",
+   "level": "hard",
+   "text": "Why is each layout not admissible: which hard constraints does it violate?",
+   "why": "ViolatedAssessment: a reach assessment with an item out of reach, a visibility assessment with an occluded sight line of a required item, a penetration assessment with interpenetrating footprints at rest",
+   "query": "entity(A, [a, 'ViolatedAssessment', ['assessmentOf', L], ['assessesConstraint', C]])",
+   "columns": [
+    "A",
+    "L",
+    "C"
+   ],
+   "gold": "SELECT DISTINCT ?A ?L ?C WHERE { ?L avo:hasAssessment ?A . ?A avo:assessesConstraint ?C . { ?A a avo:ReachAssessment ; avo:assessesElement ?X . ?X avo:usedByHand ?h ; avo:usingHandReach ?r . ?r avo:hasReachResult ?s . ?s a avo:NotReachableResult } UNION { ?A a avo:VisibilityAssessment ; avo:assessesSightLine ?v . ?v avo:hasSightResult ?o . ?o a avo:OccludedSight } UNION { ?A a avo:PenetrationAssessment ; avo:assessesPair ?p . ?p avo:hasClearanceResult ?o . ?o a avo:Interpenetration } UNION { ?A avo:assessesEpisodeCheck ?e . ?e avo:hasCheckResult ?k . ?k a avo:CheckFailed } }",
+   "say": "{L}: violates {C}"
+  },
+  {
+   "id": "L05",
+   "level": "hard",
+   "text": "Which hard constraints are still undecided in each layout?",
+   "why": "UndecidedAssessment: a required item whose using hand is unmeasured (the left arm), or an episode check (physics monitor, motion stall) not yet run",
+   "query": "entity(A, [a, 'UndecidedAssessment', ['assessmentOf', L], ['assessesConstraint', C]])",
+   "columns": [
+    "A",
+    "L",
+    "C"
+   ],
+   "gold": "SELECT DISTINCT ?A ?L ?C WHERE { ?L avo:hasAssessment ?A . ?A avo:assessesConstraint ?C . { ?A a avo:ReachAssessment ; avo:assessesElement ?X . ?X avo:usedByHand ?h ; avo:usingHandReach ?r . ?r avo:hasReachResult ?s . ?s a/rdfs:subClassOf* avo:UnknownReachResult } UNION { ?A avo:assessesEpisodeCheck ?e . ?e avo:hasCheckResult ?k . ?k a avo:CheckPending } }",
+   "say": "{L}: {C} undecided"
+  },
+  {
+   "id": "L06",
+   "level": "hard",
+   "text": "Which items of CT1 (hybrid) have an unknown reach for the hand that uses them, and what does the other arm's map say?",
+   "why": "open-world honesty: the left arm is not measured, so the avocado and the half put aside are ItemWithUnknownReach, not ItemOutOfReach - even where the right arm cannot reach them",
+   "query": "entity(X, [a, 'ItemWithUnknownReach', ['inLayout', 'lay:CT1_hybrid'], ['elementName', N], ['otherHandReach', R]]), entity(R, [['hasReachResult', S]])",
+   "columns": [
+    "X",
+    "N",
+    "R",
+    "S"
+   ],
+   "gold": "SELECT ?X ?N ?R ?S WHERE { ?X avo:inLayout lay:CT1_hybrid ; avo:elementName ?N ; avo:usedByHand ?h ; avo:usingHandReach ?U ; avo:otherHandReach ?R . ?U avo:hasReachResult ?u . ?u a avo:NotMeasuredReach . ?R avo:hasReachResult ?S }",
+   "say": "{N}: using hand not measured; other arm: {S}"
+  },
+  {
+   "id": "L07",
+   "level": "hard",
+   "text": "Which items of CT1 (hybrid) are not known to be reachable by the hand that uses them?",
+   "why": "negation: undetermined in the open world (a missing proof of reach proves nothing), decided by the closure (each item's using-hand reading and each reading's result are complete); the plate is known unreachable (L01), the avocado and the half are unknown (L06)",
+   "query": "entity(X, [a, 'RequiredItem', ['inLayout', 'lay:CT1_hybrid'], ['elementName', N]]), not(entity(X, [a, 'ReachableByUsingHand']))",
+   "columns": [
+    "X",
+    "N"
+   ],
+   "gold": "SELECT ?X ?N WHERE { ?X avo:inLayout lay:CT1_hybrid ; avo:elementName ?N ; avo:usedByHand ?h . FILTER NOT EXISTS { ?X avo:usingHandReach ?r . ?r avo:hasReachResult ?s . ?s a avo:ReachableResult } }",
+   "say": "{N*}",
+   "negation": "closure"
+  },
+  {
+   "id": "L08",
+   "level": "basic",
+   "text": "Which items does the head camera not see in CT1-noP12 (hybrid), and what hides them?",
+   "why": "sight lines from the measured camera pose (SIMULATION) to each item's top centre; the stations moved in front rise above the line",
+   "query": "entity(V, [a, 'OccludedSightLine', ['measuredIn', 'lay:CT1_noP12_hybrid'], ['sightTarget', X], ['occludedBy', O]]), entity(X, [['elementName', N]]), entity(O, [['elementName', M]])",
+   "columns": [
+    "V",
+    "X",
+    "O",
+    "N",
+    "M"
+   ],
+   "gold": "SELECT ?V ?X ?O ?N ?M WHERE { ?V avo:measuredIn lay:CT1_noP12_hybrid ; avo:sightTarget ?X ; avo:occludedBy ?O ; avo:hasSightResult ?r . ?r a avo:OccludedSight . ?X avo:elementName ?N . ?O avo:elementName ?M }",
+   "say": "{N} hidden by {M}"
+  },
+  {
+   "id": "L09",
+   "level": "basic",
+   "text": "Which heuristic does each ablation remove, and from which variant?",
+   "why": "the template variants: CT1 as designed, CT1-noP11 and CT1-noP12 each drop one heuristic",
+   "query": "entity(V, [a, 'AblationVariant', ['ablatesHeuristic', H], ['ablationOf', B]]), entity(H, [['heuristicId', I]])",
+   "columns": [
+    "V",
+    "H",
+    "B",
+    "I"
+   ],
+   "gold": "SELECT ?V ?H ?B ?I WHERE { ?V a avo:AblationVariant ; avo:ablatesHeuristic ?H ; avo:ablationOf ?B . ?H avo:heuristicId ?I }",
+   "say": "{V}: drops {I} from {B}"
+  },
+  {
+   "id": "L10",
+   "level": "hard",
+   "text": "Under which ablation does an occlusion appear that the as-designed layout of the same design does not have?",
+   "why": "LayoutWithOcclusion in the ablation layout and not in its base layout: the negation is decided by the closure (each base layout's elements, sight lines and their results are complete)",
+   "query": "entity(L, [a, 'LayoutWithOcclusion', ['baseLayout', B], ['realizesVariant', V]]), not(entity(B, [a, 'LayoutWithOcclusion'])), entity(V, [['ablatesHeuristic', H]])",
+   "columns": [
+    "L",
+    "B",
+    "V",
+    "H"
+   ],
+   "gold": "SELECT ?L ?B ?V ?H WHERE { ?L avo:baseLayout ?B ; avo:realizesVariant ?V . ?V avo:ablatesHeuristic ?H . FILTER EXISTS { ?L avo:hasLayoutElement ?x . ?s avo:sightTarget ?x ; avo:hasSightResult ?r . ?r a avo:OccludedSight } FILTER NOT EXISTS { ?B avo:hasLayoutElement ?y . ?t avo:sightTarget ?y ; avo:hasSightResult ?q . ?q a avo:OccludedSight } }",
+   "say": "{L}: occlusion new against {B} (drops {H})",
+   "negation": "closure"
+  },
+  {
+   "id": "L11",
+   "level": "hard",
+   "text": "Which items fall out of reach under an ablation although their counterpart in the as-designed layout is reachable?",
+   "why": "ItemOutOfReach in the ablation, ReachableByUsingHand for the counterpart (same design, same item) in CT1",
+   "query": "entity(X, [a, 'ItemOutOfReach', ['counterpartInBase', Y], ['inLayout', L], ['elementName', N]]), entity(Y, [a, 'ReachableByUsingHand'])",
+   "columns": [
+    "X",
+    "Y",
+    "L",
+    "N"
+   ],
+   "gold": "SELECT ?X ?Y ?L ?N WHERE { ?X avo:counterpartInBase ?Y ; avo:inLayout ?L ; avo:elementName ?N ; avo:usedByHand ?h ; avo:usingHandReach ?r . ?r avo:hasReachResult ?s . ?s a avo:NotReachableResult . ?Y avo:usedByHand ?h2 ; avo:usingHandReach ?r2 . ?r2 avo:hasReachResult ?s2 . ?s2 a avo:ReachableResult }",
+   "say": "{L}: {N} newly out of reach"
+  },
+  {
+   "id": "L12",
+   "level": "hard",
+   "text": "Which boards are undersized for the robot, by how much, and which ablation removed the heuristic that sizes them?",
+   "why": "UndersizedBoard: a board whose P11 budget fails across, in depth or in orientation (DERIVED budget)",
+   "query": "entity(X, [a, 'UndersizedBoard', ['inLayout', L], ['hasBoardBudget', G]]), entity(G, [['boardAcrossM', W], ['boardDepthM', D]]), entity(L, [['realizesVariant', V]]), entity(V, [['ablatesHeuristic', H]])",
+   "columns": [
+    "X",
+    "L",
+    "G",
+    "W",
+    "D",
+    "V",
+    "H"
+   ],
+   "gold": "SELECT DISTINCT ?X ?L ?G ?W ?D ?V ?H WHERE { ?X avo:inLayout ?L ; avo:hasBoardBudget ?G . ?G avo:boardAcrossM ?W ; avo:boardDepthM ?D . ?L avo:realizesVariant ?V . ?V avo:ablatesHeuristic ?H . { ?G avo:hasAcrossResult ?r } UNION { ?G avo:hasDepthResult ?r } UNION { ?G avo:hasOrientationResult ?r } ?r a avo:BudgetShort }",
+   "say": "{L}: board {W} m across x {D} m deep (drops {H})"
+  },
+  {
+   "id": "L13",
+   "level": "basic",
+   "text": "Which pairs of items interpenetrate at rest, in which layouts?",
+   "why": "InterpenetratingPair (a violated no-penetration constraint at time 0, P8); the gold compares the gap with 0 directly",
+   "query": "entity(P, [a, 'InterpenetratingPair', ['measuredIn', L], ['pairFirst', A], ['pairSecond', B], ['gapM', G]]), entity(A, [['elementName', NA]]), entity(B, [['elementName', NB]])",
+   "columns": [
+    "P",
+    "L",
+    "A",
+    "B",
+    "G",
+    "NA",
+    "NB"
+   ],
+   "gold": "SELECT ?P ?L ?A ?B ?G ?NA ?NB WHERE { ?P avo:measuredIn ?L ; avo:pairFirst ?A ; avo:pairSecond ?B ; avo:gapM ?G . ?A avo:elementName ?NA . ?B avo:elementName ?NB . FILTER(?G < 0) }",
+   "say": "{L}: {NA} and {NB} overlap by {G} m"
+  },
+  {
+   "id": "L14",
+   "level": "basic",
+   "text": "Which pairs are closer than the planner's 5 cm margin, in each layout?",
+   "why": "CrowdedPair (the facts' below-margin flag); the gold compares the gap with 0.05 m directly, so it also checks the flag",
+   "query": "entity(P, [a, 'CrowdedPair', ['measuredIn', L], ['pairFirst', A], ['pairSecond', B], ['gapM', G]])",
+   "columns": [
+    "P",
+    "L",
+    "A",
+    "B",
+    "G"
+   ],
+   "gold": "SELECT ?P ?L ?A ?B ?G WHERE { ?P avo:measuredIn ?L ; avo:pairFirst ?A ; avo:pairSecond ?B ; avo:gapM ?G . FILTER(?G < 0.05) }",
+   "say": "{L}: {A} / {B} {G} m"
+  },
+  {
+   "id": "L15",
+   "level": "basic",
+   "text": "What does each item of CT1 (hybrid) stand on?",
+   "why": "restsOn from the facts (rests_on; none: the counter)",
+   "query": "entity(X, [['inLayout', 'lay:CT1_hybrid'], ['elementName', N], ['restsOn', S]])",
+   "columns": [
+    "X",
+    "N",
+    "S"
+   ],
+   "gold": "SELECT ?X ?N ?S WHERE { ?X avo:inLayout lay:CT1_hybrid ; avo:elementName ?N ; avo:restsOn ?S }",
+   "say": "{N} on {S}"
+  },
+  {
+   "id": "L16",
+   "level": "basic",
+   "text": "Which tool-changer stations does the tool-changer design need in CT1, where, and which modules do their slots carry?",
+   "why": "the design overlay's slots (P7), grouped into one station per zone",
+   "query": "entity(T, [a, 'ToolChangerStation', ['inLayout', 'lay:CT1_toolchanger'], ['inZone', Z], ['hasStationSlot', S]]), entity(S, [['carriesModule', M], ['footprintX', X], ['footprintY', Y]])",
+   "columns": [
+    "T",
+    "Z",
+    "S",
+    "M",
+    "X",
+    "Y"
+   ],
+   "gold": "SELECT ?T ?Z ?S ?M ?X ?Y WHERE { ?T a avo:ToolChangerStation ; avo:inLayout lay:CT1_toolchanger ; avo:inZone ?Z ; avo:hasStationSlot ?S . ?S avo:carriesModule ?M ; avo:footprintX ?X ; avo:footprintY ?Y }",
+   "say": "{T} in {Z}: {M} at ({X}, {Y})"
+  },
+  {
+   "id": "L17",
+   "level": "hard",
+   "text": "Which items lie on the side of the other hand (a hand-crossing placement), in which layouts?",
+   "why": "HandCrossingPlacement: used by the right hand in a left-side zone, or by the left hand in a right-side zone (P6)",
+   "query": "entity(X, [a, 'HandCrossingPlacement', ['inLayout', L], ['elementName', N], ['usedByHand', H], ['inZone', Z]])",
+   "columns": [
+    "X",
+    "L",
+    "N",
+    "H",
+    "Z"
+   ],
+   "gold": "SELECT ?X ?L ?N ?H ?Z WHERE { ?X avo:inLayout ?L ; avo:elementName ?N ; avo:usedByHand ?H ; avo:inZone ?Z . { ?H a avo:RightHand . ?Z a avo:LeftSideZone } UNION { ?H a avo:LeftHand . ?Z a avo:RightSideZone } }",
+   "say": "{L}: {N} ({H}) in {Z}"
+  },
+  {
+   "id": "L18",
+   "level": "basic",
+   "text": "Which items break the height order (taller nearer the work place than a lower item on the same side), in the tool-changer design without P12?",
+   "why": "HeightOrderInversion findings of the facts (P12 check)",
+   "query": "entity(O, [a, 'HeightOrderInversion', ['measuredIn', 'lay:CT1_noP12_toolchanger'], ['tallerInner', A], ['lowerOuter', B], ['sideName', S]])",
+   "columns": [
+    "O",
+    "A",
+    "B",
+    "S"
+   ],
+   "gold": "SELECT ?O ?A ?B ?S WHERE { ?O avo:measuredIn lay:CT1_noP12_toolchanger ; avo:tallerInner ?A ; avo:lowerOuter ?B ; avo:sideName ?S }",
+   "say": "{A} before {B} ({S})"
+  },
+  {
+   "id": "L19",
+   "level": "hard",
+   "text": "Which heuristics has no ablation tested yet?",
+   "why": "negation: undetermined in the open world, decided by the closure (each heuristic's ablations are complete); the principles are hypotheses until tested",
+   "query": "entity(H, [a, 'PlacementHeuristic', ['heuristicId', I]]), not(entity(H, [a, 'TestedHeuristic']))",
+   "columns": [
+    "H",
+    "I"
+   ],
+   "gold": "SELECT ?H ?I WHERE { ?H a avo:PlacementHeuristic ; avo:heuristicId ?I . FILTER NOT EXISTS { ?V avo:ablatesHeuristic ?H } }",
+   "say": "{I*}",
+   "negation": "closure"
+  },
+  {
+   "id": "L20",
+   "level": "hard",
+   "text": "Which heuristics cannot be assessed yet, and which measures do they wait for?",
+   "why": "HeuristicAwaitingMeasures: assessed by a measure the facts do not hold yet (our mapping of heuristics to measures)",
+   "query": "entity(H, [a, 'HeuristicAwaitingMeasures', ['heuristicId', I], ['assessedByMeasure', M]]), entity(M, [a, 'PendingMeasure'])",
+   "columns": [
+    "H",
+    "I",
+    "M"
+   ],
+   "gold": "SELECT ?H ?I ?M WHERE { ?H avo:heuristicId ?I ; avo:assessedByMeasure ?M . ?M avo:hasAvailability ?a . ?a a avo:CheckPending }",
+   "say": "{I}: waits for {M*}"
+  },
+  {
+   "id": "L21",
+   "level": "basic",
+   "text": "At which working height were the layouts measured: counter top, lift setting, head camera above the work surface?",
+   "why": "the working-height configuration (P13): counter top and camera from the facts, lift from the measured camera pose's stance",
+   "query": "entity('lay:CT1_hybrid', [['atWorkingHeight', W]]), entity(W, [['counterTopM', T], ['cameraAboveSurfaceM', C], ['atLiftSetting', S]]), entity(S, [['liftLevel', V]])",
+   "columns": [
+    "W",
+    "T",
+    "C",
+    "S",
+    "V"
+   ],
+   "gold": "SELECT ?W ?T ?C ?S ?V WHERE { lay:CT1_hybrid avo:atWorkingHeight ?W . ?W avo:counterTopM ?T ; avo:cameraAboveSurfaceM ?C ; avo:atLiftSetting ?S . ?S avo:liftLevel ?V }",
+   "say": "counter top {T} m, lift {V}, camera {C} m above the work surface"
+  },
+  {
+   "id": "L22",
+   "level": "hard",
+   "text": "Is the working height compromised, and which of its effects are measured, failed or pending?",
+   "why": "CompromisedWorkingHeight: its start posture violates the counter margin (REPORTED, workbench P13); its other effects are pending",
+   "query": "entity(W, [a, 'CompromisedWorkingHeight', ['hasEffectReading', R]]), entity(R, [['hasCheckResult', S], ['evidenceLabel', E]])",
+   "columns": [
+    "W",
+    "R",
+    "S",
+    "E"
+   ],
+   "gold": "SELECT ?W ?R ?S ?E WHERE { ?W avo:hasEffectReading ?R . ?R avo:hasCheckResult ?S ; avo:evidenceLabel ?E . FILTER EXISTS { ?W avo:hasEffectReading ?f . ?f a avo:StartPostureClearanceCheck ; avo:hasCheckResult ?k . ?k a avo:CheckFailed } }",
+   "say": "{R}: {S} ({E})"
+  },
+  {
+   "id": "L23",
+   "level": "hard",
+   "text": "Which reach readings of CT1 (hybrid) are suspect, and what do they say?",
+   "why": "SuspectReachReading: taken at a working height whose start posture is not collision-free - every measured right-arm reading",
+   "query": "entity(R, [a, 'SuspectReachReading', ['measuredIn', 'lay:CT1_hybrid'], ['reachOfElement', X], ['hasReachResult', S]]), entity(X, [['elementName', N]])",
+   "columns": [
+    "R",
+    "X",
+    "S",
+    "N"
+   ],
+   "gold": "SELECT ?R ?X ?S ?N WHERE { ?R avo:measuredIn lay:CT1_hybrid ; avo:reachOfElement ?X ; avo:hasReachResult ?S ; avo:takenAtWorkingHeight ?W . ?X avo:elementName ?N . ?W avo:hasEffectReading ?f . ?f a avo:StartPostureClearanceCheck ; avo:hasCheckResult ?k . ?k a avo:CheckFailed }",
+   "say": "{N}: {S} (suspect)"
+  },
+  {
+   "id": "L24",
+   "level": "basic",
+   "text": "Which items of CT1 (hybrid) does the head camera see at less than 45 degrees below the horizon?",
+   "why": "the camera's depression angle on each sight line (an effect of the working height, P13); a comparison with a constant",
+   "query": "entity(V, [a, 'SightLine', ['measuredIn', 'lay:CT1_hybrid'], ['sightTarget', X], ['depressionDeg', D]]), D < 45, entity(X, [['elementName', N]])",
+   "columns": [
+    "V",
+    "X",
+    "D",
+    "N"
+   ],
+   "gold": "SELECT ?V ?X ?D ?N WHERE { ?V a avo:SightLine ; avo:measuredIn lay:CT1_hybrid ; avo:sightTarget ?X ; avo:depressionDeg ?D . ?X avo:elementName ?N . FILTER(?D < 45) }",
+   "say": "{N}: {D} deg"
+  },
+  {
+   "id": "L25",
+   "level": "hard",
+   "text": "Which approaches to the avocado are poorly observable from the working stance in CT1, and does the hand hide the fruit?",
+   "why": "PoorlyObservableApproach (P14, DERIVED from the facts' camera and item positions): the approach runs within 45 deg of the camera's line of sight, along its depth axis; the gold compares the angle directly",
+   "query": "entity(O, [a, 'PoorlyObservableApproach', ['observedElement', 'lay:CT1_hybrid__avocado'], ['observedDirection', D], ['approachSightAngleDeg', A], ['hasHandOcclusionResult', H]])",
+   "columns": [
+    "O",
+    "D",
+    "A",
+    "H"
+   ],
+   "gold": "SELECT ?O ?D ?A ?H WHERE { ?O avo:observedElement lay:CT1_hybrid__avocado ; avo:observedDirection ?D ; avo:approachSightAngleDeg ?A ; avo:hasHandOcclusionResult ?H . FILTER(?A < 45) }",
+   "say": "{D}: {A} deg off the line of sight; hand: {H}"
+  },
+  {
+   "id": "L26",
+   "level": "hard",
+   "text": "Which items of CT1 (hybrid) lie where no head pose lets the camera examine or inspect them from the working stance?",
+   "why": "the perceivability map at lift MID (SIMULATION; resolution and depth noise ILLUSTRATIVE): the voxel holding the item's top centre; ItemNotExaminableFromStance, with the reason (blind: out of every head pose's view or hidden by the robot's own body)",
+   "query": "entity(X, [a, 'ItemNotExaminableFromStance', ['inLayout', 'lay:CT1_hybrid'], ['elementName', N], ['inVoxel', V]]), entity(V, [a, 'BlindVoxel', ['voxelX', VX], ['voxelZ', VZ]])",
+   "columns": [
+    "X",
+    "N",
+    "V",
+    "VX",
+    "VZ"
+   ],
+   "gold": "SELECT ?X ?N ?V ?VX ?VZ WHERE { ?X avo:inLayout lay:CT1_hybrid ; avo:elementName ?N ; avo:inVoxel ?V . ?V avo:hasHeadViewResult lay:res_occluded ; avo:voxelX ?VX ; avo:voxelZ ?VZ ; avo:hasTaskFeasibility ?t . ?t avo:forPerceptionTask lay:task_examine ; avo:hasCheckResult lay:res_failed }",
+   "say": "{N}: blind at x = {VX} m, z = {VZ} m"
+  },
+  {
+   "id": "L27",
+   "level": "hard",
+   "text": "Which items of CT1 (hybrid) lie where the arm that uses them is poorly reachable, by the capability map?",
+   "why": "PlacePoorlyReachable: the using hand's reachability map (Zacharias et al. 2007, lift MID; kinematic, a lower bound) gives the item's voxel an index below 0.25 (ILLUSTRATIVE threshold); the gold compares the index directly",
+   "query": "entity(X, [a, 'PlacePoorlyReachable', ['inLayout', 'lay:CT1_hybrid'], ['elementName', N], ['inUsingHandReachVoxel', V]]), entity(V, [['reachabilityIndex', I]])",
+   "columns": [
+    "X",
+    "N",
+    "V",
+    "I"
+   ],
+   "gold": "SELECT ?X ?N ?V ?I WHERE { ?X avo:inLayout lay:CT1_hybrid ; avo:elementName ?N ; avo:usedByHand ?h ; avo:inUsingHandReachVoxel ?V . ?V avo:reachabilityIndex ?I . FILTER(?I < 0.25) }",
+   "say": "{N}: index {I}"
+  }
+ ]
+}

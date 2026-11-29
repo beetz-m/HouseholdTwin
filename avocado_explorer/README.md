@@ -122,6 +122,10 @@ recordings, with the answers shown on the kitchen's bodies: `cram/avocado_knowro
 | `web/` | `explorer.html/.css/.js`; three.js r128 vendored (MIT, from the nacelle explorer) |
 | `export_static.py` | the static copy (all chapters, the board when exported; about 28 MB) |
 | `tests/test_explorer.py` | 13 tests, listed below |
+| `layout_kb.py` | the scene-arrangement knowledge base: `data/layout_facts.json` (and the capability maps in `data/capability/`) as an A-box over the CRAM L2 module `scene-arrangement` (exported under `avo:`), the module's defined classes in krrood's form, the declared closure; writes `build/layout-*.ttl` |
+| `layout_queries.json` | 27 competency questions about the layouts (KnowRob query, independent SPARQL gold) and 8 pending ones (what they wait for) |
+| `run_layout_queries.py` | rebuilds the layout KB, answers every layout question with krrood, checks it against the gold (negations: `closure` undetermined in the open world, `witness` decided there); writes `build/layout_answers.json` |
+| `tests/test_layout_kb.py` | 8 tests: golds; the A-box reproduces the facts; unmeasured reach is never unreachable; the closure declares what the A-box holds; vocabulary and definitions equal the module's export; P1–P16 parsed; approach observability (26 / 88 / 64 deg); capability voxels equal the maps |
 
 What `build_kb.py` puts into the knowledge base:
 
@@ -212,6 +216,44 @@ The tests:
 4. **An anonymous variable as a property value drops the condition (soundness).**
    `entity(P, [a, 'FruitPart', ['viewKey', _K]])` returns every FruitPart, including parts without a viewKey. With a
    named `K` it is correct. Inside `not(...)` the anonymous variable works. A18 uses a named variable.
+
+## Scene arrangement (2026-11-29)
+
+The layouts of the avocado preparation and the principles for designing them, as knowledge the robot and we can query.
+The ontology is the CRAM L2 module `scene-arrangement`
+(`~/ResearchSpace/foundation/okf/cram/L2-conceptual-framework/ontology/scene-arrangement-dl.md`, `make scene-arrangement`
+there: HermiT, definitions, example A-box, theorems, its own competency questions). `layout_kb.py` turns the stage-1
+facts (`cram/layout_facts.py` → `data/layout_facts.json`: 3 variants × 3 GARMI designs) into an A-box over it; the KB
+never recomputes geometry the facts give (approach observability is DERIVED from the facts' positions; the capability
+maps' voxels are looked up).
+
+```bash
+~/.virtualenvs/cramera-assist/bin/python avocado_explorer/run_layout_queries.py      # 27/27 agree with the gold
+```
+
+- **Measured quantities carry their result and evidence status;** "not measured" is a result of its own, so the left
+  arm's reach is *unknown*, never *unreachable* (module theorem T1; L06, L07).
+- **The heuristics P1–P16 are hypotheses** (`PlacementHeuristic ⊑ Hypothesis`, disjoint from `HardConstraint`), each
+  with the objectives it serves, the hard constraints it secures and the measures that assess it (our reading,
+  `HEURISTIC_MAP`); an ablation tests one (L09, L19, L20).
+- **Admissibility** follows from the four hard constraints, assessed per layout (violated: a witness; undecided: an
+  unmeasured witness). Today no layout is admissible (L03): every layout has the plate out of the right arm's reach,
+  the left arm is unmeasured and no episode has been run (L04, L05).
+
+What the questions found:
+- the plate is out of reach in all 9 layouts and is a hand-crossing placement (right hand, left staging zone) in all 9
+  (L02, L17): the template itself breaks P6 where reach fails;
+- CT1-noP11 differs from CT1 in no stage-1 hard constraint: only `UndersizedBoard` holds (L12); P11's effect can only
+  show in episodes. CT1-noP12 changes nothing for the hands design (no stations);
+- CT1-noP12 adds occlusion (the gripper slot hides the knife and its holder, L08, L10), interpenetration at rest (the
+  slots overlap the knife holder by 3 cm, L13), height-order violations (L18) and puts the probe slot out of reach (L11);
+- the start posture at 0.90 m / lift MID violates the counter margin (REPORTED, workbench P13), so every right-arm
+  reach reading is suspect (L22, L23);
+- from above, the only measured approach, is poorly observable for most items (the avocado: 26° off the line of sight,
+  the hand hides it; L25);
+- the perceivability map (lift MID) puts the board's centre, the knife, its holder and the seed corner where no head
+  pose sees them (self-occlusion; L26), although the facts' sight lines, which test occlusion by items only, call them
+  visible; by the right arm's capability map the plate's place is poorly reachable (index 0.12, L27).
 
 ## Limits
 
