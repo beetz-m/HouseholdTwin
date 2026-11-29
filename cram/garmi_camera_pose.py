@@ -22,15 +22,25 @@ from plan_running import perform_steps  # noqa: E402
 world = counter_with_garmi((2.4, 2.2))
 g = Garmi.from_world(world)
 g.mobile_base.full_body_controlled = False
-perform_steps(world, g, [ParkArmsAction(arms=g.all_arms), MoveTorsoAction(torso_state=TorsoState.MID)])
+import os  # noqa: E402
+from counter_world import COUNTER_TOP  # noqa: E402
+LIFT = os.environ.get("REACH_LIFT", "MID")
+perform_steps(world, g, [ParkArmsAction(arms=g.all_arms), MoveTorsoAction(torso_state=getattr(TorsoState, LIFT))])
 place_head_camera(world)
 out = {}
 for cam in world.get_semantic_annotations_by_type(Camera):
     T = cam.root.global_pose.to_np()
     out[str(cam.root.name)] = dict(xyz=[round(float(v), 4) for v in T[:3, 3]],
                                    optical_axis=[round(float(v), 4) for v in T[:3, 2]])
+shoulders = {}
+from counter_world import garmi_arms  # noqa: E402
+for name, arm in zip(("left", "right"), garmi_arms(g)):
+    T = arm.root.global_pose.to_np()
+    shoulders[name] = [round(float(v), 4) for v in T[:3, 3]]
 base = g.root.global_pose.to_np()[:3, 3]
-res = dict(stance="parked, torso MID, base at counter_world default", base_xyz=[round(float(v), 4) for v in base],
+res = dict(stance=f"parked, torso {LIFT}, base at counter_world default", counter_top=COUNTER_TOP, lift=LIFT,
+           shoulders=shoulders, base_xyz=[round(float(v), 4) for v in base],
            cameras=out, status="SIMULATION (measured in the twin's kinematic model)")
-(HERE.parent / "data/garmi_camera_pose.json").write_text(json.dumps(res, indent=1))
+(HERE.parent / ("data/garmi_camera_pose.json" if "REACH_TAG" not in os.environ else
+                f"data/garmi_camera_pose_{os.environ['REACH_TAG']}.json")).write_text(json.dumps(res, indent=1))
 print(json.dumps(res, indent=1))

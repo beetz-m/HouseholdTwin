@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 URDF = HERE / "robots/garmi_hybrid/garmi_hybrid.urdf"
 
-COUNTER_TOP = 0.90                      # standard kitchen worktop height (DIN EN 1116 range 0.85-0.95; here 0.90)
+COUNTER_TOP = float(os.environ.get("GARMI_COUNTER_TOP", "0.90"))                      # standard kitchen worktop height (DIN EN 1116 range 0.85-0.95; here 0.90)
 # the BWS layout (2026-11-29, measured with cram/bws_physics.py): the counter's front edge 0.20 m from the board (X 2.4;
 # the board's near edge 0.03 m inside the counter) and the base 0.15 m further back than at first, so that GARMI's body
 # clears the worktop (29 mm) and the cabinet (52 mm) with the arms parked and the lift at mid height, and the arms still
