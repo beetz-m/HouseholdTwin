@@ -1,0 +1,274 @@
+{
+ "counter": {
+  "front_x": 2.2,
+  "depth": 0.65,
+  "width": 1.4,
+  "cy": 2.2,
+  "top": 0.9
+ },
+ "design": "hybrid",
+ "tasks": [
+  "crack_eggs"
+ ],
+ "requirements": {
+  "uses": {
+   "egg_carton": 1,
+   "cup": 2,
+   "bowl": 1,
+   "waste_bowl": 1
+  },
+  "holders": [],
+  "board": [
+   0.25,
+   0.4
+  ],
+  "items": {
+   "egg_carton": [
+    "either"
+   ],
+   "cup": [
+    "both"
+   ],
+   "bowl": [
+    "either"
+   ],
+   "waste_bowl": [
+    "either"
+   ]
+  }
+ },
+ "working_height": {
+  "counter_top": 0.9,
+  "lift": "MID",
+  "lift_choice": {
+   "top090_high": {
+    "reach_from_above": 41,
+    "inspectable": 0.0
+   },
+   "top090_low": {
+    "reach_from_above": 0,
+    "inspectable": 0.043
+   },
+   "top090_mid": {
+    "reach_from_above": 40,
+    "inspectable": 0.367
+   }
+  },
+  "capability_maps": {
+   "lift": "mid",
+   "left_mirrored": false,
+   "perceivability": true
+  },
+  "reach_map": "top090_mid",
+  "reach_map_exact": true,
+  "reach_points_from_above": 40,
+  "camera_above_counter": [
+   2.0394,
+   2.166,
+   0.8324999999999999
+  ],
+  "shoulders": {
+   "left": [
+    2.0067,
+    2.2611,
+    1.0378
+   ],
+   "right": [
+    2.0067,
+    2.1389,
+    1.0378
+   ]
+  },
+  "left_arm": "mirrored from the right arm (assumption)"
+ },
+ "items": {
+  "board": {
+   "kind": "CuttingBoard",
+   "role": "WorkSurface",
+   "hand": null,
+   "shape": "rect",
+   "x": 2.48,
+   "y": 2.205,
+   "size": [
+    0.3,
+    0.45
+   ],
+   "top_m": 0.04,
+   "rests_on": null
+  },
+  "cup": {
+   "kind": "Cup",
+   "role": "Container",
+   "hand": "both",
+   "shape": "circle",
+   "x": 2.48,
+   "y": 2.305,
+   "size": [
+    0.045
+   ],
+   "top_m": 0.12,
+   "rests_on": "board"
+  },
+  "station_gripper": {
+   "kind": "GripperModule",
+   "role": "ToolChangerStation",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.655,
+   "y": 1.68,
+   "size": [
+    0.09,
+    0.09
+   ],
+   "top_m": 0.17,
+   "rests_on": null
+  },
+  "bowl": {
+   "kind": "Bowl",
+   "role": "Container",
+   "hand": "left",
+   "shape": "circle",
+   "x": 2.63,
+   "y": 2.63,
+   "size": [
+    0.08
+   ],
+   "top_m": 0.07,
+   "rests_on": null
+  },
+  "waste_bowl": {
+   "kind": "Bowl",
+   "role": "WastePlace",
+   "hand": "right",
+   "shape": "circle",
+   "x": 2.58,
+   "y": 1.855,
+   "size": [
+    0.06
+   ],
+   "top_m": 0.05,
+   "rests_on": null
+  },
+  "egg_carton": {
+   "kind": "EggCarton",
+   "role": "Supply",
+   "hand": "left",
+   "shape": "rect",
+   "x": 2.43,
+   "y": 2.58,
+   "size": [
+    0.11,
+    0.18
+   ],
+   "top_m": 0.07,
+   "rests_on": null
+  }
+ },
+ "explanation": {
+  "board": {
+   "reason": "both hands reach 18 of 18 cutting-area samples (P1); mean reachability index 0.72; inspectable after a step back of 0.00 m (P2); size 0.45 x 0.30 m across x deep (P11)"
+  },
+  "cup": {
+   "reason": "worked on the board (crack_eggs), offset (+0.00, +0.10) m from its centre"
+  },
+  "station_gripper": {
+   "reason": "best of 311 admissible places",
+   "score": 0.897,
+   "terms": {
+    "hand": "right",
+    "distance": 0.553,
+    "wrong_side": 0.0,
+    "tall_near": 0.013,
+    "reach_index": 0.82,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.65
+   },
+   "rejected": {
+    "off_counter": 276,
+    "gap": 425,
+    "reach": 223,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "low_index": 61
+   }
+  },
+  "bowl": {
+   "reason": "best of 221 admissible places",
+   "score": 0.562,
+   "terms": {
+    "hand": "left",
+    "distance": 0.451,
+    "wrong_side": 0.0,
+    "tall_near": 0.017,
+    "reach_index": 0.94,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.0
+   },
+   "rejected": {
+    "off_counter": 480,
+    "gap": 593,
+    "reach": 0,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 2
+   }
+  },
+  "waste_bowl": {
+   "reason": "best of 197 admissible places",
+   "score": 0.838,
+   "terms": {
+    "hand": "right",
+    "distance": 0.364,
+    "wrong_side": 0.0,
+    "tall_near": 0.02,
+    "reach_index": 0.71,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.78
+   },
+   "rejected": {
+    "off_counter": 346,
+    "gap": 733,
+    "reach": 16,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "not_perceivable": 4
+   }
+  },
+  "egg_carton": {
+   "reason": "best of 111 admissible places",
+   "score": 0.946,
+   "terms": {
+    "hand": "left",
+    "distance": 0.378,
+    "wrong_side": 0.0,
+    "tall_near": 0.026,
+    "reach_index": 0.59,
+    "step_back_to_perceive": 0.0,
+    "approach_along_sight": 0.8
+   },
+   "rejected": {
+    "off_counter": 403,
+    "gap": 766,
+    "reach": 13,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0,
+    "not_perceivable": 3
+   }
+  }
+ },
+ "weights": {
+  "dist": 1.0,
+  "side": 0.6,
+  "height": 0.8,
+  "observe": 0.3,
+  "dexterity": 0.5,
+  "step_back": 2.0
+ }
+}

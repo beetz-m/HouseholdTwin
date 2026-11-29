@@ -215,7 +215,10 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
     wx, wy = (placed["board"]["fp"][1], placed["board"]["fp"][2]) if "board" in placed else (counter.front_x + 0.2,
                                                                                             R.base_y)
     # the first task's ingredient starts on the board (it is worked there)
-    first = next((i for i in MT.TASKS[tasks[0]]["order"] if MT.CATALOGUE[i][1] == "Ingredient"), None)
+    on_board = MT.TASKS[tasks[0]].get("on_board")
+    first = on_board[0] if on_board else next((i for i in MT.TASKS[tasks[0]]["order"]
+                                               if MT.CATALOGUE[i][1] == "Ingredient"), None)
+    ox, oy = (on_board[1], on_board[2]) if on_board else (0.0, 0.0)
     # 4. the other items: holders (with their tools), containers / serving places, ingredients, supplies, stations
     todo = []
     for it in req["holders"]:
@@ -234,10 +237,12 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
         "station") else 0.5, -req["uses"].get(t[1] or t[0], 0)))
     if first:
         k = MT.CATALOGUE[first]
-        placed[first] = dict(fp=(k[2][0], wx, wy, (k[2][1],)) if k[2][0] == "circle" else (k[2][0], wx, wy, k[2][1:]),
-                             top=0.04 + k[3], hand=sorted(req["items"][first])[0], role=k[1], kind=k[0],
+        fx, fy = wx + ox, wy + oy
+        placed[first] = dict(fp=(k[2][0], fx, fy, (k[2][1],)) if k[2][0] == "circle" else (k[2][0], fx, fy, k[2][1:]),
+                             top=0.04 + k[3], hand="/".join(sorted(req["items"][first])), role=k[1], kind=k[0],
                              rests_on="board")
-        log[first] = dict(reason=f"worked on the board first ({tasks[0]})")
+        log[first] = dict(reason=f"worked on the board ({tasks[0]})" + (f", offset ({ox:+.2f}, {oy:+.2f}) m from its "
+                                                                       f"centre" if on_board else ""))
     for name, tool in todo:
         if name.startswith("station_"):
             kind, role, fp0, h, approach = f"{name[8:].capitalize()}Module", "ToolChangerStation", ("rect", 0.09, 0.09), \
@@ -259,7 +264,7 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
                 rej["gap"] += 1
                 continue
             either = "either" in hands
-            need = ["left", "right"] if either else sorted(hands)
+            need = ["left", "right"] if (either or "both" in hands) else sorted(hands)
             st = {hd: R.status(hd, x, y) for hd in need}
             idx = {hd: CAP.index(hd, x, y, h / 2) for hd in need}
             ok_h = [hd for hd in need if st[hd] != "unreachable" and not (idx[hd] is not None and idx[hd] < MIN_INDEX)]

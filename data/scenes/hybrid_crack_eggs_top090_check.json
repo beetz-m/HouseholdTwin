@@ -1,0 +1,11 @@
+{
+ "layout": "data/scenes/hybrid_crack_eggs_top090.json",
+ "counter_top": 0.9,
+ "lift": "MID",
+ "bodies": 85,
+ "items_spawned": 6,
+ "penetrations": [],
+ "robot_closest": [],
+ "start_posture_clear": true,
+ "status": "SIMULATION (kinematic world, Bullet closest points)"
+}

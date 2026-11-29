@@ -3,7 +3,7 @@ the counter (ingredients, tools, containers, the work surface), which hand uses 
 approach the robot prefers, and the space the task needs on the board. DESIGN values; heights and footprints from the
 food twins' registers where they exist (avocado, lemon, tomato, egg), otherwise ILLUSTRATIVE.
 
-Hands: "left" / "right" / "either" (a serving or waste place either hand may use: placed where at least one reaches).
+Hands: "left" / "right" / "both" (both hands work at it: both must reach) / "either" (a serving or waste place either hand may use: placed where at least one reaches).
 
 Item catalogue: kind, role, footprint ("rect", depth x, width y) or ("circle", r), height, approach, status.
 """
@@ -23,6 +23,7 @@ CATALOGUE = {
     "lemon": ("Lemon", "Ingredient", ("circle", 0.03), 0.06, "from the side", "SOURCED-VERIFY"),
     "tomato": ("Tomato", "Ingredient", ("circle", 0.035), 0.06, "from the side", "ILLUSTRATIVE"),
     "egg_carton": ("EggCarton", "Supply", ("rect", 0.11, 0.18), 0.07, "from above", "ILLUSTRATIVE"),
+    "cup": ("Cup", "Container", ("circle", 0.045), 0.08, "from the side", "ILLUSTRATIVE (small catch cup)"),
 }
 
 TASKS = {
@@ -37,9 +38,12 @@ TASKS = {
         items={"lemon": "left", "knife": "right", "plate": "either"},
         tools_on_holders=["knife"], order=["lemon", "knife", "plate"], board_budget=(0.25, 0.35)),
     "crack_eggs": dict(
-        description="crack two eggs into a bowl, shells into the waste bowl (the egg-cracking activity)",
-        items={"egg_carton": "left", "bowl": "right", "waste_bowl": "either"},
-        tools_on_holders=[], order=["egg_carton", "bowl", "waste_bowl"], board_budget=None),
+        description="pick an egg from the carton, crack it on the flat board (not the rim), open it with both hands over "
+                    "a small catch cup, inspect (shell? yolk whole?), pour the cup into the bowl, shells into the waste "
+                    "bowl (food/egg_tasks.py PickUpEgg, CrackEgg; the egg-cracking activity)",
+        items={"egg_carton": "either", "cup": "both", "bowl": "either", "waste_bowl": "either"},
+        on_board=("cup", 0.0, 0.10),            # the catch cup on the board's left half, the right half to crack on
+        tools_on_holders=[], order=["egg_carton", "cup", "cup", "bowl", "waste_bowl"], board_budget=(0.25, 0.40)),
     "tomato_slices": dict(
         description="slice a tomato and plate the slices",
         items={"tomato": "left", "knife": "right", "plate": "either"},
@@ -62,6 +66,7 @@ def requirements(task_names):
     return dict(items=items, uses=uses, holders=sorted(holders), board=budget if budget[0] else None)
 
 # the perception task (RoboKudo query type) each item is involved in: the layout must make it achievable (P2)
-PERCEIVE = {"board": "inspect", "avocado": "inspect", "lemon": "detect", "tomato": "detect", "egg_carton": "detect",
+PERCEIVE = {"board": "inspect", "avocado": "inspect", "lemon": "detect", "tomato": "detect", "egg_carton": "examine",
+            "cup": "inspect",
             "knife": "detect", "spoon": "detect", "plate": "examine", "bowl": "examine", "waste_bowl": "detect",
             "knife_holder": None, "spoon_holder": None}
