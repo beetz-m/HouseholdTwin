@@ -52,12 +52,18 @@ for arm_name, arm in (("right", GR), ("left", GL)):
     if arm_name not in ARMS:
         continue
     perform_steps(world, g, [ParkArmsAction(arms=g.all_arms)])    # the other arm parked, not left at its last target
+    # the parked joint values, restored KINEMATICALLY before every target: a failed motion can leave the arm where the
+    # next ParkArmsAction fails too, and every later point fails with it (left-arm sweep 2026-11-29: a cascade)
+    park = [(c, float(c.position)) for c in world.connections
+            if hasattr(c, "position") and "fr3_joint" in str(c.name) and "finger" not in str(c.name)]
     for x in xs:
         for y in ys:
             for orient, R in (("from above", M.TOP_ALONG_Y), ("knife flat", M.KNIFE_FLAT)):
                 p = np.array([x, y, COUNTER_TOP + 0.08])
                 try:
-                    perform_steps(world, g, [ParkArmsAction(arms=[arm]), M.move(world, arm, p, R)], collision_avoidance=CA)
+                    for c, v in park:
+                        c.position = v
+                    perform_steps(world, g, [M.move(world, arm, p, R)], collision_avoidance=CA)
                     T = arm.end_effector.tool_frame.global_pose.to_np()
                     err = float(np.linalg.norm(T[:3, 3] - p))
                     want = (np.asarray(R) @ M.TOOL_C)[:, 2]
