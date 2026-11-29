@@ -26,6 +26,11 @@ Best practices (the ontology module states them as placement norms; numbers from
       Budget (DERIVED from the twin's models, ILLUSTRATIVE where noted): fruit 94 x 65 mm; holding hand ~70 mm beyond
       the fruit each side (Franka Hand ~0.2 m wide); knife entry 50 mm before the fruit; quarters lifted one by one
       ~175 x 150 mm; seed ~40 x 40 mm; planner margin 15 mm.
+  P12 height and bulk grow outwards: low and flat items near the work place and in front, larger and taller items at
+      the back and the sides (the tool-changer stations, ~0.17 m with their tools, at the back corners), so they
+      neither hide items from the head camera, which looks down over the robot's front, nor stand in the arms'
+      approach from above. Check: along every line of sight from the camera to an item, no item in front of it rises
+      above that line; item heights do not decrease with distance from the work place.
 
 Coordinates: the work frame W is the board's centre on the counter (x away from the robot, y to its left); a place
 is (dx, dy) from W and a height above the counter.
