@@ -28,6 +28,8 @@ import math
 import sys
 from pathlib import Path
 
+import numpy as np
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import meal_tasks as MT  # noqa: E402
@@ -39,7 +41,8 @@ GAP = 0.05                  # P4 planner margin between objects
 FRONT_STRIP = 0.04          # P8 the counter's front strip stays free
 SIDE_CLEAR = 0.08           # P14 free strip on the approach side of a side-grasped item
 STATION_TOP = 0.17          # tool-changer station height (ILLUSTRATIVE)
-W = dict(dist=1.0, side=0.6, height=0.8, observe=0.3)    # heuristic weights (stage 1; to be tuned by stage 2 episodes)
+W = dict(dist=1.0, side=0.6, height=0.8, observe=0.3, dexterity=0.5, step_back=2.0)
+MIN_INDEX = 0.2             # hard: reachability index of the using hand at the item (share of 17 approach directions)    # heuristic weights (stage 1; to be tuned by stage 2 episodes)
 
 
 class Counter:
@@ -73,20 +76,36 @@ def inside(fp, x, y):
     return math.hypot(x - cx, y - cy) <= p[0] if k == "circle" else abs(x - cx) <= p[0] / 2 and abs(y - cy) <= p[1] / 2
 
 
+def inspectable_share(lift, top):
+    f = DATA / "capability" / f"perceive_{lift.lower()}.json"
+    if not f.is_file():
+        return 0.0
+    vs = [v for v in json.loads(f.read_text())["voxels"] if abs(v["z"] - (top + 0.02)) < 0.026]
+    return sum(v["inspect"] for v in vs) / max(len(vs), 1)
+
+
 class Reach:
-    """measured reach maps for one counter height and lift; left = mirrored right about the base axis"""
+    """measured reach (planner, collision avoidance) for one counter height; the lift: among those reaching at least
+    80 % of the best, the one under which most of the counter can be inspected (P13: seeing and reaching);
+    left = mirrored right about the base axis"""
     def __init__(self, top):
-        best = None
+        cands = []
         for f in sorted(DATA.glob("garmi_reach_bws_right_top*.json")):
             tag = f.stem.split("_right_")[1]
             h = int(tag[3:6]) / 100
             d = json.loads(f.read_text())
             n = sum(p["ok"] for p in d["points"] if p["orient"] == "from above")
-            cand = (abs(h - top) > 1e-6, -n, tag, d)
-            if best is None or cand[:2] < best[:2]:
-                best = cand
-        if best is None:
+            cands.append((abs(h - top), n, tag, d))
+        if not cands:
             raise SystemExit("no reach map measured yet (run cram/working_height_sweep.sh)")
+        dmin = min(c[0] for c in cands)
+        same = [c for c in cands if c[0] == dmin]
+        nmax = max(c[1] for c in same)
+        good = [c for c in same if c[1] >= 0.8 * nmax]
+        pick = max(good, key=lambda c: (inspectable_share(c[3]["torso"], top), c[1]))
+        best = (dmin > 1e-6, -pick[1], pick[2], pick[3])
+        self.lift_choice = {c[2]: dict(reach_from_above=c[1], inspectable=round(inspectable_share(c[3]["torso"], top), 3))
+                            for c in same}
         self.exact, _, self.tag, d = not best[0], best[1], best[2], best[3]
         self.lift = d["torso"].upper()
         self.n_ok = -best[1]
@@ -107,6 +126,50 @@ class Reach:
         return "reachable" if p["ok"] else "unreachable"
 
 
+class Capability:
+    """capability maps (cram/capability_maps.py) for one lift: reachability index per arm and task perceivability,
+    in the world frame of the working stance; a step back by s m reads the maps at x + s"""
+    def __init__(self, lift, top):
+        C = DATA / "capability"
+        self.lift, self.top = lift.lower(), top
+        self.reach = {}
+        for arm in ("right", "left"):
+            f = C / f"reach_{arm}_{self.lift}.json"
+            self.reach[arm] = self._index(json.loads(f.read_text())) if f.is_file() else None
+        if self.reach["left"] is None and self.reach["right"] is not None:      # symmetric arms (MID: 0.44 / 0.44)
+            self.reach["left"] = {(x, round(4.4 - y, 3), z): v for (x, y, z), v in self.reach["right"].items()}
+            self.left_mirrored = True
+        else:
+            self.left_mirrored = False
+        f = C / f"perceive_{self.lift}.json"
+        self.per = self._index(json.loads(f.read_text()), key=None) if f.is_file() else None
+
+    @staticmethod
+    def _index(d, key="index"):
+        return {(round(v["x"], 3), round(v["y"], 3), round(v["z"], 3)): (v[key] if key else v) for v in d["voxels"]}
+
+    def _near(self, m, x, y, z):
+        if not m:
+            return None
+        k = min(m, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2 + 4 * (q[2] - z) ** 2)
+        if abs(k[0] - x) > 0.026 or abs(k[1] - y) > 0.026 or abs(k[2] - z) > 0.026:
+            return None
+        return m[k]
+
+    def index(self, hand, x, y, h):
+        return self._near(self.reach.get(hand), x, y, self.top + h)
+
+    def perceive(self, task, x, y, h, max_step=0.15):
+        """smallest step back (0, 0.05, ... max_step) after which the perception task can be done; None: not at all"""
+        if not task:
+            return 0.0
+        for s in np.arange(0.0, max_step + 1e-9, 0.05):
+            v = self._near(self.per, x + s, y, self.top + max(h, 0.02))
+            if v and v.get(task):
+                return round(float(s), 2)
+        return None
+
+
 def visible(cam, target_fp, target_top, others):
     tx, ty = target_fp[1], target_fp[2]
     for o_fp, o_top in others:
@@ -121,6 +184,7 @@ def visible(cam, target_fp, target_top, others):
 def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
     req = MT.requirements(tasks)
     R = Reach(counter.top)
+    CAP = Capability(R.lift, counter.top)
     placed, log = {}, {}
     cells = [(counter.front_x + 0.03 + i * step, counter.cy - counter.width / 2 + 0.03 + j * step)
              for i in range(int((counter.depth - 0.06) / step) + 1) for j in range(int((counter.width - 0.06) / step) + 1)]
@@ -137,12 +201,17 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
             samples = [(x + dx, y + dy) for dx in (-0.08, 0, 0.08) for dy in (-0.10, 0, 0.10)]
             sc = sum(R.status("right", *s) == "reachable" for s in samples) + \
                 sum(R.status("left", *s) == "reachable" for s in samples)
-            key = (sc, -abs(y - R.base_y), -(x - counter.front_x))
+            dex = sum((CAP.index("right", *s, 0.08) or 0) + (CAP.index("left", *s, 0.08) or 0) for s in samples) / 18
+            sb = CAP.perceive(MT.PERCEIVE["board"], x, y, 0.06)
+            if sb is None:                                  # the cutting area must be inspectable (P2)
+                continue
+            key = (sc, round(dex - W["step_back"] * sb, 3), -abs(y - R.base_y))
             if best is None or key > best[0]:
-                best = (key, fp)
+                best = (key, fp, dex, sb)
         placed["board"] = dict(fp=best[1], top=0.04, hand=None, role="WorkSurface", kind="CuttingBoard")
-        log["board"] = dict(reason=f"both hands reach {best[0][0]} of 18 cutting-area samples (P1); size {bw:.2f} x "
-                                   f"{bd:.2f} m across x deep (P11)")
+        log["board"] = dict(reason=f"both hands reach {best[0][0]} of 18 cutting-area samples (P1); mean reachability "
+                                   f"index {best[2]:.2f}; inspectable after a step back of {best[3]:.2f} m (P2); size "
+                                   f"{bw:.2f} x {bd:.2f} m across x deep (P11)")
     wx, wy = (placed["board"]["fp"][1], placed["board"]["fp"][2]) if "board" in placed else (counter.front_x + 0.2,
                                                                                             R.base_y)
     # the first task's ingredient starts on the board (it is worked there)
@@ -160,8 +229,9 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
     for s in stations:
         todo.append((f"station_{s}", None))
     prio = {"ToolHome": 0, "ServingPlace": 1, "Container": 1, "WastePlace": 2, "Ingredient": 3, "Supply": 4}
+    # tall, one-hand, immovable items first (stations right after the tool homes), flexible ones last
     todo.sort(key=lambda t: (prio.get(MT.CATALOGUE.get(t[0], (None, "Station"))[1], 5) if not t[0].startswith(
-        "station") else 6, -req["uses"].get(t[1] or t[0], 0)))
+        "station") else 0.5, -req["uses"].get(t[1] or t[0], 0)))
     if first:
         k = MT.CATALOGUE[first]
         placed[first] = dict(fp=(k[2][0], wx, wy, (k[2][1],)) if k[2][0] == "circle" else (k[2][0], wx, wy, k[2][1:]),
@@ -188,11 +258,24 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
             if any(gap(fp, p["fp"]) < GAP for n, p in placed.items() if p.get("rests_on") is None):
                 rej["gap"] += 1
                 continue
-            st = [R.status(hd, x, y) for hd in hands]
-            if "unreachable" in st:
-                rej["reach"] += 1
+            either = "either" in hands
+            need = ["left", "right"] if either else sorted(hands)
+            st = {hd: R.status(hd, x, y) for hd in need}
+            idx = {hd: CAP.index(hd, x, y, h / 2) for hd in need}
+            ok_h = [hd for hd in need if st[hd] != "unreachable" and not (idx[hd] is not None and idx[hd] < MIN_INDEX)]
+            if (either and not ok_h) or (not either and len(ok_h) < len(need)):
+                rej["reach" if any(v == "unreachable" for v in st.values()) else "low_index"] = rej.get(
+                    "reach" if any(v == "unreachable" for v in st.values()) else "low_index", 0) + 1
                 continue
-            unknown = "unknown" in st
+            use = max(ok_h, key=lambda hd: idx[hd] or 0) if either else None
+            if either:
+                st, idx = {use: st[use]}, {use: idx[use]}
+            unknown = "unknown" in st.values()
+            idx = list(idx.values())
+            sback = CAP.perceive(MT.PERCEIVE.get(name if not name.startswith("station") else None), x, y, h)
+            if sback is None:
+                rej["not_perceivable"] = rej.get("not_perceivable", 0) + 1
+                continue
             others = [(p["fp"], p["top"]) for p in placed.values()]
             if not visible(R.camera, fp, h, others):
                 rej["hidden"] += 1
@@ -201,29 +284,33 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
                 rej["hides"] += 1
                 continue
             if approach == "from the side":
-                hd = sorted(hands)[0]
+                hd = use or sorted(hands)[0]
                 sy = y - (fp0[1] + SIDE_CLEAR / 2) if hd == "right" else y + (fp0[1] + SIDE_CLEAR / 2)
                 strip = ("rect", x, sy, (2 * fp0[1], SIDE_CLEAR))
                 if any(gap(strip, p["fp"]) < 0 for p in placed.values()):
                     rej["side_blocked"] += 1
                     continue
             d = math.hypot(x - wx, y - wy)
-            side = sum((y > wy + 0.05) if hd == "right" else (y < wy - 0.05) for hd in hands) / len(hands)
+            hs_ = [use] if either else sorted(hands)
+            side = sum((y > wy + 0.05) if hd == "right" else (y < wy - 0.05) for hd in hs_) / len(hs_)
             tall = h * max(0.0, 0.6 - d) / 0.6
             obs = 0.0
             if approach == "from above":
                 l = (x - R.camera[0], y - R.camera[1], h - R.camera[2])
                 n = math.sqrt(sum(v * v for v in l))
                 obs = abs(l[2]) / n                     # cos of the angle between the vertical approach and the sight line
-            score = W["dist"] * d * uses + W["side"] * side + W["height"] * tall / 0.17 + W["observe"] * obs
-            cands.append((unknown, score, fp, dict(distance=round(d, 3), wrong_side=side, tall_near=round(tall, 3),
+            dex = min((i for i in idx if i is not None), default=0.5)
+            score = (W["dist"] * d * uses + W["side"] * side + W["height"] * tall / 0.17 + W["observe"] * obs
+                     + W["dexterity"] * (1 - dex) + W["step_back"] * sback)
+            cands.append((unknown, score, fp, dict(hand=use or "/".join(sorted(hands)), distance=round(d, 3), wrong_side=side, tall_near=round(tall, 3),
+                                                   reach_index=round(dex, 2), step_back_to_perceive=sback,
                                                    approach_along_sight=round(obs, 2))))
         if not cands:
             log[name] = dict(reason="NO admissible place", rejected=rej)
             continue
         cands.sort(key=lambda c: (c[0], c[1]))
         unknown, score, fp, terms = cands[0]
-        placed[name] = dict(fp=fp, top=h, hand=sorted(hands)[0], role=role, kind=kind)
+        placed[name] = dict(fp=fp, top=h, hand=terms["hand"], role=role, kind=kind)
         log[name] = dict(reason=f"best of {len(cands)} admissible places" + (" (reach UNKNOWN: no measured place fits)"
                          if unknown else ""), score=round(score, 3), terms=terms, rejected=rej)
         if tool:
@@ -233,7 +320,9 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
             log[tool] = dict(reason=f"on its holder {name} (P5)")
     return dict(counter=vars(counter), design=design, tasks=tasks, requirements={k: (sorted(v) if isinstance(v, set)
                 else v) for k, v in req.items() if k != "items"} | {"items": {k: sorted(v) for k, v in req["items"].items()}},
-                working_height=dict(counter_top=counter.top, lift=R.lift, reach_map=R.tag, reach_map_exact=R.exact,
+                working_height=dict(counter_top=counter.top, lift=R.lift, lift_choice=R.lift_choice,
+                                    capability_maps=dict(lift=CAP.lift, left_mirrored=CAP.left_mirrored,
+                                                         perceivability=CAP.per is not None), reach_map=R.tag, reach_map_exact=R.exact,
                                     reach_points_from_above=R.n_ok, camera_above_counter=R.camera,
                                     shoulders=R.shoulders, left_arm="mirrored from the right arm (assumption)"),
                 items={n: dict(kind=p["kind"], role=p["role"], hand=p["hand"], shape=p["fp"][0],

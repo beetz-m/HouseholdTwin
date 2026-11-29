@@ -105,7 +105,8 @@ HF, VF, WPX = 0.99483, 0.75049, 640
 f_px = (WPX / 2) / np.tan(HF / 2)
 P = np.array([(x, y, z) for x in XS for y in YS for z in ZS])
 best = [None] * len(P)
-robot_ids = {id(b) for b in g.bodies}
+ARMS_OUT = os.environ.get("PERCEIVE_ARMS_OUT") == "1"   # upper bound of a look posture: the arms never occlude
+robot_ids = {id(b) for b in g.bodies if not (ARMS_OUT and "fr3" in str(b.name).lower())}
 for pv in np.arange(-1.2, 1.201, 0.1):
     for tv in np.arange(-0.78, 0.781, 0.0785):
         pan.position, tilt.position = float(pv), float(tv)
@@ -150,6 +151,7 @@ res = dict(meta, kind="perceivability", camera=dict(fov_rad=[HF, VF], width_px=W
            noise="sigma = 1.5e-3 z^2 m (ILLUSTRATIVE)", status="fov from CRAM's GarmiCamera; resolution ILLUSTRATIVE"),
            head=dict(pan=[-1.2, 1.2], tilt=[-0.78, 0.78]), voxels=vox,
            status="SIMULATION (kinematic head model, ray test against the robot's own meshes)")
-(OUT / f"perceive_{LIFT.lower()}.json").write_text(json.dumps(res))
+res["arms_out_of_view"] = ARMS_OUT
+(OUT / f"perceive_{LIFT.lower()}{'_armsout' if ARMS_OUT else ''}.json").write_text(json.dumps(res))
 for t in ("visible", "detect", "examine", "inspect"):
     print(t, sum(v[t] for v in vox), "of", len(vox))

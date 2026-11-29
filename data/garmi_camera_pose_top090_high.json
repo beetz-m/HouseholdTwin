@@ -1,0 +1,37 @@
+{
+ "stance": "parked, torso HIGH, base at counter_world default",
+ "counter_top": 0.9,
+ "lift": "HIGH",
+ "shoulders": {
+  "left": [
+   2.0067,
+   2.2611,
+   1.4338
+  ],
+  "right": [
+   2.0067,
+   2.1389,
+   1.4338
+  ]
+ },
+ "base_xyz": [
+  1.75,
+  2.2,
+  0.0
+ ],
+ "cameras": {
+  "garmi_hybrid/head_camera_optical_frame": {
+   "xyz": [
+    2.0394,
+    2.166,
+    2.1285
+   ],
+   "optical_axis": [
+    1.0,
+    -0.0,
+    0.0
+   ]
+  }
+ },
+ "status": "SIMULATION (measured in the twin's kinematic model)"
+}
