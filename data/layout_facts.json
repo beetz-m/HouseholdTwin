@@ -1,0 +1,7292 @@
+{
+ "generated_by": "cram/layout_facts.py (edit the generator)",
+ "camera_above_counter": [
+  2.0394,
+  2.166,
+  0.8324999999999999
+ ],
+ "camera_status": "SIMULATION (measured in the twin's kinematic model)",
+ "counter_top": 0.9,
+ "work_place": [
+  2.4,
+  2.2
+ ],
+ "gap_min_m": 0.05,
+ "reach_source": "data/garmi_reach_bws.json",
+ "variants": {
+  "CT1": {
+   "description": "as designed",
+   "board_size": [
+    0.32,
+    0.48,
+    0.04
+   ],
+   "board_zones": {
+    "cutting_area": [
+     [
+      -0.1,
+      0.1
+     ],
+     [
+      -0.13,
+      0.13
+     ]
+    ],
+    "result_strip": [
+     [
+      0.1,
+      0.16
+     ],
+     [
+      -0.22,
+      0.22
+     ]
+    ],
+    "seed_corner": [
+     [
+      -0.16,
+      -0.08
+     ],
+     [
+      -0.24,
+      -0.16
+     ]
+    ]
+   },
+   "board_budget": {
+    "across_min_m": 0.45,
+    "depth_min_m": 0.3,
+    "hold_and_cut_across_m": 0.25,
+    "quarters_area_m": [
+     0.175,
+     0.15
+    ],
+    "seed_place_m": [
+     0.04,
+     0.04
+    ],
+    "planner_margin_m": 0.015,
+    "status": "DERIVED (estimates, not measured)",
+    "across_ok": true,
+    "depth_ok": true,
+    "long_side_across": true
+   }
+  },
+  "CT1-noP11": {
+   "description": "ablation: the earlier small board (0.34 x 0.24 m, long side in depth)",
+   "board_size": [
+    0.34,
+    0.24,
+    0.04
+   ],
+   "board_zones": {
+    "cutting_area": [
+     [
+      -0.1,
+      0.1
+     ],
+     [
+      -0.13,
+      0.13
+     ]
+    ],
+    "result_strip": [
+     [
+      0.1,
+      0.16
+     ],
+     [
+      -0.22,
+      0.22
+     ]
+    ],
+    "seed_corner": [
+     [
+      -0.16,
+      -0.08
+     ],
+     [
+      -0.24,
+      -0.16
+     ]
+    ]
+   },
+   "board_budget": {
+    "across_min_m": 0.45,
+    "depth_min_m": 0.3,
+    "hold_and_cut_across_m": 0.25,
+    "quarters_area_m": [
+     0.175,
+     0.15
+    ],
+    "seed_place_m": [
+     0.04,
+     0.04
+    ],
+    "planner_margin_m": 0.015,
+    "status": "DERIVED (estimates, not measured)",
+    "across_ok": false,
+    "depth_ok": true,
+    "long_side_across": false
+   }
+  },
+  "CT1-noP12": {
+   "description": "ablation: tool-changer stations in front beside the board",
+   "board_size": [
+    0.32,
+    0.48,
+    0.04
+   ],
+   "board_zones": {
+    "cutting_area": [
+     [
+      -0.1,
+      0.1
+     ],
+     [
+      -0.13,
+      0.13
+     ]
+    ],
+    "result_strip": [
+     [
+      0.1,
+      0.16
+     ],
+     [
+      -0.22,
+      0.22
+     ]
+    ],
+    "seed_corner": [
+     [
+      -0.16,
+      -0.08
+     ],
+     [
+      -0.24,
+      -0.16
+     ]
+    ]
+   },
+   "board_budget": {
+    "across_min_m": 0.45,
+    "depth_min_m": 0.3,
+    "hold_and_cut_across_m": 0.25,
+    "quarters_area_m": [
+     0.175,
+     0.15
+    ],
+    "seed_place_m": [
+     0.04,
+     0.04
+    ],
+    "planner_margin_m": 0.015,
+    "status": "DERIVED (estimates, not measured)",
+    "across_ok": true,
+    "depth_ok": true,
+    "long_side_across": true
+   }
+  }
+ },
+ "layouts": [
+  {
+   "variant": "CT1",
+   "design": "hybrid",
+   "items": {
+    "board": {
+     "kind": "CuttingBoard",
+     "role": "WorkSurface",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.32,
+       0.48
+      ]
+     },
+     "top_m": 0.04,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.0
+    },
+    "avocado": {
+     "kind": "Avocado",
+     "role": "Ingredient",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.033
+      ]
+     },
+     "top_m": 0.105,
+     "rests_on": "board",
+     "hand": "left",
+     "status": "SOURCED (instance avocado_4, lying)",
+     "distance_from_work_place_m": 0.0,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        2.25
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "knife_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.45
+    },
+    "knife": {
+     "kind": "Knife",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.03,
+       0.24
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "knife_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (handle height)",
+     "distance_from_work_place_m": 0.45,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        1.75
+       ],
+       "grid_distance_m": 0.0,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "spoon_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.466
+    },
+    "spoon": {
+     "kind": "Spoon",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.04,
+       0.18
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "spoon_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.48,
+        1.75
+       ],
+       "grid_distance_m": 0.04,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "seed_drop": {
+     "kind": "SeedPlace",
+     "role": "ResultPlace",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.28,
+      "y": 2.0,
+      "size": [
+       0.02
+      ]
+     },
+     "top_m": 0.08,
+     "rests_on": "board",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (seed diameter)",
+     "distance_from_work_place_m": 0.233,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.05
+       ],
+       "grid_distance_m": 0.05,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "plate": {
+     "kind": "Plate",
+     "role": "ServingPlace",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.68,
+      "size": [
+       0.12
+      ]
+     },
+     "top_m": 0.015,
+     "rests_on": null,
+     "hand": "right",
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.48,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.38,
+        2.65
+       ],
+       "grid_distance_m": 0.036,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "half_aside": {
+     "kind": "AvocadoHalf",
+     "role": "StagedResult",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.6,
+      "y": 2.6,
+      "size": [
+       0.09,
+       0.07
+      ]
+     },
+     "top_m": 0.05,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.447,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.65
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "lemon": {
+     "kind": "Lemon",
+     "role": "Ingredient",
+     "zone": "supply_back",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.66,
+      "y": 2.04,
+      "size": [
+       0.03
+      ]
+     },
+     "top_m": 0.06,
+     "rests_on": null,
+     "hand": "right",
+     "status": "SOURCED-VERIFY (lemon diameter ~6 cm)",
+     "distance_from_work_place_m": 0.305,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        2.05
+       ],
+       "grid_distance_m": 0.022,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "probe": {
+     "kind": "ProbeModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.67,
+      "y": 1.68,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.586,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        1.65
+       ],
+       "grid_distance_m": 0.032,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "gripper": {
+     "kind": "GripperModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.67,
+      "y": 1.82,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        1.85
+       ],
+       "grid_distance_m": 0.032,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    }
+   },
+   "gaps": [
+    {
+     "a": "board",
+     "b": "knife_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "knife",
+     "gap_m": 0.09,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "plate",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "half_aside",
+     "gap_m": 0.125,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "lemon",
+     "gap_m": 0.07,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "probe",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "gripper",
+     "gap_m": 0.115,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife_holder",
+     "gap_m": 0.268,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife",
+     "gap_m": 0.298,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon_holder",
+     "gap_m": 0.277,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon",
+     "gap_m": 0.341,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "seed_drop",
+     "gap_m": 0.181,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "plate",
+     "gap_m": 0.328,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "half_aside",
+     "gap_m": 0.364,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "lemon",
+     "gap_m": 0.243,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "probe",
+     "gap_m": 0.493,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "gripper",
+     "gap_m": 0.371,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon_holder",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon",
+     "gap_m": 0.075,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "seed_drop",
+     "gap_m": 0.094,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "plate",
+     "gap_m": 0.66,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "half_aside",
+     "gap_m": 0.678,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "lemon",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "probe",
+     "gap_m": 0.2,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "gripper",
+     "gap_m": 0.2,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon_holder",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon",
+     "gap_m": 0.105,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "seed_drop",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "plate",
+     "gap_m": 0.69,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "half_aside",
+     "gap_m": 0.713,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "lemon",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "probe",
+     "gap_m": 0.23,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "gripper",
+     "gap_m": 0.23,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "seed_drop",
+     "gap_m": 0.199,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "plate",
+     "gap_m": 0.664,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "half_aside",
+     "gap_m": 0.665,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "lemon",
+     "gap_m": 0.139,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "probe",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "gripper",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "seed_drop",
+     "gap_m": 0.252,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "plate",
+     "gap_m": 0.726,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "half_aside",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "lemon",
+     "gap_m": 0.203,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "probe",
+     "gap_m": 0.085,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "gripper",
+     "gap_m": 0.085,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "plate",
+     "gap_m": 0.551,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "half_aside",
+     "gap_m": 0.608,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "lemon",
+     "gap_m": 0.332,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "probe",
+     "gap_m": 0.421,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "gripper",
+     "gap_m": 0.35,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "half_aside",
+     "gap_m": 0.041,
+     "below_margin": true
+    },
+    {
+     "a": "plate",
+     "b": "lemon",
+     "gap_m": 0.541,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "probe",
+     "gap_m": 0.861,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "gripper",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "lemon",
+     "gap_m": 0.495,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "probe",
+     "gap_m": 0.84,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "gripper",
+     "gap_m": 0.7,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "probe",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "gripper",
+     "gap_m": 0.145,
+     "below_margin": false
+    },
+    {
+     "a": "probe",
+     "b": "gripper",
+     "gap_m": 0.05,
+     "below_margin": false
+    }
+   ],
+   "sight_lines": [
+    {
+     "target": "board",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 65.4
+    },
+    {
+     "target": "avocado",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 63.5
+    },
+    {
+     "target": "knife_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.7
+    },
+    {
+     "target": "knife",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.0
+    },
+    {
+     "target": "spoon_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 51.1
+    },
+    {
+     "target": "spoon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.4
+    },
+    {
+     "target": "seed_drop",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 68.8
+    },
+    {
+     "target": "plate",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 52.5
+    },
+    {
+     "target": "half_aside",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 47.8
+    },
+    {
+     "target": "lemon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.7
+    },
+    {
+     "target": "probe",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 39.8
+    },
+    {
+     "target": "gripper",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 42.6
+    }
+   ],
+   "height_order_violations": []
+  },
+  {
+   "variant": "CT1",
+   "design": "toolchanger",
+   "items": {
+    "board": {
+     "kind": "CuttingBoard",
+     "role": "WorkSurface",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.32,
+       0.48
+      ]
+     },
+     "top_m": 0.04,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.0
+    },
+    "avocado": {
+     "kind": "Avocado",
+     "role": "Ingredient",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.033
+      ]
+     },
+     "top_m": 0.105,
+     "rests_on": "board",
+     "hand": "left",
+     "status": "SOURCED (instance avocado_4, lying)",
+     "distance_from_work_place_m": 0.0,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        2.25
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "knife_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.45
+    },
+    "knife": {
+     "kind": "Knife",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.03,
+       0.24
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "knife_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (handle height)",
+     "distance_from_work_place_m": 0.45,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        1.75
+       ],
+       "grid_distance_m": 0.0,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "spoon_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.466
+    },
+    "spoon": {
+     "kind": "Spoon",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.04,
+       0.18
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "spoon_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.48,
+        1.75
+       ],
+       "grid_distance_m": 0.04,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "seed_drop": {
+     "kind": "SeedPlace",
+     "role": "ResultPlace",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.28,
+      "y": 2.0,
+      "size": [
+       0.02
+      ]
+     },
+     "top_m": 0.08,
+     "rests_on": "board",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (seed diameter)",
+     "distance_from_work_place_m": 0.233,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.05
+       ],
+       "grid_distance_m": 0.05,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "plate": {
+     "kind": "Plate",
+     "role": "ServingPlace",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.68,
+      "size": [
+       0.12
+      ]
+     },
+     "top_m": 0.015,
+     "rests_on": null,
+     "hand": "right",
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.48,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.38,
+        2.65
+       ],
+       "grid_distance_m": 0.036,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "half_aside": {
+     "kind": "AvocadoHalf",
+     "role": "StagedResult",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.6,
+      "y": 2.6,
+      "size": [
+       0.09,
+       0.07
+      ]
+     },
+     "top_m": 0.05,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.447,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.65
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "lemon": {
+     "kind": "Lemon",
+     "role": "Ingredient",
+     "zone": "supply_back",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.66,
+      "y": 2.04,
+      "size": [
+       0.03
+      ]
+     },
+     "top_m": 0.06,
+     "rests_on": null,
+     "hand": "right",
+     "status": "SOURCED-VERIFY (lemon diameter ~6 cm)",
+     "distance_from_work_place_m": 0.305,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        2.05
+       ],
+       "grid_distance_m": 0.022,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "probe": {
+     "kind": "ProbeModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.67,
+      "y": 1.68,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.586,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        1.65
+       ],
+       "grid_distance_m": 0.032,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "gripper": {
+     "kind": "GripperModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.67,
+      "y": 1.82,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        1.85
+       ],
+       "grid_distance_m": 0.032,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "finray": {
+     "kind": "FinrayModule",
+     "role": "ToolChangerStation",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.62,
+      "y": 2.76,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.602,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.75
+       ],
+       "grid_distance_m": 0.041,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    }
+   },
+   "gaps": [
+    {
+     "a": "board",
+     "b": "knife_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "knife",
+     "gap_m": 0.09,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "plate",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "half_aside",
+     "gap_m": 0.125,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "lemon",
+     "gap_m": 0.07,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "probe",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "gripper",
+     "gap_m": 0.115,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "finray",
+     "gap_m": 0.275,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife_holder",
+     "gap_m": 0.268,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife",
+     "gap_m": 0.298,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon_holder",
+     "gap_m": 0.277,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon",
+     "gap_m": 0.341,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "seed_drop",
+     "gap_m": 0.181,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "plate",
+     "gap_m": 0.328,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "half_aside",
+     "gap_m": 0.364,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "lemon",
+     "gap_m": 0.243,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "probe",
+     "gap_m": 0.493,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "gripper",
+     "gap_m": 0.371,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "finray",
+     "gap_m": 0.511,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon_holder",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon",
+     "gap_m": 0.075,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "seed_drop",
+     "gap_m": 0.094,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "plate",
+     "gap_m": 0.66,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "half_aside",
+     "gap_m": 0.678,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "lemon",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "probe",
+     "gap_m": 0.2,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "gripper",
+     "gap_m": 0.2,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "finray",
+     "gap_m": 0.829,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon_holder",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon",
+     "gap_m": 0.105,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "seed_drop",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "plate",
+     "gap_m": 0.69,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "half_aside",
+     "gap_m": 0.713,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "lemon",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "probe",
+     "gap_m": 0.23,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "gripper",
+     "gap_m": 0.23,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "finray",
+     "gap_m": 0.864,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "seed_drop",
+     "gap_m": 0.199,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "plate",
+     "gap_m": 0.664,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "half_aside",
+     "gap_m": 0.665,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "lemon",
+     "gap_m": 0.139,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "probe",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "gripper",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "finray",
+     "gap_m": 0.815,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "seed_drop",
+     "gap_m": 0.252,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "plate",
+     "gap_m": 0.726,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "half_aside",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "lemon",
+     "gap_m": 0.203,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "probe",
+     "gap_m": 0.085,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "gripper",
+     "gap_m": 0.085,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "finray",
+     "gap_m": 0.876,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "plate",
+     "gap_m": 0.551,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "half_aside",
+     "gap_m": 0.608,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "lemon",
+     "gap_m": 0.332,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "probe",
+     "gap_m": 0.421,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "gripper",
+     "gap_m": 0.35,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "finray",
+     "gap_m": 0.753,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "half_aside",
+     "gap_m": 0.041,
+     "below_margin": true
+    },
+    {
+     "a": "plate",
+     "b": "lemon",
+     "gap_m": 0.541,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "probe",
+     "gap_m": 0.861,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "gripper",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "finray",
+     "gap_m": 0.058,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "lemon",
+     "gap_m": 0.495,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "probe",
+     "gap_m": 0.84,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "gripper",
+     "gap_m": 0.7,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "finray",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "probe",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "gripper",
+     "gap_m": 0.145,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "finray",
+     "gap_m": 0.645,
+     "below_margin": false
+    },
+    {
+     "a": "probe",
+     "b": "gripper",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "probe",
+     "b": "finray",
+     "gap_m": 0.99,
+     "below_margin": false
+    },
+    {
+     "a": "gripper",
+     "b": "finray",
+     "gap_m": 0.85,
+     "below_margin": false
+    }
+   ],
+   "sight_lines": [
+    {
+     "target": "board",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 65.4
+    },
+    {
+     "target": "avocado",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 63.5
+    },
+    {
+     "target": "knife_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.7
+    },
+    {
+     "target": "knife",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.0
+    },
+    {
+     "target": "spoon_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 51.1
+    },
+    {
+     "target": "spoon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.4
+    },
+    {
+     "target": "seed_drop",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 68.8
+    },
+    {
+     "target": "plate",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 52.5
+    },
+    {
+     "target": "half_aside",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 47.8
+    },
+    {
+     "target": "lemon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.7
+    },
+    {
+     "target": "probe",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 39.8
+    },
+    {
+     "target": "gripper",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 42.6
+    },
+    {
+     "target": "finray",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 38.6
+    }
+   ],
+   "height_order_violations": []
+  },
+  {
+   "variant": "CT1",
+   "design": "hands",
+   "items": {
+    "board": {
+     "kind": "CuttingBoard",
+     "role": "WorkSurface",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.32,
+       0.48
+      ]
+     },
+     "top_m": 0.04,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.0
+    },
+    "avocado": {
+     "kind": "Avocado",
+     "role": "Ingredient",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.033
+      ]
+     },
+     "top_m": 0.105,
+     "rests_on": "board",
+     "hand": "left",
+     "status": "SOURCED (instance avocado_4, lying)",
+     "distance_from_work_place_m": 0.0,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        2.25
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "knife_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.45
+    },
+    "knife": {
+     "kind": "Knife",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.03,
+       0.24
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "knife_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (handle height)",
+     "distance_from_work_place_m": 0.45,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        1.75
+       ],
+       "grid_distance_m": 0.0,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "spoon_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.466
+    },
+    "spoon": {
+     "kind": "Spoon",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.04,
+       0.18
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "spoon_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.48,
+        1.75
+       ],
+       "grid_distance_m": 0.04,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "seed_drop": {
+     "kind": "SeedPlace",
+     "role": "ResultPlace",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.28,
+      "y": 2.0,
+      "size": [
+       0.02
+      ]
+     },
+     "top_m": 0.08,
+     "rests_on": "board",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (seed diameter)",
+     "distance_from_work_place_m": 0.233,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.05
+       ],
+       "grid_distance_m": 0.05,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "plate": {
+     "kind": "Plate",
+     "role": "ServingPlace",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.68,
+      "size": [
+       0.12
+      ]
+     },
+     "top_m": 0.015,
+     "rests_on": null,
+     "hand": "right",
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.48,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.38,
+        2.65
+       ],
+       "grid_distance_m": 0.036,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "half_aside": {
+     "kind": "AvocadoHalf",
+     "role": "StagedResult",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.6,
+      "y": 2.6,
+      "size": [
+       0.09,
+       0.07
+      ]
+     },
+     "top_m": 0.05,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.447,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.65
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "lemon": {
+     "kind": "Lemon",
+     "role": "Ingredient",
+     "zone": "supply_back",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.66,
+      "y": 2.04,
+      "size": [
+       0.03
+      ]
+     },
+     "top_m": 0.06,
+     "rests_on": null,
+     "hand": "right",
+     "status": "SOURCED-VERIFY (lemon diameter ~6 cm)",
+     "distance_from_work_place_m": 0.305,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        2.05
+       ],
+       "grid_distance_m": 0.022,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    }
+   },
+   "gaps": [
+    {
+     "a": "board",
+     "b": "knife_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "knife",
+     "gap_m": 0.09,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "plate",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "half_aside",
+     "gap_m": 0.125,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "lemon",
+     "gap_m": 0.07,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife_holder",
+     "gap_m": 0.268,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife",
+     "gap_m": 0.298,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon_holder",
+     "gap_m": 0.277,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon",
+     "gap_m": 0.341,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "seed_drop",
+     "gap_m": 0.181,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "plate",
+     "gap_m": 0.328,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "half_aside",
+     "gap_m": 0.364,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "lemon",
+     "gap_m": 0.243,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon_holder",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon",
+     "gap_m": 0.075,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "seed_drop",
+     "gap_m": 0.094,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "plate",
+     "gap_m": 0.66,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "half_aside",
+     "gap_m": 0.678,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "lemon",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon_holder",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon",
+     "gap_m": 0.105,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "seed_drop",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "plate",
+     "gap_m": 0.69,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "half_aside",
+     "gap_m": 0.713,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "lemon",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "seed_drop",
+     "gap_m": 0.199,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "plate",
+     "gap_m": 0.664,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "half_aside",
+     "gap_m": 0.665,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "lemon",
+     "gap_m": 0.139,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "seed_drop",
+     "gap_m": 0.252,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "plate",
+     "gap_m": 0.726,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "half_aside",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "lemon",
+     "gap_m": 0.203,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "plate",
+     "gap_m": 0.551,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "half_aside",
+     "gap_m": 0.608,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "lemon",
+     "gap_m": 0.332,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "half_aside",
+     "gap_m": 0.041,
+     "below_margin": true
+    },
+    {
+     "a": "plate",
+     "b": "lemon",
+     "gap_m": 0.541,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "lemon",
+     "gap_m": 0.495,
+     "below_margin": false
+    }
+   ],
+   "sight_lines": [
+    {
+     "target": "board",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 65.4
+    },
+    {
+     "target": "avocado",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 63.5
+    },
+    {
+     "target": "knife_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.7
+    },
+    {
+     "target": "knife",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.0
+    },
+    {
+     "target": "spoon_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 51.1
+    },
+    {
+     "target": "spoon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.4
+    },
+    {
+     "target": "seed_drop",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 68.8
+    },
+    {
+     "target": "plate",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 52.5
+    },
+    {
+     "target": "half_aside",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 47.8
+    },
+    {
+     "target": "lemon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.7
+    }
+   ],
+   "height_order_violations": []
+  },
+  {
+   "variant": "CT1-noP11",
+   "design": "hybrid",
+   "items": {
+    "board": {
+     "kind": "CuttingBoard",
+     "role": "WorkSurface",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.34,
+       0.24
+      ]
+     },
+     "top_m": 0.04,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.0
+    },
+    "avocado": {
+     "kind": "Avocado",
+     "role": "Ingredient",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.033
+      ]
+     },
+     "top_m": 0.105,
+     "rests_on": "board",
+     "hand": "left",
+     "status": "SOURCED (instance avocado_4, lying)",
+     "distance_from_work_place_m": 0.0,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        2.25
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "knife_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.45
+    },
+    "knife": {
+     "kind": "Knife",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.03,
+       0.24
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "knife_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (handle height)",
+     "distance_from_work_place_m": 0.45,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        1.75
+       ],
+       "grid_distance_m": 0.0,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "spoon_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.466
+    },
+    "spoon": {
+     "kind": "Spoon",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.04,
+       0.18
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "spoon_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.48,
+        1.75
+       ],
+       "grid_distance_m": 0.04,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "seed_drop": {
+     "kind": "SeedPlace",
+     "role": "ResultPlace",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.28,
+      "y": 2.0,
+      "size": [
+       0.02
+      ]
+     },
+     "top_m": 0.08,
+     "rests_on": "board",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (seed diameter)",
+     "distance_from_work_place_m": 0.233,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.05
+       ],
+       "grid_distance_m": 0.05,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "plate": {
+     "kind": "Plate",
+     "role": "ServingPlace",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.68,
+      "size": [
+       0.12
+      ]
+     },
+     "top_m": 0.015,
+     "rests_on": null,
+     "hand": "right",
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.48,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.38,
+        2.65
+       ],
+       "grid_distance_m": 0.036,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "half_aside": {
+     "kind": "AvocadoHalf",
+     "role": "StagedResult",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.6,
+      "y": 2.6,
+      "size": [
+       0.09,
+       0.07
+      ]
+     },
+     "top_m": 0.05,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.447,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.65
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "lemon": {
+     "kind": "Lemon",
+     "role": "Ingredient",
+     "zone": "supply_back",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.66,
+      "y": 2.04,
+      "size": [
+       0.03
+      ]
+     },
+     "top_m": 0.06,
+     "rests_on": null,
+     "hand": "right",
+     "status": "SOURCED-VERIFY (lemon diameter ~6 cm)",
+     "distance_from_work_place_m": 0.305,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        2.05
+       ],
+       "grid_distance_m": 0.022,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "probe": {
+     "kind": "ProbeModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.67,
+      "y": 1.68,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.586,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        1.65
+       ],
+       "grid_distance_m": 0.032,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "gripper": {
+     "kind": "GripperModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.67,
+      "y": 1.82,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        1.85
+       ],
+       "grid_distance_m": 0.032,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    }
+   },
+   "gaps": [
+    {
+     "a": "board",
+     "b": "knife_holder",
+     "gap_m": 0.18,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "knife",
+     "gap_m": 0.21,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon_holder",
+     "gap_m": 0.18,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon",
+     "gap_m": 0.24,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "plate",
+     "gap_m": 0.24,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "half_aside",
+     "gap_m": 0.245,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "lemon",
+     "gap_m": 0.068,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "probe",
+     "gap_m": 0.359,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "gripper",
+     "gap_m": 0.222,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife_holder",
+     "gap_m": 0.268,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife",
+     "gap_m": 0.298,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon_holder",
+     "gap_m": 0.277,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon",
+     "gap_m": 0.341,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "seed_drop",
+     "gap_m": 0.181,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "plate",
+     "gap_m": 0.328,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "half_aside",
+     "gap_m": 0.364,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "lemon",
+     "gap_m": 0.243,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "probe",
+     "gap_m": 0.493,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "gripper",
+     "gap_m": 0.371,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon_holder",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon",
+     "gap_m": 0.075,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "seed_drop",
+     "gap_m": 0.094,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "plate",
+     "gap_m": 0.66,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "half_aside",
+     "gap_m": 0.678,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "lemon",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "probe",
+     "gap_m": 0.2,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "gripper",
+     "gap_m": 0.2,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon_holder",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon",
+     "gap_m": 0.105,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "seed_drop",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "plate",
+     "gap_m": 0.69,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "half_aside",
+     "gap_m": 0.713,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "lemon",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "probe",
+     "gap_m": 0.23,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "gripper",
+     "gap_m": 0.23,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "seed_drop",
+     "gap_m": 0.199,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "plate",
+     "gap_m": 0.664,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "half_aside",
+     "gap_m": 0.665,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "lemon",
+     "gap_m": 0.139,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "probe",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "gripper",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "seed_drop",
+     "gap_m": 0.252,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "plate",
+     "gap_m": 0.726,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "half_aside",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "lemon",
+     "gap_m": 0.203,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "probe",
+     "gap_m": 0.085,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "gripper",
+     "gap_m": 0.085,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "plate",
+     "gap_m": 0.551,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "half_aside",
+     "gap_m": 0.608,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "lemon",
+     "gap_m": 0.332,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "probe",
+     "gap_m": 0.421,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "gripper",
+     "gap_m": 0.35,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "half_aside",
+     "gap_m": 0.041,
+     "below_margin": true
+    },
+    {
+     "a": "plate",
+     "b": "lemon",
+     "gap_m": 0.541,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "probe",
+     "gap_m": 0.861,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "gripper",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "lemon",
+     "gap_m": 0.495,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "probe",
+     "gap_m": 0.84,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "gripper",
+     "gap_m": 0.7,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "probe",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "gripper",
+     "gap_m": 0.145,
+     "below_margin": false
+    },
+    {
+     "a": "probe",
+     "b": "gripper",
+     "gap_m": 0.05,
+     "below_margin": false
+    }
+   ],
+   "sight_lines": [
+    {
+     "target": "board",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 65.4
+    },
+    {
+     "target": "avocado",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 63.5
+    },
+    {
+     "target": "knife_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.7
+    },
+    {
+     "target": "knife",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.0
+    },
+    {
+     "target": "spoon_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 51.1
+    },
+    {
+     "target": "spoon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.4
+    },
+    {
+     "target": "seed_drop",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 68.8
+    },
+    {
+     "target": "plate",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 52.5
+    },
+    {
+     "target": "half_aside",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 47.8
+    },
+    {
+     "target": "lemon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.7
+    },
+    {
+     "target": "probe",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 39.8
+    },
+    {
+     "target": "gripper",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 42.6
+    }
+   ],
+   "height_order_violations": []
+  },
+  {
+   "variant": "CT1-noP11",
+   "design": "toolchanger",
+   "items": {
+    "board": {
+     "kind": "CuttingBoard",
+     "role": "WorkSurface",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.34,
+       0.24
+      ]
+     },
+     "top_m": 0.04,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.0
+    },
+    "avocado": {
+     "kind": "Avocado",
+     "role": "Ingredient",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.033
+      ]
+     },
+     "top_m": 0.105,
+     "rests_on": "board",
+     "hand": "left",
+     "status": "SOURCED (instance avocado_4, lying)",
+     "distance_from_work_place_m": 0.0,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        2.25
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "knife_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.45
+    },
+    "knife": {
+     "kind": "Knife",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.03,
+       0.24
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "knife_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (handle height)",
+     "distance_from_work_place_m": 0.45,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        1.75
+       ],
+       "grid_distance_m": 0.0,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "spoon_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.466
+    },
+    "spoon": {
+     "kind": "Spoon",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.04,
+       0.18
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "spoon_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.48,
+        1.75
+       ],
+       "grid_distance_m": 0.04,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "seed_drop": {
+     "kind": "SeedPlace",
+     "role": "ResultPlace",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.28,
+      "y": 2.0,
+      "size": [
+       0.02
+      ]
+     },
+     "top_m": 0.08,
+     "rests_on": "board",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (seed diameter)",
+     "distance_from_work_place_m": 0.233,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.05
+       ],
+       "grid_distance_m": 0.05,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "plate": {
+     "kind": "Plate",
+     "role": "ServingPlace",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.68,
+      "size": [
+       0.12
+      ]
+     },
+     "top_m": 0.015,
+     "rests_on": null,
+     "hand": "right",
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.48,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.38,
+        2.65
+       ],
+       "grid_distance_m": 0.036,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "half_aside": {
+     "kind": "AvocadoHalf",
+     "role": "StagedResult",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.6,
+      "y": 2.6,
+      "size": [
+       0.09,
+       0.07
+      ]
+     },
+     "top_m": 0.05,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.447,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.65
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "lemon": {
+     "kind": "Lemon",
+     "role": "Ingredient",
+     "zone": "supply_back",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.66,
+      "y": 2.04,
+      "size": [
+       0.03
+      ]
+     },
+     "top_m": 0.06,
+     "rests_on": null,
+     "hand": "right",
+     "status": "SOURCED-VERIFY (lemon diameter ~6 cm)",
+     "distance_from_work_place_m": 0.305,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        2.05
+       ],
+       "grid_distance_m": 0.022,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "probe": {
+     "kind": "ProbeModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.67,
+      "y": 1.68,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.586,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        1.65
+       ],
+       "grid_distance_m": 0.032,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "gripper": {
+     "kind": "GripperModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.67,
+      "y": 1.82,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        1.85
+       ],
+       "grid_distance_m": 0.032,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "finray": {
+     "kind": "FinrayModule",
+     "role": "ToolChangerStation",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.62,
+      "y": 2.76,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.602,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.75
+       ],
+       "grid_distance_m": 0.041,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    }
+   },
+   "gaps": [
+    {
+     "a": "board",
+     "b": "knife_holder",
+     "gap_m": 0.18,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "knife",
+     "gap_m": 0.21,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon_holder",
+     "gap_m": 0.18,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon",
+     "gap_m": 0.24,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "plate",
+     "gap_m": 0.24,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "half_aside",
+     "gap_m": 0.245,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "lemon",
+     "gap_m": 0.068,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "probe",
+     "gap_m": 0.359,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "gripper",
+     "gap_m": 0.222,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "finray",
+     "gap_m": 0.395,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife_holder",
+     "gap_m": 0.268,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife",
+     "gap_m": 0.298,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon_holder",
+     "gap_m": 0.277,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon",
+     "gap_m": 0.341,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "seed_drop",
+     "gap_m": 0.181,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "plate",
+     "gap_m": 0.328,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "half_aside",
+     "gap_m": 0.364,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "lemon",
+     "gap_m": 0.243,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "probe",
+     "gap_m": 0.493,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "gripper",
+     "gap_m": 0.371,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "finray",
+     "gap_m": 0.511,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon_holder",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon",
+     "gap_m": 0.075,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "seed_drop",
+     "gap_m": 0.094,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "plate",
+     "gap_m": 0.66,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "half_aside",
+     "gap_m": 0.678,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "lemon",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "probe",
+     "gap_m": 0.2,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "gripper",
+     "gap_m": 0.2,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "finray",
+     "gap_m": 0.829,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon_holder",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon",
+     "gap_m": 0.105,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "seed_drop",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "plate",
+     "gap_m": 0.69,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "half_aside",
+     "gap_m": 0.713,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "lemon",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "probe",
+     "gap_m": 0.23,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "gripper",
+     "gap_m": 0.23,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "finray",
+     "gap_m": 0.864,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "seed_drop",
+     "gap_m": 0.199,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "plate",
+     "gap_m": 0.664,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "half_aside",
+     "gap_m": 0.665,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "lemon",
+     "gap_m": 0.139,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "probe",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "gripper",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "finray",
+     "gap_m": 0.815,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "seed_drop",
+     "gap_m": 0.252,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "plate",
+     "gap_m": 0.726,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "half_aside",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "lemon",
+     "gap_m": 0.203,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "probe",
+     "gap_m": 0.085,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "gripper",
+     "gap_m": 0.085,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "finray",
+     "gap_m": 0.876,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "plate",
+     "gap_m": 0.551,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "half_aside",
+     "gap_m": 0.608,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "lemon",
+     "gap_m": 0.332,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "probe",
+     "gap_m": 0.421,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "gripper",
+     "gap_m": 0.35,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "finray",
+     "gap_m": 0.753,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "half_aside",
+     "gap_m": 0.041,
+     "below_margin": true
+    },
+    {
+     "a": "plate",
+     "b": "lemon",
+     "gap_m": 0.541,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "probe",
+     "gap_m": 0.861,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "gripper",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "finray",
+     "gap_m": 0.058,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "lemon",
+     "gap_m": 0.495,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "probe",
+     "gap_m": 0.84,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "gripper",
+     "gap_m": 0.7,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "finray",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "probe",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "gripper",
+     "gap_m": 0.145,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "finray",
+     "gap_m": 0.645,
+     "below_margin": false
+    },
+    {
+     "a": "probe",
+     "b": "gripper",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "probe",
+     "b": "finray",
+     "gap_m": 0.99,
+     "below_margin": false
+    },
+    {
+     "a": "gripper",
+     "b": "finray",
+     "gap_m": 0.85,
+     "below_margin": false
+    }
+   ],
+   "sight_lines": [
+    {
+     "target": "board",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 65.4
+    },
+    {
+     "target": "avocado",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 63.5
+    },
+    {
+     "target": "knife_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.7
+    },
+    {
+     "target": "knife",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.0
+    },
+    {
+     "target": "spoon_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 51.1
+    },
+    {
+     "target": "spoon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.4
+    },
+    {
+     "target": "seed_drop",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 68.8
+    },
+    {
+     "target": "plate",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 52.5
+    },
+    {
+     "target": "half_aside",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 47.8
+    },
+    {
+     "target": "lemon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.7
+    },
+    {
+     "target": "probe",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 39.8
+    },
+    {
+     "target": "gripper",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 42.6
+    },
+    {
+     "target": "finray",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 38.6
+    }
+   ],
+   "height_order_violations": []
+  },
+  {
+   "variant": "CT1-noP11",
+   "design": "hands",
+   "items": {
+    "board": {
+     "kind": "CuttingBoard",
+     "role": "WorkSurface",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.34,
+       0.24
+      ]
+     },
+     "top_m": 0.04,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.0
+    },
+    "avocado": {
+     "kind": "Avocado",
+     "role": "Ingredient",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.033
+      ]
+     },
+     "top_m": 0.105,
+     "rests_on": "board",
+     "hand": "left",
+     "status": "SOURCED (instance avocado_4, lying)",
+     "distance_from_work_place_m": 0.0,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        2.25
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "knife_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.45
+    },
+    "knife": {
+     "kind": "Knife",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.03,
+       0.24
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "knife_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (handle height)",
+     "distance_from_work_place_m": 0.45,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        1.75
+       ],
+       "grid_distance_m": 0.0,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "spoon_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.466
+    },
+    "spoon": {
+     "kind": "Spoon",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.04,
+       0.18
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "spoon_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.48,
+        1.75
+       ],
+       "grid_distance_m": 0.04,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "seed_drop": {
+     "kind": "SeedPlace",
+     "role": "ResultPlace",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.28,
+      "y": 2.0,
+      "size": [
+       0.02
+      ]
+     },
+     "top_m": 0.08,
+     "rests_on": "board",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (seed diameter)",
+     "distance_from_work_place_m": 0.233,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.05
+       ],
+       "grid_distance_m": 0.05,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "plate": {
+     "kind": "Plate",
+     "role": "ServingPlace",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.68,
+      "size": [
+       0.12
+      ]
+     },
+     "top_m": 0.015,
+     "rests_on": null,
+     "hand": "right",
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.48,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.38,
+        2.65
+       ],
+       "grid_distance_m": 0.036,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "half_aside": {
+     "kind": "AvocadoHalf",
+     "role": "StagedResult",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.6,
+      "y": 2.6,
+      "size": [
+       0.09,
+       0.07
+      ]
+     },
+     "top_m": 0.05,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.447,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.65
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "lemon": {
+     "kind": "Lemon",
+     "role": "Ingredient",
+     "zone": "supply_back",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.66,
+      "y": 2.04,
+      "size": [
+       0.03
+      ]
+     },
+     "top_m": 0.06,
+     "rests_on": null,
+     "hand": "right",
+     "status": "SOURCED-VERIFY (lemon diameter ~6 cm)",
+     "distance_from_work_place_m": 0.305,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        2.05
+       ],
+       "grid_distance_m": 0.022,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    }
+   },
+   "gaps": [
+    {
+     "a": "board",
+     "b": "knife_holder",
+     "gap_m": 0.18,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "knife",
+     "gap_m": 0.21,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon_holder",
+     "gap_m": 0.18,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon",
+     "gap_m": 0.24,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "plate",
+     "gap_m": 0.24,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "half_aside",
+     "gap_m": 0.245,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "lemon",
+     "gap_m": 0.068,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife_holder",
+     "gap_m": 0.268,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife",
+     "gap_m": 0.298,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon_holder",
+     "gap_m": 0.277,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon",
+     "gap_m": 0.341,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "seed_drop",
+     "gap_m": 0.181,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "plate",
+     "gap_m": 0.328,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "half_aside",
+     "gap_m": 0.364,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "lemon",
+     "gap_m": 0.243,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon_holder",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon",
+     "gap_m": 0.075,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "seed_drop",
+     "gap_m": 0.094,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "plate",
+     "gap_m": 0.66,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "half_aside",
+     "gap_m": 0.678,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "lemon",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon_holder",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon",
+     "gap_m": 0.105,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "seed_drop",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "plate",
+     "gap_m": 0.69,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "half_aside",
+     "gap_m": 0.713,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "lemon",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "seed_drop",
+     "gap_m": 0.199,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "plate",
+     "gap_m": 0.664,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "half_aside",
+     "gap_m": 0.665,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "lemon",
+     "gap_m": 0.139,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "seed_drop",
+     "gap_m": 0.252,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "plate",
+     "gap_m": 0.726,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "half_aside",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "lemon",
+     "gap_m": 0.203,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "plate",
+     "gap_m": 0.551,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "half_aside",
+     "gap_m": 0.608,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "lemon",
+     "gap_m": 0.332,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "half_aside",
+     "gap_m": 0.041,
+     "below_margin": true
+    },
+    {
+     "a": "plate",
+     "b": "lemon",
+     "gap_m": 0.541,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "lemon",
+     "gap_m": 0.495,
+     "below_margin": false
+    }
+   ],
+   "sight_lines": [
+    {
+     "target": "board",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 65.4
+    },
+    {
+     "target": "avocado",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 63.5
+    },
+    {
+     "target": "knife_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.7
+    },
+    {
+     "target": "knife",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.0
+    },
+    {
+     "target": "spoon_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 51.1
+    },
+    {
+     "target": "spoon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.4
+    },
+    {
+     "target": "seed_drop",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 68.8
+    },
+    {
+     "target": "plate",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 52.5
+    },
+    {
+     "target": "half_aside",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 47.8
+    },
+    {
+     "target": "lemon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.7
+    }
+   ],
+   "height_order_violations": []
+  },
+  {
+   "variant": "CT1-noP12",
+   "design": "hybrid",
+   "items": {
+    "board": {
+     "kind": "CuttingBoard",
+     "role": "WorkSurface",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.32,
+       0.48
+      ]
+     },
+     "top_m": 0.04,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.0
+    },
+    "avocado": {
+     "kind": "Avocado",
+     "role": "Ingredient",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.033
+      ]
+     },
+     "top_m": 0.105,
+     "rests_on": "board",
+     "hand": "left",
+     "status": "SOURCED (instance avocado_4, lying)",
+     "distance_from_work_place_m": 0.0,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        2.25
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "knife_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.45
+    },
+    "knife": {
+     "kind": "Knife",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.03,
+       0.24
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "knife_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (handle height)",
+     "distance_from_work_place_m": 0.45,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        1.75
+       ],
+       "grid_distance_m": 0.0,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "spoon_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.466
+    },
+    "spoon": {
+     "kind": "Spoon",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.04,
+       0.18
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "spoon_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.48,
+        1.75
+       ],
+       "grid_distance_m": 0.04,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "seed_drop": {
+     "kind": "SeedPlace",
+     "role": "ResultPlace",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.28,
+      "y": 2.0,
+      "size": [
+       0.02
+      ]
+     },
+     "top_m": 0.08,
+     "rests_on": "board",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (seed diameter)",
+     "distance_from_work_place_m": 0.233,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.05
+       ],
+       "grid_distance_m": 0.05,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "plate": {
+     "kind": "Plate",
+     "role": "ServingPlace",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.68,
+      "size": [
+       0.12
+      ]
+     },
+     "top_m": 0.015,
+     "rests_on": null,
+     "hand": "right",
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.48,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.38,
+        2.65
+       ],
+       "grid_distance_m": 0.036,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "half_aside": {
+     "kind": "AvocadoHalf",
+     "role": "StagedResult",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.6,
+      "y": 2.6,
+      "size": [
+       0.09,
+       0.07
+      ]
+     },
+     "top_m": 0.05,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.447,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.65
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "lemon": {
+     "kind": "Lemon",
+     "role": "Ingredient",
+     "zone": "supply_back",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.66,
+      "y": 2.04,
+      "size": [
+       0.03
+      ]
+     },
+     "top_m": 0.06,
+     "rests_on": null,
+     "hand": "right",
+     "status": "SOURCED-VERIFY (lemon diameter ~6 cm)",
+     "distance_from_work_place_m": 0.305,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        2.05
+       ],
+       "grid_distance_m": 0.022,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "probe": {
+     "kind": "ProbeModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.32,
+      "y": 1.9,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.31,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.28,
+        1.95
+       ],
+       "grid_distance_m": 0.064,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "gripper": {
+     "kind": "GripperModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.32,
+      "y": 1.8,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.408,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        1.85
+       ],
+       "grid_distance_m": 0.064,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    }
+   },
+   "gaps": [
+    {
+     "a": "board",
+     "b": "knife_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "knife",
+     "gap_m": 0.09,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "plate",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "half_aside",
+     "gap_m": 0.125,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "lemon",
+     "gap_m": 0.07,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "probe",
+     "gap_m": 0.015,
+     "below_margin": true
+    },
+    {
+     "a": "board",
+     "b": "gripper",
+     "gap_m": 0.115,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife_holder",
+     "gap_m": 0.268,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife",
+     "gap_m": 0.298,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon_holder",
+     "gap_m": 0.277,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon",
+     "gap_m": 0.341,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "seed_drop",
+     "gap_m": 0.181,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "plate",
+     "gap_m": 0.328,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "half_aside",
+     "gap_m": 0.364,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "lemon",
+     "gap_m": 0.243,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "probe",
+     "gap_m": 0.225,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "gripper",
+     "gap_m": 0.324,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon_holder",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon",
+     "gap_m": 0.075,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "seed_drop",
+     "gap_m": 0.094,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "plate",
+     "gap_m": 0.66,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "half_aside",
+     "gap_m": 0.678,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "lemon",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "probe",
+     "gap_m": -0.03,
+     "below_margin": true
+    },
+    {
+     "a": "knife_holder",
+     "b": "gripper",
+     "gap_m": -0.03,
+     "below_margin": true
+    },
+    {
+     "a": "knife",
+     "b": "spoon_holder",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon",
+     "gap_m": 0.105,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "seed_drop",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "plate",
+     "gap_m": 0.69,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "half_aside",
+     "gap_m": 0.713,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "lemon",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "probe",
+     "gap_m": 0.0,
+     "below_margin": true
+    },
+    {
+     "a": "knife",
+     "b": "gripper",
+     "gap_m": 0.0,
+     "below_margin": true
+    },
+    {
+     "a": "spoon_holder",
+     "b": "seed_drop",
+     "gap_m": 0.199,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "plate",
+     "gap_m": 0.664,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "half_aside",
+     "gap_m": 0.665,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "lemon",
+     "gap_m": 0.139,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "probe",
+     "gap_m": 0.11,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "gripper",
+     "gap_m": 0.11,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "seed_drop",
+     "gap_m": 0.252,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "plate",
+     "gap_m": 0.726,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "half_aside",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "lemon",
+     "gap_m": 0.203,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "probe",
+     "gap_m": 0.136,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "gripper",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "plate",
+     "gap_m": 0.551,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "half_aside",
+     "gap_m": 0.608,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "lemon",
+     "gap_m": 0.332,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "probe",
+     "gap_m": 0.035,
+     "below_margin": true
+    },
+    {
+     "a": "seed_drop",
+     "b": "gripper",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "half_aside",
+     "gap_m": 0.041,
+     "below_margin": true
+    },
+    {
+     "a": "plate",
+     "b": "lemon",
+     "gap_m": 0.541,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "probe",
+     "gap_m": 0.616,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "gripper",
+     "gap_m": 0.716,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "lemon",
+     "gap_m": 0.495,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "probe",
+     "gap_m": 0.648,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "gripper",
+     "gap_m": 0.745,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "probe",
+     "gap_m": 0.28,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "gripper",
+     "gap_m": 0.324,
+     "below_margin": false
+    },
+    {
+     "a": "probe",
+     "b": "gripper",
+     "gap_m": 0.01,
+     "below_margin": true
+    }
+   ],
+   "sight_lines": [
+    {
+     "target": "board",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 65.4
+    },
+    {
+     "target": "avocado",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 63.5
+    },
+    {
+     "target": "knife_holder",
+     "occluded_by": [
+      "gripper"
+     ],
+     "visible": false,
+     "depression_deg": 55.7
+    },
+    {
+     "target": "knife",
+     "occluded_by": [
+      "gripper"
+     ],
+     "visible": false,
+     "depression_deg": 55.0
+    },
+    {
+     "target": "spoon_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 51.1
+    },
+    {
+     "target": "spoon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.4
+    },
+    {
+     "target": "seed_drop",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 68.8
+    },
+    {
+     "target": "plate",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 52.5
+    },
+    {
+     "target": "half_aside",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 47.8
+    },
+    {
+     "target": "lemon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.7
+    },
+    {
+     "target": "probe",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 59.7
+    },
+    {
+     "target": "gripper",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.2
+    }
+   ],
+   "height_order_violations": [
+    {
+     "taller_inner": "probe",
+     "lower_outer": "knife_holder",
+     "side": "right"
+    },
+    {
+     "taller_inner": "probe",
+     "lower_outer": "knife",
+     "side": "right"
+    },
+    {
+     "taller_inner": "probe",
+     "lower_outer": "spoon_holder",
+     "side": "right"
+    },
+    {
+     "taller_inner": "probe",
+     "lower_outer": "spoon",
+     "side": "right"
+    },
+    {
+     "taller_inner": "gripper",
+     "lower_outer": "spoon_holder",
+     "side": "right"
+    },
+    {
+     "taller_inner": "gripper",
+     "lower_outer": "spoon",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "variant": "CT1-noP12",
+   "design": "toolchanger",
+   "items": {
+    "board": {
+     "kind": "CuttingBoard",
+     "role": "WorkSurface",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.32,
+       0.48
+      ]
+     },
+     "top_m": 0.04,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.0
+    },
+    "avocado": {
+     "kind": "Avocado",
+     "role": "Ingredient",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.033
+      ]
+     },
+     "top_m": 0.105,
+     "rests_on": "board",
+     "hand": "left",
+     "status": "SOURCED (instance avocado_4, lying)",
+     "distance_from_work_place_m": 0.0,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        2.25
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "knife_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.45
+    },
+    "knife": {
+     "kind": "Knife",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.03,
+       0.24
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "knife_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (handle height)",
+     "distance_from_work_place_m": 0.45,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        1.75
+       ],
+       "grid_distance_m": 0.0,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "spoon_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.466
+    },
+    "spoon": {
+     "kind": "Spoon",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.04,
+       0.18
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "spoon_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.48,
+        1.75
+       ],
+       "grid_distance_m": 0.04,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "seed_drop": {
+     "kind": "SeedPlace",
+     "role": "ResultPlace",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.28,
+      "y": 2.0,
+      "size": [
+       0.02
+      ]
+     },
+     "top_m": 0.08,
+     "rests_on": "board",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (seed diameter)",
+     "distance_from_work_place_m": 0.233,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.05
+       ],
+       "grid_distance_m": 0.05,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "plate": {
+     "kind": "Plate",
+     "role": "ServingPlace",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.68,
+      "size": [
+       0.12
+      ]
+     },
+     "top_m": 0.015,
+     "rests_on": null,
+     "hand": "right",
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.48,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.38,
+        2.65
+       ],
+       "grid_distance_m": 0.036,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "half_aside": {
+     "kind": "AvocadoHalf",
+     "role": "StagedResult",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.6,
+      "y": 2.6,
+      "size": [
+       0.09,
+       0.07
+      ]
+     },
+     "top_m": 0.05,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.447,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.65
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "lemon": {
+     "kind": "Lemon",
+     "role": "Ingredient",
+     "zone": "supply_back",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.66,
+      "y": 2.04,
+      "size": [
+       0.03
+      ]
+     },
+     "top_m": 0.06,
+     "rests_on": null,
+     "hand": "right",
+     "status": "SOURCED-VERIFY (lemon diameter ~6 cm)",
+     "distance_from_work_place_m": 0.305,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        2.05
+       ],
+       "grid_distance_m": 0.022,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "probe": {
+     "kind": "ProbeModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.32,
+      "y": 1.9,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.31,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.28,
+        1.95
+       ],
+       "grid_distance_m": 0.064,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "gripper": {
+     "kind": "GripperModule",
+     "role": "ToolChangerStation",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.32,
+      "y": 1.8,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.408,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        1.85
+       ],
+       "grid_distance_m": 0.064,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "finray": {
+     "kind": "FinrayModule",
+     "role": "ToolChangerStation",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.32,
+      "y": 2.5,
+      "size": [
+       0.09,
+       0.09
+      ]
+     },
+     "top_m": 0.17,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.31,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.45
+       ],
+       "grid_distance_m": 0.064,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    }
+   },
+   "gaps": [
+    {
+     "a": "board",
+     "b": "knife_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "knife",
+     "gap_m": 0.09,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "plate",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "half_aside",
+     "gap_m": 0.125,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "lemon",
+     "gap_m": 0.07,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "probe",
+     "gap_m": 0.015,
+     "below_margin": true
+    },
+    {
+     "a": "board",
+     "b": "gripper",
+     "gap_m": 0.115,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "finray",
+     "gap_m": 0.015,
+     "below_margin": true
+    },
+    {
+     "a": "avocado",
+     "b": "knife_holder",
+     "gap_m": 0.268,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife",
+     "gap_m": 0.298,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon_holder",
+     "gap_m": 0.277,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon",
+     "gap_m": 0.341,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "seed_drop",
+     "gap_m": 0.181,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "plate",
+     "gap_m": 0.328,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "half_aside",
+     "gap_m": 0.364,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "lemon",
+     "gap_m": 0.243,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "probe",
+     "gap_m": 0.225,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "gripper",
+     "gap_m": 0.324,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "finray",
+     "gap_m": 0.225,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon_holder",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon",
+     "gap_m": 0.075,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "seed_drop",
+     "gap_m": 0.094,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "plate",
+     "gap_m": 0.66,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "half_aside",
+     "gap_m": 0.678,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "lemon",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "probe",
+     "gap_m": -0.03,
+     "below_margin": true
+    },
+    {
+     "a": "knife_holder",
+     "b": "gripper",
+     "gap_m": -0.03,
+     "below_margin": true
+    },
+    {
+     "a": "knife_holder",
+     "b": "finray",
+     "gap_m": 0.555,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon_holder",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon",
+     "gap_m": 0.105,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "seed_drop",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "plate",
+     "gap_m": 0.69,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "half_aside",
+     "gap_m": 0.713,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "lemon",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "probe",
+     "gap_m": 0.0,
+     "below_margin": true
+    },
+    {
+     "a": "knife",
+     "b": "gripper",
+     "gap_m": 0.0,
+     "below_margin": true
+    },
+    {
+     "a": "knife",
+     "b": "finray",
+     "gap_m": 0.585,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "seed_drop",
+     "gap_m": 0.199,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "plate",
+     "gap_m": 0.664,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "half_aside",
+     "gap_m": 0.665,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "lemon",
+     "gap_m": 0.139,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "probe",
+     "gap_m": 0.11,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "gripper",
+     "gap_m": 0.11,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "finray",
+     "gap_m": 0.566,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "seed_drop",
+     "gap_m": 0.252,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "plate",
+     "gap_m": 0.726,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "half_aside",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "lemon",
+     "gap_m": 0.203,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "probe",
+     "gap_m": 0.136,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "gripper",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "finray",
+     "gap_m": 0.63,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "plate",
+     "gap_m": 0.551,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "half_aside",
+     "gap_m": 0.608,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "lemon",
+     "gap_m": 0.332,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "probe",
+     "gap_m": 0.035,
+     "below_margin": true
+    },
+    {
+     "a": "seed_drop",
+     "b": "gripper",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "finray",
+     "gap_m": 0.435,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "half_aside",
+     "gap_m": 0.041,
+     "below_margin": true
+    },
+    {
+     "a": "plate",
+     "b": "lemon",
+     "gap_m": 0.541,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "probe",
+     "gap_m": 0.616,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "gripper",
+     "gap_m": 0.716,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "finray",
+     "gap_m": 0.019,
+     "below_margin": true
+    },
+    {
+     "a": "half_aside",
+     "b": "lemon",
+     "gap_m": 0.495,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "probe",
+     "gap_m": 0.648,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "gripper",
+     "gap_m": 0.745,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "finray",
+     "gap_m": 0.191,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "probe",
+     "gap_m": 0.28,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "gripper",
+     "gap_m": 0.324,
+     "below_margin": false
+    },
+    {
+     "a": "lemon",
+     "b": "finray",
+     "gap_m": 0.479,
+     "below_margin": false
+    },
+    {
+     "a": "probe",
+     "b": "gripper",
+     "gap_m": 0.01,
+     "below_margin": true
+    },
+    {
+     "a": "probe",
+     "b": "finray",
+     "gap_m": 0.51,
+     "below_margin": false
+    },
+    {
+     "a": "gripper",
+     "b": "finray",
+     "gap_m": 0.61,
+     "below_margin": false
+    }
+   ],
+   "sight_lines": [
+    {
+     "target": "board",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 65.4
+    },
+    {
+     "target": "avocado",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 63.5
+    },
+    {
+     "target": "knife_holder",
+     "occluded_by": [
+      "gripper"
+     ],
+     "visible": false,
+     "depression_deg": 55.7
+    },
+    {
+     "target": "knife",
+     "occluded_by": [
+      "gripper"
+     ],
+     "visible": false,
+     "depression_deg": 55.0
+    },
+    {
+     "target": "spoon_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 51.1
+    },
+    {
+     "target": "spoon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.4
+    },
+    {
+     "target": "seed_drop",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 68.8
+    },
+    {
+     "target": "plate",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 52.5
+    },
+    {
+     "target": "half_aside",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 47.8
+    },
+    {
+     "target": "lemon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.7
+    },
+    {
+     "target": "probe",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 59.7
+    },
+    {
+     "target": "gripper",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.2
+    },
+    {
+     "target": "finray",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 56.6
+    }
+   ],
+   "height_order_violations": [
+    {
+     "taller_inner": "probe",
+     "lower_outer": "knife_holder",
+     "side": "right"
+    },
+    {
+     "taller_inner": "probe",
+     "lower_outer": "knife",
+     "side": "right"
+    },
+    {
+     "taller_inner": "probe",
+     "lower_outer": "spoon_holder",
+     "side": "right"
+    },
+    {
+     "taller_inner": "probe",
+     "lower_outer": "spoon",
+     "side": "right"
+    },
+    {
+     "taller_inner": "gripper",
+     "lower_outer": "spoon_holder",
+     "side": "right"
+    },
+    {
+     "taller_inner": "gripper",
+     "lower_outer": "spoon",
+     "side": "right"
+    },
+    {
+     "taller_inner": "finray",
+     "lower_outer": "plate",
+     "side": "left"
+    },
+    {
+     "taller_inner": "finray",
+     "lower_outer": "half_aside",
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "variant": "CT1-noP12",
+   "design": "hands",
+   "items": {
+    "board": {
+     "kind": "CuttingBoard",
+     "role": "WorkSurface",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.32,
+       0.48
+      ]
+     },
+     "top_m": 0.04,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.0
+    },
+    "avocado": {
+     "kind": "Avocado",
+     "role": "Ingredient",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.2,
+      "size": [
+       0.033
+      ]
+     },
+     "top_m": 0.105,
+     "rests_on": "board",
+     "hand": "left",
+     "status": "SOURCED (instance avocado_4, lying)",
+     "distance_from_work_place_m": 0.0,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        2.25
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "knife_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.45
+    },
+    "knife": {
+     "kind": "Knife",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.38,
+      "y": 1.75,
+      "size": [
+       0.03,
+       0.24
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "knife_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (handle height)",
+     "distance_from_work_place_m": 0.45,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.38,
+        1.75
+       ],
+       "grid_distance_m": 0.0,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "spoon_holder": {
+     "kind": "ToolHolder",
+     "role": "ToolHome",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.09,
+       0.3
+      ]
+     },
+     "top_m": 0.045,
+     "rests_on": null,
+     "hand": null,
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.466
+    },
+    "spoon": {
+     "kind": "Spoon",
+     "role": "Tool",
+     "zone": "tool_zone_right",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.52,
+      "y": 1.75,
+      "size": [
+       0.04,
+       0.18
+      ]
+     },
+     "top_m": 0.065,
+     "rests_on": "spoon_holder",
+     "hand": "right",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.466,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.48,
+        1.75
+       ],
+       "grid_distance_m": 0.04,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "seed_drop": {
+     "kind": "SeedPlace",
+     "role": "ResultPlace",
+     "zone": "work_place",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.28,
+      "y": 2.0,
+      "size": [
+       0.02
+      ]
+     },
+     "top_m": 0.08,
+     "rests_on": "board",
+     "hand": "right",
+     "status": "ILLUSTRATIVE (seed diameter)",
+     "distance_from_work_place_m": 0.233,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.28,
+        2.05
+       ],
+       "grid_distance_m": 0.05,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "plate": {
+     "kind": "Plate",
+     "role": "ServingPlace",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.4,
+      "y": 2.68,
+      "size": [
+       0.12
+      ]
+     },
+     "top_m": 0.015,
+     "rests_on": null,
+     "hand": "right",
+     "status": "DESIGN",
+     "distance_from_work_place_m": 0.48,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.38,
+        2.65
+       ],
+       "grid_distance_m": 0.036,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "half_aside": {
+     "kind": "AvocadoHalf",
+     "role": "StagedResult",
+     "zone": "staging_left",
+     "footprint": {
+      "shape": "rect",
+      "x": 2.6,
+      "y": 2.6,
+      "size": [
+       0.09,
+       0.07
+      ]
+     },
+     "top_m": 0.05,
+     "rests_on": null,
+     "hand": "left",
+     "status": "ILLUSTRATIVE",
+     "distance_from_work_place_m": 0.447,
+     "reach": {
+      "right": {
+       "status": "not reachable",
+       "grid_point": [
+        2.58,
+        2.65
+       ],
+       "grid_distance_m": 0.054,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    },
+    "lemon": {
+     "kind": "Lemon",
+     "role": "Ingredient",
+     "zone": "supply_back",
+     "footprint": {
+      "shape": "circle",
+      "x": 2.66,
+      "y": 2.04,
+      "size": [
+       0.03
+      ]
+     },
+     "top_m": 0.06,
+     "rests_on": null,
+     "hand": "right",
+     "status": "SOURCED-VERIFY (lemon diameter ~6 cm)",
+     "distance_from_work_place_m": 0.305,
+     "reach": {
+      "right": {
+       "status": "reachable",
+       "grid_point": [
+        2.68,
+        2.05
+       ],
+       "grid_distance_m": 0.022,
+       "measured": "SIMULATION (Giskard, collision avoidance on, grid 0.1 m, nearest grid point)"
+      },
+      "left": {
+       "status": "not measured (left-arm map rerun pending)"
+      }
+     }
+    }
+   },
+   "gaps": [
+    {
+     "a": "board",
+     "b": "knife_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "knife",
+     "gap_m": 0.09,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon_holder",
+     "gap_m": 0.06,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "spoon",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "plate",
+     "gap_m": 0.12,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "half_aside",
+     "gap_m": 0.125,
+     "below_margin": false
+    },
+    {
+     "a": "board",
+     "b": "lemon",
+     "gap_m": 0.07,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife_holder",
+     "gap_m": 0.268,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "knife",
+     "gap_m": 0.298,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon_holder",
+     "gap_m": 0.277,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "spoon",
+     "gap_m": 0.341,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "seed_drop",
+     "gap_m": 0.181,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "plate",
+     "gap_m": 0.328,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "half_aside",
+     "gap_m": 0.364,
+     "below_margin": false
+    },
+    {
+     "a": "avocado",
+     "b": "lemon",
+     "gap_m": 0.243,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon_holder",
+     "gap_m": 0.05,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "spoon",
+     "gap_m": 0.075,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "seed_drop",
+     "gap_m": 0.094,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "plate",
+     "gap_m": 0.66,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "half_aside",
+     "gap_m": 0.678,
+     "below_margin": false
+    },
+    {
+     "a": "knife_holder",
+     "b": "lemon",
+     "gap_m": 0.244,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon_holder",
+     "gap_m": 0.08,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "spoon",
+     "gap_m": 0.105,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "seed_drop",
+     "gap_m": 0.135,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "plate",
+     "gap_m": 0.69,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "half_aside",
+     "gap_m": 0.713,
+     "below_margin": false
+    },
+    {
+     "a": "knife",
+     "b": "lemon",
+     "gap_m": 0.285,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "seed_drop",
+     "gap_m": 0.199,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "plate",
+     "gap_m": 0.664,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "half_aside",
+     "gap_m": 0.665,
+     "below_margin": false
+    },
+    {
+     "a": "spoon_holder",
+     "b": "lemon",
+     "gap_m": 0.139,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "seed_drop",
+     "gap_m": 0.252,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "plate",
+     "gap_m": 0.726,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "half_aside",
+     "gap_m": 0.725,
+     "below_margin": false
+    },
+    {
+     "a": "spoon",
+     "b": "lemon",
+     "gap_m": 0.203,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "plate",
+     "gap_m": 0.551,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "half_aside",
+     "gap_m": 0.608,
+     "below_margin": false
+    },
+    {
+     "a": "seed_drop",
+     "b": "lemon",
+     "gap_m": 0.332,
+     "below_margin": false
+    },
+    {
+     "a": "plate",
+     "b": "half_aside",
+     "gap_m": 0.041,
+     "below_margin": true
+    },
+    {
+     "a": "plate",
+     "b": "lemon",
+     "gap_m": 0.541,
+     "below_margin": false
+    },
+    {
+     "a": "half_aside",
+     "b": "lemon",
+     "gap_m": 0.495,
+     "below_margin": false
+    }
+   ],
+   "sight_lines": [
+    {
+     "target": "board",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 65.4
+    },
+    {
+     "target": "avocado",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 63.5
+    },
+    {
+     "target": "knife_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.7
+    },
+    {
+     "target": "knife",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 55.0
+    },
+    {
+     "target": "spoon_holder",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 51.1
+    },
+    {
+     "target": "spoon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.4
+    },
+    {
+     "target": "seed_drop",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 68.8
+    },
+    {
+     "target": "plate",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 52.5
+    },
+    {
+     "target": "half_aside",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 47.8
+    },
+    {
+     "target": "lemon",
+     "occluded_by": [],
+     "visible": true,
+     "depression_deg": 50.7
+    }
+   ],
+   "height_order_violations": []
+  }
+ ],
+ "zones": {
+  "work_place": [
+   [
+    -0.16,
+    0.16
+   ],
+   [
+    -0.24,
+    0.24
+   ]
+  ],
+  "tool_zone_right": [
+   [
+    -0.08,
+    0.32
+   ],
+   [
+    -0.62,
+    -0.29
+   ]
+  ],
+  "staging_left": [
+   [
+    -0.16,
+    0.3
+   ],
+   [
+    0.29,
+    0.62
+   ]
+  ],
+  "supply_back": [
+   [
+    0.2,
+    0.32
+   ],
+   [
+    -0.28,
+    0.28
+   ]
+  ],
+  "free_front": [
+   [
+    -0.2,
+    -0.16
+   ],
+   [
+    -0.7,
+    0.7
+   ]
+  ]
+ }
+}
