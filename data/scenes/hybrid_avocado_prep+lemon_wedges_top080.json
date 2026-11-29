@@ -1,0 +1,382 @@
+{
+ "counter": {
+  "front_x": 2.2,
+  "depth": 0.65,
+  "width": 1.4,
+  "cy": 2.2,
+  "top": 0.8
+ },
+ "design": "hybrid",
+ "tasks": [
+  "avocado_prep",
+  "lemon_wedges"
+ ],
+ "requirements": {
+  "uses": {
+   "avocado": 1,
+   "knife": 3,
+   "spoon": 1,
+   "plate": 2,
+   "waste_bowl": 1,
+   "lemon": 1
+  },
+  "holders": [
+   "knife",
+   "spoon"
+  ],
+  "board": [
+   0.3,
+   0.45
+  ],
+  "items": {
+   "avocado": [
+    "left"
+   ],
+   "knife": [
+    "right"
+   ],
+   "spoon": [
+    "right"
+   ],
+   "plate": [
+    "right"
+   ],
+   "waste_bowl": [
+    "right"
+   ],
+   "lemon": [
+    "left"
+   ]
+  }
+ },
+ "working_height": {
+  "counter_top": 0.8,
+  "lift": "HIGH",
+  "reach_map": "top080_high",
+  "reach_map_exact": true,
+  "reach_points_from_above": 40,
+  "camera_above_counter": [
+   2.0394,
+   2.166,
+   1.3284999999999998
+  ],
+  "shoulders": {
+   "left": [
+    2.0067,
+    2.2611,
+    1.4338
+   ],
+   "right": [
+    2.0067,
+    2.1389,
+    1.4338
+   ]
+  },
+  "left_arm": "mirrored from the right arm (assumption)"
+ },
+ "items": {
+  "board": {
+   "kind": "CuttingBoard",
+   "role": "WorkSurface",
+   "hand": null,
+   "shape": "rect",
+   "x": 2.405,
+   "y": 2.205,
+   "size": [
+    0.3,
+    0.45
+   ],
+   "top_m": 0.04,
+   "rests_on": null
+  },
+  "avocado": {
+   "kind": "Avocado",
+   "role": "Ingredient",
+   "hand": "left",
+   "shape": "circle",
+   "x": 2.405,
+   "y": 2.205,
+   "size": [
+    0.033
+   ],
+   "top_m": 0.105,
+   "rests_on": "board"
+  },
+  "knife_holder": {
+   "kind": "ToolHolder",
+   "role": "ToolHome",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.655,
+   "y": 2.18,
+   "size": [
+    0.09,
+    0.3
+   ],
+   "top_m": 0.045,
+   "rests_on": null
+  },
+  "knife": {
+   "kind": "Knife",
+   "role": "Tool",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.655,
+   "y": 2.18,
+   "size": [
+    0.03,
+    0.24
+   ],
+   "top_m": 0.065,
+   "rests_on": "knife_holder"
+  },
+  "spoon_holder": {
+   "kind": "ToolHolder",
+   "role": "ToolHome",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.405,
+   "y": 1.755,
+   "size": [
+    0.09,
+    0.3
+   ],
+   "top_m": 0.045,
+   "rests_on": null
+  },
+  "spoon": {
+   "kind": "Spoon",
+   "role": "Tool",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.405,
+   "y": 1.755,
+   "size": [
+    0.04,
+    0.18
+   ],
+   "top_m": 0.065,
+   "rests_on": "spoon_holder"
+  },
+  "plate": {
+   "kind": "Plate",
+   "role": "ServingPlace",
+   "hand": "right",
+   "shape": "circle",
+   "x": 2.63,
+   "y": 1.805,
+   "size": [
+    0.12
+   ],
+   "top_m": 0.015,
+   "rests_on": null
+  },
+  "waste_bowl": {
+   "kind": "Bowl",
+   "role": "WastePlace",
+   "hand": "right",
+   "shape": "circle",
+   "x": 2.58,
+   "y": 1.58,
+   "size": [
+    0.06
+   ],
+   "top_m": 0.05,
+   "rests_on": null
+  },
+  "lemon": {
+   "kind": "Lemon",
+   "role": "Ingredient",
+   "hand": "left",
+   "shape": "circle",
+   "x": 2.405,
+   "y": 2.53,
+   "size": [
+    0.03
+   ],
+   "top_m": 0.06,
+   "rests_on": null
+  },
+  "station_probe": {
+   "kind": "ProbeModule",
+   "role": "ToolChangerStation",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.305,
+   "y": 2.68,
+   "size": [
+    0.09,
+    0.09
+   ],
+   "top_m": 0.17,
+   "rests_on": null
+  },
+  "station_gripper": {
+   "kind": "GripperModule",
+   "role": "ToolChangerStation",
+   "hand": "right",
+   "shape": "rect",
+   "x": 2.755,
+   "y": 1.58,
+   "size": [
+    0.09,
+    0.09
+   ],
+   "top_m": 0.17,
+   "rests_on": null
+  }
+ },
+ "explanation": {
+  "board": {
+   "reason": "both hands reach 18 of 18 cutting-area samples (P1); size 0.45 x 0.30 m across x deep (P11)"
+  },
+  "avocado": {
+   "reason": "worked on the board first (avocado_prep)"
+  },
+  "knife_holder": {
+   "reason": "best of 224 admissible places",
+   "score": 0.877,
+   "terms": {
+    "distance": 0.251,
+    "wrong_side": 0.0,
+    "tall_near": 0.026,
+    "approach_along_sight": 0.0
+   },
+   "rejected": {
+    "off_counter": 436,
+    "gap": 474,
+    "reach": 162,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0
+   }
+  },
+  "knife": {
+   "reason": "on its holder knife_holder (P5)"
+  },
+  "spoon_holder": {
+   "reason": "best of 114 admissible places",
+   "score": 0.503,
+   "terms": {
+    "distance": 0.45,
+    "wrong_side": 0.0,
+    "tall_near": 0.011,
+    "approach_along_sight": 0.0
+   },
+   "rejected": {
+    "off_counter": 436,
+    "gap": 636,
+    "reach": 110,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0
+   }
+  },
+  "spoon": {
+   "reason": "on its holder spoon_holder (P5)"
+  },
+  "plate": {
+   "reason": "best of 22 admissible places",
+   "score": 1.2,
+   "terms": {
+    "distance": 0.459,
+    "wrong_side": 0.0,
+    "tall_near": 0.004,
+    "approach_along_sight": 0.88
+   },
+   "rejected": {
+    "off_counter": 666,
+    "gap": 504,
+    "reach": 104,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0
+   }
+  },
+  "waste_bowl": {
+   "reason": "best of 33 admissible places",
+   "score": 0.904,
+   "terms": {
+    "distance": 0.649,
+    "wrong_side": 0.0,
+    "tall_near": 0.0,
+    "approach_along_sight": 0.85
+   },
+   "rejected": {
+    "off_counter": 346,
+    "gap": 718,
+    "reach": 199,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0
+   }
+  },
+  "lemon": {
+   "reason": "best of 299 admissible places",
+   "score": 0.454,
+   "terms": {
+    "distance": 0.325,
+    "wrong_side": 0.0,
+    "tall_near": 0.027,
+    "approach_along_sight": 0.0
+   },
+   "rejected": {
+    "off_counter": 204,
+    "gap": 747,
+    "reach": 41,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 5
+   }
+  },
+  "station_probe": {
+   "reason": "best of 56 admissible places",
+   "score": 1.507,
+   "terms": {
+    "distance": 0.485,
+    "wrong_side": 1.0,
+    "tall_near": 0.032,
+    "approach_along_sight": 0.89
+   },
+   "rejected": {
+    "off_counter": 276,
+    "gap": 779,
+    "reach": 185,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0
+   }
+  },
+  "station_gripper": {
+   "reason": "best of 54 admissible places (reach UNKNOWN: no measured place fits)",
+   "score": 0.951,
+   "terms": {
+    "distance": 0.716,
+    "wrong_side": 0.0,
+    "tall_near": 0.0,
+    "approach_along_sight": 0.78
+   },
+   "rejected": {
+    "off_counter": 276,
+    "gap": 821,
+    "reach": 145,
+    "reach_unknown": 0,
+    "hidden": 0,
+    "hides": 0,
+    "side_blocked": 0
+   }
+  }
+ },
+ "weights": {
+  "dist": 1.0,
+  "side": 0.6,
+  "height": 0.8,
+  "observe": 0.3
+ }
+}

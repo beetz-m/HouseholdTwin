@@ -1,0 +1,299 @@
+"""Scene generator for meal-preparation episodes: a FIXED counter, a ROBOT specification and a selection of TASKS in;
+the robot's layout of the items (with the reasons for every placement) and the scene out.
+
+    python3 cram/scene_generator.py --design hybrid --tasks avocado_prep,lemon_wedges --counter-top 0.80
+
+Steps:
+  1. requirements of the tasks (cram/meal_tasks.py): items, using hands, uses, holders, board budget
+  2. working height (heuristic P13): for the counter's fixed height, the lift setting whose measured reach (sweep
+     cram/working_height_sweep.sh, collision avoidance on) is largest; the camera at that stance
+  3. the board where both hands reach most of its cutting area (P1, P11)
+  4. the other items, one by one in order of priority: HARD constraints (on the counter, out of the free front strip,
+     gap >= 5 cm to every placed item (P4), reachable by every hand that uses it, visible from the camera and not
+     hiding a placed item (P2), the approach side free for side approaches (P14)), then the heuristics as a score
+     (distance to the work place weighted by uses (P3, motion economy), the using hand's side (P6), tall items
+     outwards (P12), approach observability (P14)); every placement records the candidates it rejected and why
+  5. layout JSON (data/scenes/<name>.json) + top view (PNG); the CRAM scene: cram/scene_world.py
+
+Reach: the right arm's measured map; the left arm's map MIRRORED about the robot's axis (symmetric arms; its own
+measurement waits for a collision-free start posture) and labelled so. A point outside a map is UNKNOWN, not out of
+reach; the generator never places an item where its using hand's reach is unknown unless nothing else fits, and then
+says so.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import meal_tasks as MT  # noqa: E402
+import scene_templates as ST  # noqa: E402
+
+ROOT = HERE.parent
+DATA = ROOT / "data"
+GAP = 0.05                  # P4 planner margin between objects
+FRONT_STRIP = 0.04          # P8 the counter's front strip stays free
+SIDE_CLEAR = 0.08           # P14 free strip on the approach side of a side-grasped item
+STATION_TOP = 0.17          # tool-changer station height (ILLUSTRATIVE)
+W = dict(dist=1.0, side=0.6, height=0.8, observe=0.3)    # heuristic weights (stage 1; to be tuned by stage 2 episodes)
+
+
+class Counter:
+    """the fixed counter, in the robot's world frame (x away from the robot, y to its left)"""
+    def __init__(self, front_x=2.20, depth=0.65, width=1.40, centre_y=2.2, top=0.90):
+        self.front_x, self.depth, self.width, self.cy, self.top = front_x, depth, width, centre_y, top
+
+    def contains(self, fp, margin=0.02):
+        x0, x1, y0, y1 = bbox(fp)
+        return (x0 >= self.front_x + FRONT_STRIP and x1 <= self.front_x + self.depth - margin and
+                y0 >= self.cy - self.width / 2 + margin and y1 <= self.cy + self.width / 2 - margin)
+
+
+def bbox(fp):
+    k, x, y, p = fp
+    return (x - p[0], x + p[0], y - p[0], y + p[0]) if k == "circle" else (x - p[0] / 2, x + p[0] / 2, y - p[1] / 2,
+                                                                          y + p[1] / 2)
+
+
+def gap(a, b):
+    ax0, ax1, ay0, ay1 = bbox(a)
+    bx0, bx1, by0, by1 = bbox(b)
+    if a[0] == "circle" and b[0] == "circle":
+        return math.hypot(a[1] - b[1], a[2] - b[2]) - a[3][0] - b[3][0]
+    dx, dy = max(bx0 - ax1, ax0 - bx1), max(by0 - ay1, ay0 - by1)
+    return math.hypot(max(dx, 0), max(dy, 0)) if (dx > 0 or dy > 0) else max(dx, dy)
+
+
+def inside(fp, x, y):
+    k, cx, cy, p = fp
+    return math.hypot(x - cx, y - cy) <= p[0] if k == "circle" else abs(x - cx) <= p[0] / 2 and abs(y - cy) <= p[1] / 2
+
+
+class Reach:
+    """measured reach maps for one counter height and lift; left = mirrored right about the base axis"""
+    def __init__(self, top):
+        best = None
+        for f in sorted(DATA.glob("garmi_reach_bws_right_top*.json")):
+            tag = f.stem.split("_right_")[1]
+            h = int(tag[3:6]) / 100
+            d = json.loads(f.read_text())
+            n = sum(p["ok"] for p in d["points"] if p["orient"] == "from above")
+            cand = (abs(h - top) > 1e-6, -n, tag, d)
+            if best is None or cand[:2] < best[:2]:
+                best = cand
+        if best is None:
+            raise SystemExit("no reach map measured yet (run cram/working_height_sweep.sh)")
+        self.exact, _, self.tag, d = not best[0], best[1], best[2], best[3]
+        self.lift = d["torso"].upper()
+        self.n_ok = -best[1]
+        self.base_y = 2.2
+        self.pts = [p for p in d["points"] if p["orient"] == "from above"]
+        cam = DATA / f"garmi_camera_pose_{self.tag}.json"
+        c = json.loads((cam if cam.is_file() else DATA / "garmi_camera_pose.json").read_text())
+        xyz = next(iter(c["cameras"].values()))["xyz"]
+        self.camera = (xyz[0], xyz[1], xyz[2] - top)
+        self.shoulders = c.get("shoulders")
+
+    def status(self, hand, x, y):
+        if hand == "left":
+            y = 2 * self.base_y - y
+        p = min(self.pts, key=lambda q: math.hypot(q["x"] - x, q["y"] - y))
+        if math.hypot(p["x"] - x, p["y"] - y) > 0.075:
+            return "unknown"
+        return "reachable" if p["ok"] else "unreachable"
+
+
+def visible(cam, target_fp, target_top, others):
+    tx, ty = target_fp[1], target_fp[2]
+    for o_fp, o_top in others:
+        for i in range(1, 100):
+            s = i / 100
+            x, y = cam[0] + s * (tx - cam[0]), cam[1] + s * (ty - cam[1])
+            if inside(o_fp, x, y) and o_top > cam[2] + s * (target_top - cam[2]) + 0.005:
+                return False
+    return True
+
+
+def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
+    req = MT.requirements(tasks)
+    R = Reach(counter.top)
+    placed, log = {}, {}
+    cells = [(counter.front_x + 0.03 + i * step, counter.cy - counter.width / 2 + 0.03 + j * step)
+             for i in range(int((counter.depth - 0.06) / step) + 1) for j in range(int((counter.width - 0.06) / step) + 1)]
+
+    # 3. the board (P1, P11): both hands reach most of its cutting area
+    bd, bw = req["board"] or (0.0, 0.0)
+    if req["board"]:
+        bd, bw = max(bd, 0.30), max(bw, 0.45)              # P11 minimum for a robot
+        best = None
+        for x, y in cells:
+            fp = ("rect", x, y, (bd, bw))
+            if not counter.contains(fp):
+                continue
+            samples = [(x + dx, y + dy) for dx in (-0.08, 0, 0.08) for dy in (-0.10, 0, 0.10)]
+            sc = sum(R.status("right", *s) == "reachable" for s in samples) + \
+                sum(R.status("left", *s) == "reachable" for s in samples)
+            key = (sc, -abs(y - R.base_y), -(x - counter.front_x))
+            if best is None or key > best[0]:
+                best = (key, fp)
+        placed["board"] = dict(fp=best[1], top=0.04, hand=None, role="WorkSurface", kind="CuttingBoard")
+        log["board"] = dict(reason=f"both hands reach {best[0][0]} of 18 cutting-area samples (P1); size {bw:.2f} x "
+                                   f"{bd:.2f} m across x deep (P11)")
+    wx, wy = (placed["board"]["fp"][1], placed["board"]["fp"][2]) if "board" in placed else (counter.front_x + 0.2,
+                                                                                            R.base_y)
+    # the first task's ingredient starts on the board (it is worked there)
+    first = next((i for i in MT.TASKS[tasks[0]]["order"] if MT.CATALOGUE[i][1] == "Ingredient"), None)
+    # 4. the other items: holders (with their tools), containers / serving places, ingredients, supplies, stations
+    todo = []
+    for it in req["holders"]:
+        todo.append((f"{it}_holder", it))
+    for it, hands in req["items"].items():
+        if it in req["holders"] or it == first:
+            continue
+        todo.append((it, None))
+    stations = {k: v for k, v in ST.TEMPLATES["CT1_dual_arm_prep"]["overlays"].get(design, {}).items()
+                if k != "probe" or "avocado_prep" in tasks}
+    for s in stations:
+        todo.append((f"station_{s}", None))
+    prio = {"ToolHome": 0, "ServingPlace": 1, "Container": 1, "WastePlace": 2, "Ingredient": 3, "Supply": 4}
+    todo.sort(key=lambda t: (prio.get(MT.CATALOGUE.get(t[0], (None, "Station"))[1], 5) if not t[0].startswith(
+        "station") else 6, -req["uses"].get(t[1] or t[0], 0)))
+    if first:
+        k = MT.CATALOGUE[first]
+        placed[first] = dict(fp=(k[2][0], wx, wy, (k[2][1],)) if k[2][0] == "circle" else (k[2][0], wx, wy, k[2][1:]),
+                             top=0.04 + k[3], hand=sorted(req["items"][first])[0], role=k[1], kind=k[0],
+                             rests_on="board")
+        log[first] = dict(reason=f"worked on the board first ({tasks[0]})")
+    for name, tool in todo:
+        if name.startswith("station_"):
+            kind, role, fp0, h, approach = f"{name[8:].capitalize()}Module", "ToolChangerStation", ("rect", 0.09, 0.09), \
+                STATION_TOP, "from above"
+            hands = {"left"} if name.endswith("finray") else {"right"}
+            uses = 1
+        else:
+            kind, role, fp0, h, approach, _ = MT.CATALOGUE[name]
+            hands = req["items"].get(tool or name, {"right"})
+            uses = req["uses"].get(tool or name, 1)
+        rej = dict(off_counter=0, gap=0, reach=0, reach_unknown=0, hidden=0, hides=0, side_blocked=0)
+        cands = []
+        for x, y in cells:
+            fp = (fp0[0], x, y, (fp0[1],)) if fp0[0] == "circle" else (fp0[0], x, y, fp0[1:])
+            if not counter.contains(fp):
+                rej["off_counter"] += 1
+                continue
+            if any(gap(fp, p["fp"]) < GAP for n, p in placed.items() if p.get("rests_on") is None):
+                rej["gap"] += 1
+                continue
+            st = [R.status(hd, x, y) for hd in hands]
+            if "unreachable" in st:
+                rej["reach"] += 1
+                continue
+            unknown = "unknown" in st
+            others = [(p["fp"], p["top"]) for p in placed.values()]
+            if not visible(R.camera, fp, h, others):
+                rej["hidden"] += 1
+                continue
+            if any(not visible(R.camera, p["fp"], p["top"], [(fp, h)]) for p in placed.values()):
+                rej["hides"] += 1
+                continue
+            if approach == "from the side":
+                hd = sorted(hands)[0]
+                sy = y - (fp0[1] + SIDE_CLEAR / 2) if hd == "right" else y + (fp0[1] + SIDE_CLEAR / 2)
+                strip = ("rect", x, sy, (2 * fp0[1], SIDE_CLEAR))
+                if any(gap(strip, p["fp"]) < 0 for p in placed.values()):
+                    rej["side_blocked"] += 1
+                    continue
+            d = math.hypot(x - wx, y - wy)
+            side = sum((y > wy + 0.05) if hd == "right" else (y < wy - 0.05) for hd in hands) / len(hands)
+            tall = h * max(0.0, 0.6 - d) / 0.6
+            obs = 0.0
+            if approach == "from above":
+                l = (x - R.camera[0], y - R.camera[1], h - R.camera[2])
+                n = math.sqrt(sum(v * v for v in l))
+                obs = abs(l[2]) / n                     # cos of the angle between the vertical approach and the sight line
+            score = W["dist"] * d * uses + W["side"] * side + W["height"] * tall / 0.17 + W["observe"] * obs
+            cands.append((unknown, score, fp, dict(distance=round(d, 3), wrong_side=side, tall_near=round(tall, 3),
+                                                   approach_along_sight=round(obs, 2))))
+        if not cands:
+            log[name] = dict(reason="NO admissible place", rejected=rej)
+            continue
+        cands.sort(key=lambda c: (c[0], c[1]))
+        unknown, score, fp, terms = cands[0]
+        placed[name] = dict(fp=fp, top=h, hand=sorted(hands)[0], role=role, kind=kind)
+        log[name] = dict(reason=f"best of {len(cands)} admissible places" + (" (reach UNKNOWN: no measured place fits)"
+                         if unknown else ""), score=round(score, 3), terms=terms, rejected=rej)
+        if tool:
+            k = MT.CATALOGUE[tool]
+            placed[tool] = dict(fp=(k[2][0], fp[1], fp[2], k[2][1:]), top=h + k[3], hand=sorted(req["items"][tool])[0],
+                                role=k[1], kind=k[0], rests_on=name)
+            log[tool] = dict(reason=f"on its holder {name} (P5)")
+    return dict(counter=vars(counter), design=design, tasks=tasks, requirements={k: (sorted(v) if isinstance(v, set)
+                else v) for k, v in req.items() if k != "items"} | {"items": {k: sorted(v) for k, v in req["items"].items()}},
+                working_height=dict(counter_top=counter.top, lift=R.lift, reach_map=R.tag, reach_map_exact=R.exact,
+                                    reach_points_from_above=R.n_ok, camera_above_counter=R.camera,
+                                    shoulders=R.shoulders, left_arm="mirrored from the right arm (assumption)"),
+                items={n: dict(kind=p["kind"], role=p["role"], hand=p["hand"], shape=p["fp"][0],
+                               x=round(p["fp"][1], 3), y=round(p["fp"][2], 3), size=[round(v, 3) for v in p["fp"][3]],
+                               top_m=round(p["top"], 3), rests_on=p.get("rests_on")) for n, p in placed.items()},
+                explanation=log, weights=W)
+
+
+def draw(L, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, Rectangle
+    c = L["counter"]
+    fig, ax = plt.subplots(figsize=(8, 5.2))
+    P = lambda x, y: (-y, x)  # noqa: E731
+    ax.add_patch(Rectangle(P(c["front_x"], c["cy"] + c["width"] / 2), c["width"], c["depth"], fc="#d9c7a6",
+                           ec="#6b5a3e"))
+    col = {"WorkSurface": "#c49a6c", "ToolHome": "#a07a4f", "Tool": "#555", "ServingPlace": "#f4f4f2",
+           "Container": "#cfe0f3", "WastePlace": "#bbb", "Ingredient": "#9fc46a", "Supply": "#e6cf2e",
+           "ToolChangerStation": "#6f6f78"}
+    for n, it in sorted(L["items"].items(), key=lambda kv: kv[1]["top_m"]):
+        x, y, s = it["x"], it["y"], it["size"]
+        if it["shape"] == "circle":
+            ax.add_patch(Circle(P(x, y), s[0], fc=col.get(it["role"], "w"), ec="k", lw=0.7))
+        else:
+            ax.add_patch(Rectangle(P(x - s[0] / 2, y + s[1] / 2), s[1], s[0], fc=col.get(it["role"], "w"), ec="k",
+                                   lw=0.7))
+        if it.get("rests_on") and it["rests_on"] != "board":
+            continue
+        label = n.replace("_holder", " on holder").replace("station_", "station: ").replace("_", " ")
+        ax.text(*P(x, y), label, ha="center", va="center", fontsize=6.5,
+                color="w" if it["role"] in ("Tool", "ToolChangerStation", "ToolHome") else "k")
+    ax.add_patch(Rectangle(P(c["front_x"] - 0.56, c["cy"] + 0.26), 0.52, 0.52, fc="#9aa3ad", ec="#333"))
+    ax.text(*P(c["front_x"] - 0.30, c["cy"]), f"GARMI ({L['design']})\nlift {L['working_height']['lift']}",
+            ha="center", va="center", fontsize=8)
+    ax.set_xlim(-(c["cy"] + 0.75), -(c["cy"] - 0.75))
+    ax.set_ylim(c["front_x"] - 0.6, c["front_x"] + c["depth"] + 0.05)
+    ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+    wh = L["working_height"]
+    ax.set_title(f"Generated layout: {', '.join(L['tasks'])}\ncounter {c['top']:.2f} m, reach map {wh['reach_map']}"
+                 f"{'' if wh['reach_map_exact'] else ' (NOT this height)'}; left arm mirrored (DESIGN, stage 1)",
+                 fontsize=9)
+    fig.tight_layout(); fig.savefig(path, dpi=130)
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser()
+    a.add_argument("--design", default="hybrid", choices=["hybrid", "toolchanger", "hands"])
+    a.add_argument("--tasks", default="avocado_prep")
+    a.add_argument("--counter-top", type=float, default=0.90)
+    a.add_argument("--name", default=None)
+    o = a.parse_args()
+    tasks = o.tasks.split(",")
+    L = generate(Counter(top=o.counter_top), o.design, tasks)
+    name = o.name or f"{o.design}_{'+'.join(tasks)}_top{int(round(o.counter_top * 100)):03d}"
+    out = DATA / "scenes"
+    out.mkdir(exist_ok=True)
+    (out / f"{name}.json").write_text(json.dumps(L, indent=1))
+    draw(L, out / f"{name}.png")
+    print(name, "| lift", L["working_height"]["lift"], "| map", L["working_height"]["reach_map"])
+    for n, e in L["explanation"].items():
+        print(f"  {n:16s} {e['reason']}  {e.get('terms', '')}")

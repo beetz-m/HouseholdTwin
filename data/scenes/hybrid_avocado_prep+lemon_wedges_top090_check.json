@@ -1,0 +1,11 @@
+{
+ "layout": "data/scenes/hybrid_avocado_prep+lemon_wedges_top090.json",
+ "counter_top": 0.9,
+ "lift": "MID",
+ "bodies": 90,
+ "items_spawned": 11,
+ "penetrations": [],
+ "robot_closest": [],
+ "start_posture_clear": true,
+ "status": "SIMULATION (kinematic world, Bullet closest points)"
+}
