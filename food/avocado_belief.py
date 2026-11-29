@@ -168,6 +168,8 @@ class AvocadoBelief:
         k = obs.kind
         if k == "length_mm":                                  # calliper, sd 1 mm (ILLUSTRATIVE)
             lik = np.exp(-0.5 * ((P["length_L"] - v["value"]) / v.get("sd", 1.0)) ** 2)
+        elif k == "diameter_mm":                              # width across the long axis (RoboKudo examine)
+            lik = np.exp(-0.5 * ((P["diameter_D"] - v["value"]) / v.get("sd", 2.0)) ** 2)
         elif k == "mass_g":                                   # kitchen scale sd 2 g + surrogate model error 3 %
             sd = math.hypot(v.get("sd", 2.0), 0.03 * v["value"])
             lik = np.exp(-0.5 * ((Dv["mass_g"] - v["value"]) / sd) ** 2)

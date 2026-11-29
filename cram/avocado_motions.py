@@ -369,3 +369,87 @@ def lemon_squeeze_steps(world, arm, over_xyz, width):
     return [move(world, arm, p + [0, 0, 0.06], TOP_ACROSS), move(world, arm, p, TOP_ACROSS),
             fingers_to_gap(arm, width - 0.008), fingers_to_gap(arm, width - 0.002),
             move(world, arm, p + [0, 0, 0.06], TOP_ACROSS)]
+
+
+# %% the scenario's further cuts (quartering, slicing) and the peeling path (2026-11-29)
+QUARTER_ALIGN = np.column_stack([[1, 0, 0], [0, 1, 0], [0, 0, 1]]).astype(float)
+"""Alignment for a cut in the VERTICAL plane through the long axis (y): the plane's normal is world x, the knife comes
+from above (approach axis up), blade in the plane."""
+
+
+def quarter_alignment_frame(world, at, name="avocado_quarter_frame"):
+    """A frame body at ``at`` with QUARTER_ALIGN (alignment target of QuarterRoundSeedAction and SliceStrokesAction)."""
+    from semantic_digital_twin.datastructures.prefixed_name import PrefixedName
+    from semantic_digital_twin.world_description.connections import FixedConnection
+    from semantic_digital_twin.world_description.world_entity import Body
+    fb = Body(name=PrefixedName(name))
+    T = np.eye(4)
+    T[:3, :3] = QUARTER_ALIGN
+    T[:3, 3] = at
+    with world.modify_world():
+        world.add_kinematic_structure_entity(fb)
+        world.add_connection(FixedConnection(parent=world.root, child=fb,
+                                             parent_T_connection_expression=HomogeneousTransformationMatrix(
+                                                 T, reference_frame=world.root)))
+    return fb
+
+
+@dataclass(kw_only=True, eq=False, repr=False)
+class QuarterRoundSeedAction(CutRoundSeedAction):
+    """The second cut round the seed, perpendicular to the first: the same loop round the seed outline, in the
+    vertical plane through the long axis, entered from above."""
+    technique: CuttingTechnique = CuttingTechnique.HALVING
+
+    def _path_frame(self) -> HomogeneousTransformationMatrix:
+        T = np.eye(4)
+        T[:3, :3] = np.column_stack([[0, 0, -1], [0, 1, 0], [1, 0, 0]])   # local x = down: the loop's entry from above
+        T[:3, 3] = self.seed_centre
+        return HomogeneousTransformationMatrix(T, reference_frame=self.world.root)
+
+
+@dataclass(kw_only=True, eq=False, repr=False)
+class SliceStrokesAction(CuttingAction):
+    """Lengthwise slices of a piece: vertical knife strokes (blade in the plane through the long axis) at offsets
+    across the piece, from above down to the board and back."""
+
+    centre: tuple = (0.0, 0.0, 0.0)
+    """Centre of the piece's footprint on the board (world)."""
+    offsets: tuple = (-0.012, -0.004, 0.004, 0.012)
+    """Stroke positions across the piece (world x), metres."""
+    top: float = 0.04
+    """Height above the board where a stroke starts."""
+    depth: float = 0.001
+    """Height above the board where a stroke ends."""
+    technique: CuttingTechnique = CuttingTechnique.SLICE
+    align_frame: object = None
+
+    def _build_tool_path(self) -> ToolPath:
+        segs = []
+        for dx in self.offsets:
+            a = np.array([dx, 0.0, self.top])
+            b = np.array([dx, 0.0, self.depth])
+            segs += [ToolPathSegment(ToolPathSegmentKind.APPROACH, 0.5, (lambda a=a, b=b: lambda t: a + (b - a) * t)(), 0),
+                     ToolPathSegment(ToolPathSegmentKind.RETRACT, 0.5, (lambda a=a, b=b: lambda t: b + (a - b) * t)(), 0)]
+        return ToolPath(segs)
+
+    def _path_frame(self) -> HomogeneousTransformationMatrix:
+        T = np.eye(4)
+        T[:3, 3] = self.centre
+        return HomogeneousTransformationMatrix(T, reference_frame=self.world.root)
+
+    @property
+    def _alignment_target(self):
+        return self.align_frame
+
+    @property
+    def controlled_root(self):
+        return self.robot.root
+
+
+def peel_waypoints(centre, length, top):
+    """The spoon's path across a piece, between flesh and skin, towards the robot (the spoon's working direction, as
+    in scoop_waypoints): in on the far side, along the skin's curve under the flesh, out near side (ILLUSTRATIVE)."""
+    c = np.asarray(centre, float)
+    return [((c[0] + 0.035, c[1], top + 0.04), 65.0), ((c[0] + 0.022, c[1], top + 0.004), 55.0),
+            ((c[0] + 0.008, c[1], top - 0.010), 40.0), ((c[0] - 0.008, c[1], top - 0.010), 30.0),
+            ((c[0] - 0.025, c[1], top + 0.002), 25.0), ((c[0] - 0.04, c[1], top + 0.06), 25.0)]

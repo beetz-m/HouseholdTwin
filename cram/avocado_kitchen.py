@@ -135,6 +135,12 @@ ACTIONS = [
     ("vignette", "Breakfast scenario (ten scenes)", "the report's scenario: request, examining, whether to start, "
      "judging itself, halving, tear, recovery, pit and seed coat, skin, serving and the account "
      "(cram/avocado_vignette_run.py; AVOCADO_FRUIT=lab|firm|soft)"),
+    ("qcut", "Quartering cut (motion test)", "the second cut round the seed, vertical plane (QuarterRoundSeedAction)"),
+    ("slices", "Slicing strokes (motion test)", "lengthwise strokes over the halves (SliceStrokesAction)"),
+    ("peelpath", "Peeling path (motion test)", "the spoon along the halves from the stem end"),
+    ("rk_detect", "RoboKudo: detect Avocado", "Query(query='detect', obj.type='Avocado', obj.location='cutting_board')"),
+    ("rk_examine", "RoboKudo: examine Avocado", "Query(query='examine', obj.type='Avocado'): size, visible tissues; "
+     "updates the avocado's SDT node"),
     ("look", "Look with RoboKudo", "RoboKudo through the head camera: which avocado tissues are visible "
      "(cram/avocado_robokudo.py)"),
     ("bench", "Scenario benchmark (many fruits)", "the scenario on fruits drawn from the register, scored against the "
@@ -733,6 +739,96 @@ class AvocadoKitchen:
         self.perform(M.back_off_flat_steps(self.world, self.R, rest))
         return f"{rec.verdict}: {rec.measured}; {self.hold['name']}, blade clearance {self.clearance_mm:.1f} mm"
 
+    # %% the scenario's further steps as planned motions (quartering cut, slicing strokes, peeling path; 2026-11-29)
+    def _knife_ready(self):
+        self.holding_hand()
+        if self.ee is not None and self.ee.held["right"] in ("probe", "gripper"):
+            self.exchange("right", None)
+        if not self.knife_in_hand:
+            self.take_knife()
+            if self.ee is not None:
+                self.ee.held["right"] = "knife"
+        if getattr(self, "qalign", None) is None:
+            self.qalign = M.quarter_alignment_frame(self.world, np.array([X, Y, self.top + 0.03]))
+
+    def _knife_away(self):
+        rest = (KNIFE_REST[0], KNIFE_REST[1], self.counter + 0.007)
+        self.go("standard")
+        self.perform(M.lay_down_tool_steps(self.world, self.R, rest))
+        M.release(self.world, self.knife.root)
+        self.knife_in_hand = False
+        if self.ee is not None:
+            self.ee.held["right"] = None
+        self.perform(M.back_off_flat_steps(self.world, self.R, rest))
+
+    def do_qcut(self):
+        return self.do_quarter_cut()
+
+    def do_slices(self):
+        return self.do_slice_strokes([t for t in ("avocado_half_a", "avocado_half_b", "avocado_whole") if t in self.pieces])
+
+    def do_peelpath(self):
+        return self.do_peel_path([t for t in ("avocado_half_a", "avocado_half_b", "avocado_whole") if t in self.pieces])
+
+    def do_quarter_cut(self):
+        """The second cut round the seed, in the vertical plane through the long axis (QuarterRoundSeedAction)."""
+        g = self.geometry()
+        self._knife_ready()
+        if self.hold is None:
+            _, self.hold = AG.plan_hold(g)
+        target = next((self.pieces[t] for t in ("avocado_half_a", "avocado_whole") if t in self.pieces), None)
+        self.go("fruit")
+        self.perform(M.hold_at_steps(self.world, self.L, g, self.hold) + [
+            M.QuarterRoundSeedAction(object_to_cut=target, arm=self.R, tool=self.knife, align_frame=self.qalign,
+                                     seed_centre=tuple(g.seed_centre),
+                                     seed_semi_axes=(g.seed_length_m / 2, g.seed_width_m / 2), pointer_stride=5)])
+        self.perform(M.let_go_at_steps(self.world, self.L, g, self.hold))
+        self._knife_away()
+        return "quartering cut performed (planned motion)"
+
+    def do_slice_strokes(self, tags):
+        """Lengthwise slicing strokes over each piece in ``tags`` (SliceStrokesAction)."""
+        self._knife_ready()
+        done = []
+        for tag in tags:
+            if tag not in self.pieces:
+                continue
+            c = self.pieces[tag].global_pose.to_np()[:3, 3]
+            self.go("fruit")
+            self.perform([M.SliceStrokesAction(object_to_cut=self.pieces[tag], arm=self.R, tool=self.knife,
+                                               align_frame=self.qalign, centre=(c[0], c[1], self.top),
+                                               top=0.045, depth=0.002, pointer_stride=5)])
+            done.append(tag)
+        self._knife_away()
+        return f"slicing strokes over {done} (planned motion)"
+
+    def do_peel_path(self, tags):
+        """The spoon between flesh and skin of each piece (the scoop path at the piece)."""
+        if not self.spoon_in_hand:
+            self.go("standard")
+            self.perform([ParkArmsAction(arms=self.pr2.all_arms)])   # from the knife work's end pose to a clean start
+            self.perform(M.spoon_grasp_steps(self.world, self.R, self.spoon))
+            M.attach(self.world, self.spoon, self.R)
+            self.spoon_in_hand = True
+            if self.ee is not None:
+                self.ee.held["right"] = "spoon"
+            self.tool_T_spoon = (np.linalg.inv(self.R.end_effector.tool_frame.global_pose.to_np()) @
+                                 self.spoon.global_pose.to_np())
+        self.go("fruit")
+        done = []
+        for tag in tags:
+            if tag not in self.pieces:
+                continue
+            c = self.pieces[tag].global_pose.to_np()[:3, 3]
+            g = self.geometry()                     # the scoop path (reachable, as in RemoveSeed) at this piece:
+            under, out = M.scoop_waypoints(g)       # the spoon runs between flesh and skin
+            dy = c[1] - g.seed_centre[1]
+            path = [((p[0], p[1] + dy, p[2]), a) for p, a in under + out]
+            self.perform(M.spoon_moves(self.world, self.R, path, self.tool_T_spoon))
+            done.append(tag)
+        self.put_spoon_back()
+        return f"peeling paths over {done} (planned motion)"
+
     def do_twist(self):
         g = self.geometry()
         self.node.current_task = "TwistApart"
@@ -907,6 +1003,27 @@ class AvocadoKitchen:
         return out
 
     # %% the agent's missions
+    def rk_goal(self, q, otype="Avocado", location="cutting_board", attributes=()):
+        from robokudo_msgs.action import Query
+        g = Query.Goal()
+        g.query, g.obj.type, g.obj.location = q, otype, location
+        g.obj.attribute = list(attributes)
+        return g
+
+    def do_rk_detect(self):
+        import avocado_robokudo as RK
+        r = RK.query(self, self.rk_goal("detect"))
+        return f"{r.text_result}: " + "; ".join(f"{o.uid} ({o.type}) at {[round(o.pose[0].pose.position.x, 3), round(o.pose[0].pose.position.y, 3), round(o.pose[0].pose.position.z, 3)]}" for o in r.res)
+
+    def do_rk_examine(self):
+        import avocado_robokudo as RK
+        import avocado_sdt as SDT
+        before = SDT.summary_line(self.node.belief, ("length_L", "diameter_D")) if self.node else ""
+        r = RK.query(self, self.rk_goal("examine"))
+        after = SDT.summary_line(self.node.belief, ("length_L", "diameter_D")) if self.node else ""
+        return (f"{r.text_result}: " + "; ".join(f"{o.uid}: {', '.join(o.attribute)}" for o in r.res)
+                + f" | SDT belief {before} -> {after} (truth L {self.truth.hp['length_L']:.1f}, D {self.truth.hp['diameter_D']:.1f})")
+
     def do_look(self):
         import avocado_robokudo as RK
         r = RK.look(self)

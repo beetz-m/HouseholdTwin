@@ -193,6 +193,17 @@ def run(k):
     S.open("S2")
     k.do_detect()
     import avocado_sdt as SDT
+    if os.environ.get("AVOCADO_PERCEPTION") == "robokudo":   # RoboKudo: detect, then examine -> the SDT node's belief
+        import avocado_robokudo as RK
+        for q in ("detect", "examine"):
+            try:
+                r = RK.query(k, k.rk_goal(q))
+                S.fact(f"RoboKudo Query(query='{q}', obj.type='Avocado', obj.location='cutting_board') -> "
+                       + r.text_result + ": " + "; ".join(f"{o.uid} {', '.join(o.attribute)}" for o in r.res))
+            except Exception as e:  # noqa: BLE001 - perception failed: reported, the belief stays as it is
+                S.fact(f"RoboKudo {q} failed: {type(e).__name__}: {str(e)[:120]}")
+        S.mark("PARTLY", "RoboKudo detects and measures the fruit from rendered depth; the object's identity comes "
+                         "from the rendered segmentation (an ideal classifier), the image has no textures")
     S.fact(f"after looking: {SDT.summary_line(k.node.belief)}")
     sd0 = k.node.belief.summary()["ripeness_stage"]["sd"]
     squeezes = 0
@@ -520,6 +531,10 @@ def slice_route(k, S, recut=False):
     if not recut:
         c1 = t.cut_round_seed(L.get("cut", 40.0))
         lines.append(f"first cut: {c1.outcome}")
+    try:                                             # the second cut as a planned motion (QuarterRoundSeedAction)
+        lines.append(k.do_quarter_cut())
+    except Exception as e:  # noqa: BLE001 - a stalled motion is reported; the process model goes on
+        lines.append(f"quartering cut motion failed ({type(e).__name__}); process model only")
     out = V.quarter_cut(t.avo, t.plane, t.rng, t.stage, L.get("cut", 40.0))
     lines.append(f"second cut (perpendicular): {out.outcome}")
     swap(k, [x for x in list(k.pieces) if x.startswith("avocado_")],
@@ -534,8 +549,8 @@ def slice_route(k, S, recut=False):
             S.say(f"Quarter {q + 1} tore at the pit; the others come off one at a time.")
     k.node.integrity = "quartered"
     k.node.seed = "out"
-    S.mark("PARTLY", "quartering runs on the process model and the pieces are shown; the second cut and the lifts "
-                     "are not planned motions yet")
+    S.mark("PARTLY", "the second cut is a planned motion; the quarter lifts are not, and the outcomes come from "
+                     "the process model (ILLUSTRATIVE laws)")
     k.sliced = "quarters"
     return "; ".join(lines)
 
@@ -545,6 +560,10 @@ def slice_pieces(k, S, tags):
     V = _vig()
     t = k.truth
     res = []
+    try:                                             # the strokes as planned motions (SliceStrokesAction)
+        res.append(k.do_slice_strokes([x for x in ("avocado_half_b", "avocado_half_a_pitted") if x in k.pieces]))
+    except Exception as e:  # noqa: BLE001
+        res.append(f"slicing motion failed ({type(e).__name__}); process model only")
     for tag, piece, prefix in (("avocado_half_b", "torn_half", "half_b"), ("avocado_half_a_pitted", "half", "half_a")):
         if tag not in k.pieces:
             continue
@@ -555,8 +574,8 @@ def slice_pieces(k, S, tags):
             S.say(f"The {prefix.replace('_', ' ')} mashes under the knife; it is too soft for clean slices.")
         swap(k, [tag], [f"{prefix}_slice_{i + 1}" for i in range(4)], T)
     k.sliced = "slices"
-    S.mark("PARTLY", "slicing runs on the process model and the slices are shown; knife strokes are not planned "
-                     "motions yet")
+    S.mark("PARTLY", "slicing strokes are planned motions; the slices' outcomes come from the process model "
+                     "(ILLUSTRATIVE mash law)")
     return "sliced: " + "; ".join(res)
 
 
@@ -567,6 +586,13 @@ def peel(k, S, method, fmt):
         return "halves served in the skin"
     t = k.truth
     kind = "quarter" if getattr(k, "sliced", "") == "quarters" else "slice"
+    try:                                             # the spoon between flesh and skin, as a planned motion
+        tags = [x for x in k.pieces if x.startswith("avocado_quarter_") or "_slice_" in x][:4]
+        S.fact(k.do_peel_path(tags))
+        peel_motion = True
+    except Exception as e:  # noqa: BLE001
+        S.fact(f"peeling motion failed ({type(e).__name__}); process model only")
+        peel_motion = False
     n = 4 if kind == "quarter" else 8
     lost, switches, ok = 0.0, 0, 0
     for i in range(n):
@@ -580,8 +606,9 @@ def peel(k, S, method, fmt):
         if kind == "quarter":
             swap(k, [f"avocado_quarter_{i + 1}"], [f"quarter_{i + 1}_peeled"])
     k.peel_ok, k.peel_n = ok, n
-    S.mark("PARTLY", "peeling runs on the process model with feedback (ILLUSTRATIVE laws); peeled quarters are shown, "
-                     "no peeling motion yet")
+    S.mark("PARTLY", "peeling runs on the process model with feedback (ILLUSTRATIVE laws); " + (
+        "the spoon's path is a planned motion (the scoop path at each piece), the feedback does not yet change it"
+        if peel_motion else "the peeling motion stalled"))
     return f"peeled {n} {kind}s from the stem end: {ok}/{n} clean, {switches} switches, flesh lost {lost:.1f} ml (truth)"
 
 
