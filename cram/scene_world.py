@@ -4,7 +4,11 @@ twin's geometry where it exists comes later), then the physics check at rest: no
 (robot x objects, objects x objects; resting contacts within 4 mm allowed) and the start posture's clearance to the
 counter. Writes data/scenes/<name>_check.json.
 
-    cram/run_garmi.sh python cram/scene_world.py data/scenes/<name>.json
+    cram/run_garmi.sh python cram/scene_world.py data/scenes/<name>.json [--live PORT]
+
+With --live the scene stays up as a live CRAMERA session (viewer: ?layout=scene&live=http://127.0.0.1:PORT). Items
+use the twin's models where they exist (eggs: food/egg.py shell geometry; cup and bowls: open vessels of the
+catalogue's size; egg carton with six eggs), boxes otherwise.
 """
 import json
 import os
@@ -12,6 +16,7 @@ import sys
 from pathlib import Path
 
 L = json.loads(Path(sys.argv[1]).read_text())
+LIVE = int(sys.argv[sys.argv.index("--live") + 1]) if "--live" in sys.argv else None
 os.environ["GARMI_COUNTER_TOP"] = str(L["counter"]["top"])       # before counter_world is imported
 os.environ.setdefault("AVOCADO_ROBOT", L["design"])
 HERE = Path(__file__).resolve().parent
@@ -48,17 +53,43 @@ def base_of(n):
     return items[s]["top_m"] if s else 0.0
 
 
-bodies = {}
+import numpy as np  # noqa: E402
+from egg_kitchen import _mesh_body, _place, egg_mesh, vessel_mesh  # noqa: E402
+VESSEL_RGB = {"cup": (0.95, 0.95, 0.93), "bowl": (0.80, 0.86, 0.92), "waste_bowl": (0.62, 0.62, 0.62)}
+bodies, extra = {}, []
 for n in sorted(items, key=lambda k: items[k].get("rests_on") is not None):
     it = items[n]
     h = it["top_m"] - base_of(n)
+    z0 = top + base_of(n)
     size = (2 * it["size"][0], 2 * it["size"][0], h) if it["shape"] == "circle" else (it["size"][0], it["size"][1], h)
     if n == "board":
         size = (it["size"][0], it["size"][1], h)
+    if it["kind"] == "StrikeSpot":                          # a place on the board, not a body
+        continue
+    T = np.eye(4)
+    T[:3, 3] = (it["x"], it["y"], z0)
+    if it["kind"] in ("Cup", "Bowl"):                      # open vessels of the catalogue's radius and height
+        path = vessel_mesh(f"scene_{n}_{int(1000 * it['size'][0])}_{int(1000 * h)}", it["size"][0], h)
+        bodies[n] = _place(world, _mesh_body(n, path, VESSEL_RGB.get(n, (0.9, 0.9, 0.9))), T)
+        continue
+    if it["kind"] == "EggCarton":                          # a carton tray with six eggs standing in two rows
+        tray_h = 0.03
+        world.merge_world_at_pose(CW._box_world(n, (size[0], size[1], tray_h), (0.78, 0.70, 0.56)),
+                                  HomogeneousTransformationMatrix.from_xyz_rpy(it["x"], it["y"], z0 + tray_h / 2,
+                                                                               reference_frame=world.root))
+        bodies[n] = world.get_body_by_name(n)
+        for i, (dx, dy) in enumerate([(dx, dy) for dx in (-0.027, 0.027) for dy in (-0.055, 0.0, 0.055)]):
+            Te = np.eye(4)
+            Te[:3, 3] = (it["x"] + dx, it["y"] + dy, z0 + tray_h)
+            extra.append(_place(world, _mesh_body(f"egg_{i + 1}", egg_mesh(3), (0.93, 0.91, 0.86)), Te))
+        continue
     world.merge_world_at_pose(CW._box_world(n, size, RGB.get(it["role"], (0.8, 0.8, 0.8))),
-                              HomogeneousTransformationMatrix.from_xyz_rpy(it["x"], it["y"], top + base_of(n) + h / 2,
+                              HomogeneousTransformationMatrix.from_xyz_rpy(it["x"], it["y"], z0 + h / 2,
                                                                            reference_frame=world.root))
     bodies[n] = world.get_body_by_name(n)
+carton = next((k for k, v in items.items() if v.get("kind") == "EggCarton"), None)
+for e in extra:                                            # the eggs rest on the carton
+    items.setdefault(str(e.name.name), dict(rests_on=carton))
 robot = {id(b) for b in g.bodies}
 coll = [b for b in world.bodies if b.has_collision()]
 rb = [b for b in coll if id(b) in robot]
@@ -83,5 +114,14 @@ out = dict(layout=sys.argv[1], counter_top=top, lift=L["working_height"]["lift"]
            start_posture_clear=all(r["distance_mm"] >= 15 for r in rows if r["robot"]),
            status="SIMULATION (kinematic world, Bullet closest points)")
 Path(sys.argv[1].replace(".json", "_check.json")).write_text(json.dumps(out, indent=1))
-print(json.dumps(dict(items=len(bodies), penetrations=len(pen), start_posture_clear=out["start_posture_clear"],
+print(json.dumps(dict(items=len(bodies) + len(extra), penetrations=len(pen), start_posture_clear=out["start_posture_clear"],
                       robot_closest=near[:5], first_penetrations=pen[:5]), indent=1))
+
+if LIVE:
+    import time
+    from cramera_bridge.visualization import LiveVisualization
+    viz = LiveVisualization(world=world, port=LIVE, read_ros_markers=False, read_robokudo_images=False).start()
+    perform_steps(world, g, [ParkArmsAction(arms=g.all_arms)], extensions=[viz.progress()])
+    print(f"scene live: http://127.0.0.1:8714/?layout=scene&live=http://127.0.0.1:{LIVE}", flush=True)
+    while True:
+        time.sleep(5)

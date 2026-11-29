@@ -1,0 +1,49 @@
+{
+ "layout": "data/scenes/hybrid_crack_eggs_top090.json",
+ "design": "hybrid",
+ "egg_hand": "left",
+ "steps": [
+  {
+   "step": "open",
+   "result": "ok",
+   "seconds": 0.1
+  },
+  {
+   "step": "pre-grasp above egg_1",
+   "result": "ok",
+   "seconds": 2.1
+  },
+  {
+   "step": "to the equator",
+   "result": "ok",
+   "seconds": 1.7
+  },
+  {
+   "step": "grasp (kinematic attach)",
+   "result": "ok"
+  },
+  {
+   "step": "lift",
+   "result": "ok",
+   "seconds": 1.0
+  },
+  {
+   "step": "carry over the strike spot",
+   "result": "ok",
+   "seconds": 1.1
+  },
+  {
+   "step": "lower to strike height",
+   "result": "ok",
+   "seconds": 0.8
+  }
+ ],
+ "physics": {
+  "states_checked": 73,
+  "violations": 0,
+  "worst": [],
+  "allowed_max_mm": {},
+  "errors": 0
+ },
+ "status": "SIMULATION (kinematic grasp; collision avoidance on for every arm motion)"
+}

@@ -102,7 +102,7 @@
    "hand": "both",
    "shape": "circle",
    "x": 2.48,
-   "y": 2.305,
+   "y": 2.105,
    "size": [
     0.045
    ],
@@ -162,6 +162,20 @@
    ],
    "top_m": 0.07,
    "rests_on": null
+  },
+  "strike_spot": {
+   "kind": "StrikeSpot",
+   "role": "WorkSurface",
+   "hand": "left",
+   "shape": "rect",
+   "x": 2.48,
+   "y": 2.305,
+   "size": [
+    0.1,
+    0.1
+   ],
+   "top_m": 0.04,
+   "rests_on": "board"
   }
  },
  "explanation": {
@@ -261,6 +275,9 @@
     "side_blocked": 0,
     "not_perceivable": 3
    }
+  },
+  "strike_spot": {
+   "reason": "flat strike place on the board's left half, the egg hand (left) does not cross; the cup on the other half (P6)"
   }
  },
  "weights": {

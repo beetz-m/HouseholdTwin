@@ -323,6 +323,17 @@ def generate(counter: Counter, design: str, tasks: list[str], step=0.025):
             placed[tool] = dict(fp=(k[2][0], fp[1], fp[2], k[2][1:]), top=h + k[3], hand=sorted(req["items"][tool])[0],
                                 role=k[1], kind=k[0], rests_on=name)
             log[tool] = dict(reason=f"on its holder {name} (P5)")
+    # the strike spot (egg cracking): a flat place on the board on the side of the hand that holds the egg; the catch
+    # cup moves to the other half (no crossing, P6). The egg hand is the carton's hand.
+    if "crack_eggs" in tasks and "cup" in placed and "egg_carton" in placed and "board" in placed:
+        egg_hand = placed["egg_carton"]["hand"]
+        side = 1 if egg_hand == "left" else -1                 # +y is the robot's left
+        k, cx, cy, p_ = placed["cup"]["fp"]
+        placed["cup"]["fp"] = (k, cx, wy - side * 0.10, p_)
+        placed["strike_spot"] = dict(fp=("rect", wx, wy + side * 0.10, (0.10, 0.10)), top=0.04, hand=egg_hand,
+                                     role="WorkSurface", kind="StrikeSpot", rests_on="board")
+        log["strike_spot"] = dict(reason=f"flat strike place on the board's {'left' if side > 0 else 'right'} half, "
+                                         f"the egg hand ({egg_hand}) does not cross; the cup on the other half (P6)")
     return dict(counter=vars(counter), design=design, tasks=tasks, requirements={k: (sorted(v) if isinstance(v, set)
                 else v) for k, v in req.items() if k != "items"} | {"items": {k: sorted(v) for k, v in req["items"].items()}},
                 working_height=dict(counter_top=counter.top, lift=R.lift, lift_choice=R.lift_choice,
@@ -346,7 +357,7 @@ def draw(L, path):
     P = lambda x, y: (-y, x)  # noqa: E731
     ax.add_patch(Rectangle(P(c["front_x"], c["cy"] + c["width"] / 2), c["width"], c["depth"], fc="#d9c7a6",
                            ec="#6b5a3e"))
-    col = {"WorkSurface": "#c49a6c", "ToolHome": "#a07a4f", "Tool": "#555", "ServingPlace": "#f4f4f2",
+    col = {"StrikeSpot": "#e0b070", "WorkSurface": "#c49a6c", "ToolHome": "#a07a4f", "Tool": "#555", "ServingPlace": "#f4f4f2",
            "Container": "#cfe0f3", "WastePlace": "#bbb", "Ingredient": "#9fc46a", "Supply": "#e6cf2e",
            "ToolChangerStation": "#6f6f78"}
     for n, it in sorted(L["items"].items(), key=lambda kv: kv[1]["top_m"]):
@@ -354,8 +365,8 @@ def draw(L, path):
         if it["shape"] == "circle":
             ax.add_patch(Circle(P(x, y), s[0], fc=col.get(it["role"], "w"), ec="k", lw=0.7))
         else:
-            ax.add_patch(Rectangle(P(x - s[0] / 2, y + s[1] / 2), s[1], s[0], fc=col.get(it["role"], "w"), ec="k",
-                                   lw=0.7))
+            ax.add_patch(Rectangle(P(x - s[0] / 2, y + s[1] / 2), s[1], s[0], fc=col.get(it["kind"], col.get(
+                it["role"], "w")), ec="k", lw=0.7, ls="--" if it["kind"] == "StrikeSpot" else "-"))
         if it.get("rests_on") and it["rests_on"] != "board":
             continue
         label = n.replace("_holder", " on holder").replace("station_", "station: ").replace("_", " ")
