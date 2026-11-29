@@ -31,6 +31,21 @@ Best practices (the ontology module states them as placement norms; numbers from
       neither hide items from the head camera, which looks down over the robot's front, nor stand in the arms'
       approach from above. Check: along every line of sight from the camera to an item, no item in front of it rises
       above that line; item heights do not decrease with distance from the work place.
+  P13 working height suits the robot: the work surface relative to the shoulders and the head camera (counter height,
+      lift setting) gives a collision-free start posture, reach in the use orientations and a steep enough view;
+      chosen in investigation setups, given in a kitchen and compensated by the lift (and the base).
+  P14 approach direction is chosen for the lowest expected failure under the robot's belief (Bayesian risk): e.g. a
+      grasp from the side tolerates height error and avoids reaching over items; the layout keeps the approach side
+      of every item free (lateral clearance), not only the space above it.
+  P15 end-state comfort: an item lies and is oriented so that the grasp taken at pick-up ends, at its use, in a
+      comfortable posture (away from joint limits, no regrasp): the knife's handle points to the tool hand, its blade
+      such that the grasp from the holder is already the cutting grasp.
+  P16 dexterity and controllability of tool use: the tool's working point (blade, spoon bowl) lies where the arm has
+      high manipulability and can exert and control force in the task direction (down for cutting, along the skin for
+      scooping); the work place is placed for the tool hand's best tool-use region, not only for reach.
+  Measures for P13-P16: collision-free start, reach per approach (from above, from the side, use pose), joint-limit
+  margin and manipulability at pick and use poses, force transmission in the task direction, expected failure
+  probability over the belief (mental simulation).
 
 Coordinates: the work frame W is the board's centre on the counter (x away from the robot, y to its left); a place
 is (dx, dy) from W and a height above the counter.
