@@ -93,3 +93,6 @@ tbody tr { cursor: pointer; } tbody tr:hover td { background: #161b21; } tbody t
   .side { padding: 14px 16px 30px; }
   .peel input { width: 80px; }
 }
+/* the board of pieces: row captions (not answers) */
+.lab.cap { transform: translate(0, 0); background: transparent; border: 0; color: #8f9ba6; font-size: 11px; letter-spacing: .02em; box-shadow: none; }
+.lab.cap::after { display: none; }

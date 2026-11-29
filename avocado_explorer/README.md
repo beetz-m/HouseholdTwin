@@ -1,22 +1,34 @@
 # Avocado explorer
 
 The avocado counterpart of the nacelle explorer (`~/WORK/cramera-wind-transport/nacelle_explorer`). It explains what a
-Hass avocado is made of and how it behaves when a robot prepares it. Every fact on the page is the answer to a
-KnowRob entity query over an OWL knowledge base, and a query's visualization goals light up the parts in 3D.
+Hass avocado is made of and how a robot prepares it: halving and pitting, and the scenario's other ways (quartering
+round the seed, lifting the quarters off, slicing, peeling with feedback), the pieces each step leaves, the end
+effectors that do it, and how far the breakfast scenario and its benchmark show it. Every fact on the page is the
+answer to a KnowRob entity query over an OWL knowledge base, and a query's visualization goals light up the parts or
+the pieces in 3D.
 
 The 3D part graph is the twin instance `avocado_4`. The geometry and masses come from `food/avocado.py`.
 
-The knowledge base is the avocado OWL module. It is generated from three of the twin's sources:
+The knowledge base is the avocado OWL module. It is generated from the twin's sources:
 - the part graph;
 - the parameter register (`food/params.py`);
-- the preparation steps and their mechanics (`food/schema.py`, `food/avocado_process.py`).
+- the preparation steps and their mechanics (`food/schema.py`, `food/avocado_process.py`);
+- the scenario's extra steps and their laws (`food/avocado_vignette.py`), its routes and pieces
+  (`cram/avocado_vignette_run.py`, the kitchen's piece meshes `cram/meshes/avocado_4/manifest.json`);
+- the end effectors (`food/end_effector.py`, with the mined sources `knowledge/mined/end_effector_candidates.json` and
+  their review `knowledge/mined/reviews.json`);
+- the scenario's verdicts (`data/vignette_verdicts.json`) and the held-out benchmark (`data/benchmark/scoreboard.json`
+  and the records under `data/benchmark/heldout/`).
 
 krrood (the assist stack) reasons over it in two worlds:
 - **open:** a missing fact proves nothing;
 - **declared closure:** the part graph and the steps' relations are declared complete.
 
 > Research twin from public sources. Many parameters are ILLUSTRATIVE (the register says which). The preparation
-> steps and their outcomes are the twin's simulation, not measurements on real fruit.
+> steps and their outcomes are the twin's simulation, not measurements on real fruit. The laws of quartering, slicing
+> and peeling are ILLUSTRATIVE (none of their constants is SOURCED); the scenario's verdicts and the benchmark are
+> SIMULATION (decision mode: motions not planned); the end-effector values marked SOURCED rest on sources accepted in
+> bulk, not individually reviewed.
 
 ## Run
 
@@ -44,19 +56,30 @@ Artifact. Free queries need the live explorer.
 - **3D view.** The views are:
   - **Whole**;
   - **Quarter cut:** the botanical section, made with the twin's own exact plane split (`PartGraph.cut`, capped);
-  - **Twisted apart:** the flesh cut lengthwise; the seed, with its coat and embryo, stays whole in one half.
+  - **Twisted apart:** the flesh cut lengthwise; the seed, with its coat and embryo, stays whole in one half;
+  - **Prepared pieces:** the kitchen's 23 pieces on one board, each tissue its own mesh (skin, three flesh bands,
+    endocarp, seed coat). Front row: the whole fruit, the halves (the one with the seed, the torn one, the clean one),
+    the pitted halves (with and without seed-coat sheets) and the seed, cut faces to the viewer. Middle row: the four
+    quarters and the four peeled quarters, each set drawn apart round its axis. Back row: the four slices of the pitted
+    half and of the torn half. The board only moves and turns the kitchen's pieces (a test checks it). A query whose
+    answer shows mostly pieces turns the view to the board by itself.
 
   **Peel** removes the tissue layers from the outside in. You can also turn on a see-through skin. Hover a part to
   see its name; click it to select it.
-- **Explain.** Eight chapters:
+- **Explain.** Thirteen chapters:
   1. what it is made of;
   2. the skin;
   3. flesh and seed;
   4. ripening and browning;
   5. how the robot halves and pits it;
-  6. in the kitchen (tools and grippers);
-  7. what can go wrong;
-  8. what the numbers rest on.
+  6. quartering, slicing and peeling (A23–A27);
+  7. the pieces on the board (A28–A30);
+  8. in the kitchen (tools and grippers);
+  9. hands, grippers and tools: the end effectors (A31–A35);
+  10. what can go wrong;
+  11. what the numbers rest on;
+  12. the breakfast scenario: what is shown (A36–A38);
+  13. how well the designs decide: the held-out benchmark (A39–A41).
 
   Each chapter opens with the part graph's own descriptions. The chapter's competency questions follow, each with
   the answer in words, both worlds' status, the check against its SPARQL gold, the KnowRob query and **Show in 3D**.
@@ -70,11 +93,14 @@ Artifact. Free queries need the live explorer.
   - `label(X, Text)`;
   - `cut(none|quarter|halves)`.
 
-  X can be a part, or something linked to parts. A step shows the parts it acts on, an outcome the parts it damages
-  or leaves tissue on, a hidden property its part, a register entry the part it describes. A group without its own
-  mesh shows its parts' meshes.
+  X can be a part, a piece, or something linked to them. A step shows the parts it acts on, an outcome the parts it
+  damages or leaves tissue on, a hidden property its part, a register entry the part it describes. A group without
+  its own mesh shows its parts' meshes. A piece shows its tissues; a route or a state its final pieces; a scene finding
+  the pieces the scene puts on the board; a benchmark row its scene or route; a decision miss the route the robot
+  chose; a bruise limit the flesh; an end effector (or its parameter) the parts its steps work on
+  (`explorer_kb.py`).
 
-  Deep links: `?ch=skin`, `?ch=prepare&q=A13`, `?tab=knowrob&q=A18`.
+  Deep links: `?ch=skin`, `?ch=prepare&q=A13`, `?ch=quartering&q=A23`, `?tab=knowrob&q=A18`.
 
 ## In CRAMERA
 
@@ -86,14 +112,16 @@ recordings, with the answers shown on the kitchen's bodies: `cram/avocado_knowro
 | File | What |
 |---|---|
 | `build_kb.py` | writes `build/avocado-tbox.ttl`, `avocado-abox.ttl` and `avocado-closure.ttl` (details below) |
-| `queries.json` | 22 competency questions in 8 chapters: KnowRob query with visualization goals, independent SPARQL gold, answer phrasing (`say`), units |
-| `run_queries.py` | answers every question with krrood; the decided world must equal the gold; a negation decided by the closure must stay undetermined in the open world; writes `build/answers.json` (exit 1 on a difference) |
-| `avokb.py` | the engine wrapper: krrood `OntologyKnowledgeBase` + `KnowRobQueryEngine` with the declared closure, the visualization goals, the meshes that show an individual |
-| `export_meshes.py` | the 3D parts from `Avocado(seed=4)` at browser resolution in three states, and `parts.json` |
+| `prep_kb.py` | the preparation's part of the module (classes, properties, individuals, closure), added by `build_kb.py`; new names only |
+| `queries.json` | 41 competency questions in 13 chapters: KnowRob query with visualization goals, independent SPARQL gold, answer phrasing (`say`), units |
+| `run_queries.py` | answers every question with krrood; the decided world must equal the gold; a negation decided by the closure must stay undetermined in the open world, one marked `disjointness` must be decided there; writes `build/answers.json` (exit 1 on a difference) |
+| `avokb.py` | the engine wrapper: krrood `OntologyKnowledgeBase` + `KnowRobQueryEngine` with the declared closure, the visualization goals, the meshes that show an individual (shared with the CRAMERA plugin) |
+| `explorer_kb.py` | `ExplorerKB`: `avokb.AvocadoKB` with views that also show the pieces (what avokb shows stays as it is: a test checks it); used by `run_queries.py`, `server.py` and the tests |
+| `export_meshes.py` | the 3D parts from `Avocado(seed=4)` at browser resolution in three states, and `parts.json`; `--pieces` only the board of pieces from `cram/meshes/avocado_4` (PC-only source; about 7.6 MB, decimated to half with `fast_simplification`) |
 | `server.py` | the page, the meshes, `GET api/status`, `api/questions`, `api/answers`, `POST api/ask {query}` |
 | `web/` | `explorer.html/.css/.js`; three.js r128 vendored (MIT, from the nacelle explorer) |
-| `export_static.py` | the static copy |
-| `tests/test_explorer.py` | 5 tests, listed below |
+| `export_static.py` | the static copy (all chapters, the board when exported; about 28 MB) |
+| `tests/test_explorer.py` | 13 tests, listed below |
 
 What `build_kb.py` puts into the knowledge base:
 
@@ -108,16 +136,60 @@ What `build_kb.py` puts into the knowledge base:
 | A-box | 5 instruments (knife, spoon, board, both grippers) and each step's instruments; each part's and instrument's body in the CRAMERA kitchen (`sceneBody`) | `cram/avocado_kitchen.py`, `cram/avocado_world.py` |
 | A-box | 48 register entries with status and source, and the instance's 22 drawn values | |
 
+What `prep_kb.py` adds (all names new; `ScenarioScene`, `Utterance`, `RouteDecision`, `Commitment`, `ExperienceRecord`
+are left to the live A-box, `live_kb.py`, so its scenes and these findings never mix):
+
+| Part | What | Source |
+|---|---|---|
+| T-box | 37 classes: the steps `QuarterCut`, `LiftQuarter`, `SliceInSkin`, `PeelSkin`; `PreparationRoute`, `RouteStep`, `PreparationState`, `StepReplacement`; `Piece` (`WholePiece`, `Half`, `Quarter`, `PeeledQuarter`, `Slice`, `LooseSeed`), `PieceTissue`; `EndEffector` (`ForceProbe`, `ParallelGripperModule`, `FinRayGripper`, `DexterousHand`, `ToolChanger`, `PR2Gripper`, `ThumbAnchor`), `RobotDesign`; `EndEffectorParameter`, `ProcessLawParameter` (both register entries), `SourceCandidate`; `RipenessStage`, `BruiseLimit`; `Verdict`, `SceneFinding`, `Simplification`; `DesignBenchmark`, `SceneScore`, `RouteTally`, `DecisionMiss`. 48 object properties (19 with an inverse), 37 data properties | under DUL; `Piece`, `PieceTissue`, `AnatomicalEntity`, `Instrument` disjoint |
+| A-box | 4 new steps with what they act on, measure and use; 16 outcomes (what they damage or leave, what favours them, the law constants that decide them, the pieces they leave) | `food/avocado_vignette.py` |
+| A-box | 5 routes (halve, quarter, recover by slicing, recover by quartering, decline) as numbered route steps with the outcome taken and the state left; 12 states with their pieces; 4 step replacements with their reason | `cram/avocado_vignette_run.py` |
+| A-box | 23 pieces with 109 tissue bodies (mesh key, kitchen body name), what each was cut from, what each still contains | `cram/meshes/avocado_4/manifest.json` |
+| A-box | 23 law constants (`VIGNETTE_PARAMS`: value, unit, DERIVED / ILLUSTRATIVE, the part and step) | `food/avocado_vignette.py` |
+| A-box | 8 end effectors, 4 designs with their roles (squeeze, hold, twist, knife, spoon), 31 parameters (`END_EFFECTOR`: value, unit, status, source key), 41 mined sources with citation and review | `food/end_effector.py`, `knowledge/mined/` |
+| A-box | 28 bruise limits: each instrument's bruise force at stages 2–5, computed at build time with `bruise_force` (DERIVED) | `food/end_effector.py` |
+| A-box | 10 scene findings (best verdict over the 12 GARMI runs, runs at best) with 11 simplifications (a run's note split from the ones it repeats; "declined" and "not needed" are not simplifications) | `data/vignette_verdicts.json` |
+| A-box | 3 design benchmarks (SIMULATION): scene pass rates, route tallies, bruised fruits, belief width; and their misses, grouped by what went wrong, each with the model constants it depends on (DERIVED from the records with `cram/vignette_bench.py score_fruit`) | `data/benchmark/` |
+| Closure | each step's routes; the new steps' parts, outcomes and instruments; the new outcomes' repairs; each piece's tissues; each scene's best verdict | |
+
 The tests:
 - the golds;
 - the knowledge base's parts equal the twin's part graph and masses;
-- meshes and parts map both ways;
+- meshes and parts map both ways (with the pieces' meshes);
 - the stated nesting holds in the geometry (convex-hull containment);
-- the visualization goals.
+- the visualization goals;
+- the kitchen body patterns exist in the recordings (the pieces' peeled quarters in the vignette recordings);
+- the canonical (kql) form of every question answers the same;
+- the pieces' meshes and the knowledge base's piece tissues map both ways;
+- the board only moves and turns the pieces (rotation about the vertical, standing on the board);
+- the bruise limits equal `food/end_effector.py` `bruise_force` at their stage;
+- the scoreboard's pass rates follow from the held-out records, and the misses count exactly the failed fruits;
+- the preparation's names reuse none of `build_kb.py`'s;
+- the explorer's views leave every old question's view unchanged.
 
 ```bash
 ~/.virtualenvs/cramera-assist/bin/python -m pytest -q -p no:launch_testing -p no:launch_ros avocado_explorer/tests
 ```
+
+## Results (2026-11-29, the preparation)
+
+- 41/41 answers equal their SPARQL gold. New negations: A25 (steps of the halving route the quartering route leaves
+  out), A28 (what peeling takes off a quarter) and A37 (simplifications of the scenes not fully shown) are undetermined
+  in the open world and decided by the closure; A30 (pieces besides the loose seed that carry seed coat) is decided in
+  the open world by the disjointness of the piece classes. A33 and A39–A40 compare variables or constants.
+- The new steps change four old answers, by addition only: A13 (8 more measurements), A16 (4 more failures that harm
+  the flesh), A17 (partly_quartered and peel_torn can be repaired), A21 (the spoon also finishes the peel).
+- The knowledge base: 124 classes, about 5150 A-box triples, 283 closure axioms; it loads in about 4 s.
+- Found on the way: the slices were first typed `Half` (a name pattern matched `half_a_slice_1`); the free query
+  "slices cut from half_b" found nothing, and the class order is fixed. Labels were placed with the camera's previous
+  matrices when the controls' change event came before the frame's render (off-screen in headless runs, one frame
+  stale in a browser); `placeLabels` now updates the camera first.
+- What the knowledge base says about the hands (A41, DERIVED): over 30 held-out fruits their belief's mean after the
+  squeeze stayed within 3.70–3.95 while the true stage at the exam ran 1.15–4.15. They quartered all 30: 12 fruits the
+  decision rule on the true fruit would halve and 4 it would decline (1 of the 16 within 0.1 of the margin), and missed
+  "softer than any handled" on 9. These decisions depend on the hand's squeeze error model: `hand_force_sd_N`
+  (ILLUSTRATIVE: no force sensor) and `hand_position_sd_mm` (SOURCED). That the narrow belief causes the misses is our
+  reading of the records, not a tested claim; a run with a sensing hand would test it.
 
 ## Results (2026-11-28)
 
@@ -145,7 +217,15 @@ The tests:
 
 - The questions and their golds are ours, written separately but by the same author.
 - The relations of the steps (acts on, stops on, measures, reveals) and of the outcomes are a hand-written table in
-  `build_kb.py`. It is read from the twin's mechanics and schema, not computed from simulation runs.
+  `build_kb.py` and `prep_kb.py`. It is read from the twin's mechanics and schema, not computed from simulation runs.
+  So are the routes, the states' pieces, the step replacements and their reasons, and which steps each design role
+  does (`ROLE_STEPS`).
+- The pieces come from the kitchen's meshes of the lab's instance (stage 2.96, its own cut plane); they are not
+  re-cut per route or per fruit. Peeled slices have no meshes: the slicing route's last state shows the slices in
+  their skin (its comment says so). The kitchen's whole fruit is coarser than the part graph.
+- The board of pieces needs `cram/meshes/avocado_4` (PC-only); without it the knowledge base has no pieces, the
+  piece questions answer nothing and the board button is hidden. `run.sh` exports the part meshes only when
+  `parts.json` is missing; after that, `export_meshes.py --pieces` adds the board.
 - The knowledge base describes one twin instance; a live belief (the robot's posterior during a lab run) is not
   linked yet.
 - The skin layers are 15 µm to 1.4 mm thick: true to the model, but too thin to tell apart in the 3D view except in

@@ -1,5 +1,5 @@
 {
- "about": "Competency questions of the avocado explorer. query: a KnowRob entity query (euROBIN D6.2 syntax with the sugars) with visualization goals (show, focus, label, cut: avokb.py), answered by krrood in both worlds over build/avocado-tbox.ttl + avocado-abox.ttl, the declared closure build/avocado-closure.ttl. gold: a SPARQL query over the same Turtle (rdflib, classes by rdfs:subClassOf*, defined classes spelled out by their definition), written independently of the engine; the decided world's rows must equal it (run_queries.py). hard: needs negation under the declared closure, a comparison between variables, a defined class or a join over several hops.",
+ "about": "Competency questions of the avocado explorer. query: a KnowRob entity query (euROBIN D6.2 syntax with the sugars) with visualization goals (show, focus, label, cut: avokb.py), answered by krrood in both worlds over build/avocado-tbox.ttl + avocado-abox.ttl, the declared closure build/avocado-closure.ttl. gold: a SPARQL query over the same Turtle (rdflib, classes by rdfs:subClassOf*, defined classes spelled out by their definition), written independently of the engine; the decided world's rows must equal it (run_queries.py). hard: needs negation under the declared closure (or decided by disjointness), a comparison between variables, a defined class or a join over several hops.",
  "prefixes": {
   "avo": "https://aicor.knowledge/household/avocado#",
   "inst": "https://aicor.knowledge/household/food/avocado_4#",
@@ -86,6 +86,38 @@
    ]
   },
   {
+   "id": "quartering",
+   "title": "Quartering, slicing and peeling",
+   "questions": [
+    "A23",
+    "A24",
+    "A25",
+    "A26",
+    "A27"
+   ],
+   "about": [
+    "inst:quarter_cut",
+    "inst:lift_quarter",
+    "inst:slice_piece",
+    "inst:peel_skin"
+   ]
+  },
+  {
+   "id": "pieces",
+   "title": "The pieces on the board",
+   "questions": [
+    "A28",
+    "A29",
+    "A30"
+   ],
+   "about": [
+    "inst:half_a",
+    "inst:half_a_pitted",
+    "inst:quarter_1",
+    "inst:quarter_1_peeled"
+   ]
+  },
+  {
    "id": "kitchen",
    "title": "In the kitchen",
    "questions": [
@@ -94,6 +126,25 @@
     "A22"
    ],
    "about": []
+  },
+  {
+   "id": "end_effectors",
+   "title": "Hands, grippers and tools",
+   "questions": [
+    "A31",
+    "A32",
+    "A33",
+    "A34",
+    "A35"
+   ],
+   "about": [
+    "inst:thumb",
+    "inst:probe",
+    "inst:finray",
+    "inst:gripper_module",
+    "inst:hand",
+    "inst:tool_changer"
+   ]
   },
   {
    "id": "wrong",
@@ -117,6 +168,36 @@
     "A19"
    ],
    "about": []
+  },
+  {
+   "id": "scenario",
+   "title": "The breakfast scenario: what is shown",
+   "questions": [
+    "A36",
+    "A37",
+    "A38"
+   ],
+   "about": [
+    "inst:route_halve",
+    "inst:route_quarter",
+    "inst:route_recover_slices",
+    "inst:route_recover_quarters",
+    "inst:route_decline"
+   ]
+  },
+  {
+   "id": "benchmark",
+   "title": "How well the designs decide",
+   "questions": [
+    "A39",
+    "A40",
+    "A41"
+   ],
+   "about": [
+    "inst:bench_hands",
+    "inst:bench_hybrid",
+    "inst:bench_toolchanger"
+   ]
   }
  ],
  "questions": [
@@ -422,6 +503,314 @@
    "gold": "SELECT ?S ?I WHERE { ?S avo:stepIndex ?I . FILTER NOT EXISTS { ?S avo:usesInstrument inst:knife } }",
    "negation": "closure",
    "say": "{I}. {S}"
+  },
+  {
+   "id": "A23",
+   "level": "hard",
+   "text": "Which steps does quartering replace, and why?",
+   "why": "step replacements on the quartering route with their reasons (food/avocado_vignette.py: a quarter needs about a quarter of the twist's torque), joined with the pieces the replacing step leaves",
+   "query": "entity(X, [a, 'StepReplacement', ['replacingStep', N], ['replacedStep', O], ['replacementReason', W]]), entity(N, [['producesPiece', P]]), show(P)",
+   "columns": [
+    "X",
+    "N",
+    "O",
+    "W",
+    "P"
+   ],
+   "gold": "SELECT ?X ?N ?O ?W ?P WHERE { ?X a avo:StepReplacement ; avo:replacingStep ?N ; avo:replacedStep ?O ; avo:replacementReason ?W . ?N avo:producesPiece ?P }",
+   "say": "{N} replaces {O}: {W}"
+  },
+  {
+   "id": "A24",
+   "level": "basic",
+   "text": "Which pieces does each route produce?",
+   "why": "route -> final state -> the pieces on the board (cram/avocado_vignette_run.py: halve, quarter, recover by slicing, recover by quartering, decline)",
+   "query": "entity(R, [a, 'PreparationRoute', ['servedAs', A], ['hasFinalState', F]]), entity(F, [['hasPiece', P]]), show(P), label(R, A)",
+   "columns": [
+    "R",
+    "A",
+    "F",
+    "P"
+   ],
+   "gold": "SELECT ?R ?A ?F ?P WHERE { ?R a avo:PreparationRoute ; avo:servedAs ?A ; avo:hasFinalState ?F . ?F avo:hasPiece ?P }",
+   "say": "{R} (serves {A}): {P*}"
+  },
+  {
+   "id": "A25",
+   "level": "hard",
+   "text": "Which steps of the halving route does the quartering route leave out, and what would they have left?",
+   "why": "negation: undecided in the open world, decided by the closure (each step's routes are declared complete)",
+   "query": "entity(S, [a, 'PreparationStep', ['onRoute', 'inst:route_halve']]), not(entity(S, [['onRoute', 'inst:route_quarter']])), entity(S, [['producesPiece', P]]), show(P, amber), label(P, S)",
+   "columns": [
+    "S",
+    "P"
+   ],
+   "gold": "SELECT ?S ?P WHERE { ?S a/rdfs:subClassOf* avo:PreparationStep ; avo:onRoute inst:route_halve ; avo:producesPiece ?P . FILTER NOT EXISTS { ?S avo:onRoute inst:route_quarter } }",
+   "say": "{S}: {P*}",
+   "negation": "closure"
+  },
+  {
+   "id": "A26",
+   "level": "hard",
+   "text": "What can go wrong when quartering, slicing and peeling, what makes it likely, and which law constants decide it?",
+   "why": "failure outcome -> step, favouring hidden property and the law constants of food/avocado_vignette.py it rests on, with their status",
+   "query": "entity(O, [a, 'FailureOutcome', ['isOutcomeOf', S], ['outcomeRestsOn', L], ['isFavouredBy', H]]), entity(L, [['hasEvidenceStatus', St]]), show(O, red), label(O, S), cut(quarter)",
+   "columns": [
+    "O",
+    "S",
+    "L",
+    "H",
+    "St"
+   ],
+   "gold": "SELECT ?O ?S ?L ?H ?St WHERE { ?O a avo:FailureOutcome ; avo:outcomeRestsOn ?L ; avo:isFavouredBy ?H . ?S avo:hasPossibleOutcome ?O . ?L avo:hasEvidenceStatus ?St }",
+   "say": "{O} ({S}): likely with {H*}; decided by {L*} ({St*})"
+  },
+  {
+   "id": "A27",
+   "level": "basic",
+   "text": "Which constants of the new steps' laws are only illustrative, and where do they act?",
+   "why": "VIGNETTE_PARAMS rows with status ILLUSTRATIVE: what must be calibrated before quartering, slicing or peeling claims hold",
+   "query": "entity(E, [a, 'ProcessLawParameter', ['hasEvidenceStatus', 'avo:status_ILLUSTRATIVE'], ['usedByStep', S], ['aboutPart', P], ['registerValue', V], ['unit', U]]), show(P, amber), label(P, S), cut(quarter)",
+   "columns": [
+    "E",
+    "S",
+    "P",
+    "V",
+    "U"
+   ],
+   "gold": "SELECT ?E ?S ?P ?V ?U WHERE { ?E a avo:ProcessLawParameter ; avo:hasEvidenceStatus avo:status_ILLUSTRATIVE ; avo:usedByStep ?S ; avo:aboutPart ?P ; avo:registerValue ?V ; avo:unit ?U }",
+   "say": "{S}, about the {P}: {E*}"
+  },
+  {
+   "id": "A28",
+   "level": "hard",
+   "text": "What does peeling take off each quarter?",
+   "why": "negation: the tissues a quarter has that its peeled quarter lacks; undecided in the open world, decided by the closure (each piece's tissues are declared complete)",
+   "query": "entity(Q, [a, 'Quarter', ['peeledInto', Q2], ['pieceContains', X]]), not(entity(Q2, [['pieceContains', X]])), entity(T, [['isPieceTissueOf', Q], ['ofTissue', X]]), show(T, red), show(Q2, green)",
+   "columns": [
+    "Q",
+    "Q2",
+    "X",
+    "T"
+   ],
+   "gold": "SELECT ?Q ?Q2 ?X ?T WHERE { ?Q a avo:Quarter ; avo:peeledInto ?Q2 ; avo:pieceContains ?X . FILTER NOT EXISTS { ?Q2 avo:pieceContains ?X } ?T avo:isPieceTissueOf ?Q ; avo:ofTissue ?X }",
+   "say": "{Q}: the {X} comes off; left: {Q2}",
+   "negation": "closure"
+  },
+  {
+   "id": "A29",
+   "level": "basic",
+   "text": "What is a slice of the pitted half made of?",
+   "why": "the tissue bodies of one slice (half_a_slice_2), each with the part of the part graph it is cut from",
+   "query": "entity(T, [a, 'PieceTissue', ['isPieceTissueOf', 'inst:half_a_slice_2'], ['ofTissue', X]]), show(T), label(T, X)",
+   "columns": [
+    "T",
+    "X"
+   ],
+   "gold": "SELECT ?T ?X WHERE { ?T a avo:PieceTissue ; avo:isPieceTissueOf inst:half_a_slice_2 ; avo:ofTissue ?X }",
+   "say": "{X*}"
+  },
+  {
+   "id": "A30",
+   "level": "hard",
+   "text": "Which pieces besides the loose seed still carry seed coat, and which step left them?",
+   "why": "piece tissues cut from the seed coat; the negation (not the loose seed) is decided in the open world too, by the disjointness of the piece classes",
+   "query": "entity(T, [a, 'PieceTissue', ['ofTissue', 'inst:seed_coat'], ['isPieceTissueOf', P]]), not(entity(P, [a, 'LooseSeed'])), entity(S, [['producesPiece', P]]), show(P, grey), show(T, red)",
+   "columns": [
+    "T",
+    "P",
+    "S"
+   ],
+   "gold": "SELECT ?T ?P ?S WHERE { ?T a avo:PieceTissue ; avo:ofTissue inst:seed_coat ; avo:isPieceTissueOf ?P . ?S avo:producesPiece ?P . FILTER NOT EXISTS { ?P a avo:LooseSeed } }",
+   "say": "{P} (left by {S*})",
+   "negation": "disjointness"
+  },
+  {
+   "id": "A31",
+   "level": "basic",
+   "text": "Which end effector squeezes, holds, twists and holds the knife and the spoon on each robot design?",
+   "why": "food/end_effector.py DESIGNS: the PR2 and three GARMI variants (cram/garmi_tools.py); shown: the tissue the twisting effector has to part",
+   "query": "entity(D, [a, 'RobotDesign', ['squeezesWith', Q], ['holdsWith', H], ['twistsWith', W], ['holdsKnifeWith', K], ['holdsSpoonWith', P]]), show(W, amber), cut(halves)",
+   "columns": [
+    "D",
+    "Q",
+    "H",
+    "W",
+    "K",
+    "P"
+   ],
+   "gold": "SELECT ?D ?Q ?H ?W ?K ?P WHERE { ?D a avo:RobotDesign ; avo:squeezesWith ?Q ; avo:holdsWith ?H ; avo:twistsWith ?W ; avo:holdsKnifeWith ?K ; avo:holdsSpoonWith ?P }",
+   "say": "{D}: squeezes with the {Q}, holds with the {H}, twists with the {W}; knife in the {K}, spoon in the {P}"
+  },
+  {
+   "id": "A32",
+   "level": "basic",
+   "text": "How hard can each end effector press a ripe avocado (stage 4) before it bruises?",
+   "why": "DERIVED at build time: food/end_effector.py bruise_force at stage 4 (penetrometer and flesh modulus laws of the register) over the instance's diameter",
+   "query": "entity(B, [a, 'BruiseLimit', ['atStage', 'inst:stage_4'], ['ofInstrument', E], ['bruiseForceN', F]]), show(B, amber), cut(quarter)",
+   "columns": [
+    "B",
+    "E",
+    "F"
+   ],
+   "gold": "SELECT ?B ?E ?F WHERE { ?B a avo:BruiseLimit ; avo:atStage inst:stage_4 ; avo:ofInstrument ?E ; avo:bruiseForceN ?F }",
+   "say": "{E}: {F} N",
+   "units": {
+    "F": "N"
+   }
+  },
+  {
+   "id": "A33",
+   "level": "hard",
+   "text": "Which grippers bruise a ripe avocado (stage 4) even at their gentlest grip?",
+   "why": "a comparison between variables: the device's minimum grip force above the force at which it bruises (DERIVED); the scenario's 'cannot grip as gently as this fruit needs'",
+   "query": "entity(B, [a, 'BruiseLimit', ['atStage', 'inst:stage_4'], ['ofInstrument', E], ['bruiseForceN', F]]), entity(E, [['minGripN', G]]), G > F, show(B, red), label(B, E), cut(quarter)",
+   "columns": [
+    "B",
+    "E",
+    "F",
+    "G"
+   ],
+   "gold": "SELECT ?B ?E ?F ?G WHERE { ?B a avo:BruiseLimit ; avo:atStage inst:stage_4 ; avo:ofInstrument ?E ; avo:bruiseForceN ?F . ?E avo:minGripN ?G . FILTER (?G > ?F) }",
+   "say": "the {E} grips with at least {G} N; it bruises the flesh above {F} N",
+   "units": {
+    "F": "N",
+    "G": "N"
+   }
+  },
+  {
+   "id": "A34",
+   "level": "basic",
+   "text": "Which end-effector parameters are still illustrative?",
+   "why": "END_EFFECTOR rows with status ILLUSTRATIVE, by instrument; shown: the parts the instrument's steps work on",
+   "query": "entity(P, [a, 'EndEffectorParameter', ['hasEvidenceStatus', 'avo:status_ILLUSTRATIVE'], ['aboutInstrument', E], ['registerValue', V], ['unit', U]]), show(E)",
+   "columns": [
+    "P",
+    "E",
+    "V",
+    "U"
+   ],
+   "gold": "SELECT ?P ?E ?V ?U WHERE { ?P a avo:EndEffectorParameter ; avo:hasEvidenceStatus avo:status_ILLUSTRATIVE ; avo:aboutInstrument ?E ; avo:registerValue ?V ; avo:unit ?U }",
+   "say": "{E}: {P*}"
+  },
+  {
+   "id": "A35",
+   "level": "basic",
+   "text": "Which sources do the sourced end-effector values rest on, and how were they reviewed?",
+   "why": "SOURCED rows -> mined source (knowledge/mined/end_effector_candidates.json) -> its review (knowledge/mined/reviews.json)",
+   "query": "entity(P, [a, 'EndEffectorParameter', ['hasEvidenceStatus', 'avo:status_SOURCED'], ['restsOnSource', C]]), entity(C, [['reviewNote', N], ['citation', T]]), show(P, green)",
+   "columns": [
+    "P",
+    "C",
+    "N",
+    "T"
+   ],
+   "gold": "SELECT ?P ?C ?N ?T WHERE { ?P a avo:EndEffectorParameter ; avo:hasEvidenceStatus avo:status_SOURCED ; avo:restsOnSource ?C . ?C avo:reviewNote ?N ; avo:citation ?T }",
+   "say": "{P}: {C*} ({N})"
+  },
+  {
+   "id": "A36",
+   "level": "basic",
+   "text": "Which scenes of the breakfast scenario are fully shown, and in how many runs?",
+   "why": "data/vignette_verdicts.json: the best verdict per scene over the GARMI runs (SIMULATION); shown: the pieces the scene puts on the board",
+   "query": "entity(F, [a, 'SceneFinding', ['hasBestVerdict', 'avo:verdict_SHOWN'], ['findingIndex', I], ['sceneTitle', T], ['runsAtBest', N], ['runsTotal', M]]), show(F), label(F, T)",
+   "columns": [
+    "F",
+    "I",
+    "T",
+    "N",
+    "M"
+   ],
+   "gold": "SELECT ?F ?I ?T ?N ?M WHERE { ?F a avo:SceneFinding ; avo:hasBestVerdict avo:verdict_SHOWN ; avo:findingIndex ?I ; avo:sceneTitle ?T ; avo:runsAtBest ?N ; avo:runsTotal ?M }",
+   "say": "{I}. {T}: shown in {N} of {M} runs"
+  },
+  {
+   "id": "A37",
+   "level": "hard",
+   "text": "What simplification remains in the scenes that are not fully shown?",
+   "why": "negation: undecided in the open world, decided by the closure (each scene's best verdict is declared complete)",
+   "query": "entity(F, [a, 'SceneFinding', ['findingIndex', I], ['sceneTitle', T], ['hasSimplification', X]]), not(entity(F, [['hasBestVerdict', 'avo:verdict_SHOWN']])), entity(X, [['simplificationText', W]]), show(F, amber)",
+   "columns": [
+    "F",
+    "I",
+    "T",
+    "X",
+    "W"
+   ],
+   "gold": "SELECT ?F ?I ?T ?X ?W WHERE { ?F a avo:SceneFinding ; avo:findingIndex ?I ; avo:sceneTitle ?T ; avo:hasSimplification ?X . ?X avo:simplificationText ?W . FILTER NOT EXISTS { ?F avo:hasBestVerdict avo:verdict_SHOWN } }",
+   "say": "{I}. {T}: {W}",
+   "negation": "closure"
+  },
+  {
+   "id": "A38",
+   "level": "basic",
+   "text": "When a twist fails, which route does the robot switch to, and what does it serve?",
+   "why": "failure outcome -> the route that keeps the goal by other means (scenes 6 and 7: recovery) -> its final pieces",
+   "query": "entity(O, [a, 'FailureOutcome', ['isWorkedAroundBy', R]]), entity(R, [['servedAs', A], ['hasFinalState', F]]), entity(F, [['hasPiece', P]]), show(P, green), label(R, O)",
+   "columns": [
+    "O",
+    "R",
+    "A",
+    "F",
+    "P"
+   ],
+   "gold": "SELECT ?O ?R ?A ?F ?P WHERE { ?O a avo:FailureOutcome ; avo:isWorkedAroundBy ?R . ?R avo:servedAs ?A ; avo:hasFinalState ?F . ?F avo:hasPiece ?P }",
+   "say": "{O}: {R}, serving {A}"
+  },
+  {
+   "id": "A39",
+   "level": "hard",
+   "text": "On which scenes does each design fail some of the held-out fruits?",
+   "why": "data/benchmark/scoreboard.json (SIMULATION, 30 held-out fruits per design): scene scores below 1, a comparison with a constant",
+   "query": "entity(B, [a, 'DesignBenchmark', ['benchmarkOf', D], ['hasSceneScore', X]]), entity(X, [['scoreForScene', F], ['passRate', R], ['trials', N]]), R < 1, entity(F, [['findingIndex', I]]), show(X, red)",
+   "columns": [
+    "B",
+    "D",
+    "X",
+    "F",
+    "R",
+    "N",
+    "I"
+   ],
+   "gold": "SELECT ?B ?D ?X ?F ?R ?N ?I WHERE { ?B a avo:DesignBenchmark ; avo:benchmarkOf ?D ; avo:hasSceneScore ?X . ?X avo:scoreForScene ?F ; avo:passRate ?R ; avo:trials ?N . ?F avo:findingIndex ?I . FILTER (?R < 1) }",
+   "say": "{D}, scene {I}: pass rate {R} (n = {N})"
+  },
+  {
+   "id": "A40",
+   "level": "basic",
+   "text": "Which routes does each design take on the held-out fruits, and how many did it bruise?",
+   "why": "route tallies of the scoreboard (SIMULATION); shown: each route's final pieces with the number of fruits",
+   "query": "entity(B, [a, 'DesignBenchmark', ['benchmarkOf', D], ['bruisedFruits', K], ['hasRouteTally', X]]), entity(X, [['tallyRoute', R], ['tallyCount', N]]), N > 0, show(R), label(R, N)",
+   "columns": [
+    "B",
+    "D",
+    "K",
+    "X",
+    "R",
+    "N"
+   ],
+   "gold": "SELECT ?B ?D ?K ?X ?R ?N WHERE { ?B a avo:DesignBenchmark ; avo:benchmarkOf ?D ; avo:bruisedFruits ?K ; avo:hasRouteTally ?X . ?X avo:tallyRoute ?R ; avo:tallyCount ?N . FILTER (?N > 0) }",
+   "say": "{D} ({K} fruits bruised): {R} {N}"
+  },
+  {
+   "id": "A41",
+   "level": "hard",
+   "text": "Where did the hands' decisions miss, and why?",
+   "why": "DERIVED from the held-out records with the scoreboard's own scoring (cram/vignette_bench.py score_fruit), grouped by what went wrong; each miss with the model constants it depends on and their status",
+   "query": "entity(M, [a, 'DecisionMiss', ['isDecisionMissOf', 'inst:bench_hands'], ['missInScene', F], ['missCount', N], ['missUnit', U], ['missText', W], ['missWhy', Y]]), entity(F, [['findingIndex', I]]), entity(M, [['missDependsOn', E]]), entity(E, [['hasEvidenceStatus', St]]), show(M, red), label(M, N)",
+   "columns": [
+    "M",
+    "F",
+    "N",
+    "U",
+    "W",
+    "Y",
+    "I",
+    "E",
+    "St"
+   ],
+   "gold": "SELECT ?M ?F ?N ?U ?W ?Y ?I ?E ?St WHERE { inst:bench_hands avo:hasDecisionMiss ?M . ?M a avo:DecisionMiss ; avo:missInScene ?F ; avo:missCount ?N ; avo:missUnit ?U ; avo:missText ?W ; avo:missWhy ?Y ; avo:missDependsOn ?E . ?F avo:findingIndex ?I . ?E avo:hasEvidenceStatus ?St }",
+   "say": "scene {I}: {W} ({N} {U}). Why: {Y}. Depends on {E*} ({St*})"
   }
  ]
 }

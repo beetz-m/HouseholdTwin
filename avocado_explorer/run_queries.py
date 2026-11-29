@@ -1,7 +1,8 @@
 """
-Answer every competency question of queries.json with the KnowRob engine (avokb.py, krrood) and compare the decided
-world's rows with the question's SPARQL gold (rdflib over the same Turtle). For a query with a negation the open
-world must leave the gold rows undetermined (not decided) and the declared closure must decide them.
+Answer every competency question of queries.json with the KnowRob engine (explorer_kb.py over avokb.py, krrood) and
+compare the decided world's rows with the question's SPARQL gold (rdflib over the same Turtle). For a query with a
+negation the open world must leave the gold rows undetermined (not decided) and the declared closure must decide them;
+a negation marked "disjointness" must be decided in the open world already.
 
 Writes build/answers.json (each question: the query, both worlds, the view commands, the gold, agree). Exit 1 on any
 difference.
@@ -19,6 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import avokb  # noqa: E402
+import explorer_kb  # noqa: E402
 
 
 def gold_rows(graph, q, prefixes) -> list[list[str]]:
@@ -39,7 +41,7 @@ def norm(rows):
 def main() -> int:
     from rdflib import Graph
     t0 = time.time()
-    kb = avokb.AvocadoKB()
+    kb = explorer_kb.ExplorerKB()
     load_s = round(time.time() - t0, 1)
     g = Graph()
     for f in avokb.FILES:

@@ -1,6 +1,7 @@
-/* Avocado explorer: the twin instance's part graph in 3D (whole, quarter cut, halves; peel the layers), explained in
+/* Avocado explorer: the twin instance's part graph in 3D (whole, quarter cut, halves; peel the layers) and the
+   preparation's pieces on a board (halves, quarters, peeled quarters, slices: the kitchen's piece meshes), explained in
    chapters whose every fact is the answer to a KnowRob entity query, and a KnowRob console whose visualization goals
-   (show, focus, label, cut) light up the parts. One page for both runtimes: with the local server (server.py) the
+   (show, focus, label, cut) light up the parts; a query whose answer shows pieces turns the view to the board. One page for both runtimes: with the local server (server.py) the
    queries are answered live by krrood; as a static export (window.AX_STATIC) it shows the recorded answers
    (run_queries.py). Values from the knowledge base are set as text, never as markup. */
 (() => {
@@ -65,6 +66,7 @@ function buildState(name) {
 }
 async function buildStateOnce(name) {
   const st = { group: new THREE.Group(), meshes: {}, pivots: {} };
+  if (name === "pieces") return buildBoard(st);
   if (name === "halves") {
     for (const side of ["a", "b"]) {
       const p = new THREE.Group();
@@ -94,6 +96,28 @@ async function buildStateOnce(name) {
   STATES[name] = st;
   return st;
 }
+
+// the preparation's pieces on one board (export_meshes.py export_pieces): each piece a group placed by its matrix,
+// each tissue a mesh keyed "<piece>/<tissue>" (the knowledge base's avo:pieceMesh)
+async function buildBoard(st) {
+  const jobs = [];
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.56),
+    new THREE.MeshStandardMaterial({ color: 0x27313a, roughness: 0.9, metalness: 0 }));
+  board.position.set(0, 0.17, -0.0005); st.group.add(board);
+  for (const [name, pc] of Object.entries(D.parts.pieces || {})) {
+    const g = new THREE.Group(); g.matrixAutoUpdate = false; g.matrix.fromArray(pc.matrix); st.group.add(g);
+    for (const [t, rec] of Object.entries(pc.tissues)) {
+      const k = name + "/" + t;
+      jobs.push(loadGLB(rec.file).then((mesh) => { mesh.userData.key = k; g.add(mesh); st.meshes[k] = [mesh]; }));
+    }
+  }
+  await Promise.all(jobs);
+  st.group.visible = false; scene.add(st.group);
+  STATES.pieces = st;
+  return st;
+}
+const hasPieces = () => !!(D.parts && D.parts.pieces && Object.keys(D.parts.pieces).length);
+const isPiece = (k) => String(k).includes("/");
 
 function addLenticels(st, name, k, d) {
   const sides = name === "halves" ? { a: [], b: [] } : { _: [] };
@@ -158,7 +182,7 @@ function restyle() {
         mat.opacity = 1; mat.transparent = false; mat.depthWrite = true;
       } else {
         mat.vertexColors = true; mat.color.set(0xffffff); mat.emissive.set(0x000000);
-        const ghost = anyLit || (S.ghostSkin && SKIN.has(k));
+        const ghost = anyLit || (S.ghostSkin && (SKIN.has(k) || String(k).endsWith("/skin")));
         mat.opacity = ghost ? (anyLit ? 0.07 : 0.16) : 1; mat.transparent = ghost; mat.depthWrite = !ghost;
       }
       mat.needsUpdate = true;
@@ -185,7 +209,7 @@ function legend(lit) {
 }
 
 async function setCut(name) {
-  if (!["none", "quarter", "halves"].includes(name)) return;
+  if (!["none", "quarter", "halves"].concat(hasPieces() ? ["pieces"] : []).includes(name)) return;
   $("status").dataset.cut = name;
   const st = await buildState(name);
   for (const [n, s] of Object.entries(STATES)) s.group.visible = n === name;
@@ -212,6 +236,7 @@ function frame(box, animate = true) {
   let dir = camera.position.clone().sub(controls.target);
   if (dir.lengthSq() < 1e-9) dir.set(0.55, -0.9, 0.42);
   if (S.cut === "halves") dir.set(0.0001, -0.35, 1);       // look down onto the opened halves
+  else if (S.cut === "pieces" && !(dir.y < -0.3 && dir.z > 0.2)) dir.set(0.22, -0.9, 0.62);   // the board from the front
   else if (S.cut === "quarter" && !(dir.x > 0.2 && dir.y > 0.2)) dir.set(0.85, 0.8, 0.55);   // into the removed quadrant
   dir.normalize();
   const to = c.clone().add(dir.multiplyScalar(dist));
@@ -240,8 +265,16 @@ function anchor(keys) {
 function placeLabels() {
   const host = $("labels"); host.replaceChildren();
   const st = current(); if (!st) return;
+  camera.updateMatrixWorld();          // the controls' change event comes before the frame's render: project with the
+                                       // camera as it is now, not as it was last drawn
   const w = canvas.clientWidth, h = canvas.clientHeight;
   const used = [];
+  if (S.cut === "pieces" && D.parts.board) for (const r of D.parts.board.rows || []) {   // the board's row captions
+    const v = new THREE.Vector3(...r.xyz).project(camera);
+    if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) continue;
+    const d = document.createElement("div"); d.className = "lab cap"; d.textContent = r.text;
+    d.style.left = Math.max(4, (v.x + 1) / 2 * w) + "px"; d.style.top = ((1 - v.y) / 2 * h + 14) + "px"; host.append(d);
+  }
   for (const c of activeCommands()) {
     if (c.op !== "label" || !(c.meshes || []).length) continue;
     const p = anchor(c.meshes); if (!p) continue;
@@ -299,7 +332,10 @@ canvas.addEventListener("pointermove", (e) => {
 });
 
 /* ------------------------------------------------------------------ names and answers */
-function partName(k) { const p = D.parts.parts[k]; return p ? p.path.split("/").pop().replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ") : k; }
+function partName(k) {
+  if (isPiece(k)) { const [pc, t] = String(k).split("/"); return `${pc.replace(/_/g, " ")} · ${t.replace(/_/g, " ")}`; }
+  const p = D.parts.parts[k]; return p ? p.path.split("/").pop().replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ") : k;
+}
 function shortIri(v) { const s = String(v); const t = s.includes("#") ? s.split("#").pop() : s.includes("://") ? s.split("/").pop() : s.split(":").pop(); return t.startsWith("status_") ? t.slice(7).replace(/_/g, "-") : t; }
 
 function fill(template, columns, rows) {
@@ -329,15 +365,27 @@ function worldTag(w, label) {
 }
 
 /* ------------------------------------------------------------------ view commands */
+function viewState(cmds) {
+  // which 3D state shows the view: the board when most of the meshes it names are pieces, else the cut it asks for,
+  // else the whole fruit if it names parts while the board is up, else unchanged
+  const keys = cmds.filter((c) => c.op !== "cut").flatMap((c) => c.meshes || []);
+  const np = keys.filter(isPiece).length, cut = cmds.find((c) => c.op === "cut");
+  if (hasPieces() && np > keys.length - np) return "pieces";
+  if (cut) return cut.plane;
+  if (keys.length - np > 0 && S.cut === "pieces") return "none";
+  return S.cut;
+}
+
 async function applyView(cmds, opts = {}) {
   S.view = cmds || []; S.rowFilter = null;
-  const cut = S.view.find((c) => c.op === "cut");
-  if (cut) { S.focusing = true; await setCut(cut.plane === "none" ? "none" : cut.plane); S.focusing = false; }
+  const target = viewState(S.view);
+  if (target !== S.cut) { S.focusing = true; await setCut(target); S.focusing = false; }
   restyle();
   const focus = S.view.filter((c) => c.op === "focus").flatMap((c) => c.meshes || []);
   const shown = S.view.filter((c) => c.op === "show").flatMap((c) => c.meshes || []);
   if (focus.length) frame(boxOf(focus));
-  else if (opts.frame !== false) frame(boxOf(shown.length && shown.length < 6 && S.cut !== "none" ? shown : Object.keys(current().meshes)));
+  else if (opts.frame !== false) frame(boxOf((shown.length && shown.length < 6 && S.cut !== "none") || (shown.length && S.cut === "pieces")
+    ? shown : Object.keys(current().meshes)));
 }
 
 function clearView() { S.view = []; S.rowFilter = null; S.sel = null; restyle(); }
@@ -461,7 +509,51 @@ function renderParts() {
     }
   };
   walk("fruit", 0); host.append(tree);
-  if (S.sel) host.append(partCard(S.sel));
+  if (hasPieces()) {
+    const h2 = document.createElement("h2"); h2.textContent = "Pieces on the board"; host.append(h2);
+    const pi = document.createElement("div"); pi.className = "small";
+    pi.textContent = `The kitchen's pieces after each preparation step (cram/meshes/${m.instance}, cut at the lab's stage ${D.parts.board ? D.parts.board.stage : "?"}): click one to light it up.`;
+    host.append(pi);
+    const list = document.createElement("div"); list.className = "tree";
+    for (const [name, pc] of Object.entries(D.parts.pieces)) {
+      const d = document.createElement("div"); d.style.paddingLeft = "6px";
+      d.classList.toggle("on", S.sel && S.sel.startsWith(name + "/"));
+      const i = document.createElement("i"); i.style.background = (pc.tissues.flesh_outer || pc.tissues.skin || pc.tissues.seed_coat || {}).colour || "#888";
+      const t = document.createElement("span"); t.textContent = pc.label;
+      const n = document.createElement("span"); n.className = "small"; n.textContent = " " + Object.keys(pc.tissues).map((x) => x.replace(/_/g, " ")).join(", ");
+      d.append(i, t, n);
+      d.onclick = () => { select(name + "/" + Object.keys(pc.tissues)[0], false); applyView([{ op: "show", target: name, name, meshes: Object.keys(pc.tissues).map((x) => name + "/" + x) }]); };
+      list.append(d);
+    }
+    host.append(list);
+  }
+  if (S.sel) host.append(isPiece(S.sel) ? pieceCard(S.sel) : partCard(S.sel));
+}
+
+function pieceCard(k) {
+  const [name, tissue] = String(k).split("/");
+  const pc = D.parts.pieces[name] || { tissues: {} };
+  const ind = { whole: "whole_fruit", seed: "loose_seed" }[name] || name;
+  const card = document.createElement("div"); card.className = "card";
+  const h = document.createElement("h3"); h.textContent = partName(k); card.append(h);
+  const dl = document.createElement("dl");
+  const row = (a, b) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = a; dd.textContent = b; dl.append(dt, dd); };
+  row("piece", "inst:" + ind); row("tissue", "inst:" + ind + "_" + tissue); row("kitchen body", `avocado_${name}_${tissue}`);
+  if (pc.derived_from) row("cut from", pc.derived_from.replace(/_/g, " "));
+  card.append(dl);
+  const r = document.createElement("div"); r.className = "row";
+  const iri = "'inst:" + ind + "'";
+  const asks = [["What is it made of?", `entity(T, [a, 'PieceTissue', ['isPieceTissueOf', ${iri}], ['ofTissue', X]]), show(T), label(T, X)`],
+    ["Which step leaves it?", `entity(S, [a, 'PreparationStep', ['producesPiece', ${iri}]]), show(${iri}, amber), label(${iri}, S)`],
+    ["On which routes is it served?", `entity(R, [a, 'PreparationRoute', ['hasFinalState', F]]), entity(F, [['hasPiece', ${iri}]]), show(${iri}, green), label(${iri}, R)`],
+    ["Which outcomes leave it?", `entity(O, [a, 'Outcome', ['leavesPiece', ${iri}]]), show(${iri}, amber), label(${iri}, O)`]];
+  for (const [label, q] of asks) {
+    const b = document.createElement("button"); b.textContent = label;
+    b.onclick = () => { setTab("knowrob"); $("kq").value = q; ask(q); };
+    r.append(b);
+  }
+  card.append(r);
+  return card;
 }
 
 function partCard(k) {
@@ -502,7 +594,7 @@ function renderKnowrob() {
   const intro = document.createElement("div"); intro.className = "small";
   intro.textContent = STATIC
     ? "KnowRob entity queries over the avocado knowledge base. This static page shows the answers recorded by krrood; the local explorer (avocado_explorer/run.sh) answers any query live."
-    : "KnowRob entity queries over the avocado knowledge base, answered live by krrood in two worlds: open (a missing fact proves nothing) and declared closure (the part graph and the steps declared complete). Visualization goals: show(X[, red|amber|green|blue|grey]), focus(X), label(X, Text), cut(none|quarter|halves).";
+    : "KnowRob entity queries over the avocado knowledge base, answered live by krrood in two worlds: open (a missing fact proves nothing) and declared closure (the part graph and the steps declared complete). Visualization goals: show(X[, red|amber|green|blue|grey]), focus(X), label(X, Text), cut(none|quarter|halves). An answer that shows pieces (halves, quarters, slices, or what links to them: routes, states, scenes) turns the view to the board of pieces.";
   host.append(intro);
   const ta = document.createElement("textarea"); ta.id = "kq"; ta.spellcheck = false; ta.setAttribute("aria-label", "KnowRob query");
   ta.value = S.lastQuery || "entity(P, [a, 'EdiblePart']), show(P, green), cut(quarter)";
@@ -646,7 +738,9 @@ async function start() {
   if (!STATIC && D.status.state === "loading") {
     const t = setInterval(async () => { await status(); showStatus(); if (D.status.state !== "loading") { clearInterval(t); if (S.tab === "knowrob") renderKnowrob(); } }, 1000);
   }
-  $("credit").textContent = `${D.parts.instance} · ${Object.values(D.parts.parts).filter((p) => p.meshes && p.meshes.whole).length} part meshes · drag to turn, scroll to zoom`;
+  $("credit").textContent = `${D.parts.instance} · ${Object.values(D.parts.parts).filter((p) => p.meshes && p.meshes.whole).length} part meshes` +
+    (hasPieces() ? ` · ${Object.keys(D.parts.pieces).length} pieces` : "") + " · drag to turn, scroll to zoom";
+  const pb = document.querySelector('#cutSeg button[data-cut="pieces"]'); if (pb) pb.hidden = !hasPieces();
   await setCut("none");
   frame(boxOf(Object.keys(current().meshes)), false);
   const qp = new URLSearchParams(location.search);
@@ -656,6 +750,7 @@ async function start() {
   if (tab === "knowrob" && qp.get("q")) runQuestion(qp.get("q"));
   else if (tab === "explain") openQuestion(qp.get("q") || D.questions.chapters.find((c) => c.id === S.chapter).questions[0]);
   buildState("quarter"); buildState("halves");     // preload the cuts
+  if (hasPieces()) buildState("pieces");
 }
 start().catch((e) => { $("status").textContent = "Could not start: " + e.message; $("dot").className = "dot bad"; console.error(e); });
 })();

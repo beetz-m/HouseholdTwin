@@ -14,7 +14,16 @@ from the twin's ripeness colour models at the instance's stage (ashton2006), the
 
 Writes build/web/meshes/<state>/<key>.glb, build/web/meshes/lenticels.json and build/web/parts.json.
 
+The preparation's pieces (export_pieces): the kitchen's piece meshes (cram/meshes/avocado_4/manifest.json, written by
+cram/export_meshes.py and cram/export_vignette_meshes.py: halves, pitted halves, the seed, quarters, peeled quarters,
+slices; one STL per tissue: skin, three flesh bands, endocarp, seed coat) as GLB with their colours, decimated to half
+their faces when fast_simplification is there, under build/web/meshes/pieces/<piece>/<tissue>.glb, and laid out on one
+board (parts.json "pieces", "board"): front row the halving pieces, cut faces to the viewer; middle row the quarters
+and the peeled quarters, each set drawn apart round its axis; back row the slices of the two halves, fanned out. The
+kitchen's pieces are in the same asset frame as the part graph; the board only moves and turns them (no scaling).
+
     ~/Documents/LabAutomationTwin/env_cad/bin/python avocado_explorer/export_meshes.py   (needs manifold3d, shapely)
+    ... export_meshes.py --pieces        only the pieces (keeps the part meshes; needs trimesh)
 """
 from __future__ import annotations
 
@@ -141,5 +150,114 @@ def main():
           f"cut failures {g.cut_failures}")
 
 
+PIECES_SRC = ROOT / "cram/meshes" / INSTANCE
+HALVING_ROW = ["whole", "half_a", "half_b", "half_b_clean", "half_a_pitted", "half_a_pitted_clean", "seed"]
+ROWS = [("halving: halves, pitted halves, seed", 0.0), ("quartering: quarters | peeled quarters", 0.17),
+        ("slicing: slices of the pitted half | of the torn half", 0.34)]
+
+
+def _rz(theta, about=(0.0, 0.0)):
+    c, s = np.cos(theta), np.sin(theta)
+    M = np.eye(4)
+    M[:2, :2] = [[c, -s], [s, c]]
+    M[:2, 3] = np.asarray(about) - M[:2, :2] @ np.asarray(about)
+    return M
+
+
+def _t(x, y, z=0.0):
+    M = np.eye(4)
+    M[:3, 3] = (x, y, z)
+    return M
+
+
+def board_layout(man) -> dict[str, np.ndarray]:
+    """piece -> 4x4 placement on the board (asset frame, z up, the viewer at -y)"""
+    P = man["pieces"]
+    n1 = np.asarray(man["cut_normal"], float)[:2]
+    n2 = np.array([-n1[1], n1[0]])
+    ang = lambda v: float(np.arctan2(v[1], v[0]))   # noqa: E731
+    z0 = -float(P["whole"]["bounds"][0][2])          # the fruit's lowest point on the board
+    centre = lambda k: np.mean(np.asarray(P[k]["bounds"])[:, :2], axis=0)   # noqa: E731
+    face = {"half_a": -n1, "half_b": n1}             # each half's cut face (half_a lies on +n1)
+    out = {}
+    for i, k in enumerate(HALVING_ROW):              # front row: each piece at its cell, a half's cut face to the viewer
+        if k not in P:
+            continue
+        x = -0.27 + 0.09 * i
+        side = "half_a" if k.startswith("half_a") else "half_b" if k.startswith("half_b") else None
+        th = -np.pi / 2 - ang(face[side]) if side else 0.0
+        c = centre(k)
+        out[k] = _t(x, ROWS[0][1], z0) @ _rz(th) @ _t(-c[0], -c[1])
+    for j, (suffix, x) in enumerate((("", -0.11), ("_peeled", 0.11))):   # middle row: quarters drawn apart
+        th = np.pi / 4 - ang(n1)
+        for q, (s1, s2) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1)), 1):
+            k = f"quarter_{q}{suffix}"
+            if k not in P:
+                continue
+            d = s1 * n1 + s2 * n2
+            d = _rz(th)[:2, :2] @ (d / np.linalg.norm(d)) * 0.012
+            out[k] = _t(x + d[0], ROWS[1][1] + d[1], z0) @ _rz(th)
+    for half, src, x in (("half_a", "half_a_pitted", -0.11), ("half_b", "half_b", 0.11)):   # back row: the slices
+        th = -np.pi / 2 - ang(face[half])
+        c = centre(src)
+        n2r = _rz(th)[:2, :2] @ n2
+        for i in range(1, 5):
+            k = f"{half}_slice_{i}"
+            if k in P:
+                g = n2r * (i - 2.5) * 0.012
+                out[k] = _t(x + g[0], ROWS[2][1] + g[1], z0) @ _rz(th) @ _t(-c[0], -c[1])
+    return out
+
+
+def export_pieces():
+    """the kitchen's piece meshes for the explorer's board (see the module docstring); skipped without the source"""
+    import shutil
+
+    import trimesh
+    man_f = PIECES_SRC / "manifest.json"
+    pj = OUT / "parts.json"
+    if not man_f.exists() or not pj.exists():
+        print(f"pieces: skipped ({man_f if not man_f.exists() else pj} missing)")
+        return
+    try:
+        import fast_simplification
+    except ImportError:
+        fast_simplification = None
+    man = json.loads(man_f.read_text())
+    shutil.rmtree(OUT / "meshes/pieces", ignore_errors=True)
+    lay = board_layout(man)
+    pieces, size = {}, 0
+    for name, rec in man["pieces"].items():
+        if name not in lay:
+            continue
+        tissues = {}
+        for part in rec["parts"]:
+            m = trimesh.load(PIECES_SRC / part["file"], force="mesh")
+            if fast_simplification is not None and len(m.faces) > 1200:
+                v, f = fast_simplification.simplify(m.vertices.astype(np.float32), m.faces.astype(np.int32), 0.5)
+                m = trimesh.Trimesh(v, f, process=True)
+            m = trimesh.graph.smooth_shade(m, angle=np.radians(40))   # sharp cut edges stay sharp
+            rgb = np.clip(np.asarray(part["rgb"], float), 0, 1)
+            m.visual = trimesh.visual.ColorVisuals(m, vertex_colors=np.tile(np.r_[rgb * 255, 255].astype(np.uint8),
+                                                                            (len(m.vertices), 1)))
+            f = OUT / f"meshes/pieces/{name}/{part['part']}.glb"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(trimesh.exchange.gltf.export_glb(trimesh.Scene(m)))
+            size += f.stat().st_size
+            tissues[part["part"]] = dict(file=f"meshes/pieces/{name}/{part['part']}.glb", faces=int(len(m.faces)),
+                                         colour="#%02x%02x%02x" % tuple(int(round(x * 255)) for x in rgb))
+        pieces[name] = dict(label=name.replace("_", " "), tissues=tissues, derived_from=rec.get("derived_from"),
+                            peeled=bool(rec.get("peeled")), matrix=lay[name].T.flatten().round(6).tolist())
+    doc = json.loads(pj.read_text())
+    doc["pieces"] = pieces
+    doc["board"] = dict(source=f"cram/meshes/{INSTANCE}/manifest.json", stage=round(float(man["stage"]), 2),
+                        rows=[dict(text=t, xyz=[-0.33, y, 0.0]) for t, y in ROWS], bytes=size)
+    pj.write_text(json.dumps(doc, indent=1))
+    print(f"pieces: {len(pieces)} pieces, {sum(len(p['tissues']) for p in pieces.values())} tissue meshes, "
+          f"{size / 1e6:.1f} MB{'' if fast_simplification else ' (not decimated: no fast_simplification)'}")
+
+
 if __name__ == "__main__":
-    main()
+    if "--pieces" not in sys.argv:
+        main()
+    export_pieces()

@@ -1,7 +1,7 @@
 """
 The avocado explorer's local server: the page (web/), the 3D parts (build/web/), and the knowledge base answering
-KnowRob entity queries live (avokb.py: krrood, open world and declared closure; loaded in a background thread,
-about 3 s).
+KnowRob entity queries live (explorer_kb.py over avokb.py: krrood, open world and declared closure; loaded in a
+background thread, about 4 s; the views also show the preparation's pieces).
 
 Routes:
   GET  /                      the explorer page
@@ -27,6 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import avokb  # noqa: E402
+import explorer_kb  # noqa: E402
 
 ROOTS = [HERE / "web", HERE / "build/web"]
 mimetypes.add_type("model/gltf-binary", ".glb")
@@ -45,7 +46,7 @@ class KB:
     def _load(self):
         t0 = time.time()
         try:
-            kb = avokb.AvocadoKB(live=self.live)
+            kb = explorer_kb.ExplorerKB(live=self.live)
             self.kb, self.loaded_s = kb, round(time.time() - t0, 1)
         except BaseException as e:  # noqa: BLE001 - shown on the page
             self.error = f"{type(e).__name__}: {e}\n{traceback.format_exc(limit=3)}"
