@@ -92,7 +92,19 @@ for n in sorted(items, key=lambda k: items[k].get("rests_on") is not None):
                                           it["x"], it["y"] + dy, z0 + base_h + sl[2] / 2, reference_frame=world.root))
             extra.append(world.get_body_by_name(f"bread_slice_{i + 1}"))
         continue
-    if it["kind"] == "EggCarton":                          # a carton tray with six eggs standing in two rows
+    if it["kind"] == "ButterDish":                         # a dish base with a block of butter on it (the knife dips in)
+        dish_h = 0.015
+        world.merge_world_at_pose(CW._box_world(n, (size[0], size[1], dish_h), (0.92, 0.92, 0.90)),
+                                  HomogeneousTransformationMatrix.from_xyz_rpy(it["x"], it["y"], z0 + dish_h / 2,
+                                                                               reference_frame=world.root))
+        bodies[n] = world.get_body_by_name(n)
+        bh = h - dish_h                                    # butter up to the item's height (ILLUSTRATIVE block)
+        world.merge_world_at_pose(CW._box_world("butter_block", (size[0] - 0.03, size[1] - 0.04, bh), (0.98, 0.90, 0.55)),
+                                  HomogeneousTransformationMatrix.from_xyz_rpy(it["x"], it["y"], z0 + dish_h + bh / 2,
+                                                                               reference_frame=world.root))
+        extra.append(world.get_body_by_name("butter_block"))
+        continue
+    if it["kind"] == "EggCarton":                        # a carton tray with six eggs standing in two rows
         tray_h = 0.03
         world.merge_world_at_pose(CW._box_world(n, (size[0], size[1], tray_h), (0.78, 0.70, 0.56)),
                                   HomogeneousTransformationMatrix.from_xyz_rpy(it["x"], it["y"], z0 + tray_h / 2,
@@ -113,7 +125,7 @@ for n in sorted(items, key=lambda k: items[k].get("rests_on") is not None):
     bodies[n] = world.get_body_by_name(n)
 carton = next((k for k, v in items.items() if v.get("kind") in ("EggCarton", "BreadRack")), None)
 for e in extra:                                            # eggs and slices rest on their carton / rack
-    items.setdefault(str(e.name.name), dict(rests_on=carton))
+    items.setdefault(str(e.name.name), dict(rests_on="butter_dish" if str(e.name.name) == "butter_block" else carton))
 robot = {id(b) for b in g.bodies}
 coll = [b for b in world.bodies if b.has_collision()]
 rb = [b for b in coll if id(b) in robot]

@@ -100,9 +100,13 @@ class MoveManipulatorLiftHeld(MoveManipulatorAction):
         return goal
 
 
-def move(world, arm, p, R):
+def move(world, arm, p, R, contact=True, tol=None):
+    """contact=True (as before): the hand and what it holds may touch anything (CRAM's AllowCollisionForEndEffector:
+    the planner avoids collisions of the arm's links only; the BWS monitor still checks every state). contact=False:
+    the hand and held bodies are avoided too, except the task contacts (bws_physics.allow_task_contacts)."""
     cls = MoveManipulatorLiftHeld if HOLD_LIFT[0] else MoveManipulatorAction
-    return cls(target_pose=pose(world, p, R), end_effector=arm.end_effector, allow_gripper_collision=True)
+    kw = {} if tol is None else dict(position_threshold=tol)    # CRAM's default: 5 mm (MovesToolCenterPoint)
+    return cls(target_pose=pose(world, p, R), end_effector=arm.end_effector, allow_gripper_collision=contact, **kw)
 
 
 def gripper(arm, open_):

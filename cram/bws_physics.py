@@ -8,7 +8,8 @@ points of the checked pairs: robot body x object, object x object. Contacts deep
 
   allowed (declared task contacts, with their own tolerance):
     held      a gripper / hand body with what it holds or is coupled to (attached tools and pieces)
-    cutting   the knife with an avocado piece (cutting, quartering, slicing)
+    cutting   the knife with an avocado piece (cutting, quartering, slicing) or the butter (dipping)
+    spreading the knife on a bread slice, up to SPREAD_TOL (the blade presses the crumb; deeper is cutting it)
     scooping  the spoon with an avocado piece (pitting, scraping, peeling)
     grasp     a gripper / hand body with an avocado piece, up to SQUEEZE_TOL (the fruit yields under the pads)
     fruit     two pieces of the same fruit along their cut faces, and the seed in its cavity
@@ -27,6 +28,7 @@ REST_TOL = 0.004          # m: resting contact of an object on its support
 SQUEEZE_TOL = 0.012       # m: pads pressing into the fruit while squeezing / holding (the indentation)
 # per food: how far pads may press in before it is damage, not a grasp (egg shell: stiff; bread: soft crumb)
 SQUEEZE_TOL_BY_FOOD = (("egg_", 0.001), ("bread_slice", 0.004))
+SPREAD_TOL = 0.003        # m: a spreading blade on bread: the butter layer plus a light press into the crumb
 
 
 def squeeze_tol(name: str) -> float:
@@ -46,7 +48,8 @@ def is_food(name: str) -> bool:
     """a food piece the hands and tools may touch: avocado pieces, eggs (egg_<n>, not the carton), bread slices"""
     import re
     n = name.lower()
-    return n.startswith("avocado") or n.startswith("bread_slice") or re.match(r"egg_\d", n) is not None
+    return n.startswith("avocado") or n.startswith("bread_slice") or n.startswith("butter_block") \
+        or re.match(r"egg_\d", n) is not None
 
 
 def _kind(name: str) -> str:
@@ -126,6 +129,8 @@ def _monitor_class():
             if kinds == {"fruit"}:
                 return "fruit"
             if kinds == {"fruit", "knife"}:
+                if "bread_slice" in na + nb:          # spreading: the blade presses the crumb, it must not cut it
+                    return "spreading" if depth <= SPREAD_TOL else None
                 return "cutting"
             if kinds == {"fruit", "spoon"}:
                 return "scooping"
@@ -222,8 +227,16 @@ def allow_task_contacts(k):
                 t in _name(b).lower() for t in ("knife", "spoon", "tool_", "probe"))]
             grip = [b for b in bodies if id(b) in robot and any(g in _name(b).lower() for g in ROBOT_GRIP)]
             pairs = set()
-            for a in tools + grip:
+            # the tools may touch only the food the current step works on, when the scenario names it (k.tool_food:
+            # a callable returning names, e.g. the butter and the slice being spread, not the slices in the rack)
+            tf = getattr(k, "tool_food", None)
+            names = tf() if callable(tf) else None
+            tool_fruit = fruit if names is None else [f for f in fruit if _name(f) in names]
+            for a in grip:
                 for f in fruit:
+                    pairs.add(CollisionCheck.create_and_validate(a, f))
+            for a in tools:
+                for f in tool_fruit:
                     pairs.add(CollisionCheck.create_and_validate(a, f))
             for g in grip:
                 for t in tools:
@@ -268,7 +281,9 @@ def work_surface_margin(k):
     from semantic_digital_twin.collision_checking.collision_rules import AvoidCollisionBetweenGroups
     w = k.world
     surfaces = [b for b in w.bodies if b.has_collision() and (_name(b) in ("countertop", "counter_cabinet",
-                                                                           "cutting_board") or "holder" in _name(b))]
+                                                                           "cutting_board", "board") or "holder" in _name(b))]
+    # containers a tool works in or next to (the butter dish, the bread rack): a tool's margin, not CRAM's 5 cm
+    containers = [b for b in w.bodies if b.has_collision() and any(c in _name(b).lower() for c in ("dish", "bread_rack"))]
     robot = [b for b in k.pr2.bodies if b.has_collision()]
     tools = [b for b in w.bodies if b.has_collision() and b not in robot and "rack" not in _name(b).lower() and "holder" not in _name(b).lower() and any(
         t in _name(b).lower() for t in ("knife", "spoon", "tool_", "probe"))]
@@ -285,7 +300,14 @@ def work_surface_margin(k):
             body_group_a=robot, body_group_b=tools, buffer_zone_distance=TOOL_BUFFER, violated_distance=0.0))
         # a held tool works close to the board (the knife's plane runs ~3 cm above it): 5 mm margin
         w.collision_manager.add_default_rule(AvoidCollisionBetweenGroups(
-            body_group_a=tools, body_group_b=surfaces, buffer_zone_distance=TOOL_BUFFER, violated_distance=0.0))
+            body_group_a=tools, body_group_b=surfaces + containers, buffer_zone_distance=TOOL_BUFFER,
+            violated_distance=0.0))
+        # a tool near food it does not (yet) work on (a knife passing over the slice it will spread): avoided with
+        # the tool margin; touching is allowed only by the task contacts (allow_task_contacts, k.tool_food)
+        foods = [b for b in w.bodies if b.has_collision() and is_food(_name(b))]
+        if foods and tools:
+            w.collision_manager.add_default_rule(AvoidCollisionBetweenGroups(
+                body_group_a=tools, body_group_b=foods, buffer_zone_distance=TOOL_BUFFER, violated_distance=0.0))
     return [_name(b) for b in surfaces]
 
 
