@@ -6,6 +6,12 @@ visualization predicates of a query turned into commands on the avocado's part m
     show(X)            light part X up                  show(X, Colour)   ... in red, amber, green, blue or grey
     focus(X)           move the camera onto X           label(X, Text)    put Text (quoted or a variable) on X
     cut(Plane)         open the fruit: none | halves | quarter (a view directive, no variable)
+    highlight(X)       = show(X) (the nacelle explorer's name)
+    highlight(X, Role) light X in the colour of its role in a structural change: created, kept, reshaped, removed,
+                       broken, remnant, food (or a colour)
+    state(C)           draw piece configuration C (change_kb.py): its pieces in the fruit's frame, drawn apart
+    animate(T)         play structural change T: the old configuration's pieces move into the new one, removed
+                       pieces fade, the broken bonds' pieces flash; ends in the new configuration
 
 X is an individual of the knowledge base. A part shows as its own mesh (avo:viewKey) or, for a group without a mesh
 (Mesocarp, Seed, ...), as the meshes of its parts. A step, outcome, measurement or process is shown through the parts
@@ -28,7 +34,10 @@ FILES = [BUILD / "avocado-tbox.ttl", BUILD / "avocado-abox.ttl"]
 CLOSURE = BUILD / "avocado-closure.ttl"
 LIVE_FILE = BUILD / "avocado-live.ttl"      # the lab's live structures (live_kb.py), when a lab runs
 COLOURS = {"red", "amber", "green", "blue", "grey"}
-VIZ = {"show": (1, 2), "focus": (1,), "label": (2,), "cut": (1,), "highlight": (1, 2)}   # highlight = show (nacelle explorer)
+VIZ = {"show": (1, 2), "focus": (1,), "label": (2,), "cut": (1,), "highlight": (1, 2),   # highlight = show (nacelle)
+       "state": (1,), "animate": (1,)}
+ROLES = {"created": "green", "kept": "grey", "reshaped": "amber", "removed": "red", "broken": "red",
+         "remnant": "amber", "food": "green"}           # highlight(X, Role): the role's colour, named in the legend
 CUTS = {"none", "halves", "quarter"}
 
 
@@ -84,7 +93,7 @@ def split(query: str) -> tuple[str, list[Directive]]:
     """the query's conjuncts that are visualization goals, and the rest (the core query the engine answers)"""
     core, dirs = [], []
     for c in _split_top(query.strip().rstrip(".")):
-        m = re.fullmatch(r"(show|focus|label|cut|highlight)\((.*)\)", c, re.S)
+        m = re.fullmatch(r"(show|focus|label|cut|highlight|state|animate)\((.*)\)", c, re.S)
         if not m:
             core.append(c)
             continue
@@ -124,9 +133,13 @@ def apply(directives: list[Directive], rows: list[dict]) -> list[dict]:
                 continue
             cmd = dict(op=d.name, target=vals[0])
             if d.name == "show" and len(vals) == 2:
-                if short(vals[1]) not in COLOURS:
-                    raise VizRejected(f"show/2: unknown colour {vals[1]!r} (one of {', '.join(sorted(COLOURS))})")
-                cmd["colour"] = short(vals[1])
+                c2 = short(vals[1])
+                if c2 in ROLES:
+                    cmd["role"], c2 = c2, ROLES[c2]
+                if c2 not in COLOURS:
+                    raise VizRejected(f"show/2: unknown colour or role {vals[1]!r} (one of "
+                                      f"{', '.join(sorted(COLOURS | set(ROLES)))})")
+                cmd["colour"] = c2
             if d.name == "label":
                 cmd["text"] = fmt(vals[1])
                 if d.args[1].strip()[:1].isupper():
@@ -264,8 +277,11 @@ class AvocadoKB:
                 out["message"] = f"visualization: {e}"
                 cmds = []
             if scene:
-                cmds = [c for c in cmds if c["op"] != "cut"]
+                cmds = [c for c in cmds if c["op"] not in ("cut", "state", "animate")]
             for c in cmds:
+                if c["op"] in ("state", "animate"):          # the page draws them from build/web/changes.json
+                    c["name"] = short(c["target"])
+                    continue
                 if c["target"] is not None:
                     c["name"] = short(c["target"])
                     if scene:
@@ -273,7 +289,8 @@ class AvocadoKB:
                     else:
                         c["meshes"] = self.views.meshes(c["target"])
             out["view"] = cmds
-            out["unshown"] = sorted({c["name"] for c in cmds if c.get("target") and not c.get("bodies" if scene else "meshes")})
+            out["unshown"] = sorted({c["name"] for c in cmds if c.get("target") and c["op"] not in ("state", "animate")
+                                     and not c.get("bodies" if scene else "meshes")})
         for w in ("open", "closed"):
             if out.get(w):
                 out[w]["shown"] = [[fmt(v) for v in r] for r in out[w]["rows"]]

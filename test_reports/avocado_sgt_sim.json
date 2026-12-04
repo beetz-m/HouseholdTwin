@@ -142,6 +142,17 @@
    "bond_drift_mm": {},
    "broken": []
   },
+  "Apart_HalfA_HalfB-SeedIn_HalfA-Sliced_HalfB-TornFlesh_HalfB-f684e7": {
+   "finite": true,
+   "v_max": 1.5056863360532478e-05,
+   "deepest_penetration_mm": 0.6962846947615488,
+   "z_min_mm": 7.736202469696505,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_HalfA": 0.03610851211792957
+   },
+   "broken": []
+  },
   "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-Sliced_HalfB-f65d8f": {
    "finite": true,
    "v_max": 2.0751637224920005e-05,
@@ -178,6 +189,15 @@
    "bond_drift_mm": {},
    "broken": []
   },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfB-TornFlesh_HalfB-ef7e7a": {
+   "finite": true,
+   "v_max": 2.4883967706474647e-05,
+   "deepest_penetration_mm": 0.5927585982278012,
+   "z_min_mm": 7.736202469696526,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
   "Apart_HalfA_HalfB-SeedOut_HalfA-TestaIn_Cavity-TornFlesh_Hal-70c017": {
    "finite": true,
    "v_max": 1.0100925453976487e-05,
@@ -198,6 +218,17 @@
     "Seed_Q2": 0.09597778572277266,
     "Seed_Q3": 0.02925489169316931,
     "Seed_Q4": 0.018457947384096184
+   },
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedIn_HalfA-Sliced_HalfB-To-16dd65": {
+   "finite": true,
+   "v_max": 0.00012107217444022693,
+   "deepest_penetration_mm": 0.6962846947615488,
+   "z_min_mm": 7.202928510828058,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_HalfA": 0.03610851212265869
    },
    "broken": []
   },
@@ -237,9 +268,27 @@
    "bond_drift_mm": {},
    "broken": []
   },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfB-T-62df34": {
+   "finite": true,
+   "v_max": 0.00012107217444056014,
+   "deepest_penetration_mm": 0.5962887557858865,
+   "z_min_mm": 7.202928510828044,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
   "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-Sliced_HalfB-Te-fd2521": {
    "finite": true,
    "v_max": 2.0751637224920005e-05,
+   "deepest_penetration_mm": 0.6018256388905519,
+   "z_min_mm": 5.607196041883967,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-Sliced_HalfB-To-282caa": {
+   "finite": true,
+   "v_max": 2.488396770637292e-05,
    "deepest_penetration_mm": 0.6018256388905519,
    "z_min_mm": 5.607196041883967,
    "energy_gain_mJ": 0.0,
@@ -251,6 +300,15 @@
    "v_max": 2.1572319697815336e-05,
    "deepest_penetration_mm": 0.6018256388905519,
    "z_min_mm": 5.607196041883967,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfB-TestaIn_Cavity--40b757": {
+   "finite": true,
+   "v_max": 1.6604796122996444e-05,
+   "deepest_penetration_mm": 0.5927585982278012,
+   "z_min_mm": 7.736202469696526,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
@@ -277,11 +335,38 @@
    "bond_drift_mm": {},
    "broken": []
   },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfA-S-eb133f": {
+   "finite": true,
+   "v_max": 0.00012107217444044897,
+   "deepest_penetration_mm": 0.5962887557858865,
+   "z_min_mm": 7.173365858057224,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
   "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfA-T-042497": {
    "finite": true,
    "v_max": 7.256721781936191e-06,
    "deepest_penetration_mm": 0.5864006979125532,
    "z_min_mm": 7.173365858057224,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfB-T-89fda1": {
+   "finite": true,
+   "v_max": 0.00012107217444056014,
+   "deepest_penetration_mm": 0.5962887557858865,
+   "z_min_mm": 7.202928510828044,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-Sliced_HalfB-Te-435fe6": {
+   "finite": true,
+   "v_max": 1.5056863360099007e-05,
+   "deepest_penetration_mm": 0.6018256388905519,
+   "z_min_mm": 5.607196041883967,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
@@ -309,6 +394,15 @@
     "Seed_Q3": 0.017776502527218584,
     "Seed_Q4": 0.011172194893261834
    },
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfA-S-12ba35": {
+   "finite": true,
+   "v_max": 0.00012107217444044897,
+   "deepest_penetration_mm": 0.5962887557858865,
+   "z_min_mm": 7.173365858057224,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
    "broken": []
   },
   "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Quartered-Scored-See-ccad80": {
@@ -743,5 +837,5 @@
   }
  },
  "problems": [],
- "seconds": 41.6
+ "seconds": 52.6
 }

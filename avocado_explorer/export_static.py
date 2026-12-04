@@ -20,8 +20,9 @@ OUT = HERE / "build/static"
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(HERE / "web", OUT)
-    for name in ("parts.json",):
-        shutil.copy(HERE / "build/web" / name, OUT / name)
+    for name in ("parts.json", "changes.json"):          # changes.json: the structural changes (change_kb.py)
+        if (HERE / "build/web" / name).exists():
+            shutil.copy(HERE / "build/web" / name, OUT / name)
     shutil.copytree(HERE / "build/web/meshes", OUT / "meshes")
     (OUT / "data").mkdir()
     shutil.copy(HERE / "queries.json", OUT / "data/queries.json")

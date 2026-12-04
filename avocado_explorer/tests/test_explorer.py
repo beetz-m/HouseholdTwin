@@ -251,17 +251,23 @@ def test_scoreboard_and_misses_from_the_held_out_records():
 
 
 def test_new_names_do_not_reuse_old_ones():
-    """prep_kb.py only adds: none of its classes or properties has the name of one of build_kb.py's own"""
+    """prep_kb.py and change_kb.py only add: none of their classes or properties (or inverses) has the name of one of
+    build_kb.py's own or of the other module's"""
     import build_kb
+    import change_kb
     import prep_kb
-    old_c = {c[0] for c in build_kb.CLASSES} - {c[0] for c in prep_kb.CLASSES}
-    assert len(old_c) == len(build_kb.CLASSES) - len(prep_kb.CLASSES)
-    old_p = {p[0] for p in build_kb.OBJECT_PROPERTIES + build_kb.DATA_PROPERTIES} - \
-        {p[0] for p in prep_kb.OBJECT_PROPERTIES + prep_kb.DATA_PROPERTIES}
-    new_p = [p[0] for p in prep_kb.OBJECT_PROPERTIES + prep_kb.DATA_PROPERTIES]
-    assert not old_p & set(new_p) and len(new_p) == len(set(new_p))
-    inverses = {p[4] for p in prep_kb.OBJECT_PROPERTIES if p[4]}
-    assert not inverses & (old_p | {p[4] for p in build_kb.OBJECT_PROPERTIES[:-len(prep_kb.OBJECT_PROPERTIES)] if p[4]})
+    added = [prep_kb, change_kb]
+    add_c = {c[0] for m in added for c in m.CLASSES}
+    old_c = {c[0] for c in build_kb.CLASSES} - add_c
+    assert len(old_c) + sum(len(m.CLASSES) for m in added) == len(build_kb.CLASSES)
+    add_p = [p[0] for m in added for p in m.OBJECT_PROPERTIES + m.DATA_PROPERTIES]
+    assert len(add_p) == len(set(add_p))
+    old_p = {p[0] for p in build_kb.OBJECT_PROPERTIES + build_kb.DATA_PROPERTIES} - set(add_p)
+    assert not old_p & set(add_p)
+    add_names = {p[0] for m in added for p in m.OBJECT_PROPERTIES}
+    old_inv = {p[4] for p in build_kb.OBJECT_PROPERTIES if p[4] and p[0] not in add_names}
+    inverses = [p[4] for m in added for p in m.OBJECT_PROPERTIES if p[4]]
+    assert len(inverses) == len(set(inverses)) and not set(inverses) & (old_p | old_inv | set(add_p))
     for name in ("ScenarioScene", "Utterance", "RouteDecision", "Commitment", "ExperienceRecord", "Instrument"):
         assert name in old_c
 

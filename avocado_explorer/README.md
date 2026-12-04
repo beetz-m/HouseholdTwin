@@ -100,6 +100,20 @@ Artifact. Free queries need the live explorer.
   chose; a bruise limit the flesh; an end effector (or its parameter) the parts its steps work on
   (`explorer_kb.py`).
 
+  **How actions change the structure** (chapter 11, `change_kb.py`): the scene-graph template's 76 piece
+  configurations and the 401 structural changes between them (scripts/build_avocado_sgt.py → `changes.json` in the
+  template package). Each change names its step and outcome branch, the configuration before and after, the pieces
+  it creates, removes, keeps and reshapes, the bonds it breaks and forms, the peel it discards, and per new piece the
+  old piece it takes material from (shared mass over the anatomical label field). Further visualization goals:
+  - `state(C)`: draw configuration C, its pieces drawn apart from the fruit's centre (a free seed lies below);
+  - `animate(T)`: play change T: the new pieces move out of the old ones, removed pieces fade;
+  - `highlight(X, Role)`: colour X by its role (created, kept, reshaped, removed, broken, remnant, food).
+
+  In a configuration view only the commands of the configuration on screen are drawn; click a result row to switch
+  to that row's configuration or replay its change. The questions A42–A50 ask what the cut, the twist, pitting a
+  quarter, peeling and slicing do to the structure, what holds the scored fruit together and how strong each bond is,
+  and which pieces may be served before and after the last quarter is pitted.
+
   Deep links: `?ch=skin`, `?ch=prepare&q=A13`, `?ch=quartering&q=A23`, `?tab=knowrob&q=A18`.
 
 ## In CRAMERA
@@ -112,6 +126,7 @@ recordings, with the answers shown on the kitchen's bodies: `cram/avocado_knowro
 | File | What |
 |---|---|
 | `build_kb.py` | writes `build/avocado-tbox.ttl`, `avocado-abox.ttl` and `avocado-closure.ttl` (details below) |
+| `change_kb.py` | the structural changes: configurations, configured pieces, bonds, changes, derivations (from the scene-graph template's `changes.json`), their closure, and `build/web/changes.json` for the page |
 | `prep_kb.py` | the preparation's part of the module (classes, properties, individuals, closure), added by `build_kb.py`; new names only |
 | `queries.json` | 41 competency questions in 13 chapters: KnowRob query with visualization goals, independent SPARQL gold, answer phrasing (`say`), units |
 | `run_queries.py` | answers every question with krrood; the decided world must equal the gold; a negation decided by the closure must stay undetermined in the open world, one marked `disjointness` must be decided there; writes `build/answers.json` (exit 1 on a difference) |

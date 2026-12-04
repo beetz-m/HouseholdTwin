@@ -14,7 +14,7 @@ const PEEL = ["cuticle", "epidermis", "hypodermis", "skin_parenchyma", "stone_ce
   "flesh_inner", "endocarp", "outer_testa", "inner_testa"];
 const SKIN = new Set(["cuticle", "epidermis", "hypodermis", "skin_parenchyma", "stone_cell_layer", "stem_button", "lenticels"]);
 let STATIC = !!window.AX_STATIC;
-const D = { parts: null, questions: null, answers: null, status: null };
+const D = { parts: null, questions: null, answers: null, status: null, change: null };
 const S = { tab: "explain", cut: "none", peel: 0, ghostSkin: false, view: [], rowFilter: null, chapter: null, q: null, sel: null, result: null };
 
 /* ------------------------------------------------------------------ data */
@@ -59,6 +59,75 @@ function loadGLB(url) {
   }, undefined, rej));
 }
 
+const GEO = {};                   // glb file -> promise of a mesh (configurations clone it with their own material)
+function glbOnce(file) { if (!GEO[file]) GEO[file] = loadGLB(file); return GEO[file]; }
+
+/* ------------------------------------------------------------------ piece configurations (change_kb.py) */
+// state(C) draws a configuration of the scene-graph template: each piece a group of its tissue meshes, in the fruit's
+// frame, drawn apart along the direction of its centre of mass; a free seed lies below. animate(T) moves the old
+// configuration's pieces into the new one (build/web/changes.json, written by change_kb.py).
+const EXPLODE = 0.024;
+const isCfg = (n) => String(n).startsWith("cfg:");
+function pieceOffset(cfg, p) {
+  const d = new THREE.Vector3(...(p.dir || [0, 0, 0])), n = d.length();
+  if (p.name === "Seed" && !cfg.bonds.some((b) => b.a === "Seed" || b.b === "Seed") && cfg.pieces.length > 1)
+    return new THREE.Vector3(0, 0, -0.075);
+  if (n < 1e-4 || cfg.pieces.length < 2) return new THREE.Vector3();
+  return d.clone().multiplyScalar(EXPLODE / n).add(d.multiplyScalar(1.6));   // farther pieces spread farther (slices)
+}
+async function buildConfig(st, iri) {
+  const cfg = D.change && D.change.configs[iri];
+  if (!cfg) throw new Error("unknown configuration " + iri);
+  st.pieces = {};
+  const jobs = [];
+  for (const p of cfg.pieces) {
+    const g = new THREE.Group(); g.position.copy(pieceOffset(cfg, p)); g.userData.home = g.position.clone();
+    st.group.add(g); st.pieces[p.name] = g;
+    for (const k of p.meshes) {
+      const [piece, tissue] = k.split("/");
+      const rec = D.parts.pieces && D.parts.pieces[piece] && D.parts.pieces[piece].tissues[tissue];
+      if (!rec) continue;
+      jobs.push(glbOnce(rec.file).then((m0) => {
+        const m = new THREE.Mesh(m0.geometry, m0.material.clone()); m.userData.key = k;
+        g.add(m); (st.meshes[k] = st.meshes[k] || []).push(m);
+      }));
+    }
+  }
+  await Promise.all(jobs);
+  st.cfg = cfg; st.group.visible = false; scene.add(st.group);
+  return st;
+}
+
+// the change animation: every piece of the new configuration starts where the piece it takes most of its material
+// from lies in the old one and moves to its own place; the old configuration's removed pieces fade out
+let anim = null;
+async function playChange(iri) {
+  const c = D.change && D.change.changes[iri]; if (!c) return;
+  const from = await buildState("cfg:" + c.frm), to = await buildState("cfg:" + c.to);
+  if (S.cut !== "cfg:" + c.to) await setCut("cfg:" + c.to);
+  const items = [];
+  for (const [name, g] of Object.entries(to.pieces)) {
+    const src = c.parent[name] || name, fg = from.pieces[src];
+    items.push({ g, a: fg ? fg.userData.home.clone() : g.userData.home.clone(), b: g.userData.home.clone() });
+  }
+  const ghosts = [];
+  for (const name of c.removed) {
+    const fg = from.pieces[name]; if (!fg) continue;
+    const gh = fg.clone(true); gh.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; } });
+    to.group.add(gh); ghosts.push(gh);
+  }
+  anim = { t0: performance.now(), items, ghosts, dur: reduced() ? 1 : 1300, note: `${c.token} → ${c.branch}` };
+  $("status").dataset.change = c.id;
+}
+function stepAnim(t) {
+  if (!anim) return;
+  const a = Math.min((t - anim.t0) / anim.dur, 1), e = a < 0.5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2;
+  for (const it of anim.items) it.g.position.lerpVectors(it.a, it.b, e);
+  for (const gh of anim.ghosts) gh.traverse((o) => { if (o.isMesh) o.material.opacity = 1 - e; });
+  if (a >= 1) { for (const gh of anim.ghosts) gh.parent.remove(gh); anim = null; placeLabels(); }
+}
+const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const BUILDING = {};
 function buildState(name) {
   if (!BUILDING[name]) BUILDING[name] = buildStateOnce(name);
@@ -67,6 +136,7 @@ function buildState(name) {
 async function buildStateOnce(name) {
   const st = { group: new THREE.Group(), meshes: {}, pivots: {} };
   if (name === "pieces") return buildBoard(st);
+  if (isCfg(name)) { await buildConfig(st, name.slice(4)); STATES[name] = st; return st; }
   if (name === "halves") {
     for (const side of ["a", "b"]) {
       const p = new THREE.Group();
@@ -156,7 +226,7 @@ function viewColours() {
     if (c.op !== "show") continue;
     const hex = c.colour ? COL[c.colour] : own ? PALETTE[plain.indexOf(c)] : COL.answer;
     for (const k of c.meshes || []) lit.set(k, hex);
-    const label = c.colour ? c.colour : own ? (c.name || "").replace(/_/g, " ") : "in the answer";
+    const label = c.role ? c.role : c.colour ? c.colour : own ? (c.name || "").replace(/_/g, " ") : "in the answer";
     if ((c.meshes || []).length && !entries.some((e) => e[0] === label)) entries.push([label, hex]);
   }
   lit.entries_ = entries;
@@ -164,8 +234,13 @@ function viewColours() {
 }
 
 function activeCommands() {
-  if (!S.rowFilter) return S.view;
-  return S.view.filter((c) => c.op === "cut" || (c.target && S.rowFilter.has(c.target)));
+  let cmds = S.view;
+  if (S.rowFilter) cmds = cmds.filter((c) => c.op === "cut" || (c.target && S.rowFilter.has(c.target)));
+  if (isCfg(S.cut)) {                 // a configuration on screen: only its own pieces' and bonds' commands
+    const here = S.cut.slice(4).split("#").pop();
+    cmds = cmds.filter((c) => { const m = /^(cfg\d+)_/.exec(String(c.target || "").split("#").pop()); return !m || m[1] === here; });
+  }
+  return cmds;
 }
 
 function restyle() {
@@ -209,7 +284,7 @@ function legend(lit) {
 }
 
 async function setCut(name) {
-  if (!["none", "quarter", "halves"].concat(hasPieces() ? ["pieces"] : []).includes(name)) return;
+  if (!["none", "quarter", "halves"].concat(hasPieces() ? ["pieces"] : []).includes(name) && !(isCfg(name) && hasPieces())) return;
   $("status").dataset.cut = name;
   const st = await buildState(name);
   for (const [n, s] of Object.entries(STATES)) s.group.visible = n === name;
@@ -238,6 +313,7 @@ function frame(box, animate = true) {
   if (S.cut === "halves") dir.set(0.0001, -0.35, 1);       // look down onto the opened halves
   else if (S.cut === "pieces" && !(dir.y < -0.3 && dir.z > 0.2)) dir.set(0.22, -0.9, 0.62);   // the board from the front
   else if (S.cut === "quarter" && !(dir.x > 0.2 && dir.y > 0.2)) dir.set(0.85, 0.8, 0.55);   // into the removed quadrant
+  else if (isCfg(S.cut) && !S.cfgCam) { dir.set(0.3, -0.55, 0.95); S.cfgCam = true; }        // a configuration from above
   dir.normalize();
   const to = c.clone().add(dir.multiplyScalar(dist));
   if (!animate) { controls.target.copy(c); camera.position.copy(to); controls.update(); return; }
@@ -285,7 +361,7 @@ function placeLabels() {
     used.push([x, y]);
     const d = document.createElement("div"); d.className = "lab";
     const unit = (S.units || {})[c.var] || "";
-    d.textContent = (c.name ? c.name.replace(/_/g, " ") + ": " : "") + c.text + (unit && /^[-0-9.]+$/.test(c.text) ? " " + unit : "");
+    d.textContent = (c.title ? c.title.replace(/ \(.*\)$/, "") + ": " : c.name ? c.name.replace(/_/g, " ") + ": " : "") + c.text + (unit && /^[-0-9.]+$/.test(c.text) ? " " + unit : "");
     d.style.left = x + "px"; d.style.top = y + "px"; host.append(d);
   }
 }
@@ -296,6 +372,7 @@ function loop(t) {
     camera.position.lerpVectors(tween.from, tween.to, e); controls.target.lerpVectors(tween.tf, tween.tt, e);
     if (a >= 1) tween = null;
   }
+  stepAnim(t);
   controls.update();
   renderer.render(scene, camera);
   if (S.labelsDirty || tween || controls.__moving) placeLabels();
@@ -368,6 +445,9 @@ function worldTag(w, label) {
 function viewState(cmds) {
   // which 3D state shows the view: the board when most of the meshes it names are pieces, else the cut it asks for,
   // else the whole fruit if it names parts while the board is up, else unchanged
+  const an = cmds.find((c) => c.op === "animate"), stc = cmds.find((c) => c.op === "state");
+  if (an && D.change && D.change.changes[an.target]) return "cfg:" + D.change.changes[an.target].to;
+  if (stc && D.change && D.change.configs[stc.target]) return "cfg:" + stc.target;
   const keys = cmds.filter((c) => c.op !== "cut").flatMap((c) => c.meshes || []);
   const np = keys.filter(isPiece).length, cut = cmds.find((c) => c.op === "cut");
   if (hasPieces() && np > keys.length - np) return "pieces";
@@ -381,6 +461,8 @@ async function applyView(cmds, opts = {}) {
   const target = viewState(S.view);
   if (target !== S.cut) { S.focusing = true; await setCut(target); S.focusing = false; }
   restyle();
+  const an = S.view.find((c) => c.op === "animate");
+  if (an) playChange(an.target);
   const focus = S.view.filter((c) => c.op === "focus").flatMap((c) => c.meshes || []);
   const shown = S.view.filter((c) => c.op === "show").flatMap((c) => c.meshes || []);
   if (focus.length) frame(boxOf(focus));
@@ -688,7 +770,13 @@ function renderResult(a) {
           const on = row.classList.contains("on");
           for (const x of tb.querySelectorAll("tr")) x.classList.remove("on");
           if (on) { S.rowFilter = null; } else { row.classList.add("on"); S.rowFilter = new Set(full); }
-          restyle(); if (S.rowFilter) { const ks = activeCommands().flatMap((c) => c.meshes || []); if (ks.length) frame(boxOf(ks)); }
+          restyle();
+          if (S.rowFilter) {
+            const an = activeCommands().find((c) => c.op === "animate"), stc = activeCommands().find((c) => c.op === "state");
+            if (an) playChange(an.target);
+            else if (stc && D.change && D.change.configs[stc.target]) setCut("cfg:" + stc.target).then(restyle);
+            const ks = activeCommands().flatMap((c) => c.meshes || []); if (ks.length) frame(boxOf(ks));
+          }
         };
       };
       rows.forEach((r, i) => add(r, w.rows[i], false));
@@ -734,6 +822,7 @@ async function start() {
   resize(); requestAnimationFrame(loop);
   await status();
   [D.parts, D.questions, D.answers] = await Promise.all([getJSON("parts.json"), getJSON(api("questions")), getJSON(api("answers"))]);
+  try { D.change = await getJSON("changes.json"); } catch (e) { D.change = null; }   // change_kb.py (optional)
   showStatus();
   if (!STATIC && D.status.state === "loading") {
     const t = setInterval(async () => { await status(); showStatus(); if (D.status.state !== "loading") { clearInterval(t); if (S.tab === "knowrob") renderKnowrob(); } }, 1000);

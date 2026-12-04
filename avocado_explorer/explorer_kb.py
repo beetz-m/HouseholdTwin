@@ -25,7 +25,10 @@ import avokb  # noqa: E402
 class PrepViews(avokb.Views):
     PIECE_LINKS = ["hasFinalState", "hasPiece", "sceneShowsPiece", "missChoseRoute", "tallyRoute", "scoreForScene",
                    "bruisesTissue", "servesStep", "aboutInstrument", "replacingStep", "ofInstrument", "usedByStep",
-                   "actsOn", "aboutPart"]
+                   "actsOn", "aboutPart",
+                   # structural changes (change_kb.py): a configuration its pieces, a bond the pieces it joins, a
+                   # change the pieces it creates or reshapes (else the bonds it breaks), a derivation its new piece
+                   "hasConfiguredPiece", "createsPiece", "reshapesPiece", "breaksBond", "bondJoins", "derivedPiece"]
     SCENE_LINKS = avokb.Views.SCENE_LINKS + ["hasPiece", "hasFinalState", "sceneShowsPiece", "missChoseRoute",
                                              "tallyRoute", "bruisesTissue", "servesStep", "aboutInstrument",
                                              "hasPieceTissue"]
@@ -33,7 +36,8 @@ class PrepViews(avokb.Views):
     def own(self, s) -> list[str]:
         from rdflib import URIRef
         s = URIRef(s)
-        out = [str(o) for o in self.g.objects(s, self.AVO.viewKey)] + [str(o) for o in self.g.objects(s, self.AVO.pieceMesh)]
+        out = [str(o) for o in self.g.objects(s, self.AVO.viewKey)] + [str(o) for o in self.g.objects(s, self.AVO.pieceMesh)] \
+            + [str(o) for o in self.g.objects(s, self.AVO.configMesh)]
         if out:
             return out
         kids = list(self.g.objects(s, self.AVO.hasDirectPart)) + list(self.g.objects(s, self.AVO.hasPieceTissue))
@@ -67,3 +71,36 @@ class ExplorerKB(avokb.AvocadoKB):
     def __init__(self, live: bool = False):
         super().__init__(live=live)
         self.views = PrepViews(avokb.LIVE_FILE if self.live else None)
+
+    def ask(self, query: str, maximum_rows: int = 500, scene: bool = False) -> dict:
+        """as avokb, but the structural-change individuals (change_kb.py: cfg.., chg..) are shown by their labels
+        ("scored", "TwistApart → clean", "Seed–HalfB") in the answer tables and on the 3D labels; every other value
+        is shown as before"""
+        out = super().ask(query, maximum_rows=maximum_rows, scene=scene)
+        for w in ("open", "closed"):
+            if out.get(w):
+                for key, src in (("shown", "rows"), ("shown_undetermined", "undetermined")):
+                    out[w][key] = [[self.title(v) or s for v, s in zip(r, sr)] for r, sr in zip(out[w][src], out[w][key])]
+        for c in out.get("view", []):
+            t = c.get("target") and self.title(c["target"])
+            if t:
+                c["title"] = t
+            if c.get("op") == "label" and c.get("text"):
+                c["text"] = {"True": "may be served", "False": "not to be served"}.get(c["text"], c["text"])
+        return out
+
+    def title(self, v) -> str | None:
+        import re
+        from rdflib import RDFS, URIRef
+        s = str(v)
+        local = s.rsplit("#", 1)[-1]
+        if not re.match(r"^(cfg|chg)\d+", local):
+            return None
+        lab = self.views.g.value(URIRef(s), RDFS.label)
+        if lab is None:
+            return None
+        cfg = re.match(r"^(cfg\d+)_", local)                # a piece or bond: say which configuration it is in
+        if cfg:
+            where = self.views.g.value(URIRef(s.rsplit("#", 1)[0] + "#" + cfg.group(1)), RDFS.label)
+            return f"{lab} ({where})" if where else str(lab)
+        return str(lab)

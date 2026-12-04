@@ -162,6 +162,26 @@
    ]
   },
   {
+   "id": "change",
+   "title": "How actions change the structure",
+   "questions": [
+    "A42",
+    "A43",
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A48",
+    "A49",
+    "A50"
+   ],
+   "about": [
+    "inst:cut_round_seed",
+    "inst:twist_apart",
+    "inst:pit_quarter"
+   ]
+  },
+  {
    "id": "evidence",
    "title": "What the numbers rest on",
    "questions": [
@@ -811,6 +831,168 @@
    ],
    "gold": "SELECT ?M ?F ?N ?U ?W ?Y ?I ?E ?St WHERE { inst:bench_hands avo:hasDecisionMiss ?M . ?M a avo:DecisionMiss ; avo:missInScene ?F ; avo:missCount ?N ; avo:missUnit ?U ; avo:missText ?W ; avo:missWhy ?Y ; avo:missDependsOn ?E . ?F avo:findingIndex ?I . ?E avo:hasEvidenceStatus ?St }",
    "say": "scene {I}: {W} ({N} {U}). Why: {Y}. Depends on {E*} ({St*})"
+  },
+  {
+   "id": "A42",
+   "level": "basic",
+   "text": "What does cutting round the seed do to the whole fruit?",
+   "why": "the start configuration (one piece) -> the cut's structural changes -> the pieces they create; the seed stays bonded to both halves (scripts/build_avocado_sgt.py structural_changes; food/avocado_sgt.py configuration)",
+   "query": "entity(T, [a, 'StructuralChange', ['byStep', 'inst:cut_round_seed'], ['changeFrom', F], ['outcomeBranch', B], ['createsPiece', P]]), entity(F, [['pieceCount', N]]), N < 2, entity(P, [['pieceName', X]]), animate(T), highlight(P, created), label(P, X)",
+   "columns": [
+    "T",
+    "F",
+    "B",
+    "P",
+    "N",
+    "X"
+   ],
+   "gold": "SELECT ?T ?F ?B ?P ?N ?X WHERE { ?T a avo:StructuralChange ; avo:byStep inst:cut_round_seed ; avo:changeFrom ?F ; avo:outcomeBranch ?B ; avo:createsPiece ?P . ?F avo:pieceCount ?N . FILTER (?N < 2) ?P avo:pieceName ?X }",
+   "say": "{B}: {X*}"
+  },
+  {
+   "id": "A43",
+   "level": "hard",
+   "text": "What holds the scored fruit together, how strong is each bond, and which step breaks it?",
+   "why": "configuration -> bonds -> capacity and the step whose load breaks them (food/avocado_sgt.py bond_capacity: the process laws' interface strengths; ILLUSTRATIVE scalings of SOURCED moduli)",
+   "query": "entity(C, [a, 'PieceConfiguration', ['configFluent', 'Scored(Avocado)'], ['pieceCount', N], ['hasBond', B]]), N < 4, entity(B, [['bondKind', K], ['torqueCapacityNm', Q], ['brokenByStep', S], ['bondJoins', P]]), state(C), highlight(P, broken), label(B, Q)",
+   "columns": [
+    "C",
+    "N",
+    "B",
+    "K",
+    "Q",
+    "S",
+    "P"
+   ],
+   "units": {
+    "Q": "N m"
+   },
+   "gold": "SELECT ?C ?N ?B ?K ?Q ?S ?P WHERE { ?C a avo:PieceConfiguration ; avo:configFluent \"Scored(Avocado)\" ; avo:pieceCount ?N ; avo:hasBond ?B . FILTER (?N < 4) ?B avo:bondKind ?K ; avo:torqueCapacityNm ?Q ; avo:brokenByStep ?S ; avo:bondJoins ?P }",
+   "say": "{B}: {K}, {Q} N m, broken by {S}"
+  },
+  {
+   "id": "A44",
+   "level": "basic",
+   "text": "What does twisting the scored fruit apart break?",
+   "why": "the twist's structural changes from the scored fruit, one per outcome branch, and the bonds they break (the L3 TwistApart branches)",
+   "query": "entity(T, [a, 'StructuralChange', ['byStep', 'inst:twist_apart'], ['changeFrom', C], ['outcomeBranch', R], ['breaksBond', B]]), entity(C, [['configFluent', 'Scored(Avocado)'], ['pieceCount', N]]), N < 4, animate(T), highlight(B, broken), label(T, R)",
+   "columns": [
+    "T",
+    "C",
+    "R",
+    "B",
+    "N"
+   ],
+   "gold": "SELECT ?T ?C ?R ?B ?N WHERE { ?T a avo:StructuralChange ; avo:byStep inst:twist_apart ; avo:changeFrom ?C ; avo:outcomeBranch ?R ; avo:breaksBond ?B . ?C avo:configFluent \"Scored(Avocado)\" ; avo:pieceCount ?N . FILTER (?N < 4) }",
+   "say": "{R}: breaks {B}"
+  },
+  {
+   "id": "A45",
+   "level": "hard",
+   "text": "When the flesh tears in the twist, what happens to the pieces?",
+   "why": "a torn twist reshapes pieces instead of making new ones: flesh leaves half b and sticks to the seed (shared mass over the label field; masses from food/avocado_sgt.py)",
+   "query": "entity(T, [a, 'StructuralChange', ['byStep', 'inst:twist_apart'], ['outcomeBranch', 'torn'], ['changeFrom', C], ['reshapesPiece', P]]), entity(C, [['pieceCount', N]]), N < 4, entity(P, [['pieceName', X], ['massGrams', M]]), animate(T), highlight(P, reshaped), label(P, M)",
+   "columns": [
+    "T",
+    "C",
+    "P",
+    "N",
+    "X",
+    "M"
+   ],
+   "units": {
+    "M": "g"
+   },
+   "gold": "SELECT ?T ?C ?P ?N ?X ?M WHERE { ?T a avo:StructuralChange ; avo:byStep inst:twist_apart ; avo:outcomeBranch \"torn\" ; avo:changeFrom ?C ; avo:reshapesPiece ?P . ?C avo:pieceCount ?N . FILTER (?N < 4) ?P avo:pieceName ?X ; avo:massGrams ?M }",
+   "say": "{X}: {M} g"
+  },
+  {
+   "id": "A46",
+   "level": "hard",
+   "text": "After the last quarter comes off, which pieces may be served, before and after it is pitted?",
+   "why": "the quartering route: the last quarter lifts off with the seed (L3 LiftQuarter guard) and may be served only once pitted (PitQuarter, added 2026-12-04; pi_seed)",
+   "query": "entity(C, [a, 'PieceConfiguration', ['configFluent', 'Lifted(Q4)'], ['peeledCount', Z], ['hasConfiguredPiece', P]]), Z < 1, entity(P, [['pieceName', X], ['mayBeServed', V]]), state(C), label(P, V)",
+   "columns": [
+    "C",
+    "Z",
+    "P",
+    "X",
+    "V"
+   ],
+   "gold": "SELECT ?C ?Z ?P ?X ?V WHERE { ?C a avo:PieceConfiguration ; avo:configFluent \"Lifted(Q4)\" ; avo:peeledCount ?Z ; avo:hasConfiguredPiece ?P . FILTER (?Z < 1) ?P avo:pieceName ?X ; avo:mayBeServed ?V }",
+   "say": "{C}: {X} {V}"
+  },
+  {
+   "id": "A47",
+   "level": "basic",
+   "text": "What does pitting the last quarter change?",
+   "why": "PitQuarter breaks the bond between the seed and the last quarter (the spoon law on the quarter's share of the seed, food/avocado_vignette.py pit_quarter)",
+   "query": "entity(T, [a, 'StructuralChange', ['byStep', 'inst:pit_quarter'], ['changeFrom', C], ['outcomeBranch', R], ['breaksBond', B]]), entity(C, [['peeledCount', Z]]), Z < 1, animate(T), highlight(B, broken), label(T, R)",
+   "columns": [
+    "T",
+    "C",
+    "R",
+    "B",
+    "Z"
+   ],
+   "gold": "SELECT ?T ?C ?R ?B ?Z WHERE { ?T a avo:StructuralChange ; avo:byStep inst:pit_quarter ; avo:changeFrom ?C ; avo:outcomeBranch ?R ; avo:breaksBond ?B . ?C avo:peeledCount ?Z . FILTER (?Z < 1) }",
+   "say": "{R}: breaks {B}"
+  },
+  {
+   "id": "A48",
+   "level": "hard",
+   "text": "How much does peeling a quarter discard, and with which outcomes?",
+   "why": "peeling reshapes the quarter and discards its skin (mass over the label field); a strip that breaks leaves skin patches the configuration does not draw (no structural change)",
+   "query": "entity(T, [a, 'StructuralChange', ['byStep', 'inst:peel_skin'], ['stepArgument', 'piece=Q1'], ['changeFrom', C], ['outcomeBranch', R], ['discardedGrams', G], ['reshapesPiece', P]]), entity(C, [['peeledCount', Z], ['configFluent', 'SeedOut(Q4)']]), Z < 1, animate(T), highlight(P, reshaped), label(P, G)",
+   "columns": [
+    "T",
+    "C",
+    "R",
+    "G",
+    "P",
+    "Z"
+   ],
+   "units": {
+    "G": "g"
+   },
+   "gold": "SELECT ?T ?C ?R ?G ?P ?Z WHERE { ?T a avo:StructuralChange ; avo:byStep inst:peel_skin ; avo:stepArgument \"piece=Q1\" ; avo:changeFrom ?C ; avo:outcomeBranch ?R ; avo:discardedGrams ?G ; avo:reshapesPiece ?P . ?C avo:peeledCount ?Z ; avo:configFluent \"SeedOut(Q4)\" . FILTER (?Z < 1) }",
+   "say": "{R}: {G} g discarded"
+  },
+  {
+   "id": "A49",
+   "level": "hard",
+   "text": "Which steps change no structure at all?",
+   "why": "each step's number of structural changes over the template's reachable configurations (scripts/build_avocado_sgt.py): a squeeze changes no piece and no bond. Scooping is not in the template's repertoire, so it has no count and is not answered",
+   "query": "entity(S, [a, 'PreparationStep', ['stepIndex', I], ['changeCount', N]]), N < 1, label(S, I)",
+   "columns": [
+    "S",
+    "I",
+    "N"
+   ],
+   "gold": "SELECT ?S ?I ?N WHERE { ?S avo:stepIndex ?I ; avo:changeCount ?N . FILTER (?N < 1) }",
+   "say": "{I}. {S}"
+  },
+  {
+   "id": "A50",
+   "level": "basic",
+   "text": "Which slices does slicing the pitted half make, and how much of the half goes into each?",
+   "why": "lineage: each slice derives from the half (shared mass over the label field); one change per configuration the half can be sliced in",
+   "query": "entity(T, [a, 'StructuralChange', ['byStep', 'inst:slice_piece'], ['stepArgument', 'piece=HalfA'], ['outcomeBranch', 'sliced'], ['changeFrom', C], ['hasDerivation', D]]), entity(C, [['pieceCount', N], ['peeledCount', Z]]), N < 4, Z < 1, entity(D, [['derivedPiece', P], ['sourcePiece', O], ['sharedGrams', G]]), animate(T), highlight(P, created), label(P, G)",
+   "columns": [
+    "T",
+    "C",
+    "D",
+    "N",
+    "Z",
+    "P",
+    "O",
+    "G"
+   ],
+   "units": {
+    "G": "g"
+   },
+   "gold": "SELECT ?T ?C ?D ?N ?Z ?P ?O ?G WHERE { ?T a avo:StructuralChange ; avo:byStep inst:slice_piece ; avo:stepArgument \"piece=HalfA\" ; avo:outcomeBranch \"sliced\" ; avo:changeFrom ?C ; avo:hasDerivation ?D . ?C avo:pieceCount ?N ; avo:peeledCount ?Z . FILTER (?N < 4 && ?Z < 1) ?D avo:derivedPiece ?P ; avo:sourcePiece ?O ; avo:sharedGrams ?G }",
+   "say": "{P} from {O}: {G} g"
   }
  ]
 }

@@ -31,6 +31,8 @@ def gold_rows(graph, q, prefixes) -> list[list[str]]:
 
 def norm(rows):
     def one(v):
+        if str(v) in ("True", "False"):                    # krrood writes Python booleans, rdflib xsd:boolean
+            return str(v).lower()
         try:
             return f"{float(v):.6g}"
         except ValueError:

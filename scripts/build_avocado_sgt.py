@@ -44,11 +44,12 @@ def build(name):
         by_sig.setdefault(signature(pcs, bonds), []).append(S)
     whole = T.build_state(inst, T.INIT, with_compound=False)
     m_whole = whole["pieces"][0]["mass"]["mass_kg"]
-    rows, problems = [], []
+    rows, problems, built = [], [], {}
     for sig, group in by_sig.items():
         S = group[0]
         st = T.build_state(inst, S)
         key = st["state_key"]
+        built[key] = st
         W.write_usd(st, inst, out / f"{key}.usda", lib)
         W.write_mjcf(st, inst, out / f"{key}.xml")
         m_sum = sum(p["mass"]["mass_kg"] for p in st["pieces"])
@@ -113,6 +114,8 @@ def build(name):
                 rec["next"].append(dict(token=a, args=at, branch=b, to=T.state_key(Tn)))
                 n_edges += 1
     (out / "index.json").write_text(json.dumps(dict(instance=name, states=index), indent=1, default=str))
+    ch = structural_changes(T, inst, dict(states=index), built)
+    (out / "changes.json").write_text(json.dumps(ch, indent=1, default=float))
     contact = {s: {k: v for k, v in c.items()} for s, c in whole["contact"].items()}
     res = dict(instance=name, git=_git(), stage=inst.stage, built_s=round(time.time() - t0, 1),
                whole_mass_g=m_whole * 1e3, whole_mass_record_g=inst.mass_record_g,
@@ -135,6 +138,70 @@ def build(name):
 
 
 PEN_MAX_MM = 1.0       # METHOD: below the soft contact's own sag under the fruit's weight (k ~ 3 N/mm, 2 N)
+
+
+def structural_changes(T, inst, index, built):
+    """The configurations and the structural changes between them (for the explorer): which action, with which
+    branch, turns which configuration into which; per change the lineage of the pieces (a new piece derives from an
+    old one when they share anatomical volume: shared mass over the label field), the pieces kept (same region), the
+    pieces created and removed, the bonds broken and the material discarded (the peel)."""
+    G = T.label_grid(inst.name)
+    w = G["rho"] * G["dv"] * 1e3                           # g per voxel
+    masks = {}
+
+    def mask(ck, pc):
+        k = (ck, pc["name"])
+        if k not in masks:
+            masks[k] = T.region_mask(G, inst, pc["region"])
+        return masks[k]
+    centre = (G["P"] * G["rho"][:, None]).sum(0) / G["rho"].sum()
+    configs = {}
+    for ck, st in built.items():
+        configs[ck] = dict(fluents=st["fluents"], pieces=[dict(
+            name=p["name"], meshes=[[mp, parts] for mp, parts in p["meshes"]], mass_g=p["mass"]["mass_kg"] * 1e3,
+            tissue_g=p["mass"]["groups_g"], intent=p["intent"], region=p["region"],
+            com_mm=(np.asarray(p["mass"]["com"]) * 1e3).round(3).tolist(),
+            dir=(np.asarray(p["mass"]["com"]) - centre).round(5).tolist()) for p in st["pieces"]],
+            bonds=[dict(name=b.name, a=b.body0, b=b.body1, kind=b.kind, torque_cap_Nm=b.torque_cap_Nm,
+                        force_cap_N=b.force_cap_N, breaks_by=b.breaks_by, branch=b.branch_on_break) for b in st["bonds"]])
+    seen, changes = set(), []
+    for sk, rec in index["states"].items():
+        c1 = rec["configuration"]
+        for e in rec.get("next", []):
+            c2 = index["states"].get(e["to"], {}).get("configuration")
+            if c2 is None or c2 == c1:
+                continue
+            args = {k: v for k, v in e["args"].items() if k in ("k", "piece")}
+            key = (c1, e["token"], json.dumps(args, sort_keys=True), e["branch"], c2)
+            if key in seen:
+                continue
+            seen.add(key)
+            P1, P2 = built[c1]["pieces"], built[c2]["pieces"]
+            lineage, kept = [], []
+            for q in P2:
+                mq = mask(c2, q)
+                for p in P1:
+                    shared = float(w[mq & mask(c1, p)].sum())
+                    if shared > 0.05:
+                        lineage.append(dict(piece=q["name"], from_piece=p["name"], shared_g=round(shared, 3)))
+                same = [p["name"] for p in P1 if p["name"] == q["name"] and np.array_equal(mask(c1, p), mq)
+                        and p["meshes"] == q["meshes"] and abs(p["mass"]["mass_kg"] - q["mass"]["mass_kg"]) < 5e-5]
+                if same:
+                    kept.append(q["name"])
+            m1 = sum(float(w[mask(c1, p)].sum()) for p in P1)
+            m2 = sum(float(w[mask(c2, q)].sum()) for q in P2)
+            b1 = {b["name"] for b in configs[c1]["bonds"]}
+            b2 = {b["name"] for b in configs[c2]["bonds"]}
+            n1, n2 = {p["name"] for p in P1}, {q["name"] for q in P2}
+            reshaped = sorted((n1 & n2) - set(kept))       # same piece, material moved: the coat to half_a's cavity,
+            #                                                torn flesh from half_b onto the seed
+            changes.append(dict(id=f"chg{len(changes) + 1}", frm=c1, to=c2, token=e["token"], args=args,
+                                branch=e["branch"], lineage=lineage, kept=kept, reshaped=reshaped,
+                                created=sorted(n2 - n1), removed=sorted(n1 - n2),
+                                broken=sorted(b1 - b2), formed=sorted(b2 - b1),
+                                discarded_g=round(max(0.0, m1 - m2), 3)))
+    initial = index["states"][T.state_key(T.INIT)]["configuration"]
+    return dict(instance=inst.name, initial=initial, configurations=configs, changes=changes)
 
 
 def _overlaps(T, inst, st):
@@ -200,7 +267,26 @@ def mjcf_check(name):
     return 1 if bad else 0
 
 
+def changes_only(name):
+    """Recompute sgt/changes.json from the package's index.json (pieces without collision compounds: fast)."""
+    from food import avocado_sgt as T
+    inst = T.load_instance(name)
+    out = ROOT / "assets/food" / name / "sgt"
+    index = json.loads((out / "index.json").read_text())
+    built = {}
+    for rec in index["states"].values():
+        ck = rec["configuration"]
+        if ck not in built:
+            built[ck] = T.build_state(inst, frozenset(rec["fluents"]), with_compound=False)
+    ch = structural_changes(T, inst, dict(states=index), built)
+    (out / "changes.json").write_text(json.dumps(ch, indent=1, default=float))
+    print(f"changes: {len(ch['configurations'])} configurations, {len(ch['changes'])} structural changes -> "
+          f"{out / 'changes.json'}")
+    return 0
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     name = args[0] if args else "avocado_4"
-    sys.exit(mjcf_check(name) if "--mjcf-check" in sys.argv else build(name))
+    sys.exit(mjcf_check(name) if "--mjcf-check" in sys.argv else
+             changes_only(name) if "--changes-only" in sys.argv else build(name))

@@ -254,7 +254,10 @@ def configuration(S, inst=None, n_slices=4):
     testa_in = "TestaIn(Cavity)" in S
     seed_testa = "b" if testa_in else "all"
     pieces, bonds = [], []
-    seed_piece = Piece("Seed", dict(only_seed=True, testa=seed_testa), [("seed", ["seed_coat"])],
+    seed_reg = dict(only_seed=True, testa=seed_testa)
+    if "TornFlesh(HalfB)" in S:                            # flesh torn off half_b sticks to the seed (part of the
+        seed_reg["flesh_on_seed"] = True                   # configuration's identity: the seed weighs more)
+    seed_piece = Piece("Seed", seed_reg, [("seed", ["seed_coat"])],
                        "seed.usdc", ["SeedOut(HalfA)"] if "SeedOut(HalfA)" in S else [])
     if "Quartered(Avocado)" in S:
         holder = next((f"Q{k}" for k in range(1, 5) if f"SeedIn(Q{k})" in S), None)
@@ -727,8 +730,9 @@ def build_state(inst, S, ts: TemplateState | None = None, with_compound=True):
         mask = region_mask(G, inst, pc.region)
         mp = mass_properties(G, mask)
         flesh_g = mp["groups_g"]["flesh"] + mp["groups_g"]["endocarp"]
-        if torn and pc.name == "HalfB":
-            mp["mass_kg"] -= chunk_ml * 1e-6 * A["flesh_density"][1]
+        n_b = sum(1 for q in pieces if q.name == "HalfB" or q.name.startswith("HalfB_Slice"))
+        if torn and (pc.name == "HalfB" or pc.name.startswith("HalfB_Slice")):   # the chunk left half_b (or its
+            mp["mass_kg"] -= chunk_ml * 1e-6 * A["flesh_density"][1] / max(n_b, 1)  # slices, evenly)
         if torn and pc.name == "Seed":
             mp["mass_kg"] += chunk_ml * 1e-6 * A["flesh_density"][1]
         removed_g = 0.0
