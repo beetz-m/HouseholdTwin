@@ -116,7 +116,7 @@ def bench(k, seeds=None):
     """Run the scenario on each fruit in turn (the lab's kitchen ``k``); one JSON per fruit."""
     import avocado_vignette_run as VR
     seeds = seeds or seeds_from(os.environ.get("AVOCADO_BENCH_SEEDS", "1000-1029"))
-    robot = os.environ.get("AVOCADO_ROBOT", "pr2")
+    robot = os.environ.get("AVOCADO_ROBOT", "hybrid")
     tag = os.environ.get("AVOCADO_BENCH_TAG", "heldout")
     out = OUT / tag / robot
     out.mkdir(parents=True, exist_ok=True)

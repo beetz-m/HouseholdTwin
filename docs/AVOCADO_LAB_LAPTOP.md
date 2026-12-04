@@ -3,20 +3,25 @@
 The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with its own lab page. It needs three things:
 - this repository plus the lab data from branch `lab-data`;
 - the assistance labs' stack: cramera 709833c with CRAM `assist-labs` 0c462e6b73, in `~/.virtualenvs/cramera-assist`;
-- ROS Jazzy with a ROS workspace that holds the PR2 and iai apartment descriptions.
+- ROS Jazzy with a ROS workspace that holds `garmi_description` (the robot, GARMI) and the PR2 and iai apartment
+  descriptions (the old PR2 kitchen, `AVOCADO_ROBOT=pr2`).
 
 ## Prompt for a Claude session on the laptop
 
-> Update and start the avocado lab from beetz-m/HouseholdTwin following docs/AVOCADO_LAB_LAPTOP.md. Pull
-> ~/Documents/HouseholdTwin (clone it if missing); unpack avocado_lab_data.tar.gz and avocado_explorer_data.tar.gz from
-> branch lab-data. If ~/.virtualenvs/cramera-assist is missing or fails the import check, build the assist stack as
-> described (don't switch or reset checkouts other sessions work in). Stop only an old avocado lab, its viewer and
-> its knowledge-base sidecars (cram/avocado_lab.sh, cramera on the lab's viewer port, avocado_explorer/server.py), by
-> PID. If 8714/8772/8773 belong to someone else, use free ports via AVOCADO_VIEWER_PORT/AVOCADO_LIVE_PORT/
-> AVOCADO_PANEL_PORT. Run the scripted check (four STEP lines as in the doc; it also writes the recording
-> avocado_halve_pit), then start the lab and the avocado explorer. Check: the lab log says "appearance: {'enabled':
-> True"; curl the plugin's /api/plugins/avocado-knowrob/status (ready) and /structure; open the hub
-> https://claude.ai/artifact/AJA2U4fHk3H4qzGR58jPMc in my browser and tell me which ports to enter there if they differ.
+> Update and start the avocado lab in CRAMERA from beetz-m/HouseholdTwin, following docs/AVOCADO_LAB_LAPTOP.md (read
+> it first). Pull ~/Documents/HouseholdTwin (clone it if missing) and unpack avocado_lab_data.tar.gz and
+> avocado_explorer_data.tar.gz from branch lab-data; check both sha256 prefixes against the doc. If
+> ~/.virtualenvs/cramera-assist is missing or fails the import check, build the assist stack as described (don't
+> switch or reset checkouts other sessions work in). The robot is GARMI (hybrid): check that the ROS workspace has
+> garmi_description, and if not, clone and build it as in step 3 (no sudo). Stop only an old avocado lab, its viewer
+> and its explorer (cram/avocado_lab.sh, cramera on the lab's viewer port, avocado_explorer/server.py), each by its
+> own PID. If 8714/8772/8773/8774 belong to someone else, use free ports via AVOCADO_VIEWER_PORT /
+> AVOCADO_LIVE_PORT / AVOCADO_PANEL_PORT / AVOCADO_EXPLORER_PORT. Run the scripted check in decision mode
+> (AVOCADO_NO_MOTION=1; four STEP lines as in step 4; it writes the recording avocado_halve_pit), then start the lab in
+> decision mode and the avocado explorer. Check: the lab log says "appearance: {'enabled': True" and "AVOCADO_NO_MOTION";
+> the explorer prints "50/50 agree with the gold"; curl the plugin's /api/plugins/avocado-knowrob/status (ready) and
+> /structure. Open the lab page and the hub https://claude.ai/artifact/AJA2U4fHk3H4qzGR58jPMc in my browser and tell me
+> which ports to enter there if they differ. Report any STEP line that differs from the doc.
 
 ## Steps
 
@@ -26,7 +31,7 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
    cd ~/Documents/HouseholdTwin
    git fetch origin lab-data
    git show origin/lab-data:avocado_lab_data.tar.gz > avocado_lab_data.tar.gz && tar xzf avocado_lab_data.tar.gz
-   sha256sum avocado_lab_data.tar.gz      # starts with 0b35eea1df9099ea
+   sha256sum avocado_lab_data.tar.gz      # starts with eada16b013b8afc0
    ```
    This unpacks `cram/meshes/` and `assets/food/avocado_4/{instance.json, sdt.usda, truth.usda, belief/}`, about 15 MB.
 
@@ -59,22 +64,40 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
    the lab with `ROS_WORKSPACE=~/WORK/ros2_ws`, or `export ROS_WORKSPACE=~/WORK/ros2_ws` first. To find the right
    workspace on another machine: `ls <ws>/install/share | grep -E "iai_pr2_description|iai_apartment"`.
 
-4. **Scripted check** (about 2 min, writes the recording `avocado_halve_pit`)
+   **GARMI.** Since 2026-12-04 the lab's robot is GARMI with the hybrid end effector (`AVOCADO_ROBOT=hybrid`, the
+   default; `toolchanger` and `hands` are the other variants, `hands` needs `garmi_hands_data.tar.gz` from
+   `lab-data`). The launcher builds the variant's URDF from `garmi_description` on the first start. If
+   `ls <ws>/install/share | grep garmi_description` finds nothing:
+   ```bash
+   git clone https://github.com/geriatronics/garmi_description.git <ws>/src/garmi_description   # GPU PC: 58a80a1
+   source /opt/ros/jazzy/setup.bash && cd <ws> && colcon build --packages-select garmi_description
+   ```
+
+4. **Scripted check** (about 3 min, writes the recording `avocado_halve_pit`)
    ```bash
    cd ~/Documents/HouseholdTwin
-   ROS_WORKSPACE=~/WORK/ros2_ws cram/avocado_lab.sh --do detect,squeeze,cut,twist,spoon --name avocado_halve_pit   # laptop; drop the variable if ~/ros_ws exists
+   AVOCADO_NO_MOTION=1 cram/avocado_lab.sh --do detect,squeeze,cut,twist,spoon --name avocado_halve_pit
    ```
-   Expected (the GPU PC and a fresh clone, 2026-11-27):
+   Expected (GPU PC, hybrid GARMI, decision mode, 2026-12-04, with the open-source priors):
    ```
-   STEP SqueezeTest     as expected  stiffness 3.40 N/mm at 3 N
+   STEP SqueezeTest     as expected  stiffness 3.39 N/mm at 3 N
    STEP CutRoundSeed    as expected  scored, F_puncture_N 13.10
    STEP TwistApart      unexpected   halved_torn, T_peak_Nm 0.18; flesh tears and stays on the seed
-   STEP RemoveSeed      as expected  pitted_testa_left, F_peak_N 3.37; spoon took flesh from the cavity rim
+   STEP RemoveSeed      unexpected   pitted_testa_left, F_peak_N 3.36; spoon took flesh from the cavity rim
    ```
+   RemoveSeed is "unexpected" since the priors were taken from published Hass data: the robot now expects the seed
+   coat to come out with the seed more often than it does on this fruit.
+
+   **Decision mode, and what does not work yet.** `AVOCADO_NO_MOTION=1` runs every perception, decision, process
+   outcome and knowledge-base query, and moves the pieces, but does not plan arm motions. With motion (the variable
+   unset), the check fails on GPU PC and laptop alike since the full-body collision avoidance and the CT1 counter of
+   2026-11-29: GARMI's squeeze makes no progress and the cut's approach puts the arms 2 cm into the counter (the PR2
+   kitchen fails at detect). The motion fix is open work (workbench step W5); the GPU PC's recordings
+   `vignette_hybrid_lab` and `vignette_hands_soft` (2026-11-29, before that change) show the motions.
 
 5. **Start the lab**
    ```bash
-   cd ~/Documents/HouseholdTwin && ROS_WORKSPACE=~/WORK/ros2_ws nohup cram/avocado_lab.sh > /tmp/avocado_lab.log 2>&1 &
+   cd ~/Documents/HouseholdTwin && AVOCADO_NO_MOTION=1 nohup cram/avocado_lab.sh > /tmp/avocado_lab.log 2>&1 &
    xdg-open http://127.0.0.1:8773/        # once the log says "avocado lab: open ..." (about 30 s)
    ```
    - The lab page has the live 3D view on the left and the commands, missions, questions, typed requests and the
@@ -92,7 +115,7 @@ the same environment as the lab (step 2). The 3D parts ship in the `lab-data` br
 ```bash
 cd ~/Documents/HouseholdTwin
 git show origin/lab-data:avocado_explorer_data.tar.gz > avocado_explorer_data.tar.gz && tar xzf avocado_explorer_data.tar.gz
-sha256sum avocado_explorer_data.tar.gz     # starts with 3524ac81351426c0
+sha256sum avocado_explorer_data.tar.gz     # starts with 8e71d35388c3b5f1
 avocado_explorer/run.sh                    # http://127.0.0.1:8774/ (AVOCADO_EXPLORER_PORT if taken)
 ```
 

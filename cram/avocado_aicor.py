@@ -44,7 +44,7 @@ AUDIT_FILE = ROOT / "theory/results/axiom_audit.json"
 
 # %% the robot-world manipulation system
 
-ROBOT = __import__("os").environ.get("AVOCADO_ROBOT", "pr2")
+ROBOT = __import__("os").environ.get("AVOCADO_ROBOT", "hybrid")
 BODY = {   # B of [B ⋈ W] per robot variant (user decision 2026-11-28: compare GARMI variants at a single countertop)
     "pr2": ["PR2 (kinematic)", "big knife in the right gripper", "spoon on the counter", "cutting board"],
     "hybrid": ["GARMI upper body, compact omni base", "left: Fin Ray soft gripper", "right: tool changer + rack",

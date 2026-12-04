@@ -75,7 +75,7 @@ from avocado_world import (FRUIT_CUT_HORIZONTAL, Avocado, AvocadoMeshes, resting
 
 logger = logging.getLogger("avocado_kitchen")
 
-ROBOT = os.environ.get("AVOCADO_ROBOT", "pr2")        # pr2 (apartment) | hybrid | toolchanger | hands (GARMI, counter)
+ROBOT = os.environ.get("AVOCADO_ROBOT", "hybrid")        # pr2 (apartment) | hybrid | toolchanger | hands (GARMI, counter)
 # GARMI's lift for the work at the counter: the head tilts at most 45 deg (o1_motor_2), so from mid height the board
 # lies at the edge of the gaze and a look leans the body forward into the counter; GARMI_LIFT=MID restores the former
 GARMI_LIFT = getattr(__import__("semantic_digital_twin.datastructures.definitions", fromlist=["TorsoState"]).TorsoState,
