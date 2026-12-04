@@ -1,0 +1,308 @@
+"""Writers of the avocado scene-graph template (food/avocado_sgt.py): one state as a USD stage with UsdPhysics (PhysX
+reads it: Isaac Sim) and as an MJCF model (MuJoCo: CRAM's simulator).
+
+USD layout of a state (the WORLD, i.e. the simulator's ground truth: bond capacities and the hidden release branch
+are truth; the robot's SDT node keeps its own beliefs in sdt.usda / sdt_belief.usda, never this file):
+
+  /Avocado                         sgt:* (template, instance, stage, fluents, state key), int:* (goals)
+    /Looks/<part>                  preview materials (UsdPreviewSurface; colours from the twin's ripeness models)
+    /PhysicsMaterials/<piece>_<s>  friction + compliant contact (PhysxMaterialAPI attributes) + bruise pressure
+    /Pieces/<piece>                rigid body (MassAPI from the label field), int:* (edible mass, remnants, role)
+      /Visual/<part>               references parts.usdc (shared mesh library of the instance)
+      /Production                  (variant fidelity=production) reference to the production state usdc
+      /Collision/hull_<i>          convex hull, guide purpose, bound to the surface's physics material
+    /Bonds/<bond>                  breakable fixed joint (physics:breakForce / breakTorque), sgt:bondType ...
+    /Tokens/<token>                the action token's schema: mode, parameters, L3 precondition and branches,
+                                   law, loaded bonds, corridor edges, telos, prohibited outcomes
+The MJCF model holds the same bodies (free joints), visual and collision geoms, welds for the bonds, and the
+capacities as <custom> numerics; MujocoBondMonitor breaks a weld when its constraint wrench exceeds its capacity.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+PART_LOOK = {"skin": "Skin", "flesh_outer": "FleshOuter", "flesh_middle": "FleshMiddle", "flesh_inner": "FleshInner",
+             "endocarp": "Endocarp", "seed_coat": "SeedCoat"}
+ROUGH = {"skin": 0.45, "flesh_outer": 0.30, "flesh_middle": 0.30, "flesh_inner": 0.30, "endocarp": 0.35,
+         "seed_coat": 0.70}                               # ILLUSTRATIVE: glossy cuticle, wet oily flesh, papery testa
+
+
+def part_colours(inst):
+    from food.avocado import flesh_band_colours, skin_colour
+    o, m, i = flesh_band_colours(inst.stage)
+    return {"skin": tuple(map(float, skin_colour(inst.stage))), "flesh_outer": tuple(map(float, o)),
+            "flesh_middle": tuple(map(float, m)), "flesh_inner": tuple(map(float, i)),
+            "endocarp": (0.88, 0.84, 0.55), "seed_coat": (0.42, 0.22, 0.12)}
+
+
+# ================================================================================================= USD
+def write_parts_library(inst, path):
+    """All piece meshes of the instance's manifest as one binary layer: /Lib/<piece>/<part>."""
+    import trimesh
+    from pxr import Usd, UsdGeom, Vt
+    path = Path(path)
+    if path.exists():
+        return path
+    st = Usd.Stage.CreateNew(str(path))
+    UsdGeom.SetStageMetersPerUnit(st, 1.0)
+    UsdGeom.SetStageUpAxis(st, UsdGeom.Tokens.z)
+    lib = UsdGeom.Scope.Define(st, "/Lib")
+    st.SetDefaultPrim(lib.GetPrim())
+    for piece, rec in inst.meshes["pieces"].items():
+        if rec.get("own_frame"):
+            continue
+        UsdGeom.Scope.Define(st, f"/Lib/{piece}")
+        for part in rec["parts"]:
+            m = trimesh.load(inst.mesh_dir / part["file"], force="mesh")
+            g = UsdGeom.Mesh.Define(st, f"/Lib/{piece}/{part['part']}")
+            g.CreatePointsAttr(Vt.Vec3fArray.FromNumpy(np.asarray(m.vertices, np.float32)))
+            g.CreateFaceVertexCountsAttr(Vt.IntArray([3] * len(m.faces)))
+            g.CreateFaceVertexIndicesAttr(Vt.IntArray.FromNumpy(np.asarray(m.faces, np.int32).ravel()))
+            g.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
+            g.CreateExtentAttr([tuple(map(float, m.bounds[0])), tuple(map(float, m.bounds[1]))])
+    st.GetRootLayer().Save()
+    return path
+
+
+def write_usd(state, inst, path, parts_lib):
+    from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, UsdShade, Vt
+    from food import avocado_sgt as T
+    path = Path(path)
+    st = Usd.Stage.CreateNew(str(path))
+    UsdGeom.SetStageMetersPerUnit(st, 1.0)
+    UsdGeom.SetStageUpAxis(st, UsdGeom.Tokens.z)
+    UsdPhysics.SetStageKilogramsPerUnit(st, 1.0)
+    root = UsdGeom.Xform.Define(st, "/Avocado")
+    st.SetDefaultPrim(root.GetPrim())
+    Usd.ModelAPI(root.GetPrim()).SetKind("component")
+    R = root.GetPrim()
+
+    def attr(prim, name, typ, val):
+        prim.CreateAttribute(name, typ, custom=True).Set(val)
+
+    S = Sdf.ValueTypeNames
+    attr(R, "sgt:template", S.String, "AvocadoSceneGraphTemplate/1 (HouseholdTwin food/avocado_sgt.py)")
+    attr(R, "sgt:layer", S.String, "world (simulator ground truth); the robot's beliefs live in the SDT node")
+    attr(R, "sgt:instance", S.String, inst.name)
+    attr(R, "sgt:ripenessStage", S.Double, float(inst.stage))
+    attr(R, "sgt:fluents", S.StringArray, Vt.StringArray(state["fluents"]))
+    attr(R, "sgt:stateKey", S.String, state["state_key"])
+    attr(R, "sgt:ontology", S.StringArray, Vt.StringArray([T.ONT + m for m in
+                                                           ("preparation", "force-dynamics", "twin-episodes", "competence")]))
+    attr(R, "int:goals", S.String, json.dumps([dict(id=g, former=f, axiom=a, text=t) for g, f, a, t in state["goals"]]))
+    UsdGeom.Scope.Define(st, "/Avocado/Looks")
+    looks = {}
+    for part, rgb in part_colours(inst).items():
+        mat = UsdShade.Material.Define(st, f"/Avocado/Looks/{PART_LOOK[part]}")
+        sh = UsdShade.Shader.Define(st, f"/Avocado/Looks/{PART_LOOK[part]}/Shader")
+        sh.CreateIdAttr("UsdPreviewSurface")
+        sh.CreateInput("diffuseColor", S.Color3f).Set(Gf.Vec3f(*rgb))
+        sh.CreateInput("roughness", S.Float).Set(ROUGH[part])
+        mat.CreateSurfaceOutput().ConnectToSource(sh.ConnectableAPI(), "surface")
+        looks[part] = mat
+    UsdGeom.Scope.Define(st, "/Avocado/PhysicsMaterials")
+    UsdGeom.Scope.Define(st, "/Avocado/Pieces")
+    vs = R.GetVariantSets().AddVariantSet("fidelity")
+    for v in ("preview", "production"):
+        vs.AddVariant(v)
+    vs.SetVariantSelection("preview")
+    lib = Path(parts_lib).resolve()
+    rel_lib = "./" + lib.name if lib.parent == path.resolve().parent else str(lib)
+    for pc in state["pieces"]:
+        P = f"/Avocado/Pieces/{pc['name']}"
+        x = UsdGeom.Xform.Define(st, P)
+        prim = x.GetPrim()
+        UsdPhysics.RigidBodyAPI.Apply(prim)
+        mp = pc["mass"]
+        ma = UsdPhysics.MassAPI.Apply(prim)
+        ma.CreateMassAttr(float(mp["mass_kg"]))
+        ma.CreateCenterOfMassAttr(Gf.Vec3f(*map(float, mp["com"])))
+        ma.CreateDiagonalInertiaAttr(Gf.Vec3f(*map(float, mp["principal"])))
+        ax = mp["axes"] if np.linalg.det(mp["axes"]) > 0 else mp["axes"] * np.array([1, 1, -1])
+        q = Gf.Matrix3d(*ax.T.ravel().tolist()).ExtractRotation().GetQuat()     # rows = principal axes (row vectors)
+        ma.CreatePrincipalAxesAttr(Gf.Quatf(q))
+        attr(prim, "sgt:fluents", S.StringArray, Vt.StringArray(pc["fluents"]))
+        attr(prim, "sgt:massSource", S.String, "label field (food/avocado.py tissue_of) x tissue densities")
+        attr(prim, "sgt:tissueMass_g", S.String, json.dumps({k: round(v, 3) for k, v in mp["groups_g"].items()}))
+        attr(prim, "int:role", S.String, pc["intent"]["role"])
+        attr(prim, "int:edibleMass_g", S.Double, float(pc["intent"]["edible_g"]))
+        attr(prim, "int:remnants_g", S.String, json.dumps(pc["intent"]["remnants_g"]))
+        attr(prim, "int:servable", S.Bool, bool(pc["intent"]["servable"]))
+        vis = UsdGeom.Scope.Define(st, P + "/Visual")
+        for mesh_piece, parts in pc["meshes"]:
+            for part in parts:
+                g = UsdGeom.Mesh.Define(st, f"{P}/Visual/{mesh_piece}_{part}")
+                g.GetPrim().GetReferences().AddReference(rel_lib, f"/Lib/{mesh_piece}/{part}")
+                UsdShade.MaterialBindingAPI.Apply(g.GetPrim()).Bind(looks[part])
+        if pc.get("production"):
+            vs.SetVariantSelection("production")
+            with vs.GetVariantEditContext():
+                pr = UsdGeom.Xform.Define(st, P + "/Production")
+                pr.GetPrim().GetReferences().AddReference(str(Path(pc["production"]).resolve()))
+                UsdGeom.Imageable(vis.GetPrim()).MakeInvisible()
+            vs.SetVariantSelection("preview")
+        UsdGeom.Scope.Define(st, P + "/Collision")
+        mats = {}
+        for i, h in enumerate(pc.get("collision", [])):
+            s = h["surface"]
+            if s not in mats:
+                c = state["contact"][s]
+                mpath = f"/Avocado/PhysicsMaterials/{pc['name']}_{s}"
+                pm = UsdShade.Material.Define(st, mpath)
+                pa = UsdPhysics.MaterialAPI.Apply(pm.GetPrim())
+                pa.CreateStaticFrictionAttr(c["mu"])
+                pa.CreateDynamicFrictionAttr(c["mu"])
+                pa.CreateRestitutionAttr(0.0)
+                pm.GetPrim().AddAppliedSchema("PhysxMaterialAPI")
+                m_eff = float(mp["mass_kg"])
+                attr(pm.GetPrim(), "physxMaterial:compliantContactStiffness", S.Float, c["k_N_per_m"])
+                attr(pm.GetPrim(), "physxMaterial:compliantContactDamping", S.Float,
+                     2 * c["damping_ratio"] * math.sqrt(c["k_N_per_m"] * m_eff))
+                attr(pm.GetPrim(), "sgt:kSource", S.String, f"{c['k_source']} [{c['k_status']}]")
+                attr(pm.GetPrim(), "sgt:muSource", S.String, c["mu_source"])
+                if c["bruise_pressure_kPa"]:
+                    attr(pm.GetPrim(), "sgt:bruisePressure_kPa", S.Double, c["bruise_pressure_kPa"])
+                attr(pm.GetPrim(), "sgt:fleshE_MPa", S.Double, c["E_MPa"])
+                mats[s] = pm
+            g = UsdGeom.Mesh.Define(st, f"{P}/Collision/hull_{i}")
+            g.CreatePointsAttr(Vt.Vec3fArray.FromNumpy(np.asarray(h["vertices"], np.float32)))
+            g.CreateFaceVertexCountsAttr(Vt.IntArray([3] * len(h["faces"])))
+            g.CreateFaceVertexIndicesAttr(Vt.IntArray.FromNumpy(np.asarray(h["faces"], np.int32).ravel()))
+            g.CreatePurposeAttr(UsdGeom.Tokens.guide)
+            UsdPhysics.CollisionAPI.Apply(g.GetPrim())
+            UsdPhysics.MeshCollisionAPI.Apply(g.GetPrim()).CreateApproximationAttr("convexHull")
+            UsdShade.MaterialBindingAPI.Apply(g.GetPrim()).Bind(mats[s], UsdShade.Tokens.weakerThanDescendants, "physics")
+            attr(g.GetPrim(), "sgt:surface", S.String, s)
+    UsdGeom.Scope.Define(st, "/Avocado/Bonds")
+    for b in state["bonds"]:
+        j = UsdPhysics.FixedJoint.Define(st, f"/Avocado/Bonds/{b.name}")
+        j.CreateBody0Rel().SetTargets([f"/Avocado/Pieces/{b.body0}"])
+        j.CreateBody1Rel().SetTargets([f"/Avocado/Pieces/{b.body1}"])
+        c = Gf.Vec3f(*map(float, inst.avo.seed_c))
+        j.CreateLocalPos0Attr(c)
+        j.CreateLocalPos1Attr(c)
+        j.CreateBreakForceAttr(float(b.force_cap_N))
+        j.CreateBreakTorqueAttr(float(b.torque_cap_Nm))
+        jp = j.GetPrim()
+        attr(jp, "sgt:bondType", S.String, b.kind)
+        attr(jp, "sgt:ontologyClass", S.String, T.ONT + "force-dynamics#" + b.kind)
+        attr(jp, "sgt:breaksBy", S.String, b.breaks_by)
+        attr(jp, "sgt:law", S.String, b.law)
+        attr(jp, "sgt:branchOnBreak", S.String, b.branch_on_break)
+    UsdGeom.Scope.Define(st, "/Avocado/Tokens")
+    for tk in state["tokens"]:
+        p = UsdGeom.Scope.Define(st, f"/Avocado/Tokens/{tk['token']}").GetPrim()
+        attr(p, "sgt:mode", S.String, tk["mode"])
+        attr(p, "sgt:step", S.String, T.ONT + "preparation#" + tk["step"])
+        attr(p, "sgt:forceTemplate", S.String, tk["template"] or "")
+        attr(p, "sgt:corridor", S.String, tk["corridor"] or "")
+        attr(p, "sgt:law", S.String, tk["law"])
+        attr(p, "sgt:args", S.String, json.dumps(tk["args"], default=str))
+        attr(p, "sgt:params", S.String, json.dumps(tk["params"], default=str))
+        attr(p, "sgt:pre", S.String, T.l3().AXIOMS[tk["token"]]["pre_text"])
+        attr(p, "sgt:branches", S.StringArray, Vt.StringArray(list(T.l3().AXIOMS[tk["token"]]["branches"])))
+        attr(p, "sgt:loads", S.StringArray, Vt.StringArray(tk["loads"]))
+        attr(p, "sgt:lowerEdge", S.String, tk["lower"] or "")
+        attr(p, "sgt:upperEdge", S.StringArray, Vt.StringArray(tk["upper"]))
+        attr(p, "int:telos", S.String, (T.ONT + "preparation#" + tk["telos"]) if tk["telos"] else "")
+        attr(p, "int:prohibited", S.StringArray, Vt.StringArray(tk["prohibited"]))
+    st.GetRootLayer().Save()
+    return path
+
+
+# ================================================================================================ MJCF
+def write_mjcf(state, inst, path, z0=0.05):
+    from xml.sax.saxutils import quoteattr
+    cols = part_colours(inst)
+    L = ['<mujoco model=%s>' % quoteattr(f"{inst.name}_{state['state_key']}"),
+         f'  <compiler angle="radian" meshdir="{inst.mesh_dir.resolve()}" autolimits="true"/>',
+         '  <option timestep="0.001" cone="elliptic" impratio="10"/>', '  <asset>']
+    used = set()
+    for pc in state["pieces"]:
+        for mesh_piece, parts in pc["meshes"]:
+            for part in parts:
+                key = f"v_{mesh_piece}_{part}"
+                if key not in used:
+                    f = next(p["file"] for p in inst.meshes["pieces"][mesh_piece]["parts"] if p["part"] == part)
+                    L.append(f'    <mesh name="{key}" file="{f}"/>')
+                    used.add(key)
+        for i, h in enumerate(pc.get("collision", [])):
+            v = " ".join(f"{x:.5f}" for x in np.asarray(h["vertices"]).ravel())
+            L.append(f'    <mesh name="h_{pc["name"]}_{i}" vertex="{v}"/>')
+    for part, rgb in cols.items():
+        L.append(f'    <material name="m_{part}" rgba="{rgb[0]:.3f} {rgb[1]:.3f} {rgb[2]:.3f} 1" '
+                 f'specular="{0.5 if part == "skin" else 0.3}" shininess="{1 - ROUGH[part]:.2f}"/>')
+    L += ['  </asset>', '  <worldbody>']
+    for pc in state["pieces"]:
+        mp = pc["mass"]
+        I = mp["inertia"]
+        L.append(f'    <body name="{pc["name"]}" pos="0 0 {z0}">')
+        L.append('      <freejoint/>')
+        L.append(f'      <inertial pos="{mp["com"][0]:.6f} {mp["com"][1]:.6f} {mp["com"][2]:.6f}" mass="{mp["mass_kg"]:.6f}" '
+                 f'fullinertia="{I[0,0]:.4e} {I[1,1]:.4e} {I[2,2]:.4e} {I[0,1]:.4e} {I[0,2]:.4e} {I[1,2]:.4e}"/>')
+        for mesh_piece, parts in pc["meshes"]:
+            for part in parts:
+                L.append(f'      <geom type="mesh" mesh="v_{mesh_piece}_{part}" material="m_{part}" contype="0" '
+                         f'conaffinity="0" group="1" mass="0"/>')
+        for i, h in enumerate(pc.get("collision", [])):
+            c = state["contact"][h["surface"]]
+            k = c["k_N_per_m"] / mp["mass_kg"]           # constraint-space stiffness ~ k / m_eff (contact on ground)
+            b = 2 * c["damping_ratio"] * math.sqrt(k)
+            L.append(f'      <geom name="{pc["name"]}_hull_{i}" type="mesh" mesh="h_{pc["name"]}_{i}" group="3" mass="0" '
+                     f'friction="{c["mu"]:.3f} 0.005 0.0001" solref="{-k:.1f} {-b:.2f}" solimp="0.95 0.99 0.001" '
+                     f'rgba="0.8 0.2 0.2 0.3"/>')
+        L.append('    </body>')
+    L.append('  </worldbody>')
+    if state["bonds"]:
+        L.append('  <equality>')
+        for b in state["bonds"]:
+            L.append(f'    <weld name="{b.name}" body1="{b.body0}" body2="{b.body1}" solref="0.004 1"/>')
+        L.append('  </equality>')
+    L.append('  <custom>')
+    L.append(f'    <text name="sgt:fluents" data="{";".join(state["fluents"])}"/>')
+    for b in state["bonds"]:
+        L.append(f'    <numeric name="bond:{b.name}:torque_cap_Nm" data="{b.torque_cap_Nm:.6g}"/>')
+        L.append(f'    <numeric name="bond:{b.name}:force_cap_N" data="{b.force_cap_N:.6g}"/>')
+        L.append(f'    <text name="bond:{b.name}:breaks_by" data="{b.breaks_by} -> {b.branch_on_break}"/>')
+    for j, tk in enumerate(state["tokens"]):
+        tag = "_".join(str(v) for v in tk["args"].values() if isinstance(v, (str, int)) and not isinstance(v, bool))
+        L.append(f'    <text name="token:{j}:{tk["token"]}{(":" + tag) if tag else ""}" data="{tk["mode"]}: {tk["law"]}"/>')
+    L += ['  </custom>', '</mujoco>']
+    Path(path).write_text("\n".join(L) + "\n")
+    return Path(path)
+
+
+class MujocoBondMonitor:
+    """Breaks a bond (deactivates its weld) when the weld's constraint wrench exceeds the bond's capacity; reports
+    the break as the force-dynamic event the L3 branch names. Call step(model, data) after each mj_step.
+    Not yet exercised in a stepped simulation (2026-12-04: compile-checked only)."""
+
+    def __init__(self, model, state):
+        import mujoco
+        self.mj = mujoco
+        self.caps = {}
+        for b in state["bonds"]:
+            i = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, b.name)
+            self.caps[i] = (b, b.force_cap_N, b.torque_cap_Nm)
+        self.broken = []
+
+    def step(self, model, data, t=None):
+        mj = self.mj
+        for i, (b, Fcap, Tcap) in self.caps.items():
+            if not data.eq_active[i]:
+                continue
+            rows = [r for r in range(data.nefc) if data.efc_type[r] == mj.mjtConstraint.mjCNSTR_EQUALITY
+                    and data.efc_id[r] == i]
+            if len(rows) < 6:
+                continue
+            f = data.efc_force[rows]
+            F, Tq = float(np.linalg.norm(f[:3])), float(np.linalg.norm(f[3:6]))
+            if F > Fcap or Tq > Tcap:
+                data.eq_active[i] = 0
+                self.broken.append(dict(bond=b.name, t=t, F_N=F, T_Nm=Tq, branch=b.branch_on_break,
+                                        event="InterfaceFracture" if b.branch_on_break == "clean" else "BulkTear"))
+        return self.broken
