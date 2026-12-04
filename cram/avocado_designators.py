@@ -24,7 +24,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 EXPLORER = HERE.parent / "avocado_explorer"
-LIVE_FILE = HERE / "cramera_data_lab" / "kb" / "avocado-live-designators.ttl"
+# one live A-box file per process: three benchmark processes once shared one fixed file, so each design's decisions
+# read the others' pieces and commitments (a CutRoundSeed role without a referent on 9 of 90 fruits, 2026-12-04)
+LIVE_FILE = Path(os.environ.get("AVOCADO_LIVE_KB") or
+                 HERE / "cramera_data_lab" / "kb" / f"avocado-live-designators-{os.getpid()}.ttl")
 
 STUCK_BOUND, TORN_BOUND, BRUISE_BOUND = 0.05, 0.6, 0.02          # the mission's bounds (avocado_agent / vignette run)
 ROUTES = ("halve", "quarter")                                    # preference order (rank)
@@ -42,6 +45,8 @@ class KnowRob:
             sys.path.insert(0, str(EXPLORER))
         self.k, self.decisions, self.trace = k, {}, []
         self.proc, self.dirty, self.load_s = None, True, None
+        import atexit
+        atexit.register(lambda: (self.close(), LIVE_FILE.unlink(missing_ok=True)))
 
     def assert_facts(self, **section):
         """add or replace parts of the decision facts (routes, forces, belief, commitments, pieces, request)"""
