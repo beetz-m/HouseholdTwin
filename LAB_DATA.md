@@ -14,3 +14,15 @@ Regenerate instead (GPU PC): scripts/build_food_assets.py (avocado seed 4), then
 avocado_explorer/export_meshes.py (needs manifold3d and shapely). Unpack in the repo root:
 
     git show origin/lab-data:avocado_explorer_data.tar.gz > avocado_explorer_data.tar.gz && tar xzf avocado_explorer_data.tar.gz
+
+`garmi_hands_data.tar.gz` (sha256 starts with 399ca2f6988a45b3): the Fourier 6-DoF dexterous hand that the GARMI
+variant `hands` mounts (cram/garmi_compact.py), for machines without WindRobotLibrary's `vendor/` folder. It is an
+unmodified copy of `Dexterous_hand/fourier_hand_6dof/` from https://github.com/FFTAI/Wiki-GRx-Models (commit
+7d96c758f048fe1bf92b3258864d94771ae0c093; 2 URDFs, 24 meshes), **GPL-3.0**, with its LICENSE, UPSTREAM_COMMIT and a
+NOTICE. It unpacks to `cram/robots/fourier_hand_6dof/` (gitignored); garmi_compact.py references it in place
+(main 02759ca and later; `FOURIER_HAND_DIR` still wins). Unpack in the repo root, then rebuild the variant:
+
+    git show origin/lab-data:garmi_hands_data.tar.gz > garmi_hands_data.tar.gz && tar xzf garmi_hands_data.tar.gz
+    cram/run_garmi.sh python cram/garmi_compact.py hands
+
+The variants `hybrid` and `toolchanger` need no extra data: their meshes come from garmi_description in the ROS workspace.
