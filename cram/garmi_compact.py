@@ -24,7 +24,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT_DIR = HERE / "robots"
 VARIANTS = ("hybrid", "toolchanger", "hands")
-FOURIER = Path(os.environ.get("FOURIER_HAND_DIR", Path.home() / "WORK/WindRobotLibrary/vendor/rd/Wiki-GRx-Models/Dexterous_hand/fourier_hand_6dof"))
+FOURIER_PACKED = HERE / "robots" / "fourier_hand_6dof"   # the lab-data package garmi_hands_data.tar.gz (GPL-3, gitignored)
+FOURIER = Path(os.environ.get("FOURIER_HAND_DIR") or (FOURIER_PACKED if FOURIER_PACKED.is_dir() else
+               Path.home() / "WORK/WindRobotLibrary/vendor/rd/Wiki-GRx-Models/Dexterous_hand/fourier_hand_6dof"))
 BASE_SIZE = (0.52, 0.52, 0.20)          # x, y, z of the compact base body (m)
 RISER_Z = 0.21865                        # chassis_link -> riser_link in garmi.urdf (kept: the lift stands on the riser)
 HIDE = {"chassis_link", "left_side_cover_link", "right_side_cover_link", "front_cover_link", "rear_cover_link",
@@ -104,7 +106,8 @@ def changer_plate(links, side):
 
 def dexterous_hand(r, links, side):
     """A five-finger dexterous hand (Fourier 6-DoF hand: 5 fingers, 6 actuated joints, 11 with mimics; GPL-3,
-    referenced in place from FOURIER_HAND_DIR, never copied) on the FR3 flange through a 20 mm adapter, fingers along
+    referenced in place, never copied into the twin: FOURIER_HAND_DIR, else the unpacked lab-data package
+    cram/robots/fourier_hand_6dof/, else WindRobotLibrary's vendor/) on the FR3 flange through a 20 mm adapter, fingers along
     the flange's z; the Franka hand loses its geometry (links stay for CRAM's Garmi class)."""
     strip(links, [f"{side}_fr3_hand", f"{side}_fr3_leftfinger", f"{side}_fr3_rightfinger"])
     hidden_fingers(links, side)

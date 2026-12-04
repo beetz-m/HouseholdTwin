@@ -17,6 +17,7 @@ avocado_explorer/build/
 *.egg-info/
 cram/appearance_build/
 cram/robots/garmi_*/
+cram/robots/fourier_hand_6dof/
 data/apartment_colours_*.png
 cram/cramera_data_sandwich/
 
