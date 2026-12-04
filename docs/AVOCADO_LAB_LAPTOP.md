@@ -92,11 +92,15 @@ the same environment as the lab (step 2). The 3D parts ship in the `lab-data` br
 ```bash
 cd ~/Documents/HouseholdTwin
 git show origin/lab-data:avocado_explorer_data.tar.gz > avocado_explorer_data.tar.gz && tar xzf avocado_explorer_data.tar.gz
-sha256sum avocado_explorer_data.tar.gz     # starts with 3b66bf0426fbc9fe
+sha256sum avocado_explorer_data.tar.gz     # starts with 3524ac81351426c0
 avocado_explorer/run.sh                    # http://127.0.0.1:8774/ (AVOCADO_EXPLORER_PORT if taken)
 ```
 
-`run.sh` prints `22/22 agree with the gold` before it starts the server. See `avocado_explorer/README.md`.
+`run.sh` prints `50/50 agree with the gold` before it starts the server. The package also carries the scene-graph
+template's structural changes (`assets/food/avocado_4/sgt/changes.json`), which the knowledge base turns into chapter
+11, "How actions change the structure" (`http://127.0.0.1:8774/?ch=change`): the KnowRob goals `state(C)`,
+`animate(T)` and `highlight(X, Role)` draw a configuration, play a change, and colour pieces and bonds by their role.
+Without that file the explorer still runs, without chapter 11's answers. See `avocado_explorer/README.md`.
 
 ## The hub (top-level interface)
 
