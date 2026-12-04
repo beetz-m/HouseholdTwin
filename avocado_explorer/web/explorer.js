@@ -676,7 +676,7 @@ function renderKnowrob() {
   const intro = document.createElement("div"); intro.className = "small";
   intro.textContent = STATIC
     ? "KnowRob entity queries over the avocado knowledge base. This static page shows the answers recorded by krrood; the local explorer (avocado_explorer/run.sh) answers any query live."
-    : "KnowRob entity queries over the avocado knowledge base, answered live by krrood in two worlds: open (a missing fact proves nothing) and declared closure (the part graph and the steps declared complete). Visualization goals: show(X[, red|amber|green|blue|grey]), focus(X), label(X, Text), cut(none|quarter|halves). An answer that shows pieces (halves, quarters, slices, or what links to them: routes, states, scenes) turns the view to the board of pieces.";
+    : "KnowRob entity queries over the avocado knowledge base, answered live by krrood in two worlds: open (a missing fact proves nothing) and declared closure (the part graph and the steps declared complete). Visualization goals: show(X[, red|amber|green|blue|grey]), focus(X), label(X, Text), cut(none|quarter|halves), and for the structural changes state(C) (draw a piece configuration), animate(T) (play a change) and highlight(X, created|kept|reshaped|removed|broken|remnant|food). An answer that shows pieces (halves, quarters, slices, or what links to them: routes, states, scenes) turns the view to the board of pieces; one with state or animate to its configuration (click a row to switch).";
   host.append(intro);
   const ta = document.createElement("textarea"); ta.id = "kq"; ta.spellcheck = false; ta.setAttribute("aria-label", "KnowRob query");
   ta.value = S.lastQuery || "entity(P, [a, 'EdiblePart']), show(P, green), cut(quarter)";
