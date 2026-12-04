@@ -68,9 +68,11 @@ class PrepViews(avokb.Views):
 
 
 class ExplorerKB(avokb.AvocadoKB):
+    FILES = avokb.FILES + avokb.CHANGE_FILES
+
     def __init__(self, live: bool = False):
-        super().__init__(live=live)
-        self.views = PrepViews(avokb.LIVE_FILE if self.live else None)
+        super().__init__(live=live, files=self.FILES, closure=avokb.EXPLORER_CLOSURE)
+        self.views = PrepViews(avokb.LIVE_FILE if self.live else None, files=self.FILES)
 
     def ask(self, query: str, maximum_rows: int = 500, scene: bool = False) -> dict:
         """as avokb, but the structural-change individuals (change_kb.py: cfg.., chg..) are shown by their labels

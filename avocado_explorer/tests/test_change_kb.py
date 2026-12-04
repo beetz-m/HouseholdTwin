@@ -74,7 +74,7 @@ def test_lineage_conserves_mass():
 
 def test_views_show_configured_pieces_and_bonds():
     import explorer_kb
-    v = explorer_kb.PrepViews()
+    v = explorer_kb.PrepViews(files=explorer_kb.ExplorerKB.FILES)
     from rdflib import RDF
     piece = next(v.g.subjects(RDF.type, v.AVO.ConfiguredPiece))
     own = sorted(str(o) for o in v.g.objects(piece, v.AVO.configMesh))

@@ -32,6 +32,11 @@ HERE = Path(__file__).resolve().parent
 BUILD = HERE / "build"
 FILES = [BUILD / "avocado-tbox.ttl", BUILD / "avocado-abox.ttl"]
 CLOSURE = BUILD / "avocado-closure.ttl"
+# the explorer's structural changes (change_kb.py) live in files of their own, loaded only by the explorer
+# (explorer_kb.py): the lab's decision knowledge base (cram/avocado_designators.py) rebuilds avokb per decision, and
+# 400 changes made each rebuild slow (benchmark 2026-12-04: 95 s -> 85 min per fruit)
+CHANGE_FILES = [BUILD / "avocado-change-abox.ttl"]
+EXPLORER_CLOSURE = BUILD / "avocado-closure-explorer.ttl"
 LIVE_FILE = BUILD / "avocado-live.ttl"      # the lab's live structures (live_kb.py), when a lab runs
 COLOURS = {"red", "amber", "green", "blue", "grey"}
 VIZ = {"show": (1, 2), "focus": (1,), "label": (2,), "cut": (1,), "highlight": (1, 2),   # highlight = show (nacelle)
@@ -176,10 +181,10 @@ class Views:
     SCENE_LINKS = LINKS + ["usesInstrument", "threatens", "concernsPart", "beliefAbout", "stateOf", "lawAffects",
                            "prevents", "guardPrevents", "chosenFrom", "isPhaseOf", "estimates"]
 
-    def __init__(self, live=None):
+    def __init__(self, live=None, files=None):
         from rdflib import Graph, Namespace
         self.g = Graph()
-        for f in FILES + ([live] if live else []):
+        for f in (files or FILES) + ([live] if live else []):
             self.g.parse(f)
         self.AVO = Namespace(questions()["prefixes"]["avo"])
 
@@ -227,7 +232,7 @@ class Views:
 
 # ------------------------------------------------------------------------------------------------ the engine
 class AvocadoKB:
-    def __init__(self, live: bool = False):
+    def __init__(self, live: bool = False, files=None, closure=None):
         from krrood.ontomatic.knowrob_queries.closure import DeclaredClosure
         from krrood.ontomatic.knowrob_queries.engine import KnowRobQueryEngine, WorldAnswer
         from krrood.ontomatic.owl_import.class_generation import OntologyIndividual
@@ -240,16 +245,17 @@ class AvocadoKB:
                 return super().shown_value(value)
 
         WorldAnswer.maximum_shown_undetermined = 10_000
-        missing = [f for f in FILES + [CLOSURE] if not f.exists()]
+        base, closure = list(files or FILES), closure or CLOSURE
+        missing = [f for f in base + [closure] if not f.exists()]
         if missing:
             raise SystemExit(f"missing {', '.join(map(str, missing))}: run avocado_explorer/build_kb.py")
         q = questions()
         self.prefixes = q["prefixes"]
-        files = FILES + ([LIVE_FILE] if live and LIVE_FILE.exists() else [])
+        files = base + ([LIVE_FILE] if live and LIVE_FILE.exists() else [])
         self.live = live and LIVE_FILE.exists()
         self.kb = OntologyKnowledgeBase.from_files([str(f) for f in files])
-        self.engine = Engine(self.kb, self.prefixes, q["default_namespace"], closure=DeclaredClosure.from_turtle(CLOSURE))
-        self.views = Views(LIVE_FILE if self.live else None)
+        self.engine = Engine(self.kb, self.prefixes, q["default_namespace"], closure=DeclaredClosure.from_turtle(closure))
+        self.views = Views(LIVE_FILE if self.live else None, files=base)
 
     def ask(self, query: str, maximum_rows: int = 500, scene: bool = False) -> dict:
         """scene: the view commands name the CRAMERA kitchen's body patterns ("bodies") instead of the explorer's meshes;

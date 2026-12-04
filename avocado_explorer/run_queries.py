@@ -46,7 +46,7 @@ def main() -> int:
     kb = explorer_kb.ExplorerKB()
     load_s = round(time.time() - t0, 1)
     g = Graph()
-    for f in avokb.FILES:
+    for f in explorer_kb.ExplorerKB.FILES:
         g.parse(f)
     q = avokb.questions()
     out, bad = [], 0

@@ -34,7 +34,7 @@ PARTS = HERE / "build/web/parts.json"
 def graph():
     from rdflib import Graph
     g = Graph()
-    for f in avokb.FILES:
+    for f in avokb.FILES + avokb.CHANGE_FILES:
         g.parse(f)
     return g
 
