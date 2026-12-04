@@ -15,10 +15,10 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 2.9 of 5 (+-0.4); the pit is about 40 mm long. It is ripe enough to halve. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 3 (segment 4): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "said": "Halves or slices? It is about stage 2.9 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9884165162108056,
+  "twist": 0.9872762932960389,
   "spoon": 25.0
  },
  "truth": {
@@ -43,11 +43,11 @@
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 2.9700055639787246,
-  "stage_sd": 0.39303985783874623,
-  "stage_sd_exam": 0.3948671174203292,
-  "stage_q05": 2.380777183904143,
-  "stage_q95": 3.672003776406678,
+  "stage_mean": 2.948641406539796,
+  "stage_sd": 0.380176797415923,
+  "stage_sd_exam": 0.40427812307618893,
+  "stage_q05": 2.3890840928707973,
+  "stage_q95": 3.725778526035692,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 54.4
+ "seconds": 101.2
 }

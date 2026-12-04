@@ -3,7 +3,7 @@
  "robot": "toolchanger",
  "verdicts": {
   "S1": "PARTLY",
-  "S2": "SHOWN",
+  "S2": "PARTLY",
   "S3": "SHOWN",
   "S4": "PARTLY",
   "S5": "PARTLY",
@@ -15,22 +15,22 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 2.8 of 5 (+-0.4); the pit is about 40 mm long. With a grip gentle enough not to bruise it, the halves could most likely tear the flesh (P 0.61; I accept at most 0.6). Quartering needs a quarter of the twist, so I will quarter it and serve slices instead of halves. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 3 (segment 4): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "said": "Halves or slices? I will not press it: with this instrument any useful press could bruise it. It is about stage 2.8 of 5 (+-1.0); the pit is about 47 mm long. It is ripe enough to halve. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Quarter 1 tore at the pit; the others come off one at a time. Quarter 2 tore at the pit; the others come off one at a time. Quarter 3 tore at the pit; the others come off one at a time. Flesh is coming away on quarter 2 (segment 5): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9879466965115815,
+  "twist": 0.9875418955628855,
   "spoon": 25.0
  },
  "truth": {
-  "stage": 2.7598504201195295,
-  "stage_at_decision": 2.7598504201195295,
-  "stage_at_exam": 2.7598504201195295,
+  "stage": 1.8806016664196261,
+  "stage_at_decision": 1.8806016664196261,
+  "stage_at_exam": 1.8806016664196261,
   "p_halve": {
-   "torn": 0.6166666666666667,
-   "stuck": 0.0
+   "torn": 0.0,
+   "stuck": 0.9833333333333333
   },
   "p_quarter": {
-   "torn": 0.65,
+   "torn": 1.0,
    "stuck": 0.0
   },
   "rule_route": null,
@@ -43,11 +43,11 @@
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 2.803724604576393,
-  "stage_sd": 0.38342480450764405,
-  "stage_sd_exam": 0.3911819197447575,
-  "stage_q05": 2.2607243107636243,
-  "stage_q95": 3.5506955685787647,
+  "stage_mean": 2.778625000630864,
+  "stage_sd": 1.0640134667053966,
+  "stage_sd_exam": 1.0381488377139734,
+  "stage_q05": 1.1764974803426835,
+  "stage_q95": 4.428930917054177,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 54.9
+ "seconds": 97.1
 }

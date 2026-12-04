@@ -15,39 +15,39 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 2.8 of 5 (+-1.0); the pit is about 40 mm long. Cutting it now could not come apart (P 0.28; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 3 (segment 4): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
+ "said": "Halves or slices? It is about stage 2.8 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.29; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. Last time one like this tore (halves stuck at stage 3.9); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
  "decision_limits": {
   "cut": 15.0,
-  "twist": 0.09374242541109265,
+  "twist": 0.0911740617159188,
   "spoon": 15.0
  },
  "truth": {
-  "stage": 3.9082518451308075,
-  "stage_at_decision": 3.9082518451308075,
-  "stage_at_exam": 2.7598504201195295,
+  "stage": 2.9532038039365434,
+  "stage_at_decision": 2.9532038039365434,
+  "stage_at_exam": 1.8806016664196261,
   "p_halve": {
    "torn": 0.0,
    "stuck": 1.0
   },
   "p_quarter": {
    "torn": 0.0,
-   "stuck": 0.0
+   "stuck": 0.45
   },
-  "rule_route": "quarter",
+  "rule_route": null,
   "bruised": false,
   "squeeze_bruised": false,
   "remnant": 0.0,
   "twist_needed_Nm": null,
   "twist_outcome": null,
-  "peel_ok": 3,
+  "peel_ok": 0,
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 3.736205763491027,
-  "stage_sd": 0.8467406011167066,
-  "stage_sd_exam": 1.0318820327870086,
-  "stage_q05": 1.1851563904384006,
-  "stage_q95": 4.43249645030758,
+  "stage_mean": 3.596782278627126,
+  "stage_sd": 0.8780199704401627,
+  "stage_sd_exam": 1.0376189070140216,
+  "stage_q05": 1.1752648911820767,
+  "stage_q95": 4.427689803297207,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
@@ -55,7 +55,7 @@
  },
  "novel": {
   "flagged": false,
-  "hi": 4.2
+  "hi": 4.48
  },
  "withheld": false,
  "served": true,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 97.1
+ "seconds": 153.6
 }

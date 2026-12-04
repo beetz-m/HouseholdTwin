@@ -5,32 +5,32 @@
   "S1": "PARTLY",
   "S2": "SHOWN",
   "S3": "PARTLY",
-  "S4": "NOT REACHED",
-  "S5": "NOT REACHED",
+  "S4": "PARTLY",
+  "S5": "PARTLY",
   "S6": "NOT REACHED",
-  "S7": "NOT REACHED",
-  "S8": "NOT REACHED",
-  "S9": "NOT REACHED",
+  "S7": "PARTLY",
+  "S8": "PARTLY",
+  "S9": "PARTLY",
   "S10": "PARTLY"
  },
- "route": null,
+ "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 1.7 of 5 (+-0.4); the pit is about 40 mm long. Cutting it now could most likely tear the flesh (P 0.97; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
+ "said": "Halves or slices? It is about stage 1.8 of 5 (+-0.5); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.92; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is within the margin. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Quarter 1 tore at the pit; the others come off one at a time. Quarter 2 tore at the pit; the others come off one at a time. Quarter 3 tore at the pit; the others come off one at a time. Flesh is coming away on quarter 2 (segment 5): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9865325559744782,
+  "twist": 0.9841429425820446,
   "spoon": 25.0
  },
  "truth": {
-  "stage": 2.6391810989888853,
-  "stage_at_decision": null,
+  "stage": 2.3924885738351604,
+  "stage_at_decision": 2.3924885738351604,
   "stage_at_exam": 1.8325661492963359,
   "p_halve": {
-   "torn": 0.6166666666666667,
+   "torn": 0.8333333333333334,
    "stuck": 0.0
   },
   "p_quarter": {
-   "torn": 0.7,
+   "torn": 0.9833333333333333,
    "stuck": 0.0
   },
   "rule_route": null,
@@ -39,15 +39,15 @@
   "remnant": 0.0,
   "twist_needed_Nm": null,
   "twist_outcome": null,
-  "peel_ok": null,
-  "peel_n": null
+  "peel_ok": 0,
+  "peel_n": 4
  },
  "belief": {
-  "stage_mean": 2.4645687095862323,
-  "stage_sd": 0.3625894365414203,
-  "stage_sd_exam": 0.417531658459163,
-  "stage_q05": 1.1057742070306569,
-  "stage_q95": 2.4440927977450486,
+  "stage_mean": 2.3080728535409762,
+  "stage_sd": 0.3806196840017007,
+  "stage_sd_exam": 0.48633819900124253,
+  "stage_q05": 1.0917456955157512,
+  "stage_q95": 2.624856642878013,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
@@ -55,13 +55,13 @@
  },
  "novel": {
   "flagged": false,
-  "hi": null
+  "hi": 4.43
  },
  "withheld": false,
- "served": false,
+ "served": true,
  "account": {
   "bruise_named": false,
-  "deviation_named": false
+  "deviation_named": true
  },
- "seconds": 98.4
+ "seconds": 164.2
 }

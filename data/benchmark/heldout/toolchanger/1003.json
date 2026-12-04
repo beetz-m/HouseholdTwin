@@ -15,10 +15,10 @@
  },
  "route": "halve",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.6 of 5 (+-0.4); the pit is about 40 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day.",
+ "said": "Halves or slices? It is about stage 3.6 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9896166455261038,
+  "twist": 0.9893276782249397,
   "spoon": 25.0
  },
  "truth": {
@@ -37,21 +37,21 @@
   "bruised": true,
   "squeeze_bruised": false,
   "remnant": 0.0,
-  "twist_needed_Nm": 0.16027821213151092,
+  "twist_needed_Nm": 0.19711969896569898,
   "twist_outcome": "halved",
   "peel_ok": null,
   "peel_n": null
  },
  "belief": {
-  "stage_mean": 3.5120026775156292,
-  "stage_sd": 0.3431551480214706,
-  "stage_sd_exam": 0.4138889118589197,
-  "stage_q05": 2.954593209806035,
-  "stage_q95": 4.322952937979323,
-  "imagined_T_p5": 0.09146931294495747,
-  "imagined_T_p50": 0.12651596980773872,
-  "imagined_T_p95": 0.21425809550068187,
-  "imagined_T_quantile": 0.853
+  "stage_mean": 3.376514647175185,
+  "stage_sd": 0.2596189200625694,
+  "stage_sd_exam": 0.41646323299635907,
+  "stage_q05": 2.941622680893156,
+  "stage_q95": 4.316732624649024,
+  "imagined_T_p5": 0.09398086032682021,
+  "imagined_T_p50": 0.1432472901897242,
+  "imagined_T_p95": 0.24546563607951538,
+  "imagined_T_quantile": 0.747
  },
  "novel": {
   "flagged": false,
@@ -63,5 +63,5 @@
   "bruise_named": true,
   "deviation_named": false
  },
- "seconds": 59.8
+ "seconds": 115.3
 }

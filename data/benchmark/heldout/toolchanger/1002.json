@@ -15,43 +15,43 @@
  },
  "route": "halve",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 2.4 of 5 (+-0.4); the pit is about 40 mm long. Cutting it now could most likely tear the flesh (P 0.76; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day.",
+ "said": "Halves or slices? It is about stage 2.4 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.74; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. It tore. I stopped twisting. It held to the pit more firmly than I estimated. Halves would come out ragged. Same breakfast, different means: I will cut the torn halves into slices. Here is your avocado on toast: slices. I sliced instead of halving because the halves tore. With one like this I will slice from the start. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9874229127129581,
+  "twist": 0.985541173954625,
   "spoon": 25.0
  },
  "truth": {
-  "stage": 3.3539500140843512,
-  "stage_at_decision": 3.3539500140843512,
+  "stage": 3.1560649176889815,
+  "stage_at_decision": 3.1560649176889815,
   "stage_at_exam": 2.4497202068750914,
   "p_halve": {
-   "torn": 0.11666666666666667,
+   "torn": 0.16666666666666666,
    "stuck": 0.0
   },
   "p_quarter": {
-   "torn": 0.1,
+   "torn": 0.2,
    "stuck": 0.0
   },
   "rule_route": "halve",
   "bruised": true,
   "squeeze_bruised": false,
   "remnant": 0.0,
-  "twist_needed_Nm": 0.15362643354320332,
-  "twist_outcome": "halved",
-  "peel_ok": null,
-  "peel_n": null
+  "twist_needed_Nm": 0.2916836614082032,
+  "twist_outcome": "halved_torn",
+  "peel_ok": 0,
+  "peel_n": 8
  },
  "belief": {
-  "stage_mean": 3.252407470010744,
-  "stage_sd": 0.2665154781541305,
-  "stage_sd_exam": 0.39334384190598476,
-  "stage_q05": 1.764388984641459,
-  "stage_q95": 3.0357879589042156,
-  "imagined_T_p5": 0.09958732487093774,
-  "imagined_T_p50": 0.1623058182765229,
-  "imagined_T_p95": 0.3060992352888772,
-  "imagined_T_quantile": 0.393
+  "stage_mean": 2.8306715707737444,
+  "stage_sd": 0.24857352153007273,
+  "stage_sd_exam": 0.40986804836437424,
+  "stage_q05": 1.748072117943769,
+  "stage_q95": 3.0767742984595485,
+  "imagined_T_p5": 0.1166119412468895,
+  "imagined_T_p50": 0.2113266723646262,
+  "imagined_T_p95": 0.44840435116919475,
+  "imagined_T_quantile": 0.727
  },
  "novel": {
   "flagged": false,
@@ -61,7 +61,7 @@
  "served": true,
  "account": {
   "bruise_named": true,
-  "deviation_named": false
+  "deviation_named": true
  },
- "seconds": 112.5
+ "seconds": 182.2
 }

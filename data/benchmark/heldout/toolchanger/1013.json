@@ -15,10 +15,10 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.1 of 5 (+-0.4); the pit is about 40 mm long. It is ripe enough to halve. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 3 (segment 4): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "said": "Halves or slices? It is about stage 3.1 of 5 (+-0.4); the pit is about 47 mm long. With a grip gentle enough not to bruise it, the halves could tear the flesh (P 0.29; I accept at most 0.6). Quartering needs a quarter of the twist, so I will quarter it and serve slices instead of halves. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9892297626848868,
+  "twist": 0.9883713566444701,
   "spoon": 25.0
  },
  "truth": {
@@ -43,11 +43,11 @@
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 3.144151239594775,
-  "stage_sd": 0.39822518499175763,
-  "stage_sd_exam": 0.40298082364213955,
-  "stage_q05": 2.60474779899965,
-  "stage_q95": 3.8977419301883605,
+  "stage_mean": 3.1384485022879596,
+  "stage_sd": 0.4032413392056746,
+  "stage_sd_exam": 0.4024476202785228,
+  "stage_q05": 2.5975584068608812,
+  "stage_q95": 3.9061072363073652,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 50.7
+ "seconds": 101.4
 }

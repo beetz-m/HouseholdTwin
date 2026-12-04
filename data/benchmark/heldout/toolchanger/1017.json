@@ -15,22 +15,22 @@
  },
  "route": null,
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 1.6 of 5 (+-0.4); the pit is about 40 mm long. Cutting it now could most likely tear the flesh (P 0.97; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
+ "said": "Halves or slices? It is about stage 1.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.93; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9858561697419622,
+  "twist": 0.9844643984904344,
   "spoon": 25.0
  },
  "truth": {
-  "stage": 2.5434868395580352,
+  "stage": 2.393119840508133,
   "stage_at_decision": null,
   "stage_at_exam": 1.5442208376578397,
   "p_halve": {
-   "torn": 0.7166666666666667,
+   "torn": 0.8333333333333334,
    "stuck": 0.0
   },
   "p_quarter": {
-   "torn": 0.85,
+   "torn": 0.9833333333333333,
    "stuck": 0.0
   },
   "rule_route": null,
@@ -43,11 +43,11 @@
   "peel_n": null
  },
  "belief": {
-  "stage_mean": 2.3748706418846055,
-  "stage_sd": 0.32905802794571154,
-  "stage_sd_exam": 0.39470129922919167,
-  "stage_q05": 1.0657316403934456,
-  "stage_q95": 2.299120258560821,
+  "stage_mean": 2.2710813270435324,
+  "stage_sd": 0.35168013063205716,
+  "stage_sd_exam": 0.3968325366979066,
+  "stage_q05": 1.0656303652528423,
+  "stage_q95": 2.3080543271631044,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": false
  },
- "seconds": 102.7
+ "seconds": 129.3
 }

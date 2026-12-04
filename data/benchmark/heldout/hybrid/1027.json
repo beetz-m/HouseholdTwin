@@ -3,22 +3,22 @@
  "robot": "hybrid",
  "verdicts": {
   "S1": "PARTLY",
-  "S2": "SHOWN",
+  "S2": "PARTLY",
   "S3": "SHOWN",
   "S4": "PARTLY",
   "S5": "PARTLY",
-  "S6": "PARTLY",
+  "S6": "NOT REACHED",
   "S7": "PARTLY",
-  "S8": "SHOWN",
+  "S8": "PARTLY",
   "S9": "PARTLY",
   "S10": "PARTLY"
  },
- "route": "halve",
+ "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 4.0 of 5 (+-0.4); the pit is about 40 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day.",
+ "said": "Halves or slices? I will not press it: with this instrument any useful press could bruise it. It is about stage 2.8 of 5 (+-1.0); the pit is about 47 mm long. It is ripe enough to halve. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9893571776690231,
+  "twist": 0.9875418955628855,
   "spoon": 25.0
  },
  "truth": {
@@ -34,34 +34,34 @@
    "stuck": 0.0
   },
   "rule_route": "halve",
-  "bruised": true,
+  "bruised": false,
   "squeeze_bruised": false,
   "remnant": 0.0,
-  "twist_needed_Nm": 0.1291288768502559,
-  "twist_outcome": "halved",
-  "peel_ok": null,
-  "peel_n": null
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": 4,
+  "peel_n": 4
  },
  "belief": {
-  "stage_mean": 3.992210070697621,
-  "stage_sd": 0.31656997880425475,
-  "stage_sd_exam": 0.35651769783618714,
-  "stage_q05": 3.338129182296946,
-  "stage_q95": 4.515617263093941,
-  "imagined_T_p5": 0.07122226266780245,
-  "imagined_T_p50": 0.0992570453072741,
-  "imagined_T_p95": 0.14362398673750207,
-  "imagined_T_quantile": 0.833
+  "stage_mean": 2.846501113675488,
+  "stage_sd": 1.0397129759889132,
+  "stage_sd_exam": 1.0381488377139734,
+  "stage_q05": 1.1764974803426835,
+  "stage_q95": 4.428930917054177,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null
  },
  "novel": {
   "flagged": false,
-  "hi": 4.2
+  "hi": 4.43
  },
  "withheld": false,
  "served": true,
  "account": {
-  "bruise_named": true,
-  "deviation_named": false
+  "bruise_named": false,
+  "deviation_named": true
  },
- "seconds": 59.7
+ "seconds": 96.2
 }

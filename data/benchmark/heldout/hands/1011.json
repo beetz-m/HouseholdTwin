@@ -7,55 +7,55 @@
   "S3": "PARTLY",
   "S4": "PARTLY",
   "S5": "PARTLY",
-  "S6": "NOT REACHED",
+  "S6": "PARTLY",
   "S7": "PARTLY",
   "S8": "PARTLY",
   "S9": "PARTLY",
   "S10": "PARTLY"
  },
- "route": "quarter",
+ "route": "halve",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 2.8 of 5 (+-1.0); the pit is about 40 mm long. Cutting it now could not come apart (P 0.31; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 3 (segment 4): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
+ "said": "Halves or slices? It is about stage 2.9 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.26; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. They do not come apart with a grip that is safe for the flesh. Same breakfast, different means: I cut it once more, across, and lift the quarters off one by one; each needs a quarter of the twist. Here is your avocado on toast: quarters, sliced. I quartered it instead of halving because the halves would not twist apart with a grip that keeps the flesh unbruised. With one like this I will quarter it from the start.",
  "decision_limits": {
   "cut": 15.0,
-  "twist": 0.09373828355023027,
+  "twist": 0.09175672354377232,
   "spoon": 15.0
  },
  "truth": {
-  "stage": 3.835130393692755,
-  "stage_at_decision": 3.835130393692755,
+  "stage": 3.6728809882562277,
+  "stage_at_decision": 3.6728809882562277,
   "stage_at_exam": 2.8596292045658096,
   "p_halve": {
    "torn": 0.0,
    "stuck": 1.0
   },
   "p_quarter": {
-   "torn": 0.0,
+   "torn": 0.016666666666666666,
    "stuck": 0.0
   },
   "rule_route": "quarter",
   "bruised": false,
   "squeeze_bruised": false,
   "remnant": 0.0,
-  "twist_needed_Nm": null,
-  "twist_outcome": null,
+  "twist_needed_Nm": 0.11009544443306969,
+  "twist_outcome": "stuck",
   "peel_ok": 3,
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 3.8002856465863983,
-  "stage_sd": 0.8368425649186922,
-  "stage_sd_exam": 1.0298482369927937,
-  "stage_q05": 1.1886014435729546,
-  "stage_q95": 4.4327831324656835,
-  "imagined_T_p5": null,
-  "imagined_T_p50": null,
-  "imagined_T_p95": null,
-  "imagined_T_quantile": null
+  "stage_mean": 3.862129099887066,
+  "stage_sd": 0.7910667565518119,
+  "stage_sd_exam": 0.9555223718815639,
+  "stage_q05": 1.296557664379962,
+  "stage_q95": 4.397930771738894,
+  "imagined_T_p5": 0.05949405078442887,
+  "imagined_T_p50": 0.09175672354377232,
+  "imagined_T_p95": 0.09175672354377232,
+  "imagined_T_quantile": 0.313
  },
  "novel": {
   "flagged": false,
-  "hi": 4.2
+  "hi": 4.48
  },
  "withheld": false,
  "served": true,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 106.4
+ "seconds": 173.5
 }

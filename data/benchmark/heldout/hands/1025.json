@@ -15,15 +15,15 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.1 of 5 (+-1.0); the pit is about 40 mm long. Cutting it now could not come apart (P 0.16; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. This one is probably softer than any I have handled (P 0.51 that it is past stage 4.2). Quartering is also the gentler way, so I keep to it, working slower. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 1 (segment 1): lowering the angle. Flesh is coming away on quarter 1 (segment 2): finishing it with the spoon. Flesh is coming away on quarter 2 (segment 1): lowering the angle. Flesh is coming away on quarter 2 (segment 8): finishing it with the spoon. Flesh is coming away on quarter 3 (segment 1): lowering the angle. Flesh is coming away on quarter 3 (segment 4): finishing it with the spoon. Flesh is coming away on quarter 4 (segment 1): lowering the angle. Flesh is coming away on quarter 4 (segment 9): finishing it with the spoon. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because it was probably softer than any I have handled.",
+ "said": "Halves or slices? It is about stage 3.1 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.25; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. Last time one like this tore (halves stuck at stage 3.9); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 1 (segment 1): lowering the angle. Flesh is coming away on quarter 1 (segment 3): finishing it with the spoon. Flesh is coming away on quarter 2 (segment 1): lowering the angle. Flesh is coming away on quarter 3 (segment 1): lowering the angle. Flesh is coming away on quarter 4 (segment 2): lowering the angle. Flesh is coming away on quarter 4 (segment 3): finishing it with the spoon. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
  "decision_limits": {
   "cut": 15.0,
-  "twist": 0.09270077760322529,
+  "twist": 0.09036411010344596,
   "spoon": 15.0
  },
  "truth": {
-  "stage": 5.0,
-  "stage_at_decision": 5.0,
+  "stage": 4.850412717242085,
+  "stage_at_decision": 4.850412717242085,
   "stage_at_exam": 4.152029067629902,
   "p_halve": {
    "torn": 0.0,
@@ -39,23 +39,23 @@
   "remnant": 0.0,
   "twist_needed_Nm": null,
   "twist_outcome": null,
-  "peel_ok": 1,
+  "peel_ok": 2,
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 3.8958487136516045,
-  "stage_sd": 0.7853259935541159,
-  "stage_sd_exam": 0.9594810292928481,
-  "stage_q05": 1.3720196615875626,
-  "stage_q95": 4.462971845400993,
+  "stage_mean": 3.7744320767586053,
+  "stage_sd": 0.8147620866469473,
+  "stage_sd_exam": 0.9586257624935575,
+  "stage_q05": 1.3699463412731578,
+  "stage_q95": 4.456048974224353,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
   "imagined_T_quantile": null
  },
  "novel": {
-  "flagged": true,
-  "hi": 4.2
+  "flagged": false,
+  "hi": 4.48
  },
  "withheld": false,
  "served": true,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 97.3
+ "seconds": 163.3
 }

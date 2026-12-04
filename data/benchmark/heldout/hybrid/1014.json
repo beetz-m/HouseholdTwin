@@ -6,7 +6,7 @@
   "S2": "SHOWN",
   "S3": "SHOWN",
   "S4": "PARTLY",
-  "S5": "PARTLY",
+  "S5": "SHOWN",
   "S6": "NOT REACHED",
   "S7": "PARTLY",
   "S8": "PARTLY",
@@ -15,10 +15,10 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.2 of 5 (+-0.4); the pit is about 40 mm long. It is ripe enough to halve. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 3 (segment 4): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "said": "Halves or slices? It is about stage 3.2 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 2 (segment 2): lowering the angle. Flesh is coming away on quarter 3 (segment 7): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9891768846473528,
+  "twist": 0.9894998342457872,
   "spoon": 25.0
  },
  "truth": {
@@ -43,11 +43,11 @@
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 3.2182525425848323,
-  "stage_sd": 0.4021927317109887,
-  "stage_sd_exam": 0.4045857806075652,
-  "stage_q05": 2.6527980400359685,
-  "stage_q95": 3.9795802799973146,
+  "stage_mean": 3.2318290711737823,
+  "stage_sd": 0.4125999929011698,
+  "stage_sd_exam": 0.4015633905649834,
+  "stage_q05": 2.6520415693940946,
+  "stage_q95": 3.980482196069402,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 51.3
+ "seconds": 99.5
 }
