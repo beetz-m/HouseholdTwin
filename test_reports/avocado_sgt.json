@@ -1,8 +1,8 @@
 {
  "instance": "avocado_4",
- "git": "31b4618",
+ "git": "aa41896",
  "stage": 2.958189042748593,
- "built_s": 610.1,
+ "built_s": 722.1,
  "whole_mass_g": 195.31235000000004,
  "whole_mass_record_g": 197.47695502860856,
  "whole_tissue_g": {
@@ -16655,13 +16655,8 @@
  "problems": [],
  "inputs": {
   "avocado_sgt.py": "a338f1126d39",
-  "sgt_writers.py": "513c5ddd7997",
+  "sgt_writers.py": "2f626a7bbdca",
   "avocado_axioms_eval.py": "17f8f570927d",
   "manifest.json": "cfcc5983b81f"
- },
- "mjcf_compile": {
-  "mujoco": "3.11.0",
-  "compiled": 76,
-  "failed": []
  }
 }

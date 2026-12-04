@@ -165,9 +165,9 @@ def rotation_between(a, b):
 
 def present_cut_faces_up(root):
     """Presentation pose (renders only; the template's stages keep the stable resting pose): every bonded group is
-    turned about its own centre so that its skin faces down, i.e. its cut faces up and the seed in half_a's cavity
-    visible, then set back on the board. The skin's direction is the vector from the group's centre to the centroid of
-    its skin meshes. Groups = pieces sharing one transform (the template moves bonded pieces together)."""
+    turned about its own centre so that its cut faces look up (sgt:presentUp, written by food/sgt_writers.py from the
+    cut planes that made each piece), then set back on the board. Groups = pieces sharing one transform (the template
+    moves bonded pieces together)."""
     pieces = list(stage.GetPrimAtPath(str(root.GetPath()) + "/Pieces").GetChildren())
     if len(pieces) < 2:
         return
@@ -178,30 +178,24 @@ def present_cut_faces_up(root):
             M = ops[0].Get()
             groups.setdefault(tuple(round(v, 6) for row in M for v in row), []).append((pc, ops[0], M))
 
-    def world_points(prim):
-        pts = UsdGeom.Mesh(prim).GetPointsAttr().Get()
-        X = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(Usd.TimeCode.Default())
-        return np.array([X.Transform(Gf.Vec3d(*p)) for p in pts[::25]])
     for members in groups.values():
-        skin, allp = [], []
+        ups = []
+        for pc, op_, M in members:
+            u = pc.GetAttribute("sgt:presentUp")
+            if u and u.Get() is not None:
+                R = np.array([[M[i][j] for j in range(3)] for i in range(3)])   # row vectors: d_world = d R
+                ups.append(np.array(u.Get(), float) @ R)
+        if not ups:                                      # the whole fruit, a loose seed: leave as it lies
+            continue
+        v = np.mean(ups, 0)
+        v /= np.linalg.norm(v)
+        bbc.Clear()
+        rng = Gf.Range3d()
         for pc, _, _ in members:
-            for m in Usd.PrimRange(pc):
-                if m.IsA(UsdGeom.Mesh) and "/Visual/" in str(m.GetPath()):
-                    P = world_points(m)
-                    allp.append(P)
-                    if str(m.GetPath()).endswith("_skin"):
-                        skin.append(P)
-        if not skin:                                     # a peeled piece or the seed: leave it as it lies
-            continue
-        c = np.vstack(allp).mean(0)
-        v = np.vstack(skin).mean(0) - c
-        if np.linalg.norm(v) < 1e-5:                     # the whole fruit: skin all round
-            continue
-        Rm = rotation_between(v / np.linalg.norm(v), np.array([0.0, 0.0, -1.0]))   # column-vector rotation
-        cc = Gf.Vec3d(*map(float, c))
-        Rt = Rm.T                                          # USD row vectors: p' = p R^T (Gf m[i][j] = x would
-        Rg = Gf.Matrix4d(*[float(Rt[i, j]) if i < 3 and j < 3 else float(i == j)   # write into a temporary row)
-                           for i in range(4) for j in range(4)])
+            rng.UnionWith(bbc.ComputeWorldBound(pc).ComputeAlignedRange())
+        cc = rng.GetMidpoint()
+        Rt = rotation_between(v, np.array([0.0, 0.0, 1.0])).T
+        Rg = Gf.Matrix4d(*[float(Rt[i, j]) if i < 3 and j < 3 else float(i == j) for i in range(4) for j in range(4)])
         F = Gf.Matrix4d().SetTranslate(-cc) * Rg * Gf.Matrix4d().SetTranslate(cc)
         for pc, op_, M in members:
             op_.Set(M * F)
@@ -212,13 +206,12 @@ def present_cut_faces_up(root):
         lift = Gf.Matrix4d().SetTranslate(Gf.Vec3d(0, 0, -rng.GetMin()[2] + 0.0005))
         for pc, op_, _ in members:
             op_.Set(op_.Get() * lift)
-        sk = np.vstack([world_points(m) for pc, _, _ in members for m in Usd.PrimRange(pc)
-                        if m.IsA(UsdGeom.Mesh) and str(m.GetPath()).endswith("_skin") and "/Visual/" in str(m.GetPath())])
-        al = np.vstack([world_points(m) for pc, _, _ in members for m in Usd.PrimRange(pc)
-                        if m.IsA(UsdGeom.Mesh) and "/Visual/" in str(m.GetPath())])
-        w = sk.mean(0) - al.mean(0)
-        print(f"[pose] {[pc.GetName() for pc, _, _ in members]}: skin direction after {np.round(w / np.linalg.norm(w), 2)}",
-              flush=True)
+        M2 = members[0][1].Get()
+        R2 = np.array([[M2[i][j] for j in range(3)] for i in range(3)])
+        u0 = np.array(members[0][0].GetAttribute("sgt:presentUp").Get(), float) @ R2 if \
+            members[0][0].GetAttribute("sgt:presentUp").Get() is not None else None
+        print(f"[pose] {[pc.GetName() for pc, _, _ in members]}: cut faces look along "
+              f"{None if u0 is None else np.round(u0, 2)}", flush=True)
 
 
 index = {}

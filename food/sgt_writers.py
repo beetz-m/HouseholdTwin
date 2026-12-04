@@ -40,6 +40,26 @@ def part_colours(inst):
 
 
 # ================================================================================================= USD
+def cut_face_up(region, inst):
+    """The direction the piece's cut faces look (asset frame), from the cut planes that made it: half_a's cut face
+    looks along -n1, half_b's along +n1 (half_a lies on +n1); a quarter's two faces give their bisector; a slice shows
+    its half's face. None for the whole fruit and the seed (no cut face)."""
+    n1, n2 = inst.n1, inst.n2
+    if region.get("quarter"):
+        from food import avocado_vignette as V
+        sa, sb = V.quarter_signs(region["quarter"] - 1)
+        v = -sa * n1 - sb * n2
+    elif region.get("slice"):
+        v = -n1 if region["slice"][0] == "a" else n1
+    elif region.get("side") == "a":
+        v = -n1
+    elif region.get("side") == "b":
+        v = n1
+    else:
+        return None
+    return v / np.linalg.norm(v)
+
+
 def write_parts_library(inst, path):
     """All piece meshes of the instance's manifest as one binary layer: /Lib/<piece>/<part>."""
     import trimesh
@@ -135,6 +155,9 @@ def write_usd(state, inst, path, parts_lib):
         attr(prim, "int:edibleMass_g", S.Double, float(pc["intent"]["edible_g"]))
         attr(prim, "int:remnants_g", S.String, json.dumps(pc["intent"]["remnants_g"]))
         attr(prim, "int:servable", S.Bool, bool(pc["intent"]["servable"]))
+        up = cut_face_up(pc.get("region", {}), inst)
+        if up is not None:                                 # where the piece's cut faces look (asset frame)
+            attr(prim, "sgt:presentUp", S.Float3, Gf.Vec3f(*map(float, up)))
         vis = UsdGeom.Scope.Define(st, P + "/Visual")
         for mesh_piece, parts in pc["meshes"]:
             for part in parts:
