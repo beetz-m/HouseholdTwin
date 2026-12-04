@@ -114,7 +114,8 @@ def world_bound(prim):
     return bbc.ComputeWorldBound(prim).ComputeAlignedRange()
 
 
-rng = np.random.default_rng(11)
+SEED = int(os.environ.get("SCALE_EVAL_SEED", "11"))
+rng = np.random.default_rng(SEED)
 rows = []
 for i in range(N):
     sc = float(rng.uniform(0.8, 1.2))
@@ -168,7 +169,10 @@ for i in range(N):
     try:
         bgr = img[..., ::-1].copy()
         mask, _, _ = segment(bgr, (int(x0), int(y0), int(x1 - x0), int(y1 - y0)))
-        masks = {"segmented": mask.astype(bool)}
+        pad = 40                                          # the board-aware segmentation, in a looser box
+        roi = (max(0, int(x0) - pad), max(0, int(y0) - pad), int(min(W, x1 + pad) - max(0, x0 - pad)),
+               int(min(H, y1 + pad) - max(0, y0 - pad)))
+        masks = {"segmented": mask.astype(bool), "board": SR.segment_on_board(bgr, roi)}
         if true_mask is not None and true_mask.any():
             masks["exact"] = true_mask
         for mname, mk in masks.items():
@@ -179,9 +183,12 @@ for i in range(N):
             edge = [float(np.linalg.norm(corners[3] - corners[0])), float(np.linalg.norm(corners[2] - corners[1]))]
             for case in "ABCD":
                 e = SR.estimate(case, width_px=w_px, centroid_uv=cen, corners_uv=corners, K=K, image_size=(W, H),
-                                depth_m=zc, edge_px=edge, rng=np.random.default_rng(i), n=150)
+                                depth_m=zc, edge_px=edge, rng=np.random.default_rng(i), n=150,
+                                width_sd=None if mname == "exact" else SR.WIDTH_SD_SEGMENTED)
                 row[f"{mname}_{case}"] = dict(D_mm=e.D_mm, sd_mm=e.sd_mm, f_px=e.f_px)
             row[f"{mname}_iou"] = float((mk & true_mask).sum() / max((mk | true_mask).sum(), 1)) if true_mask is not None else None
+        if true_mask is not None:
+            np.save(os.path.join(OUT, f"truemask_{i:02d}.npy"), true_mask)
     except Exception as ex:  # noqa: BLE001 - a failed view is a result
         row["error"] = f"{type(ex).__name__}: {ex}"
     rows.append(row)
@@ -189,7 +196,7 @@ for i in range(N):
         f"{k}={v['D_mm']:.1f}" for k, v in row.items() if isinstance(v, dict) and k.startswith("segmented")), flush=True)
 
 summary = {}
-for mname in ("segmented", "exact"):
+for mname in ("segmented", "board", "exact"):
     for case in "ABCD":
         k = f"{mname}_{case}"
         ok = [r for r in rows if k in r]
@@ -200,11 +207,15 @@ for mname in ("segmented", "exact"):
         summary[k] = dict(n=len(ok), bias_mm=float(err.mean()), rmse_mm=float(np.sqrt((err ** 2).mean())),
                           stated_sd_mm=float(sd.mean()), coverage90=float(np.mean(np.abs(err) <= 1.645 * sd)))
 ious = [r["segmented_iou"] for r in rows if r.get("segmented_iou") is not None]
+ious_b = [r["board_iou"] for r in rows if r.get("board_iou") is not None]
 out = dict(views=len(rows), failed=sum(1 for r in rows if "error" in r), mean_iou=float(np.mean(ious)) if ious else None,
+           mean_iou_board=float(np.mean(ious_b)) if ious_b else None,
            summary=summary, rows=rows)
-json.dump(out, open(os.path.join(ROOT, "test_reports/scale_reference_render.json"), "w"), indent=1, default=float)
+out["seed"] = SEED
+json.dump(out, open(os.path.join(ROOT, f"test_reports/scale_reference_render{'' if SEED == 11 else '_' + str(SEED)}.json"), "w"),
+          indent=1, default=float)
 for k, v in summary.items():
     print(f"{k}: n {v['n']} bias {v['bias_mm']:+.2f} RMSE {v['rmse_mm']:.2f} stated sd {v['stated_sd_mm']:.2f} "
           f"cov90 {v['coverage90']:.2f}")
-print("mean IoU of the segmentation:", out["mean_iou"], "failed:", out["failed"])
+print("mean IoU: photo segmentation", out["mean_iou"], "board-aware", out["mean_iou_board"], "failed:", out["failed"])
 app.close()

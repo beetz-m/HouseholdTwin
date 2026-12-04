@@ -33,7 +33,9 @@ from dataclasses import dataclass, field
 import numpy as np
 
 CORNER_SD = 1.5          # px
-WIDTH_SD = 1.5           # px
+WIDTH_SD = 1.5           # px: an exact silhouette
+WIDTH_SD_SEGMENTED = 2.5 # px: segment_on_board's silhouette (edge noise and the contact shadow; set from the Isaac
+#                          render test of 2026-12-04 at 1.5 px -> 0.83 coverage, checked on a fresh set of views)
 DEPTH_SD = 0.004         # m (an RGB-D camera at ~1 m)
 DEPTH_RATIO_SD = 0.06    # case D: the fruit's depth over the board edges' mean depth, relative sd
 DEPTH_RATIO_MEAN = 0.975  # case D: the fruit lies ON the board, its centre D/2 higher and so nearer the camera than the
@@ -76,6 +78,32 @@ def min_caliper_width(mask):
         nrm = np.array([-e[1], e[0]]) / n
         best = min(best, float(np.max((hull - a) @ nrm)))
     return best                                            # filled masks already include their boundary pixels
+
+
+def segment_on_board(bgr, roi=None):
+    """The fruit's silhouette on the light board: Otsu's threshold on CIELAB lightness (a Hass skin is dark at every
+    ripeness stage, L* 40 -> 27, the board light), the largest dark component (inside `roi` = x, y, w, h if given),
+    holes filled. Assumes a dark fruit on a light, plain board; food/avocado_vision.segment is for close-up photos of
+    one fruit and takes the whole board here (2026-12-04 render test)."""
+    import cv2
+    img = bgr if roi is None else bgr[roi[1]:roi[1] + roi[3], roi[0]:roi[0] + roi[2]]
+    L = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)[..., 0]
+    t, _ = cv2.threshold(L, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    dark = (L < t).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(dark)
+    if n < 2:
+        raise ValueError("no dark region")
+    big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    m = (lab == big).astype(np.uint8)
+    cnts, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    filled = np.zeros_like(m)
+    cv2.drawContours(filled, cnts, -1, 1, thickness=-1)
+    out = np.zeros(bgr.shape[:2], bool)
+    if roi is None:
+        out[:] = filled.astype(bool)
+    else:
+        out[roi[1]:roi[1] + roi[3], roi[0]:roi[0] + roi[2]] = filled.astype(bool)
+    return out
 
 
 # ----------------------------------------------------------------------------------------------- plane geometry
@@ -140,7 +168,7 @@ def _d_on_plane(centroid_uv, width_px, K, R, t, iters=6):
 
 
 def estimate(case, *, width_px, centroid_uv, corners_uv=None, K=None, image_size=None, depth_m=None,
-             edge_px=None, reference="cutting_board", rng=None, n=N_MC):
+             edge_px=None, reference="cutting_board", rng=None, n=N_MC, width_sd=None):
     """D of the fruit with its uncertainty, by Monte Carlo over the stated noise.
 
     width_px     the fruit's maximum width across its long axis in the image (silhouette), px
@@ -153,7 +181,7 @@ def estimate(case, *, width_px, centroid_uv, corners_uv=None, K=None, image_size
     kind, size, src = REFERENCES[reference]
     out, f_used = [], []
     for _ in range(n):
-        w = width_px + rng.normal(0, WIDTH_SD)
+        w = width_px + rng.normal(0, WIDTH_SD if width_sd is None else width_sd)
         if case == "A":
             z_s = depth_m + rng.normal(0, DEPTH_SD)
             D = 0.066
