@@ -128,13 +128,25 @@ def run_fruit(pop, th_world, fid, seed, inst, index):
 
     act("Look", {})
     act("SqueezeTest", dict(F_max_N=2.0, instrument="probe"))
+    # decide wait / halve / quarter BEFORE the first irreversible step: the twist's prediction does not need the cut
+    # (a full cut is assumed; the cut's own outcome is predicted separately); waiting a day with a scored fruit
+    # would leave cut flesh exposed
+    while True:
+        cands = {f"TwistApart@{t}": (dict(T_max_Nm=t), bel.predict("TwistApart", dict(T_max_Nm=t)))
+                 for t in (0.3, 0.6, 1.0, 1.5)}
+        choice = next(((k, a) for k, (a, p) in cands.items() if admissible(p)[0]), None)
+        if choice is None and bel.latents()["ripeness"]["mean"] < 3.5 and waits < 3:
+            waits += 1
+            act("Waiting", dict(hours=24.0), cands, "no admissible twist and still unripe: wait a day, uncut")
+            continue
+        break
     act("CutRoundSeed", dict(F_max_N=40.0), {"CutRoundSeed": ({}, bel.predict("CutRoundSeed", dict(F_max_N=40.0)))})
     if "Scored(Avocado)" not in S:
         log[-1]["note"] = "cut incomplete: stop (recovery not in this policy)"
         return log, world
     while True:
         cands = {f"TwistApart@{t}": (dict(T_max_Nm=t), bel.predict("TwistApart", dict(T_max_Nm=t)))
-                 for t in (0.3, 0.6, 1.0, 1.5)}
+                 for t in (0.3, 0.6, 1.0, 1.5)}       # re-predicted after the cut (its force informs the flesh)
         choice = next(((k, a) for k, (a, p) in cands.items() if admissible(p)[0]), None)
         if choice is not None:
             k, a = choice
@@ -148,10 +160,6 @@ def run_fruit(pop, th_world, fid, seed, inst, index):
                 note += f" (L2 samples: {len(files)} MJCF variants)"
             b = act("TwistApart", a, cands, note)
             break
-        if bel.latents()["ripeness"]["mean"] < 3.5 and waits < 3:
-            waits += 1
-            act("Waiting", dict(hours=24.0), cands, "no admissible twist and still unripe: wait a day")
-            continue
         qp = bel.predict("QuarterRoundSeed", dict(F_max_N=40.0))
         act("QuarterRoundSeed", dict(F_max_N=40.0), {**cands, "QuarterRoundSeed": ({}, qp)},
             "no admissible twist: quartering route")
