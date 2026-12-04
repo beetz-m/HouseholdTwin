@@ -66,3 +66,18 @@ def test_belief_predictions_match_the_world(token, args):
     pred = EM.FruitBelief(pop, w.geom).predict(token, args)
     for b in set(cnt) | set(pred):
         assert pred.get(b, dict(p=0.0))["p"] == pytest.approx(cnt[b] / N, abs=0.03)
+
+
+def test_pit_quarter_prediction_matches_the_world():
+    import collections
+    from food import avocado_emulation as EM
+    th = dict(M.CODE_LAWS)
+    pop = M.Population(4, fixed=th)
+    cnt, N = collections.Counter(), 1500
+    args = dict(k=4, F_max_N=1.5)
+    for i in range(N):
+        w = EM.HiddenFruit.draw(th, i, register_seed=4)
+        cnt[w.step("PitQuarter", args)[0]] += 1
+    pred = EM.FruitBelief(pop, w.geom).predict("PitQuarter", args)
+    for b in set(cnt) | set(pred):
+        assert pred.get(b, dict(p=0.0))["p"] == pytest.approx(cnt[b] / N, abs=0.03)

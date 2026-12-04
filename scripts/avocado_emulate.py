@@ -97,6 +97,7 @@ def escalate(state_xml, samples, stem):
 
 
 def run_fruit(pop, th_world, fid, seed, inst, index):
+    """One new fruit of the world, prepared with the learned belief (fid labels its output files)."""
     world = EM.HiddenFruit.draw(th_world, seed, register_seed=10000 + seed)
     bel = EM.FruitBelief(pop, world.geom)
     S = T.INIT
@@ -159,7 +160,16 @@ def run_fruit(pop, th_world, fid, seed, inst, index):
                 break
             a = dict(k=kq, T_max_Nm=1.0)
             act("LiftQuarter", a, {"LiftQuarter": (a, bel.predict("LiftQuarter", a))})
-        log[-1]["note"] += " | the last quarter carries the seed: it must be pitted before serving (pi_seed)"
+        if "SeedIn(Q4)" in S:                           # the last quarter carries the seed: pit it (L3 PitQuarter)
+            a = dict(k=4, F_max_N=25.0)
+            act("PitQuarter", a, {"PitQuarter": (a, bel.predict("PitQuarter", a))},
+                "the last quarter came off with the seed: lever it out before serving (pi_seed)")
+        lifted = [q for q in ("Q1", "Q2", "Q3", "Q4") if f"Lifted({q})" in S and f"SeedIn({q})" not in S]
+        for q in lifted:
+            a = dict(piece=q, feedback=True)
+            act("PeelSkin", a, {"PeelSkin": (a, bel.predict("PeelSkin", a))})
+        if len(lifted) == 4:
+            act("Serve", dict(pieces=lifted), {"Serve": ({}, bel.predict("Serve"))})
         return log, world
     if b == "stuck":
         return log, world
@@ -180,29 +190,35 @@ def main():
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     index = json.loads((OUT.parent / "index.json").read_text())
-    rng = np.random.default_rng(wseed)
-    th_world = {k: float(v[0]) for k, v in M.sample_prior(rng, 1).items() if k in M.PRIORS}
-    th_world.update(H_tau=1, H_clean=1)                  # the world's laws: coat loosens, weaker interface fails
-    pop = M.Population(1500, seed=wseed)
-    design_rng = np.random.default_rng(wseed + 1)
-    for i in range(n_learn):                             # earlier fruit, recorded as event lists (one likelihood
-        d = dict(T_max=float(np.exp(design_rng.uniform(np.log(0.05), np.log(0.6)))),     # for learning and loop)
-                 F_spoon=float(np.exp(design_rng.uniform(0, np.log(25)))), F_cut=40.0)
-        pop.update(EM.protocol_fruit(th_world, 20000 + i, 20000 + i, d))
-    print(f"learned over {n_learn} fruit: {pop.hypothesis_posterior()} ({time.time() - t0:.0f} s)", flush=True)
+    worlds = (a[a.index("--worlds") + 1] if "--worlds" in a else "draw,coded").split(",")
+    runs, summary = [], {}
     inst = T.load_instance()
-    runs = []
-    for fid in range(n_fruit):
-        log, world = run_fruit(pop, th_world, fid, 500 + fid, inst, index)
-        runs.append(dict(fruit=fid, truth=dict(s0=world.s0, coat=world.coat, zU=world.zU, zG=world.zG),
-                         steps=log))
-        print(f"fruit {fid} (s0 {world.s0:.2f}, coat {world.coat}): " +
+    for wname in worlds:
+        if wname == "coded":                             # the twin's coded laws (A/A at the prior medians)
+            th_world = {k: float(v) for k, v in M.CODE_LAWS.items()}
+        else:                                            # a draw of the laws: coat loosens, weaker interface fails
+            rng = np.random.default_rng(wseed)
+            th_world = {k: float(v[0]) for k, v in M.sample_prior(rng, 1).items() if k in M.PRIORS}
+            th_world.update(H_tau=1, H_clean=1)
+        pop = M.Population(1500, seed=wseed)
+        design_rng = np.random.default_rng(wseed + 1)
+        for i in range(n_learn):                         # earlier fruit, recorded as event lists (one likelihood
+            d = dict(T_max=float(np.exp(design_rng.uniform(np.log(0.05), np.log(0.6)))),   # for learning and loop)
+                     F_spoon=float(np.exp(design_rng.uniform(0, np.log(25)))), F_cut=40.0)
+            pop.update(EM.protocol_fruit(th_world, 20000 + i, 20000 + i, d))
+        summary[wname] = dict(world=th_world, hypotheses=pop.hypothesis_posterior())
+        print(f"[{wname}] learned over {n_learn} fruit: {pop.hypothesis_posterior()} ({time.time() - t0:.0f} s)",
+              flush=True)
+        for fid in range(n_fruit):
+            log, world = run_fruit(pop, th_world, f"{wname}{fid}", 500 + fid, inst, index)
+            runs.append(dict(fruit=f"{wname}{fid}", world=wname,
+                             truth=dict(s0=world.s0, coat=world.coat, zU=world.zU, zG=world.zG), steps=log))
+            print(f"fruit {wname}{fid} (s0 {world.s0:.2f}, coat {world.coat}): " +
               " -> ".join(f"{r['token']}[{r['branch']}]" + (
                   f"(p {r['predicted'][r['branch']]['p']:.2f} [{r['predicted'][r['branch']]['lo']:.2f},"
                   f"{r['predicted'][r['branch']]['hi']:.2f}])" if r.get("predicted") and r['branch'] in r['predicted'] else "")
                   for r in log), flush=True)
-    rep = dict(world=th_world, learned_on=n_learn, hypotheses=pop.hypothesis_posterior(), bounds=BOUNDS,
-               fruits=runs, seconds=round(time.time() - t0))
+    rep = dict(worlds=summary, learned_on=n_learn, bounds=BOUNDS, fruits=runs, seconds=round(time.time() - t0))
     (ROOT / "test_reports/avocado_emulation.json").write_text(json.dumps(rep, indent=1, default=float))
     return 0
 

@@ -264,12 +264,11 @@ def configuration(S, inst=None, n_slices=4):
             mesh = [(f"quarter_{k}" + ("_peeled" if peeled else ""),
                      ["flesh_outer", "flesh_middle", "flesh_inner", "endocarp"] + ([] if peeled else ["skin"]))]
             reg = dict(quarter=k, peeled=peeled)
-            if holder == q:
-                reg["with_seed"] = True
-                mesh.append(("seed", ["seed_coat"]))
             pieces.append(Piece(q, reg, mesh, None, sorted(x for x in S if f"({q})" in x)))
-        if holder is None:
-            pieces.append(seed_piece)
+        pieces.append(seed_piece)
+        if holder is not None:                             # the last quarter lifted off with the seed: still bonded,
+            bonds.append(("Seed", holder, "QuarterSeedBond:pit"))   # the spoon (PitQuarter) breaks it
+        else:
             bonds += [("Seed", f"Q{k}", "QuarterSeedBond") for k in range(1, 5) if f"Lifted(Q{k})" not in S]
         return pieces, bonds
     if "Apart(HalfA,HalfB)" not in S:
@@ -458,6 +457,10 @@ def bond_capacity(inst, kind, covered_deg=360.0, branch="clean"):
     elif kind == "QuarterSeedBond":
         T = tau * (Aint / 2) * r * V.P("quarter_peel_front_factor")
         law = "avocado_vignette.pull_quarter: tau (A/2) r x peel-front factor"
+    elif kind == "QuarterSeedBond:pit":                    # the seed in the last quarter, levered out by the spoon
+        T = adh * (Aint / 2) * r * (1 + SGT_PARAMS["seed_side_asymmetry"][0])
+        F = 0.3 * adh * Aint / 2
+        return float(T), float(F), "avocado_vignette.pit_quarter (spoon F = 0.3 tau A/2) x side asymmetry for torque"
     else:
         raise ValueError(kind)
     return float(T), float(T / max(r, 1e-6)), law
@@ -509,6 +512,12 @@ TOKENS = {
                                 "F_max_N": ("N", 20.0, (5.0, 20.0), "avocado_vignette.pull_quarter")},
                         loads=["SeedFleshBond"], lower="Slip", upper=["BulkTear", "BruiseOnset"], telos="ReleaseTelos",
                         prohibited=["serving the last quarter, which lifts off with the seed in it (pi_seed)"]),
+    "PitQuarter": dict(mode="CONTACT", step="PitQuarter", template="SpoonPitTemplate", corridor="InterfaceLoadCorridor",
+                       law="avocado_vignette.pit_quarter", breaks=["QuarterSeedBond"],
+                       params={"k": ("1", 4, (1, 4), "the quarter that holds the seed"),
+                               "F_max_N": ("N", 25.0, (5.0, 25.0), "as RemoveSeed (spoon)")},
+                       loads=["SeedFleshBond"], lower="LimitReached", upper=["BulkTear"], telos="PitTelos",
+                       prohibited=[]),
     "SlicePiece": dict(mode="EVENT", step="SlicePiece", template="SliceStrokeTemplate", corridor="CuttingCorridor",
                        law="avocado_vignette.slice_piece",
                        params={"piece": ("-", "HalfB", ("HalfA", "HalfB"), "L3 piece"),
@@ -556,6 +565,7 @@ def enabled_tokens(S):
             ("PeelSeedCoat", dict(seen=True)), ("QuarterRoundSeed", {})]
     lifted = sum(1 for x in S if x.startswith("Lifted("))
     cand += [("LiftQuarter", dict(k=lifted + 1))] if lifted < 4 else []
+    cand += [("PitQuarter", dict(k=k)) for k in range(1, 5)]
     cand += [("SlicePiece", dict(piece=p)) for p in ("HalfA", "HalfB")]
     cand += [("PeelSkin", dict(piece=p, switches=[])) for p in ("Q1", "Q2", "Q3", "Q4", "Slice1")]
     for a, at in cand:
@@ -643,6 +653,8 @@ def apply(inst, ts: TemplateState, token, args=None, rng=None):
         k = at["k"]
         out = V.pull_quarter(avo, rng, st, k - 1, args.get("T_max_Nm", 1.0), args.get("F_max_N", 20.0),
                              removed=tuple(range(k - 1)), plane=inst.plane, covered_deg=(ts.covered_deg, ts.covered2_deg))
+    elif token == "PitQuarter":
+        out = V.pit_quarter(avo, rng, st, args.get("F_max_N", 25.0))
     elif token == "SlicePiece":
         piece = "torn_half" if (args.get("piece") == "HalfB" and "TornFlesh(HalfB)" in ts.S) else "half"
         out = V.slice_piece(avo, rng, st, piece, args.get("n_slices", 4), args.get("F_max_N", 40.0),
@@ -676,6 +688,8 @@ def _branch(token, out, at, ts):
         t = "+testa" if out.truth.get("testa_remnant_fraction", 0) > 0.05 else ""
         g = "+gouge" if out.truth.get("gouges") else ""
         return f"out{t}{g}"
+    if token == "PitQuarter":
+        return {"pitted": "out", "pitted_gouged": "out+gouge"}.get(out.outcome, "stuck")
     if token == "LiftQuarter":
         if out.outcome == "stuck":
             return "stuck"
@@ -744,6 +758,7 @@ def build_state(inst, S, ts: TemplateState | None = None, with_compound=True):
     open_bonds = sorted(open_bonds, key=lambda b: b[1] != "HalfB")
     for b0, b1, kind in open_bonds:
         key = kind
+        kind = kind.split(":")[0]                          # the ontology class (QuarterSeedBond:pit -> QuarterSeedBond)
         if kind == "SeedFleshBond":
             key = "SeedFleshBond:b" if b1 == "HalfB" else "SeedFleshBond:a"
         branch = "clean"
@@ -757,7 +772,7 @@ def build_state(inst, S, ts: TemplateState | None = None, with_compound=True):
             T = max(T, asym * T_b)                         # in the branch the hidden truth took (series load)
             law += "; at least (1 + asymmetry) x the half_b interface while both hold"
         breaks_by = {"SeedFleshBond:b": "TwistApart", "BridgeBond": "TwistApart", "SeedFleshBond:a": "RemoveSeed",
-                     "QuarterSeedBond": "LiftQuarter"}[key]
+                     "QuarterSeedBond": "LiftQuarter", "QuarterSeedBond:pit": "PitQuarter"}[key]
         bonds.append(Bond(f"{b0}_{b1}", b0, b1, kind, T, F, breaks_by, law,
                           branch if breaks_by == "TwistApart" else "out"))
     contact = {s: contact_params(inst, s) for s in ("skin", "flesh_cut", "seed_coat", "seed_core")}

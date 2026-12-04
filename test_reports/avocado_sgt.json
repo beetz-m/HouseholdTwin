@@ -1,8 +1,8 @@
 {
  "instance": "avocado_4",
- "git": "bb1bb66",
+ "git": "84c3086",
  "stage": 2.958189042748593,
- "built_s": 315.1,
+ "built_s": 403.4,
  "whole_mass_g": 195.32139000000004,
  "whole_mass_record_g": 197.47695502860856,
  "whole_tissue_g": {
@@ -18,9 +18,9 @@
   "flesh": 71.7
  },
  "register_mass_ratio": "16:12:72 (avocadosource) / 14:13:73 (uspto) [SOURCED]",
- "n_states": 188,
- "n_configurations": 50,
- "n_transitions": 2587,
+ "n_states": 316,
+ "n_configurations": 66,
+ "n_transitions": 4827,
  "contact": {
   "skin": {
    "surface": "skin",
@@ -6883,35 +6883,270 @@
     },
     {
      "name": "Q4",
-     "mass_g": 67.87438,
+     "mass_g": 41.073980000000006,
      "inertia_ok": true,
      "com_mm": [
-      -5.05,
-      -10.07,
-      -7.92
+      -7.81,
+      -16.47,
+      -6.69
      ],
      "principal_kgm2": [
-      1.3432461964216187e-05,
-      2.6130463986513258e-05,
-      2.9603329647865002e-05
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
      ],
      "intent": {
       "edible_g": 34.01,
       "remnants_g": {
-       "InedibleSkin": 7.06,
-       "SeedCoatRemnant": 1.46,
-       "Seed": 25.34
+       "InedibleSkin": 7.06
       },
       "servable": false,
       "role": "holds remnant"
      },
-     "hull_volume_ratio": 0.9318093781855278,
-     "n_hulls": 77,
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
      "production": false,
      "surfaces": [
       "flesh_cut",
-      "seed_core",
       "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [
+    {
+     "name": "Seed_Q4",
+     "kind": "QuarterSeedBond",
+     "torque_cap_Nm": 0.0916101318419302,
+     "force_cap_N": 1.829005787065063,
+     "breaks_by": "PitQuarter",
+     "branch": "out"
+    }
+   ],
+   "mass_sum_g": 195.32139,
+   "discarded_peel_g": 0.0,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.4746137874639955
+   },
+   "tokens": [
+    "PitQuarter",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Quartered-Scored-See-3ca2b3",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 42.416320000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      7.8,
+      16.46,
+      -6.68
+     ],
+     "principal_kgm2": [
+      5.367803240524369e-06,
+      2.0874817810911033e-05,
+      2.2686985651921927e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {
+       "InedibleSkin": 7.1
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9291830813144326,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 42.68612000000001,
+     "inertia_ok": true,
+     "com_mm": [
+      16.24,
+      -8.27,
+      -6.78
+     ],
+     "principal_kgm2": [
+      5.387464247587931e-06,
+      2.109501437854733e-05,
+      2.2830196574587286e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {
+       "InedibleSkin": 7.12
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9256989045676896,
+     "n_hulls": 32,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 42.344570000000004,
+     "inertia_ok": true,
+     "com_mm": [
+      -16.42,
+      8.42,
+      -6.59
+     ],
+     "principal_kgm2": [
+      5.440297837306205e-06,
+      2.1220223406057993e-05,
+      2.3000522837324294e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {
+       "InedibleSkin": 7.21
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9219372882691271,
+     "n_hulls": 38,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 41.073980000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.81,
+      -16.47,
+      -6.69
+     ],
+     "principal_kgm2": [
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {
+       "InedibleSkin": 7.06
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
      ]
     }
    ],
@@ -6923,17 +7158,26 @@
     "Q1|Q2": 0.0,
     "Q1|Q3": 0.0,
     "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
     "Q2|Q1": 0.0,
     "Q2|Q3": 0.0,
-    "Q2|Q4": 0.44721359549995676,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
     "Q3|Q1": 0.0,
     "Q3|Q2": 0.0,
-    "Q3|Q4": 0.44721359549995676,
-    "Q4|Q1": 0.49393375153075453,
-    "Q4|Q2": 0.45272946797943886,
-    "Q4|Q3": 0.4856429311786339
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.4746137874639955
    },
    "tokens": [
+    "PeelSkin",
     "PeelSkin",
     "PeelSkin",
     "PeelSkin"
@@ -7679,35 +7923,268 @@
     },
     {
      "name": "Q4",
-     "mass_g": 67.87438,
+     "mass_g": 41.073980000000006,
      "inertia_ok": true,
      "com_mm": [
-      -5.05,
-      -10.07,
-      -7.92
+      -7.81,
+      -16.47,
+      -6.69
      ],
      "principal_kgm2": [
-      1.3432461964216187e-05,
-      2.6130463986513258e-05,
-      2.9603329647865002e-05
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
      ],
      "intent": {
       "edible_g": 34.01,
       "remnants_g": {
-       "InedibleSkin": 7.06,
-       "SeedCoatRemnant": 1.46,
-       "Seed": 25.34
+       "InedibleSkin": 7.06
       },
       "servable": false,
       "role": "holds remnant"
      },
-     "hull_volume_ratio": 0.9318093781855278,
-     "n_hulls": 77,
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
      "production": false,
      "surfaces": [
       "flesh_cut",
-      "seed_core",
       "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [
+    {
+     "name": "Seed_Q4",
+     "kind": "QuarterSeedBond",
+     "torque_cap_Nm": 0.0916101318419302,
+     "force_cap_N": 1.829005787065063,
+     "breaks_by": "PitQuarter",
+     "branch": "out"
+    }
+   ],
+   "mass_sum_g": 188.22319000000002,
+   "discarded_peel_g": 7.098200000000006,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.4746137874639955
+   },
+   "tokens": [
+    "PitQuarter",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Quartered--4bdd4a",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q1)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 35.31812,
+     "inertia_ok": true,
+     "com_mm": [
+      7.44,
+      15.69,
+      -6.78
+     ],
+     "principal_kgm2": [
+      4.023552487797871e-06,
+      1.6062475840777977e-05,
+      1.745056290190752e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9322977999588801,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 42.68612000000001,
+     "inertia_ok": true,
+     "com_mm": [
+      16.24,
+      -8.27,
+      -6.78
+     ],
+     "principal_kgm2": [
+      5.387464247587931e-06,
+      2.109501437854733e-05,
+      2.2830196574587286e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {
+       "InedibleSkin": 7.12
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9256989045676896,
+     "n_hulls": 32,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 42.344570000000004,
+     "inertia_ok": true,
+     "com_mm": [
+      -16.42,
+      8.42,
+      -6.59
+     ],
+     "principal_kgm2": [
+      5.440297837306205e-06,
+      2.1220223406057993e-05,
+      2.3000522837324294e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {
+       "InedibleSkin": 7.21
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9219372882691271,
+     "n_hulls": 38,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 41.073980000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.81,
+      -16.47,
+      -6.69
+     ],
+     "principal_kgm2": [
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {
+       "InedibleSkin": 7.06
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
      ]
     }
    ],
@@ -7719,17 +8196,26 @@
     "Q1|Q2": 0.0,
     "Q1|Q3": 0.0,
     "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
     "Q2|Q1": 0.0,
     "Q2|Q3": 0.0,
-    "Q2|Q4": 0.44721359549995676,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
     "Q3|Q1": 0.0,
     "Q3|Q2": 0.0,
-    "Q3|Q4": 0.44721359549995676,
-    "Q4|Q1": 0.44248489269002256,
-    "Q4|Q2": 0.45272946797943886,
-    "Q4|Q3": 0.4856429311786339
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.4746137874639955
    },
    "tokens": [
+    "PeelSkin",
     "PeelSkin",
     "PeelSkin",
     "PeelSkin"
@@ -7840,35 +8326,268 @@
     },
     {
      "name": "Q4",
-     "mass_g": 67.87438,
+     "mass_g": 41.073980000000006,
      "inertia_ok": true,
      "com_mm": [
-      -5.05,
-      -10.07,
-      -7.92
+      -7.81,
+      -16.47,
+      -6.69
      ],
      "principal_kgm2": [
-      1.3432461964216187e-05,
-      2.6130463986513258e-05,
-      2.9603329647865002e-05
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
      ],
      "intent": {
       "edible_g": 34.01,
       "remnants_g": {
-       "InedibleSkin": 7.06,
-       "SeedCoatRemnant": 1.46,
-       "Seed": 25.34
+       "InedibleSkin": 7.06
       },
       "servable": false,
       "role": "holds remnant"
      },
-     "hull_volume_ratio": 0.9318093781855278,
-     "n_hulls": 77,
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
      "production": false,
      "surfaces": [
       "flesh_cut",
-      "seed_core",
       "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [
+    {
+     "name": "Seed_Q4",
+     "kind": "QuarterSeedBond",
+     "torque_cap_Nm": 0.0916101318419302,
+     "force_cap_N": 1.829005787065063,
+     "breaks_by": "PitQuarter",
+     "branch": "out"
+    }
+   ],
+   "mass_sum_g": 188.20049,
+   "discarded_peel_g": 7.120900000000013,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.4746137874639955
+   },
+   "tokens": [
+    "PitQuarter",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Quartered--b6803b",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q2)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 42.416320000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      7.8,
+      16.46,
+      -6.68
+     ],
+     "principal_kgm2": [
+      5.367803240524369e-06,
+      2.0874817810911033e-05,
+      2.2686985651921927e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {
+       "InedibleSkin": 7.1
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9291830813144326,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 35.56522,
+     "inertia_ok": true,
+     "com_mm": [
+      15.47,
+      -7.88,
+      -6.85
+     ],
+     "principal_kgm2": [
+      4.043269595053387e-06,
+      1.6258373722889304e-05,
+      1.7599513141246602e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9260522530047822,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 42.344570000000004,
+     "inertia_ok": true,
+     "com_mm": [
+      -16.42,
+      8.42,
+      -6.59
+     ],
+     "principal_kgm2": [
+      5.440297837306205e-06,
+      2.1220223406057993e-05,
+      2.3000522837324294e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {
+       "InedibleSkin": 7.21
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9219372882691271,
+     "n_hulls": 38,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 41.073980000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.81,
+      -16.47,
+      -6.69
+     ],
+     "principal_kgm2": [
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {
+       "InedibleSkin": 7.06
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
      ]
     }
    ],
@@ -7880,17 +8599,26 @@
     "Q1|Q2": 0.0,
     "Q1|Q3": 0.0,
     "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
     "Q2|Q1": 0.0,
     "Q2|Q3": 0.0,
-    "Q2|Q4": 0.44721359549995676,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
     "Q3|Q1": 0.0,
     "Q3|Q2": 0.0,
-    "Q3|Q4": 0.44721359549995676,
-    "Q4|Q1": 0.49393375153075453,
-    "Q4|Q2": 0.49319696191607243,
-    "Q4|Q3": 0.4856429311786339
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.4746137874639955
    },
    "tokens": [
+    "PeelSkin",
     "PeelSkin",
     "PeelSkin",
     "PeelSkin"
@@ -8001,35 +8729,268 @@
     },
     {
      "name": "Q4",
-     "mass_g": 67.87438,
+     "mass_g": 41.073980000000006,
      "inertia_ok": true,
      "com_mm": [
-      -5.05,
-      -10.07,
-      -7.92
+      -7.81,
+      -16.47,
+      -6.69
      ],
      "principal_kgm2": [
-      1.3432461964216187e-05,
-      2.6130463986513258e-05,
-      2.9603329647865002e-05
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
      ],
      "intent": {
       "edible_g": 34.01,
       "remnants_g": {
-       "InedibleSkin": 7.06,
-       "SeedCoatRemnant": 1.46,
-       "Seed": 25.34
+       "InedibleSkin": 7.06
       },
       "servable": false,
       "role": "holds remnant"
      },
-     "hull_volume_ratio": 0.9318093781855278,
-     "n_hulls": 77,
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
      "production": false,
      "surfaces": [
       "flesh_cut",
-      "seed_core",
       "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [
+    {
+     "name": "Seed_Q4",
+     "kind": "QuarterSeedBond",
+     "torque_cap_Nm": 0.0916101318419302,
+     "force_cap_N": 1.829005787065063,
+     "breaks_by": "PitQuarter",
+     "branch": "out"
+    }
+   ],
+   "mass_sum_g": 188.10879000000003,
+   "discarded_peel_g": 7.212600000000009,
+   "mass_conservation": 0.0,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.4746137874639955
+   },
+   "tokens": [
+    "PitQuarter",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q3-Quartered--47b568",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q3)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 42.416320000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      7.8,
+      16.46,
+      -6.68
+     ],
+     "principal_kgm2": [
+      5.367803240524369e-06,
+      2.0874817810911033e-05,
+      2.2686985651921927e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {
+       "InedibleSkin": 7.1
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9291830813144326,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 42.68612000000001,
+     "inertia_ok": true,
+     "com_mm": [
+      16.24,
+      -8.27,
+      -6.78
+     ],
+     "principal_kgm2": [
+      5.387464247587931e-06,
+      2.109501437854733e-05,
+      2.2830196574587286e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {
+       "InedibleSkin": 7.12
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9256989045676896,
+     "n_hulls": 32,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 35.131969999999995,
+     "inertia_ok": true,
+     "com_mm": [
+      -15.63,
+      8.04,
+      -6.66
+     ],
+     "principal_kgm2": [
+      4.070313931187487e-06,
+      1.634162610237397e-05,
+      1.770837860263511e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.927215754808282,
+     "n_hulls": 28,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 41.073980000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.81,
+      -16.47,
+      -6.69
+     ],
+     "principal_kgm2": [
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {
+       "InedibleSkin": 7.06
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
      ]
     }
    ],
@@ -8041,17 +9002,223 @@
     "Q1|Q2": 0.0,
     "Q1|Q3": 0.0,
     "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
     "Q2|Q1": 0.0,
     "Q2|Q3": 0.0,
-    "Q2|Q4": 0.44721359549995676,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
     "Q3|Q1": 0.0,
     "Q3|Q2": 0.0,
-    "Q3|Q4": 0.44721359549995676,
-    "Q4|Q1": 0.49393375153075453,
-    "Q4|Q2": 0.45272946797943886,
-    "Q4|Q3": 0.489363000165291
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.4746137874639955
    },
    "tokens": [
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q4-Quartered--781377",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q4)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 42.416320000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      7.8,
+      16.46,
+      -6.68
+     ],
+     "principal_kgm2": [
+      5.367803240524369e-06,
+      2.0874817810911033e-05,
+      2.2686985651921927e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {
+       "InedibleSkin": 7.1
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9291830813144326,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 42.68612000000001,
+     "inertia_ok": true,
+     "com_mm": [
+      16.24,
+      -8.27,
+      -6.78
+     ],
+     "principal_kgm2": [
+      5.387464247587931e-06,
+      2.109501437854733e-05,
+      2.2830196574587286e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {
+       "InedibleSkin": 7.12
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9256989045676896,
+     "n_hulls": 32,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 42.344570000000004,
+     "inertia_ok": true,
+     "com_mm": [
+      -16.42,
+      8.42,
+      -6.59
+     ],
+     "principal_kgm2": [
+      5.440297837306205e-06,
+      2.1220223406057993e-05,
+      2.3000522837324294e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {
+       "InedibleSkin": 7.21
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9219372882691271,
+     "n_hulls": 38,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 34.01328,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.42,
+      -15.68,
+      -6.72
+     ],
+     "principal_kgm2": [
+      3.865863690624445e-06,
+      1.5912872961738164e-05,
+      1.7201903887495715e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9222299861220316,
+     "n_hulls": 33,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [],
+   "mass_sum_g": 188.26069,
+   "discarded_peel_g": 7.060700000000004,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.49236596391732945
+   },
+   "tokens": [
+    "PeelSkin",
     "PeelSkin",
     "PeelSkin",
     "PeelSkin"
@@ -8992,35 +10159,266 @@
     },
     {
      "name": "Q4",
-     "mass_g": 67.87438,
+     "mass_g": 41.073980000000006,
      "inertia_ok": true,
      "com_mm": [
-      -5.05,
-      -10.07,
-      -7.92
+      -7.81,
+      -16.47,
+      -6.69
      ],
      "principal_kgm2": [
-      1.3432461964216187e-05,
-      2.6130463986513258e-05,
-      2.9603329647865002e-05
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
      ],
      "intent": {
       "edible_g": 34.01,
       "remnants_g": {
-       "InedibleSkin": 7.06,
-       "SeedCoatRemnant": 1.46,
-       "Seed": 25.34
+       "InedibleSkin": 7.06
       },
       "servable": false,
       "role": "holds remnant"
      },
-     "hull_volume_ratio": 0.9318093781855278,
-     "n_hulls": 77,
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
      "production": false,
      "surfaces": [
       "flesh_cut",
-      "seed_core",
       "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [
+    {
+     "name": "Seed_Q4",
+     "kind": "QuarterSeedBond",
+     "torque_cap_Nm": 0.0916101318419302,
+     "force_cap_N": 1.829005787065063,
+     "breaks_by": "PitQuarter",
+     "branch": "out"
+    }
+   ],
+   "mass_sum_g": 181.10229,
+   "discarded_peel_g": 14.219100000000019,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.4746137874639955
+   },
+   "tokens": [
+    "PitQuarter",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--000b95",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q1)",
+    "Peeled(Q2)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 35.31812,
+     "inertia_ok": true,
+     "com_mm": [
+      7.44,
+      15.69,
+      -6.78
+     ],
+     "principal_kgm2": [
+      4.023552487797871e-06,
+      1.6062475840777977e-05,
+      1.745056290190752e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9322977999588801,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 35.56522,
+     "inertia_ok": true,
+     "com_mm": [
+      15.47,
+      -7.88,
+      -6.85
+     ],
+     "principal_kgm2": [
+      4.043269595053387e-06,
+      1.6258373722889304e-05,
+      1.7599513141246602e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9260522530047822,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 42.344570000000004,
+     "inertia_ok": true,
+     "com_mm": [
+      -16.42,
+      8.42,
+      -6.59
+     ],
+     "principal_kgm2": [
+      5.440297837306205e-06,
+      2.1220223406057993e-05,
+      2.3000522837324294e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {
+       "InedibleSkin": 7.21
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9219372882691271,
+     "n_hulls": 38,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 41.073980000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.81,
+      -16.47,
+      -6.69
+     ],
+     "principal_kgm2": [
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {
+       "InedibleSkin": 7.06
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
      ]
     }
    ],
@@ -9032,17 +10430,26 @@
     "Q1|Q2": 0.0,
     "Q1|Q3": 0.0,
     "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
     "Q2|Q1": 0.0,
     "Q2|Q3": 0.0,
-    "Q2|Q4": 0.44721359549995676,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
     "Q3|Q1": 0.0,
     "Q3|Q2": 0.0,
-    "Q3|Q4": 0.44721359549995676,
-    "Q4|Q1": 0.44248489269002256,
-    "Q4|Q2": 0.49319696191607243,
-    "Q4|Q3": 0.4856429311786339
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.4746137874639955
    },
    "tokens": [
+    "PeelSkin",
     "PeelSkin",
     "PeelSkin",
     "PeelSkin"
@@ -9151,35 +10558,266 @@
     },
     {
      "name": "Q4",
-     "mass_g": 67.87438,
+     "mass_g": 41.073980000000006,
      "inertia_ok": true,
      "com_mm": [
-      -5.05,
-      -10.07,
-      -7.92
+      -7.81,
+      -16.47,
+      -6.69
      ],
      "principal_kgm2": [
-      1.3432461964216187e-05,
-      2.6130463986513258e-05,
-      2.9603329647865002e-05
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
      ],
      "intent": {
       "edible_g": 34.01,
       "remnants_g": {
-       "InedibleSkin": 7.06,
-       "SeedCoatRemnant": 1.46,
-       "Seed": 25.34
+       "InedibleSkin": 7.06
       },
       "servable": false,
       "role": "holds remnant"
      },
-     "hull_volume_ratio": 0.9318093781855278,
-     "n_hulls": 77,
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
      "production": false,
      "surfaces": [
       "flesh_cut",
-      "seed_core",
       "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [
+    {
+     "name": "Seed_Q4",
+     "kind": "QuarterSeedBond",
+     "torque_cap_Nm": 0.0916101318419302,
+     "force_cap_N": 1.829005787065063,
+     "breaks_by": "PitQuarter",
+     "branch": "out"
+    }
+   ],
+   "mass_sum_g": 181.01059,
+   "discarded_peel_g": 14.310800000000015,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.4746137874639955
+   },
+   "tokens": [
+    "PitQuarter",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q3--b1b2d4",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q1)",
+    "Peeled(Q3)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 35.31812,
+     "inertia_ok": true,
+     "com_mm": [
+      7.44,
+      15.69,
+      -6.78
+     ],
+     "principal_kgm2": [
+      4.023552487797871e-06,
+      1.6062475840777977e-05,
+      1.745056290190752e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9322977999588801,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 42.68612000000001,
+     "inertia_ok": true,
+     "com_mm": [
+      16.24,
+      -8.27,
+      -6.78
+     ],
+     "principal_kgm2": [
+      5.387464247587931e-06,
+      2.109501437854733e-05,
+      2.2830196574587286e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {
+       "InedibleSkin": 7.12
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9256989045676896,
+     "n_hulls": 32,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 35.131969999999995,
+     "inertia_ok": true,
+     "com_mm": [
+      -15.63,
+      8.04,
+      -6.66
+     ],
+     "principal_kgm2": [
+      4.070313931187487e-06,
+      1.634162610237397e-05,
+      1.770837860263511e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.927215754808282,
+     "n_hulls": 28,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 41.073980000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.81,
+      -16.47,
+      -6.69
+     ],
+     "principal_kgm2": [
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {
+       "InedibleSkin": 7.06
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
      ]
     }
    ],
@@ -9191,17 +10829,221 @@
     "Q1|Q2": 0.0,
     "Q1|Q3": 0.0,
     "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
     "Q2|Q1": 0.0,
     "Q2|Q3": 0.0,
-    "Q2|Q4": 0.44721359549995676,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
     "Q3|Q1": 0.0,
     "Q3|Q2": 0.0,
-    "Q3|Q4": 0.44721359549995676,
-    "Q4|Q1": 0.44248489269002256,
-    "Q4|Q2": 0.45272946797943886,
-    "Q4|Q3": 0.489363000165291
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.4746137874639955
    },
    "tokens": [
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q4--21dab2",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q1)",
+    "Peeled(Q4)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 35.31812,
+     "inertia_ok": true,
+     "com_mm": [
+      7.44,
+      15.69,
+      -6.78
+     ],
+     "principal_kgm2": [
+      4.023552487797871e-06,
+      1.6062475840777977e-05,
+      1.745056290190752e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9322977999588801,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 42.68612000000001,
+     "inertia_ok": true,
+     "com_mm": [
+      16.24,
+      -8.27,
+      -6.78
+     ],
+     "principal_kgm2": [
+      5.387464247587931e-06,
+      2.109501437854733e-05,
+      2.2830196574587286e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {
+       "InedibleSkin": 7.12
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9256989045676896,
+     "n_hulls": 32,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 42.344570000000004,
+     "inertia_ok": true,
+     "com_mm": [
+      -16.42,
+      8.42,
+      -6.59
+     ],
+     "principal_kgm2": [
+      5.440297837306205e-06,
+      2.1220223406057993e-05,
+      2.3000522837324294e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {
+       "InedibleSkin": 7.21
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9219372882691271,
+     "n_hulls": 38,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 34.01328,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.42,
+      -15.68,
+      -6.72
+     ],
+     "principal_kgm2": [
+      3.865863690624445e-06,
+      1.5912872961738164e-05,
+      1.7201903887495715e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9222299861220316,
+     "n_hulls": 33,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [],
+   "mass_sum_g": 181.16249000000002,
+   "discarded_peel_g": 14.158900000000012,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.49236596391732945
+   },
+   "tokens": [
+    "PeelSkin",
     "PeelSkin",
     "PeelSkin",
     "PeelSkin"
@@ -9310,35 +11152,266 @@
     },
     {
      "name": "Q4",
-     "mass_g": 67.87438,
+     "mass_g": 41.073980000000006,
      "inertia_ok": true,
      "com_mm": [
-      -5.05,
-      -10.07,
-      -7.92
+      -7.81,
+      -16.47,
+      -6.69
      ],
      "principal_kgm2": [
-      1.3432461964216187e-05,
-      2.6130463986513258e-05,
-      2.9603329647865002e-05
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
      ],
      "intent": {
       "edible_g": 34.01,
       "remnants_g": {
-       "InedibleSkin": 7.06,
-       "SeedCoatRemnant": 1.46,
-       "Seed": 25.34
+       "InedibleSkin": 7.06
       },
       "servable": false,
       "role": "holds remnant"
      },
-     "hull_volume_ratio": 0.9318093781855278,
-     "n_hulls": 77,
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
      "production": false,
      "surfaces": [
       "flesh_cut",
-      "seed_core",
       "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [
+    {
+     "name": "Seed_Q4",
+     "kind": "QuarterSeedBond",
+     "torque_cap_Nm": 0.0916101318419302,
+     "force_cap_N": 1.829005787065063,
+     "breaks_by": "PitQuarter",
+     "branch": "out"
+    }
+   ],
+   "mass_sum_g": 180.98789,
+   "discarded_peel_g": 14.333500000000022,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.4746137874639955
+   },
+   "tokens": [
+    "PitQuarter",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Peeled_Q3--2b4aed",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q2)",
+    "Peeled(Q3)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 42.416320000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      7.8,
+      16.46,
+      -6.68
+     ],
+     "principal_kgm2": [
+      5.367803240524369e-06,
+      2.0874817810911033e-05,
+      2.2686985651921927e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {
+       "InedibleSkin": 7.1
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9291830813144326,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 35.56522,
+     "inertia_ok": true,
+     "com_mm": [
+      15.47,
+      -7.88,
+      -6.85
+     ],
+     "principal_kgm2": [
+      4.043269595053387e-06,
+      1.6258373722889304e-05,
+      1.7599513141246602e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9260522530047822,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 35.131969999999995,
+     "inertia_ok": true,
+     "com_mm": [
+      -15.63,
+      8.04,
+      -6.66
+     ],
+     "principal_kgm2": [
+      4.070313931187487e-06,
+      1.634162610237397e-05,
+      1.770837860263511e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.927215754808282,
+     "n_hulls": 28,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 41.073980000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.81,
+      -16.47,
+      -6.69
+     ],
+     "principal_kgm2": [
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {
+       "InedibleSkin": 7.06
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
      ]
     }
    ],
@@ -9350,17 +11423,416 @@
     "Q1|Q2": 0.0,
     "Q1|Q3": 0.0,
     "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
     "Q2|Q1": 0.0,
     "Q2|Q3": 0.0,
-    "Q2|Q4": 0.44721359549995676,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
     "Q3|Q1": 0.0,
     "Q3|Q2": 0.0,
-    "Q3|Q4": 0.44721359549995676,
-    "Q4|Q1": 0.49393375153075453,
-    "Q4|Q2": 0.49319696191607243,
-    "Q4|Q3": 0.489363000165291
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.4746137874639955
    },
    "tokens": [
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Peeled_Q4--cb074a",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q2)",
+    "Peeled(Q4)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 42.416320000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      7.8,
+      16.46,
+      -6.68
+     ],
+     "principal_kgm2": [
+      5.367803240524369e-06,
+      2.0874817810911033e-05,
+      2.2686985651921927e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {
+       "InedibleSkin": 7.1
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9291830813144326,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 35.56522,
+     "inertia_ok": true,
+     "com_mm": [
+      15.47,
+      -7.88,
+      -6.85
+     ],
+     "principal_kgm2": [
+      4.043269595053387e-06,
+      1.6258373722889304e-05,
+      1.7599513141246602e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9260522530047822,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 42.344570000000004,
+     "inertia_ok": true,
+     "com_mm": [
+      -16.42,
+      8.42,
+      -6.59
+     ],
+     "principal_kgm2": [
+      5.440297837306205e-06,
+      2.1220223406057993e-05,
+      2.3000522837324294e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {
+       "InedibleSkin": 7.21
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9219372882691271,
+     "n_hulls": 38,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 34.01328,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.42,
+      -15.68,
+      -6.72
+     ],
+     "principal_kgm2": [
+      3.865863690624445e-06,
+      1.5912872961738164e-05,
+      1.7201903887495715e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9222299861220316,
+     "n_hulls": 33,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [],
+   "mass_sum_g": 181.13979,
+   "discarded_peel_g": 14.181600000000017,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.49236596391732945
+   },
+   "tokens": [
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q3-Peeled_Q4--502d44",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q3)",
+    "Peeled(Q4)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 42.416320000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      7.8,
+      16.46,
+      -6.68
+     ],
+     "principal_kgm2": [
+      5.367803240524369e-06,
+      2.0874817810911033e-05,
+      2.2686985651921927e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {
+       "InedibleSkin": 7.1
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9291830813144326,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 42.68612000000001,
+     "inertia_ok": true,
+     "com_mm": [
+      16.24,
+      -8.27,
+      -6.78
+     ],
+     "principal_kgm2": [
+      5.387464247587931e-06,
+      2.109501437854733e-05,
+      2.2830196574587286e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {
+       "InedibleSkin": 7.12
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9256989045676896,
+     "n_hulls": 32,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 35.131969999999995,
+     "inertia_ok": true,
+     "com_mm": [
+      -15.63,
+      8.04,
+      -6.66
+     ],
+     "principal_kgm2": [
+      4.070313931187487e-06,
+      1.634162610237397e-05,
+      1.770837860263511e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.927215754808282,
+     "n_hulls": 28,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 34.01328,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.42,
+      -15.68,
+      -6.72
+     ],
+     "principal_kgm2": [
+      3.865863690624445e-06,
+      1.5912872961738164e-05,
+      1.7201903887495715e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9222299861220316,
+     "n_hulls": 33,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [],
+   "mass_sum_g": 181.04809,
+   "discarded_peel_g": 14.273300000000013,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.49236596391732945
+   },
+   "tokens": [
+    "PeelSkin",
     "PeelSkin",
     "PeelSkin",
     "PeelSkin"
@@ -10082,35 +12554,264 @@
     },
     {
      "name": "Q4",
-     "mass_g": 67.87438,
+     "mass_g": 41.073980000000006,
      "inertia_ok": true,
      "com_mm": [
-      -5.05,
-      -10.07,
-      -7.92
+      -7.81,
+      -16.47,
+      -6.69
      ],
      "principal_kgm2": [
-      1.3432461964216187e-05,
-      2.6130463986513258e-05,
-      2.9603329647865002e-05
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
      ],
      "intent": {
       "edible_g": 34.01,
       "remnants_g": {
-       "InedibleSkin": 7.06,
-       "SeedCoatRemnant": 1.46,
-       "Seed": 25.34
+       "InedibleSkin": 7.06
       },
       "servable": false,
       "role": "holds remnant"
      },
-     "hull_volume_ratio": 0.9318093781855278,
-     "n_hulls": 77,
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
      "production": false,
      "surfaces": [
       "flesh_cut",
-      "seed_core",
       "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [
+    {
+     "name": "Seed_Q4",
+     "kind": "QuarterSeedBond",
+     "torque_cap_Nm": 0.0916101318419302,
+     "force_cap_N": 1.829005787065063,
+     "breaks_by": "PitQuarter",
+     "branch": "out"
+    }
+   ],
+   "mass_sum_g": 173.88968999999997,
+   "discarded_peel_g": 21.431700000000028,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.4746137874639955
+   },
+   "tokens": [
+    "PitQuarter",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--937fda",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q1)",
+    "Peeled(Q2)",
+    "Peeled(Q3)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 35.31812,
+     "inertia_ok": true,
+     "com_mm": [
+      7.44,
+      15.69,
+      -6.78
+     ],
+     "principal_kgm2": [
+      4.023552487797871e-06,
+      1.6062475840777977e-05,
+      1.745056290190752e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9322977999588801,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 35.56522,
+     "inertia_ok": true,
+     "com_mm": [
+      15.47,
+      -7.88,
+      -6.85
+     ],
+     "principal_kgm2": [
+      4.043269595053387e-06,
+      1.6258373722889304e-05,
+      1.7599513141246602e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9260522530047822,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 35.131969999999995,
+     "inertia_ok": true,
+     "com_mm": [
+      -15.63,
+      8.04,
+      -6.66
+     ],
+     "principal_kgm2": [
+      4.070313931187487e-06,
+      1.634162610237397e-05,
+      1.770837860263511e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.927215754808282,
+     "n_hulls": 28,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 41.073980000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.81,
+      -16.47,
+      -6.69
+     ],
+     "principal_kgm2": [
+      5.193598662406236e-06,
+      2.0635660960269154e-05,
+      2.2341690795706314e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {
+       "InedibleSkin": 7.06
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9244322058680208,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
      ]
     }
    ],
@@ -10122,17 +12823,605 @@
     "Q1|Q2": 0.0,
     "Q1|Q3": 0.0,
     "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
     "Q2|Q1": 0.0,
     "Q2|Q3": 0.0,
-    "Q2|Q4": 0.44721359549995676,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
     "Q3|Q1": 0.0,
     "Q3|Q2": 0.0,
-    "Q3|Q4": 0.44721359549995676,
-    "Q4|Q1": 0.44248489269002256,
-    "Q4|Q2": 0.49319696191607243,
-    "Q4|Q3": 0.489363000165291
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.4746137874639955
    },
    "tokens": [
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--721506",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q1)",
+    "Peeled(Q2)",
+    "Peeled(Q4)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 35.31812,
+     "inertia_ok": true,
+     "com_mm": [
+      7.44,
+      15.69,
+      -6.78
+     ],
+     "principal_kgm2": [
+      4.023552487797871e-06,
+      1.6062475840777977e-05,
+      1.745056290190752e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9322977999588801,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 35.56522,
+     "inertia_ok": true,
+     "com_mm": [
+      15.47,
+      -7.88,
+      -6.85
+     ],
+     "principal_kgm2": [
+      4.043269595053387e-06,
+      1.6258373722889304e-05,
+      1.7599513141246602e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9260522530047822,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 42.344570000000004,
+     "inertia_ok": true,
+     "com_mm": [
+      -16.42,
+      8.42,
+      -6.59
+     ],
+     "principal_kgm2": [
+      5.440297837306205e-06,
+      2.1220223406057993e-05,
+      2.3000522837324294e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {
+       "InedibleSkin": 7.21
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9219372882691271,
+     "n_hulls": 38,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 34.01328,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.42,
+      -15.68,
+      -6.72
+     ],
+     "principal_kgm2": [
+      3.865863690624445e-06,
+      1.5912872961738164e-05,
+      1.7201903887495715e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9222299861220316,
+     "n_hulls": 33,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [],
+   "mass_sum_g": 174.04158999999999,
+   "discarded_peel_g": 21.279800000000023,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.4856429311786339,
+    "Seed|Q4": 0.49236596391732945
+   },
+   "tokens": [
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q3--979d13",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q1)",
+    "Peeled(Q3)",
+    "Peeled(Q4)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 35.31812,
+     "inertia_ok": true,
+     "com_mm": [
+      7.44,
+      15.69,
+      -6.78
+     ],
+     "principal_kgm2": [
+      4.023552487797871e-06,
+      1.6062475840777977e-05,
+      1.745056290190752e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9322977999588801,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 42.68612000000001,
+     "inertia_ok": true,
+     "com_mm": [
+      16.24,
+      -8.27,
+      -6.78
+     ],
+     "principal_kgm2": [
+      5.387464247587931e-06,
+      2.109501437854733e-05,
+      2.2830196574587286e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {
+       "InedibleSkin": 7.12
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9256989045676896,
+     "n_hulls": 32,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 35.131969999999995,
+     "inertia_ok": true,
+     "com_mm": [
+      -15.63,
+      8.04,
+      -6.66
+     ],
+     "principal_kgm2": [
+      4.070313931187487e-06,
+      1.634162610237397e-05,
+      1.770837860263511e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.927215754808282,
+     "n_hulls": 28,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 34.01328,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.42,
+      -15.68,
+      -6.72
+     ],
+     "principal_kgm2": [
+      3.865863690624445e-06,
+      1.5912872961738164e-05,
+      1.7201903887495715e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9222299861220316,
+     "n_hulls": 33,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [],
+   "mass_sum_g": 173.94988999999998,
+   "discarded_peel_g": 21.37150000000002,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.45272946797943886,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.49236596391732945
+   },
+   "tokens": [
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Peeled_Q3--49b0e8",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q2)",
+    "Peeled(Q3)",
+    "Peeled(Q4)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 42.416320000000006,
+     "inertia_ok": true,
+     "com_mm": [
+      7.8,
+      16.46,
+      -6.68
+     ],
+     "principal_kgm2": [
+      5.367803240524369e-06,
+      2.0874817810911033e-05,
+      2.2686985651921927e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {
+       "InedibleSkin": 7.1
+      },
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9291830813144326,
+     "n_hulls": 31,
+     "production": false,
+     "surfaces": [
+      "flesh_cut",
+      "skin"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 35.56522,
+     "inertia_ok": true,
+     "com_mm": [
+      15.47,
+      -7.88,
+      -6.85
+     ],
+     "principal_kgm2": [
+      4.043269595053387e-06,
+      1.6258373722889304e-05,
+      1.7599513141246602e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9260522530047822,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 35.131969999999995,
+     "inertia_ok": true,
+     "com_mm": [
+      -15.63,
+      8.04,
+      -6.66
+     ],
+     "principal_kgm2": [
+      4.070313931187487e-06,
+      1.634162610237397e-05,
+      1.770837860263511e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.927215754808282,
+     "n_hulls": 28,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 34.01328,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.42,
+      -15.68,
+      -6.72
+     ],
+     "principal_kgm2": [
+      3.865863690624445e-06,
+      1.5912872961738164e-05,
+      1.7201903887495715e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9222299861220316,
+     "n_hulls": 33,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [],
+   "mass_sum_g": 173.92719,
+   "discarded_peel_g": 21.394200000000026,
+   "mass_conservation": 0.0,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.49393375153075453,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.49236596391732945
+   },
+   "tokens": [
+    "PeelSkin",
     "PeelSkin",
     "PeelSkin",
     "PeelSkin"
@@ -10342,13 +13631,209 @@
    ],
    "voxels_shared": 0,
    "voxels_unowned": 0
+  },
+  {
+   "key": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--cc847d",
+   "fluents": [
+    "Lifted(Q1)",
+    "Lifted(Q2)",
+    "Lifted(Q3)",
+    "Lifted(Q4)",
+    "Peeled(Q1)",
+    "Peeled(Q2)",
+    "Peeled(Q3)",
+    "Peeled(Q4)",
+    "Quartered(Avocado)",
+    "Scored(Avocado)",
+    "SeedOut(Q4)"
+   ],
+   "n_states": 8,
+   "pieces": [
+    {
+     "name": "Q1",
+     "mass_g": 35.31812,
+     "inertia_ok": true,
+     "com_mm": [
+      7.44,
+      15.69,
+      -6.78
+     ],
+     "principal_kgm2": [
+      4.023552487797871e-06,
+      1.6062475840777977e-05,
+      1.745056290190752e-05
+     ],
+     "intent": {
+      "edible_g": 35.32,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9322977999588801,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q2",
+     "mass_g": 35.56522,
+     "inertia_ok": true,
+     "com_mm": [
+      15.47,
+      -7.88,
+      -6.85
+     ],
+     "principal_kgm2": [
+      4.043269595053387e-06,
+      1.6258373722889304e-05,
+      1.7599513141246602e-05
+     ],
+     "intent": {
+      "edible_g": 35.57,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9260522530047822,
+     "n_hulls": 26,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q3",
+     "mass_g": 35.131969999999995,
+     "inertia_ok": true,
+     "com_mm": [
+      -15.63,
+      8.04,
+      -6.66
+     ],
+     "principal_kgm2": [
+      4.070313931187487e-06,
+      1.634162610237397e-05,
+      1.770837860263511e-05
+     ],
+     "intent": {
+      "edible_g": 35.13,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.927215754808282,
+     "n_hulls": 28,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Q4",
+     "mass_g": 34.01328,
+     "inertia_ok": true,
+     "com_mm": [
+      -7.42,
+      -15.68,
+      -6.72
+     ],
+     "principal_kgm2": [
+      3.865863690624445e-06,
+      1.5912872961738164e-05,
+      1.7201903887495715e-05
+     ],
+     "intent": {
+      "edible_g": 34.01,
+      "remnants_g": {},
+      "servable": true,
+      "role": "food"
+     },
+     "hull_volume_ratio": 0.9222299861220316,
+     "n_hulls": 33,
+     "production": false,
+     "surfaces": [
+      "flesh_cut"
+     ]
+    },
+    {
+     "name": "Seed",
+     "mass_g": 26.800399999999996,
+     "inertia_ok": true,
+     "com_mm": [
+      -0.82,
+      -0.26,
+      -9.81
+     ],
+     "principal_kgm2": [
+      3.089035135548841e-06,
+      3.7366919923344365e-06,
+      3.741499893697758e-06
+     ],
+     "intent": {
+      "edible_g": 0.0,
+      "remnants_g": {
+       "SeedCoatRemnant": 1.46,
+       "Seed": 25.34
+      },
+      "servable": false,
+      "role": "remnant"
+     },
+     "hull_volume_ratio": 0.9586343238658157,
+     "n_hulls": 2,
+     "production": true,
+     "surfaces": [
+      "seed_core"
+     ]
+    }
+   ],
+   "bonds": [],
+   "mass_sum_g": 166.82898999999998,
+   "discarded_peel_g": 28.492400000000032,
+   "mass_conservation": -1.1102230246251565e-16,
+   "overlap": {
+    "Q1|Q2": 0.0,
+    "Q1|Q3": 0.0,
+    "Q1|Q4": 0.0,
+    "Q1|Seed": 0.0,
+    "Q2|Q1": 0.0,
+    "Q2|Q3": 0.0,
+    "Q2|Q4": 0.0,
+    "Q2|Seed": 0.0,
+    "Q3|Q1": 0.0,
+    "Q3|Q2": 0.0,
+    "Q3|Q4": 0.0,
+    "Q3|Seed": 0.0,
+    "Q4|Q1": 0.0,
+    "Q4|Q2": 0.0,
+    "Q4|Q3": 0.0,
+    "Q4|Seed": 0.0,
+    "Seed|Q1": 0.44248489269002256,
+    "Seed|Q2": 0.49319696191607243,
+    "Seed|Q3": 0.489363000165291,
+    "Seed|Q4": 0.49236596391732945
+   },
+   "tokens": [
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin",
+    "PeelSkin"
+   ],
+   "voxels_shared": 0,
+   "voxels_unowned": 0
   }
  ],
  "problems": [],
  "inputs": {
-  "avocado_sgt.py": "32337a55dcac",
+  "avocado_sgt.py": "5f73795bf2e6",
   "sgt_writers.py": "81fac8812f75",
-  "avocado_axioms_eval.py": "eb4766b39a78",
+  "avocado_axioms_eval.py": "17f8f570927d",
   "manifest.json": "cfcc5983b81f"
+ },
+ "mjcf_compile": {
+  "mujoco": "3.11.0",
+  "compiled": 66,
+  "failed": []
  }
 }

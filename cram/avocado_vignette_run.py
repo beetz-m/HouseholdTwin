@@ -558,7 +558,14 @@ def slice_route(k, S, recut=False):
         if o.outcome == "torn":
             S.say(f"Quarter {q + 1} tore at the pit; the others come off one at a time.")
     k.node.integrity = "quartered"
-    k.node.seed = "out"
+    # the last quarter came off with the seed in it: pit it (L3 PitQuarter, added 2026-12-04); before, the seed was
+    # set "out" here without any action, so the recorded quartering episodes served the seed (pi_seed, EC-T7)
+    pq = V.pit_quarter(t.avo, t.rng, t.stage, L.get("spoon", 25.0))
+    k.pit_quarter = pq
+    lines.append(f"pit quarter 4: {pq.outcome} (F {pq.measured.get('F_peak_N', 0):.2f} N)")
+    k.node.seed = "out" if pq.ok else "in_quarter"
+    if not pq.ok:
+        S.say("The seed stays stuck in the last quarter; I will not serve that quarter.")
     S.mark("PARTLY", "the second cut is a planned motion; the quarter lifts are not, and the outcomes come from "
                      "the process model (ILLUSTRATIVE laws)")
     k.sliced = "quarters"

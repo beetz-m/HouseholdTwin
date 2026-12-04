@@ -353,6 +353,28 @@ def p_flesh_away(stage):
     return f + (1 - f) * _logistic((stage - P("peel_flesh_stage")) / P("peel_flesh_width"))
 
 
+def pit_quarter(avo, rng, stage, F_max=25.0):
+    """Lever the seed out of the last quarter, which came off the seed with the seed in it (pull_quarter: the last
+    quarter carries the seed). Law: avocado_process.remove_seed's spoon law on the quarter's share of the seed
+    surface (DERIVED: the quarter holds a quarter of the seed's surface, A/2 of the half-surface A that a half
+    holds): F_needed = 0.3 tau A/2; a gouge with remove_seed's chance. Outcomes 'pitted' / 'pitted_gouged' /
+    'stuck'. Added 2026-12-04 with the L3 action PitQuarter (user decision: the quartering route must remove the
+    seed before the quarters are served). Seed-coat sheets on the quarter's cavity wall are not modelled."""
+    A, r = seed_interface(avo)
+    tau = seed_adhesion(stage)
+    pc = p_clean_twist(stage)
+    F_need = 0.3 * tau * A / 2
+    measured = dict(F_peak_N=float(min(F_need, F_max) * (1 + rng.normal(0, 0.08))))
+    truth = dict(F_needed_N=F_need, seed_adhesion_kPa=tau / 1e3)
+    if F_need > F_max:
+        return ProcessOutcome("pit_quarter", False, "stuck", measured, truth, ["seed does not lift within the force limit"])
+    gouge = rng.random() < 0.15 + 0.6 * (1 - pc)
+    truth["gouges"] = ([dict(radii_mm=[float(rng.uniform(4, 8)), float(rng.uniform(3, 6)), float(rng.uniform(2, 3))])]
+                       if gouge else [])
+    return ProcessOutcome("pit_quarter", True, "pitted_gouged" if gouge else "pitted", measured, truth,
+                          ["the spoon took flesh from the quarter's cavity"] if gouge else [])
+
+
 def peel_skin(avo, rng, stage, piece="quarter", feedback=True, n_segments=None, plane=None, k=0):
     """Peel the skin off a piece ('quarter', 'half', 'slice', 'whole') from the stem end, in segments along its length.
 

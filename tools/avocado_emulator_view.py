@@ -78,8 +78,8 @@ def main():
                               record_g=rep["whole_mass_record_g"], ratios=rep["mass_ratio_seed_skin_flesh_pct"],
                               register=rep["register_mass_ratio"], mjcf=rep.get("mjcf_compile"),
                               contact=rep["contact"]),
-                emulation=dict(world=emu["world"], learned_on=emu["learned_on"], hypotheses=emu["hypotheses"],
-                               bounds=emu["bounds"], fruits=emu["fruits"]),
+                emulation=dict(worlds=emu["worlds"], learned_on=emu["learned_on"], bounds=emu["bounds"],
+                               fruits=emu["fruits"]),
                 states={k: v["configuration"] for k, v in index["states"].items()})
     tpl = (Path(__file__).resolve().parent / "avocado_emulator_view.html").read_text()
     html = tpl.replace("/*DATA*/null", json.dumps(data, default=float).replace("<", "\\u003c"))

@@ -191,6 +191,14 @@ class HiddenFruit:
             self.testa_left = testa
             obs.update(testa_visible=self._seen(testa), gouge_visible=self._seen(gouge))
             return "out" + ("+testa" if testa else "") + ("+gouge" if gouge else ""), obs
+        if token == "PitQuarter":
+            Fs = float(np.exp(th["lnksp"]) * tau * g.A / 2)
+            if r.random() < float(soft_over(Fs, a.get("F_max_N", 25.0))):
+                return "stuck", dict(stuck=True)
+            pg = _E("gouge_base") + _E("gouge_slope") * (1 - float(M.p_clean(th, s, tau)))
+            gouge = r.random() < pg
+            return ("out+gouge" if gouge else "out"), dict(stuck=False, F_peak=self._lognoise(Fs, M.SIG["force"]),
+                                                           gouge_visible=self._seen(gouge))
         if token == "PeelSeedCoat":
             if self.testa_left and r.random() < _E("peel_coat_success"):
                 self.testa_left = False
@@ -312,6 +320,17 @@ class FruitBelief:
                 self.hT *= (1 - p) * M.lognorm_pdf(obs[key], np.log(load), sd) * pgs
                 tv = obs["testa_visible"]
                 self.cf *= np.array([(1 - sig["perc"]) if tv else sig["perc"], sig["perc"] if tv else 1 - sig["perc"]])
+        elif token == "PitQuarter":
+            tau = tau_of(T, s, uz)
+            load = np.exp(T["lnksp"]) * tau * g.A / 2
+            p = soft_over(load, args.get("F_max_N", 25.0))
+            if obs["stuck"]:
+                self.hT *= p
+            else:
+                pg = _E("gouge_base") + _E("gouge_slope") * (1 - M.p_clean(T, s, tau))
+                gv = obs["gouge_visible"]
+                pgs = pg * ((1 - sig["perc"]) if gv else sig["perc"]) + (1 - pg) * (sig["perc"] if gv else 1 - sig["perc"])
+                self.hT *= (1 - p) * M.lognorm_pdf(obs["F_peak"], np.log(load), sig["force"]) * pgs
         elif token == "PeelSeedCoat":
             ps, e = _E("peel_coat_success"), sig["perc"]
             pv_flesh = (1 - ps) * (1 - e) + ps * e             # sheets still there (flesh side) and seen
@@ -384,6 +403,11 @@ class FruitBelief:
             out_g, out_ng, stuck = Es(EuT((1 - pst) * pg)), Es(EuT((1 - pst) * (1 - pg))), Es(EuT(pst))
             P = {"out": out_ng * (1 - pfl), "out+gouge": out_g * (1 - pfl), "out+testa": out_ng * pfl,
                  "out+testa+gouge": out_g * pfl, "stuck": stuck}
+        elif token == "PitQuarter":
+            tau = tau_of(T, s, uz)
+            pst = soft_over(np.exp(T["lnksp"]) * tau * g.A / 2, a.get("F_max_N", 25.0))
+            pg = _E("gouge_base") + _E("gouge_slope") * (1 - M.p_clean(T, s, tau))
+            P = {"out": Es(EuT((1 - pst) * (1 - pg))), "out+gouge": Es(EuT((1 - pst) * pg)), "stuck": Es(EuT(pst))}
         elif token == "PeelSeedCoat":
             ps = _E("peel_coat_success")
             P = {"clean": np.full(len(w), ps), "left": np.full(len(w), 1 - ps)}

@@ -9,7 +9,9 @@
                     half_b: the half_b interface must break (not half_a's), at the applied torque ~ its capacity;
             lift    quartered fruit, seed held, a torque ramped on quarter 1: its bond breaks at its capacity;
             spoon   halves apart with the seed in half_a, half_a held, a pull on the seed along the cut normal: the
-                    seed-half_a bond breaks at its force capacity.
+                    seed-half_a bond breaks at its force capacity;
+            pit     the last quarter lifted off with the seed in it, the quarter held, a pull on the seed away from it:
+                    the seed-quarter bond (PitQuarter) breaks at its force capacity.
 Result: test_reports/avocado_sgt_sim.json.
 
     ~/.virtualenvs/cram-env/bin/python -I scripts/sim_avocado_sgt.py [avocado_4]
@@ -158,6 +160,8 @@ def main():
         ("lift", find(["Quartered(Avocado)"], ["Lifted(Q1)"]), "Seed", "Q1", n2, "torque", "Seed_Q1"),
         ("spoon", find(["Apart(HalfA,HalfB)", "SeedIn(HalfA)"], ["Sliced(HalfB)"]), "HalfA", "Seed", n1, "force",
          "Seed_HalfA"),
+        ("pit", find(["SeedIn(Q4)"], ["Peeled(Q1)", "Peeled(Q2)", "Peeled(Q3)"]), "Q4", "Seed", n1 + n2, "force",
+         "Seed_Q4"),                                     # quarter 4 is (-n1, -n2): the seed leaves along +(n1 + n2)
     ]
     for label, row, hold, body, axis, kind, expect in cases:
         if row is None:

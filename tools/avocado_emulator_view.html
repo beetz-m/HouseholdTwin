@@ -63,7 +63,7 @@ th{color:var(--mute);font-weight:500}
   <div class="foot">
     <div class="card"><h2>Template</h2><div id="tmpl"></div></div>
     <div class="card"><h2>Belief over the laws</h2><div id="laws"></div></div>
-    <div class="card"><h2>What this is</h2><p class="note">Emulation: no simulator is stepped. The world draws outcomes from the causal model whose law forms are hypotheses (A: the twin's coded laws; B: the seed coat loosens on ripening, the weaker interface fails). The world here uses B with constants the robot does not know. Most law constants are ILLUSTRATIVE in the twin's register. The meshes are the template's own piece meshes with preview materials; the production look is the template's USD variant, rendered in Isaac Sim. When an interval straddles a bound, the step is marked for escalation, and physics samples drawn from the belief are written into MuJoCo models (not run yet).</p></div>
+    <div class="card"><h2>What this is</h2><p class="note">Emulation: no simulator is stepped. The world draws outcomes from the causal model whose law forms are hypotheses (A: the twin's coded laws; B: the seed coat loosens on ripening, the weaker interface fails). Two worlds: one draws B laws with constants the robot does not know; the other uses the twin's coded laws (A), under which firm fruit stick when twisted and the robot takes the quartering route, pitting the last quarter before serving. Most law constants are ILLUSTRATIVE in the twin's register. The meshes are the template's own piece meshes with preview materials; the production look is the template's USD variant, rendered in Isaac Sim. When an interval straddles a bound, the step is marked for escalation, and physics samples drawn from the belief are written into MuJoCo models (not run yet).</p></div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -165,7 +165,9 @@ function pickFruit(i){fruit=i;step=0;
     const t=el("span","",null);t.append(el("span","",s.token));if((s.note||"").includes("ESCALATE"))t.append(el("span","esc","escalate"));
     t.append(el("div","b",s.branch||"observation"));b.append(t);b.addEventListener("click",()=>{step=j;render()});list.append(b)});
   render()}
-D.emulation.fruits.forEach((f,i)=>{const b=el("button","","Fruit "+(i+1));b.addEventListener("click",()=>pickFruit(i));$("#fruits").append(b)});
+const WN={draw:"unknown laws",coded:"coded laws"};
+D.emulation.fruits.forEach((f,i)=>{const n=D.emulation.fruits.slice(0,i+1).filter(g=>g.world===f.world).length;
+  const b=el("button","",`${WN[f.world]||f.world} · fruit ${n}`);b.addEventListener("click",()=>pickFruit(i));$("#fruits").append(b)});
 $("#truth").addEventListener("change",render);
 document.addEventListener("keydown",e=>{const n=D.emulation.fruits[fruit].steps.length;
   if(e.key==="ArrowDown"||e.key==="ArrowRight"){step=Math.min(n-1,step+1);render()}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){step=Math.max(0,step-1);render()}});
@@ -176,8 +178,10 @@ document.addEventListener("keydown",e=>{const n=D.emulation.fruits[fruit].steps.
    ["MuJoCo",t.mjcf?`${t.mjcf.compiled} models compile (${t.mjcf.mujoco}); none stepped yet`:"not checked"]].forEach(([k,v])=>{dl.append(el("dt","",k),el("dd","mono",String(v)))});
   $("#tmpl").append(dl);const tb=el("table","sec",null);tb.innerHTML="<tr><th>surface</th><th>μ</th><th>k N/mm</th><th>source</th></tr>";
   Object.values(t.contact).forEach(c=>{const r=el("tr","",null);[c.surface,f2(c.mu),f2(c.k_N_per_m/1000),c.k_status].forEach(x=>r.append(el("td","mono",x)));tb.append(r)});$("#tmpl").append(tb);
-  const L=$("#laws");const dl2=el("dl","kv",null);Object.entries(D.emulation.hypotheses).forEach(([h,d])=>{dl2.append(el("dt","",h==="H_tau"?"seed adhesion law":"clean release law"),el("dd","mono",Object.entries(d).map(([k,v])=>`${k} ${f2(v)}`).join(" · ")))});
-  dl2.append(el("dt","","learned over"),el("dd","mono",D.emulation.learned_on+" earlier fruit"),el("dt","","bounds"),el("dd","mono",`P(stuck) ≤ ${D.emulation.bounds.stuck}, P(torn) ≤ ${D.emulation.bounds.torn}`),el("dt","","world's laws"),el("dd","mono","B / B (hidden from the robot)"));L.append(dl2)})();
+  const L=$("#laws");Object.entries(D.emulation.worlds).forEach(([wn,W])=>{const dl2=el("dl","kv sec",null);
+    dl2.append(el("dt","","world"),el("dd","mono",`${WN[wn]||wn}: ${W.world.H_tau?"B":"A"} / ${W.world.H_clean?"B":"A"} (hidden from the robot)`));
+    Object.entries(W.hypotheses).forEach(([h,d])=>{dl2.append(el("dt","",h==="H_tau"?"seed adhesion law":"clean release law"),el("dd","mono",Object.entries(d).map(([k,v])=>`${k} ${f2(v)}`).join(" · ")))});L.append(dl2)});
+  const dl3=el("dl","kv sec",null);dl3.append(el("dt","","learned over"),el("dd","mono",D.emulation.learned_on+" earlier fruit per world"),el("dt","","bounds"),el("dd","mono",`P(stuck) ≤ ${D.emulation.bounds.stuck}, P(torn) ≤ ${D.emulation.bounds.torn}`));L.append(dl3)})();
 (function(){const m=/^#f(\d+)s(\d+)$/.exec(location.hash||"");const fi=m?Math.min(+m[1],D.emulation.fruits.length-1):0;
   pickFruit(fi);if(m){step=Math.min(+m[2],D.emulation.fruits[fi].steps.length-1);render()}})();
 window.addEventListener("hashchange",()=>{const m=/^#f(\d+)s(\d+)$/.exec(location.hash||"");if(m&&(+m[1]!==fruit||+m[2]!==step)){pickFruit(Math.min(+m[1],D.emulation.fruits.length-1));step=Math.min(+m[2],D.emulation.fruits[fruit].steps.length-1);render()}});

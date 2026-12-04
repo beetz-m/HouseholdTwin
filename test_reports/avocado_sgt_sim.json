@@ -313,9 +313,20 @@
   },
   "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Quartered-Scored-See-ccad80": {
    "finite": true,
-   "v_max": 0.00010600510532215094,
-   "deepest_penetration_mm": 0.5828125465393956,
+   "v_max": 2.4700307145286114e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
    "z_min_mm": 12.590412747264448,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921964
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Quartered-Scored-See-3ca2b3": {
+   "finite": true,
+   "v_max": 1.9826034401795292e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 12.590412747264063,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
@@ -357,27 +368,69 @@
   },
   "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Quartered--bcc72d": {
    "finite": true,
-   "v_max": 0.0001060051053221542,
-   "deepest_penetration_mm": 0.5828125465393956,
+   "v_max": 2.470030714521336e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
    "z_min_mm": 11.993442557062366,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921968
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Quartered--4bdd4a": {
+   "finite": true,
+   "v_max": 1.98260344017645e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.993442557061481,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
   },
   "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Quartered--254a2d": {
    "finite": true,
-   "v_max": 0.00010600510532210303,
-   "deepest_penetration_mm": 0.5828125465393956,
+   "v_max": 2.4700307145286114e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
    "z_min_mm": 12.590412747264084,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921964
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Quartered--b6803b": {
+   "finite": true,
+   "v_max": 1.1871065477292346e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 12.590412747264688,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
   },
   "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q3-Quartered--c73335": {
    "finite": true,
-   "v_max": 0.00010600510532215411,
-   "deepest_penetration_mm": 0.5828125465393956,
+   "v_max": 2.4700307145279605e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
    "z_min_mm": 12.154334409896864,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921964
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q3-Quartered--47b568": {
+   "finite": true,
+   "v_max": 1.9826034401806768e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 12.154334409895842,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q4-Quartered--781377": {
+   "finite": true,
+   "v_max": 1.982603440176788e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.987368002387822,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
@@ -429,27 +482,87 @@
   },
   "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--eb3731": {
    "finite": true,
-   "v_max": 0.00010600510532215094,
-   "deepest_penetration_mm": 0.5828125465393956,
+   "v_max": 2.4700307145255075e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
    "z_min_mm": 11.993442557062332,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740920233
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--000b95": {
+   "finite": true,
+   "v_max": 1.1871065477292346e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.993442557062362,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
   },
   "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q3--587cdb": {
    "finite": true,
-   "v_max": 0.00010600510532215064,
-   "deepest_penetration_mm": 0.5828125465393956,
+   "v_max": 2.470030714527269e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
    "z_min_mm": 11.993442557058698,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921968
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q3--b1b2d4": {
+   "finite": true,
+   "v_max": 1.982603440180553e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.993442557058353,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q4--21dab2": {
+   "finite": true,
+   "v_max": 1.98260344017645e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.987368002387822,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
   },
   "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Peeled_Q3--e0fb7e": {
    "finite": true,
-   "v_max": 0.00010600510532215064,
-   "deepest_penetration_mm": 0.5828125465393956,
+   "v_max": 2.4700307145286114e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
    "z_min_mm": 12.154334409896258,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921964
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Peeled_Q3--2b4aed": {
+   "finite": true,
+   "v_max": 1.1871065477283538e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 12.154334409895831,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Peeled_Q4--cb074a": {
+   "finite": true,
+   "v_max": 1.1871065477283538e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.987368002383201,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q3-Peeled_Q4--502d44": {
+   "finite": true,
+   "v_max": 1.9826034401806768e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.987368002381968,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
@@ -489,9 +602,47 @@
   },
   "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--7b0353": {
    "finite": true,
-   "v_max": 0.00010600510532215064,
-   "deepest_penetration_mm": 0.5828125465393956,
+   "v_max": 2.4700307145276017e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
    "z_min_mm": 11.993442557061474,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921968
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--937fda": {
+   "finite": true,
+   "v_max": 1.1871065477374948e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.993442557058701,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--721506": {
+   "finite": true,
+   "v_max": 1.1871065477292346e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.987368002387841,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q3--979d13": {
+   "finite": true,
+   "v_max": 1.9826034401806768e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.987368002383146,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Peeled_Q3--49b0e8": {
+   "finite": true,
+   "v_max": 1.1871065477293946e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.987368002387836,
    "energy_gain_mJ": 0.0,
    "bond_drift_mm": {},
    "broken": []
@@ -505,6 +656,15 @@
    "bond_drift_mm": {
     "Seed_Q4": 0.010759619740921968
    },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--cc847d": {
+   "finite": true,
+   "v_max": 1.1871065477293946e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 11.987368002387841,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
    "broken": []
   }
  },
@@ -562,8 +722,26 @@
    "expected_bond": "Seed_HalfA",
    "kind": "force",
    "bond_load_over_cap": 1.0134577584736093
+  },
+  "pit": {
+   "cap": 1.829005787065063,
+   "first_break": {
+    "bond": "Seed_Q4",
+    "t": 0.44100000000000034,
+    "F_N": 1.8498556628658822,
+    "T_Nm": 3.7481276571105816e-05,
+    "branch": "out",
+    "by": "force",
+    "event": "BulkTear",
+    "applied": 1.6095250926172555,
+    "applied_over_cap": 0.8800000000000001
+   },
+   "config": "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Quartered-Scored-See-ccad80",
+   "expected_bond": "Seed_Q4",
+   "kind": "force",
+   "bond_load_over_cap": 1.0113995679774619
   }
  },
  "problems": [],
- "seconds": 33.4
+ "seconds": 41.6
 }
