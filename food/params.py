@@ -14,6 +14,31 @@ distribution as its prior and only learns the instance's values through observat
 """
 
 SOURCES = {
+    "llanos2003": "Llanos 2003 USPP14089P3 'Llanos Hass': comparison table vs Hass (WA trial; 10 Hass trees, fruit "
+                  "count not stated): L 100 (11) mm, D 66 (7), L/D 1.5 (0.1), skin 1.42 (0.22) mm, seed 29 g 47 x 33 mm "
+                  "(verified 2026-12-04, https://patents.google.com/patent/USPP14089).",
+    "pp139": "Hass 1935 USPP139 'Avocado': fruit 'averages about eight ounces'; 'the seed coat is thin, brown and adheres "
+             "tightly to the seed'; seed 'about one ounce' (verified 2026-12-04, https://patents.google.com/patent/USPP139P).",
+    "bl516": "Martin et al. 2023 USPP35444P2 'BL516': Hass averages 220.0 g (Irvine), skin 1.6 mm.",
+    "bl5552": "Arpaia et al. 2021 USPP33534P3 'BL 5-552': Hass seed 30.6 g.",
+    "opazo": "Opazo & Riadi, EcoEvoRxiv preprint (not peer reviewed): 327 retail Hass, 187 +- 84 g, seed:peel:pulp "
+             "13.2:12.4:75.0 %, pulp = 0.768 M - 4.40.",
+    "sibeko2024": "Sibeko et al. 2024 Hort. Sci. (Prague) 51:152, doi 10.17221/72/2023-HORTSCI: Hass L*, C* fall with "
+                  "ripening, hue not significant (firmness x C* r 0.93).",
+    "mathaba2017": "Mathaba et al. 2017 SAAGA Yearbook 40:129: purple Hass at hue ~70.",
+    "mena2025": "Mena-Chacon et al. 2025 Rev. Chapingo Ser. Hortic. 31, doi 10.5154/r.rchsh.2025.02.003: ripening time "
+                "at 20 C vs dry matter.",
+    "clark2007": "Clark et al. 2007 Postharvest Biol. Technol. 46:119: Hass whole-fruit density 970-1018 kg/m3 (n = 1000).",
+    "jamdagni2019": "Jamdagni & Jia 2019 IROS 'Robotic Cutting of Solids Based on Fracture Mechanics and FEM': interior "
+                    "fracture toughness 75-150 N/m, skin 160-900 N/m, blade friction 0.18-1.0 (FEM-fitted, other produce).",
+    "lee2025": "Lee, Li, Ma 2025 Curr. Res. Food Sci. 11:101196, doi 10.1016/j.crfs.2025.101196: Hass Magness-Taylor "
+               "7.94 mm probe firmness 4.79-113.63 N.",
+    "aa2024": "Avocados Australia 2024 'Avocado Stages of Ripeness' (11.1 mm tip, 8 mm, skin removed): >10, 2.2-10, "
+              "1.1-2.1, 0.7-1.0, 0.4-0.6 kgf.",
+    "perkins2018": "Perkins et al. 2018 Talking Avocados 28(4): 10 N thumb on firm-ripe Hass bruises within 48 h.",
+    "perkins2017": "Perkins et al. 2017 Talking Avocados 28(2): 5 N bruises soft-ripe twice firm-ripe; drop 5 cm (sprung).",
+    "yang2026": "Yang et al. 2026 Results in Engineering: apple skin static friction on rubber 0.16-0.48.",
+    "morton1987": "Morton 1987 Fruits of Warm Climates pp. 91-102: avocado seed coats 'often adhering to the flesh cavity'.",
     "narushin2021": "Narushin V.G., Romanov M.N., Griffin D.K. (2021) Egg and math: introducing a universal formula "
                     "for egg shape. Ann. N.Y. Acad. Sci. 1505:169-177 (Hügelschäffer egg model).",
     "eu589_2008": "Commission Regulation (EC) No 589/2008, marketing standards for eggs: weight grades S<53, "
@@ -606,40 +631,57 @@ APPLE = {
 
 AVOCADO = {
     "cultivar": ("-", "Hass", "SOURCED", "avo_au_stages; uspto_pp14239"),
-    "length_L": ("mm", ("normal", 98.0, 6.0, 80, 120), "SOURCED-VERIFY", "specialty: 7-15 cm; no Hass mm data held"),
-    "diameter_D": ("mm", ("normal", 66.0, 3.5, 56, 76), "TYPICAL", "chosen so mass ~ 200 g (uspto mean 204 g)"),
-    "fruit_mass_check": ("g", "142-340 (CAC), 200-300 (wiki), mean 204 (uspto_pp14239)", "SOURCED", ""),
+    "length_L": ("mm", ("normal", 100.0, 11.0, 70, 130), "SOURCED",
+                 "llanos2003: Hass 100 mm (sd 11), comparison trial, Western Australia (fruit count not stated); the "
+                 "L/D correlation (ratio 1.5 +- 0.1, same source) is not drawn: L and D independent (GAP)"),
+    "diameter_D": ("mm", ("normal", 66.0, 7.0, 50, 82), "SOURCED",
+                   "llanos2003: Hass 66 mm (sd 7) at the widest point"),
+    "fruit_mass_check": ("g", "about 8 oz = 227 g (pp139); 220 g Irvine, 139 g Exeter (bl516); retail 187 +- 84 g, "
+                         "51-473 g, n = 327 (opazo, preprint)", "SOURCED", "pp139; bl516; opazo"),
     "neck": ("1", ("uniform", 0.08, 0.20), "ILLUSTRATIVE", "obovate/pyriform taper of the stem end"),
-    "skin_thickness": ("mm", ("normal", 1.6, 0.15, 1.2, 2.0), "SOURCED", "uspto_pp14239: Hass skin 1.6 mm"),
+    "skin_thickness": ("mm", ("normal", 1.5, 0.22, 0.9, 2.1), "SOURCED",
+                       "llanos2003: Hass 1.42 mm (sd 0.22); 1.6 mm (bl516, bl5552, uspto_pp14239)"),
     "skin_layers": ("-", "cuticle, epidermis (1 layer), hypodermis (1-3 cells), parenchyma, stone-cell layer",
                     "SOURCED", "cs42"),
     "pebble_scale": ("mm", ("uniform", 1.2, 2.0), "ILLUSTRATIVE", "no source for tubercle size"),
-    "seed_length": ("mm", ("normal", 40.0, 2.5, 34, 47), "DERIVED", "seed mass 28.4-30.6 g (uspto) at 1.1 g/cm3"),
-    "seed_width_ratio": ("1", ("normal", 0.86, 0.04, 0.78, 0.95), "SOURCED", "uspto: 'variable, mostly ellipsoid'"),
+    "seed_length": ("mm", ("normal", 47.0, 4.0, 38, 56), "SOURCED",
+                    "llanos2003: Hass seed 47 mm long, 33 mm wide, 29 g (sd 4 mm: judgement, the source gives none); "
+                    "seed mass about one ounce (pp139), 30.6 g (bl5552)"),
+    "seed_width_ratio": ("1", ("normal", 0.71, 0.05, 0.6, 0.85), "SOURCED",
+                         "llanos2003: 33 / 47 mm (sd 0.05: judgement)"),
     "seed_offset": ("mm", ("uniform", 0.5, 2.5), "SOURCED-VERIFY", "cs42: seed slightly off-centre"),
     "seed_coat_thickness": ("mm", 0.25, "ILLUSTRATIVE", "two papery testa layers (cs42); 'paper-thin' (ufl)"),
     "endocarp_thickness": ("mm", 0.15, "ILLUSTRATIVE", "a few rows of flattened cells (cs42)"),
-    "testa_adheres_to": ("-", ("choice_str", "seed", "flesh"), "SOURCED-VERIFY",
-                         "cs42: endocarp may adhere to the seed coat; side not settled"),
-    "flesh_density": ("kg/m3", 990.0, "ILLUSTRATIVE", "whole fruit 970-1018 (clark2007)"),
+    "testa_adheres_to": ("-", ("weighted_str", ("seed", 0.85), ("flesh", 0.15)), "SOURCED-VERIFY",
+                         "pp139: Hass 'the seed coat is thin, brown and adheres tightly to the seed' (verified "
+                         "2026-12-04; qualitative); the 0.15 for the flesh is a judgement (morton1987: the species' "
+                         "seed coats 'often adhering to the flesh cavity'; more often in immature fruit, Fuerte, lee1981)"),
+    "flesh_density": ("kg/m3", 985.0, "DERIVED", "clark2007: whole Hass fruit 970-1018 kg/m3 at harvest (n = 1000); "
+                      "flesh, seed and skin separately not held (full text not opened)"),
     "seed_density": ("kg/m3", 1100.0, "ILLUSTRATIVE", ""),
     "skin_density": ("kg/m3", 1050.0, "ILLUSTRATIVE", ""),
     "mass_ratio_seed_skin_flesh": ("%", "16:12:72 (avocadosource) / 14:13:73 (uspto)", "SOURCED", "check"),
     "ripeness_stage": ("1..5", ("uniform", 1.0, 4.6), "STANDARD", "avo_au_stages; continuous hidden value"),
-    "ripening_rate": ("stage/d", ("normal", 0.55, 0.10, 0.3, 0.8), "SOURCED-VERIFY",
-                      "ashton2006: firm-ripe ~day 8, soft-ripe ~9.5 at 20 C; landahl: 304 -> 2 N in 6 d at 18 C"),
+    "ripening_rate": ("stage/d", ("normal", 0.5, 0.15, 0.25, 0.9), "SOURCED-VERIFY",
+                      "ashton2006: firm-ripe ~day 8, soft-ripe ~9.5 at 20 C (ethylene, fresh fruit: ~0.3-0.4 stage/d); "
+                      "sibeko2024: ~0.65 stage/d after cold storage; mena2025: faster at higher dry matter"),
     "penetrometer_force": ("N", "stage 1..5 = 118, 46, 15, 8.3, 4.9 N (geometric band centres), log-linear",
                            "SOURCED", "avo_au_stages: hard >10, rubbery 2.2-10, breaking 1.1-2.1, firm-ripe 0.7-1.0, "
                                       "ripe 0.4-0.6 kgf (11.1 mm tip, 8 mm)"),
     "flesh_E": ("MPa", "E = 2.29 (F_pen / 118 N)^0.837 -> 2.29 .. 0.16 MPa", "SOURCED",
                 "farinas2021: 2.29+-0.75 -> 0.16+-0.08 MPa over ripening (endpoints); mapping ILLUSTRATIVE"),
     "flesh_poisson": ("1", 0.45, "ILLUSTRATIVE", "near-incompressible soft tissue"),
-    "bruise_force_ratio": ("1", 0.6, "SOURCED-VERIFY",
-                           "hia2018: a 10 N thumb press bruises firm-ripe fruit (visible within 48 h); ratio of thumb "
-                           "pressure to penetrometer pressure at stage 4"),
+    "bruise_force_ratio": ("1", 0.6, "SOURCED",
+                           "perkins2018: 'a slight thumb compression of 10N applied to a firm-ripe fruit causes "
+                           "visible bruising within 48 hours at 20C'; perkins2017: 5 N bruises soft-ripe twice as much; "
+                           "ratio of thumb to penetrometer pressure 0.5-0.9 (DERIVED, thumb area assumed)"),
     "bruise_visible_after": ("h", 24.0, "SOURCED", "hia2018: bruises take ~24 h to show"),
-    "friction_skin_rubber": ("1", ("uniform", 0.6, 0.9), "ILLUSTRATIVE", "pebbled skin"),
-    "skin_colour_Lab": ("L*,C*,h", "L 40->27, C 15->3, h 125->250 over ripening (whole fruit)", "SOURCED", "ashton2006"),
+    "friction_skin_rubber": ("1", ("lognormal", 0.40, 1.57), "ANALOGUE",
+                             "no avocado value: fruit skins on rubber 0.16-0.48 (yang2026 apple; geasa2022 tomato; "
+                             "celik2007 kiwifruit); median 0.4, x/1.57 (sd of ln 0.45); pebbled Hass skin may sit high"),
+    "skin_colour_Lab": ("L*,C*,h", "L 40->27, C 15->3 over ripening (whole fruit); hue: green to stage 2.5, then a "
+                        "purple tint (avocado.skin_hue)", "SOURCED", "ashton2006 (L*, C*); hue not from ashton2006: "
+                        "near-achromatic, sources disagree (sibeko2024, mathaba2017); hue ILLUSTRATIVE"),
     "flesh_bands_Lab": ("L*,h", "three equal bands: dark green L 74->64 h 113; pale green L 83->75 h 105; yellow "
                         "L 83->75 h 101; C 43->35", "SOURCED", "ashton2006"),
     "vascular_strands": ("1", 6, "SOURCED", "cs42: pedicel cylinder splits into 6 strands, join near the apex and "
@@ -653,14 +695,24 @@ AVOCADO = {
     "process_protocol": ("-", "cut lengthwise round the seed, twist the halves apart, remove the seed with a spoon "
                          "(knife strike discouraged)", "SOURCED", "afm_howto; farley2019 (knife injuries when pitting)"),
     "skin_puncture_force": ("N", ("uniform", 6.0, 15.0), "ILLUSTRATIVE",
-                            "GAP: no knife-puncture data for Hass skin held; sharp chef's knife at the stem end"),
-    "skin_cut_resistance": ("N/mm", ("uniform", 1.5, 3.0), "ILLUSTRATIVE",
-                            "force per mm of skin thickness while slicing along the perimeter; GAP"),
-    "flesh_cut_toughness_unripe": ("J/m2", 300.0, "ILLUSTRATIVE",
-                                   "analogue: fruit-flesh cutting toughness 0.1-0.4 kJ/m2 (apple, potato); scaled with "
-                                   "sqrt(E / E_unripe) over ripening"),
+                            "GAP: no knife-puncture data for Hass skin; a blunt 7.94 mm probe through skin + 5 mm takes "
+                            "4.8-114 N over ripeness (lee2025), an upper bound, mostly flesh"),
+    "skin_cut_resistance": ("N/mm", ("lognormal", 0.45, 1.82), "ANALOGUE",
+                            "force per mm of skin thickness while slicing = skin fracture toughness: 0.16-0.9 N/mm for "
+                            "fruit and vegetable skins in robot cutting (jamdagni2019, FEM-fitted); median 0.45"),
+    "flesh_cut_toughness_unripe": ("J/m2", 120.0, "ANALOGUE",
+                                   "interior fracture toughness 75-150 J/m2 (potato, apple, tomato, eggplant, "
+                                   "cucumber; jamdagni2019, FEM-fitted); scaled with sqrt(E / E_unripe) over ripening "
+                                   "(ILLUSTRATIVE)"),
+    "flesh_shear_ratio": ("1", 0.12, "DERIVED",
+                          "flesh shear strength / modulus: the penetrometer's punch pressure over E is 0.25-0.45 "
+                          "(aa2024 classes, farinas2021 E); punch pressure overstates strength ~2-4x; no avocado "
+                          "strength held (ortiz2017 sigma_max: abstract only)"),
     "seed_adhesion_unripe": ("kPa", 20.0, "ILLUSTRATIVE",
-                             "seed-flesh interface shear strength, scaled with (E / E_unripe)^0.7; GAP"),
+                             "GAP: no seed-flesh adhesion, seed-removal force or twist torque found in papers or "
+                             "patents (searched 2026-12-04); anatomy: the endocarp often adheres to the seed coat and "
+                             "the tissue tears in the mesocarp, i.e. removal is bounded by min(interface, flesh "
+                             "strength) (the causal model's hypothesis B)"),
     "clean_twist_stage": ("1..5", 2.8, "ILLUSTRATIVE",
                           "centre of the clean-separation transition: unripe flesh clings to the seed (twin "
                           "AvocadoTruth.halve: clean from ~3; afm_howto: ripe fruit twists apart)"),
@@ -1232,6 +1284,7 @@ REGISTERS = {"egg": EGG, "apple": APPLE, "avocado": AVOCADO, "roll": ROLL, "carr
 
 def draw(spec, rng):
     """Draw one value from a register entry's value field (numbers pass through; strings are model notes)."""
+    import numpy as np
     if isinstance(spec, (int, float)):
         return float(spec)
     if not isinstance(spec, tuple):
@@ -1247,6 +1300,9 @@ def draw(spec, rng):
                 return float(x)
     if kind == "uniform":
         return float(rng.uniform(spec[1], spec[2]))
+    if kind == "weighted_str":                            # ("weighted_str", (value, p), (value, p), ...)
+        vals, ps = zip(*spec[1:])
+        return vals[int(rng.choice(len(vals), p=np.asarray(ps, float) / sum(ps)))]
     if kind == "choice_str":
         return spec[1 + int(rng.integers(len(spec) - 1))]
     if kind == "choice":

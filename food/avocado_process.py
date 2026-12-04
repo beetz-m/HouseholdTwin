@@ -63,8 +63,8 @@ def seed_adhesion(stage):
 
 
 def flesh_shear_strength(stage):
-    """Shear strength of the flesh, Pa (0.08 x modulus)."""
-    return 0.08 * float(flesh_E_MPa(stage)) * 1e6
+    """Shear strength of the flesh, Pa (register flesh_shear_ratio x modulus)."""
+    return PR.AVOCADO["flesh_shear_ratio"][1] * float(flesh_E_MPa(stage)) * 1e6
 
 
 def p_clean_twist(stage):

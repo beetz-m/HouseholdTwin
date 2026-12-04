@@ -100,7 +100,8 @@ def write_usd(state, inst, path, parts_lib):
         mat = UsdShade.Material.Define(st, f"/Avocado/Looks/{PART_LOOK[part]}")
         sh = UsdShade.Shader.Define(st, f"/Avocado/Looks/{PART_LOOK[part]}/Shader")
         sh.CreateIdAttr("UsdPreviewSurface")
-        sh.CreateInput("diffuseColor", S.Color3f).Set(Gf.Vec3f(*rgb))
+        lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]   # UsdPreviewSurface: linear
+        sh.CreateInput("diffuseColor", S.Color3f).Set(Gf.Vec3f(*lin))
         sh.CreateInput("roughness", S.Float).Set(ROUGH[part])
         mat.CreateSurfaceOutput().ConnectToSource(sh.ConnectableAPI(), "surface")
         looks[part] = mat

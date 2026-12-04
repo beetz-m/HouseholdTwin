@@ -105,7 +105,9 @@ def test_torn_half_loses_its_chunks_only(fruit):
 
 def test_slicing_stalls_at_force_limit(fruit):
     avo, plane, _ = fruit
-    out = V.slice_piece(avo, np.random.default_rng(0), 1.0, "half", 4, F_max=5.0, plane=plane)
+    # 1.5 N: below the stroke forces of an unripe half (2-2.9 N) (flesh toughness 120 J/m2, ANALOGUE since 2026-12-04; 5 N was
+    # enough to stall with the earlier ILLUSTRATIVE 300 J/m2)
+    out = V.slice_piece(avo, np.random.default_rng(0), 1.0, "half", 4, F_max=1.5, plane=plane)
     assert out.outcome == "stalled" and not out.ok
 
 

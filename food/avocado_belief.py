@@ -119,6 +119,8 @@ class AvocadoBelief:
             return spec[3], spec[4]
         if spec[0] == "uniform":
             return spec[1], spec[2]
+        if spec[0] == "lognormal":
+            return 0.0, np.inf
         return -np.inf, np.inf
 
     def ess(self):

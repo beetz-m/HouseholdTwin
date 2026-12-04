@@ -61,7 +61,7 @@ mechanistic clean-release threshold (log). All ILLUSTRATIVE."""
 # ============================================================================================ population parameters
 # name: (prior kind, a, b, status of the law constant it stands for)
 PRIORS = {
-    "lnG0": ("normal", math.log(A_REG["flesh_cut_toughness_unripe"][1]), 0.5, "ILLUSTRATIVE"),
+    "lnG0": ("normal", math.log(A_REG["flesh_cut_toughness_unripe"][1]), 0.7, "ANALOGUE (jamdagni2019)"),
     "bG": ("normal", 0.5, 0.2, "ILLUSTRATIVE"),
     "lnsigG": ("normal", math.log(0.2), 0.4, "noisifier"),
     "lntau0": ("normal", math.log(A_REG["seed_adhesion_unripe"][1] * 1e3), 0.7, "ILLUSTRATIVE"),
@@ -72,10 +72,10 @@ PRIORS = {
     "lnsigU": ("normal", math.log(0.3), 0.4, "noisifier"),
     "s0": ("normal", A_REG["clean_twist_stage"][1], 0.5, "ILLUSTRATIVE"),
     "lnkappa": ("normal", math.log(0.3), 0.7, "hypothesis B"),
-    "lncsh": ("normal", math.log(0.08), 0.4, "ILLUSTRATIVE"),
+    "lncsh": ("normal", math.log(A_REG["flesh_shear_ratio"][1]), 0.7, "DERIVED (no avocado strength held)"),
     "lnksp": ("normal", math.log(0.3), 0.4, "ILLUSTRATIVE"),
-    "logit_coat": ("normal", 0.0, 1.5, "SOURCED-VERIFY (side not settled)"),
-    "s_rel": ("normal", V.P("peel_release_stage"), 0.5, "ILLUSTRATIVE"),
+    "logit_coat": ("normal", math.log(0.15 / 0.85), 1.0, "SOURCED-VERIFY (pp139: the coat adheres to the seed)"),
+    "s_rel": ("normal", V.P("peel_release_stage"), 0.7, "ILLUSTRATIVE (GAP: no peel force held)"),
     "s_fl": ("normal", V.P("peel_flesh_stage"), 0.5, "ILLUSTRATIVE"),
 }
 HYP = {"H_tau": ("A", "B"), "H_clean": ("A", "B")}

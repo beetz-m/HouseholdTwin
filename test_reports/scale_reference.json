@@ -1,0 +1,53 @@
+{
+ "views": 300,
+ "truth": "mesh equatorial diameter (food/avocado.py surface, register draws seeds 2000+)",
+ "prior": {
+  "mean_mm": 66.0,
+  "sd_mm": 3.5,
+  "rmse_mm": 3.407268678370402
+ },
+ "noise": {
+  "corner_px": 1.5,
+  "width_px": 1.5,
+  "depth_m": 0.004,
+  "depth_ratio": 0.06
+ },
+ "cases": {
+  "A": {
+   "n": 300,
+   "bias_mm": 0.7921537917000414,
+   "rmse_mm": 1.2052699003052667,
+   "stated_sd_mm": 1.6870032770284131,
+   "coverage90": 0.98,
+   "posterior_rmse_mm": 1.1949929724160522,
+   "posterior_coverage90": 0.9633333333333334
+  },
+  "B": {
+   "n": 300,
+   "bias_mm": 0.8253269812468714,
+   "rmse_mm": 1.1686227280356782,
+   "stated_sd_mm": 1.7445095584556964,
+   "coverage90": 0.97,
+   "posterior_rmse_mm": 1.1952115182080065,
+   "posterior_coverage90": 0.9566666666666667
+  },
+  "C": {
+   "n": 300,
+   "bias_mm": 0.7901076485868231,
+   "rmse_mm": 1.1345210561587347,
+   "stated_sd_mm": 1.533437812669381,
+   "coverage90": 0.9666666666666667,
+   "posterior_rmse_mm": 1.1395700318868502,
+   "posterior_coverage90": 0.95
+  },
+  "D": {
+   "n": 300,
+   "bias_mm": 1.0864685755918069,
+   "rmse_mm": 2.822567634751647,
+   "stated_sd_mm": 4.3878288974952255,
+   "coverage90": 0.9833333333333333,
+   "posterior_rmse_mm": 2.3017036918780964,
+   "posterior_coverage90": 0.9566666666666667
+  }
+ }
+}
