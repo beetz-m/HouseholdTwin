@@ -9,12 +9,12 @@ regenerable - `cram/meshes/` (avocado_4 pieces, lemon, spoon, ...) and `assets/f
 
 Regenerate instead (GPU PC): scripts/build_food_assets.py (avocado seed 4), then cram/export_meshes.py.
 
-`avocado_explorer_data.tar.gz` (sha256 starts with 3524ac81351426c0): the avocado explorer's 3D parts,
+`avocado_explorer_data.tar.gz` (sha256 starts with 8e71d35388c3b5f1): the avocado explorer's 3D parts,
 `avocado_explorer/build/web/` (parts.json and the part meshes whole, halves, quarter cut, and the prepared pieces board,
 avocado_explorer/export_meshes.py, needs manifold3d and shapely), plus the scene-graph template's structural changes
 `assets/food/avocado_4/sgt/changes.json` (scripts/build_avocado_sgt.py, 76 configurations, 401 changes), which
-avocado_explorer/change_kb.py turns into the chapter "How actions change the structure". Built from main f24bbe3
-(2026-12-04). Unpack in the repo root:
+avocado_explorer/change_kb.py turns into the chapter "How actions change the structure". Built from main 5b90d71
+(2026-12-04, with the open-source priors). Unpack in the repo root:
 
     git show origin/lab-data:avocado_explorer_data.tar.gz > avocado_explorer_data.tar.gz && tar xzf avocado_explorer_data.tar.gz
 
