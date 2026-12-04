@@ -151,6 +151,18 @@ def shot(name):
     print("[render]", name, flush=True)
 
 
+def rotation_between(a, b):
+    """The rotation (column vectors) taking unit vector a onto b; a half-turn about a perpendicular axis when they
+    are opposite (Gf.Rotation's axis is ambiguous there)."""
+    v, c = np.cross(a, b), float(a @ b)
+    if c < -0.999999:
+        p = np.cross(a, [1.0, 0, 0]) if abs(a[0]) < 0.9 else np.cross(a, [0, 1.0, 0])
+        p /= np.linalg.norm(p)
+        return 2 * np.outer(p, p) - np.eye(3)
+    K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + K + K @ K / (1 + c)
+
+
 def present_cut_faces_up(root):
     """Presentation pose (renders only; the template's stages keep the stable resting pose): every bonded group is
     turned about its own centre so that its skin faces down, i.e. its cut faces up and the seed in half_a's cavity
@@ -185,9 +197,12 @@ def present_cut_faces_up(root):
         v = np.vstack(skin).mean(0) - c
         if np.linalg.norm(v) < 1e-5:                     # the whole fruit: skin all round
             continue
-        R = Gf.Rotation(Gf.Vec3d(*map(float, v)), Gf.Vec3d(0, 0, -1))
+        Rm = rotation_between(v / np.linalg.norm(v), np.array([0.0, 0.0, -1.0]))   # column-vector rotation
         cc = Gf.Vec3d(*map(float, c))
-        F = Gf.Matrix4d().SetTranslate(-cc) * Gf.Matrix4d().SetRotate(R) * Gf.Matrix4d().SetTranslate(cc)
+        Rt = Rm.T                                          # USD row vectors: p' = p R^T (Gf m[i][j] = x would
+        Rg = Gf.Matrix4d(*[float(Rt[i, j]) if i < 3 and j < 3 else float(i == j)   # write into a temporary row)
+                           for i in range(4) for j in range(4)])
+        F = Gf.Matrix4d().SetTranslate(-cc) * Rg * Gf.Matrix4d().SetTranslate(cc)
         for pc, op_, M in members:
             op_.Set(M * F)
         bbc.Clear()
@@ -197,6 +212,13 @@ def present_cut_faces_up(root):
         lift = Gf.Matrix4d().SetTranslate(Gf.Vec3d(0, 0, -rng.GetMin()[2] + 0.0005))
         for pc, op_, _ in members:
             op_.Set(op_.Get() * lift)
+        sk = np.vstack([world_points(m) for pc, _, _ in members for m in Usd.PrimRange(pc)
+                        if m.IsA(UsdGeom.Mesh) and str(m.GetPath()).endswith("_skin") and "/Visual/" in str(m.GetPath())])
+        al = np.vstack([world_points(m) for pc, _, _ in members for m in Usd.PrimRange(pc)
+                        if m.IsA(UsdGeom.Mesh) and "/Visual/" in str(m.GetPath())])
+        w = sk.mean(0) - al.mean(0)
+        print(f"[pose] {[pc.GetName() for pc, _, _ in members]}: skin direction after {np.round(w / np.linalg.norm(w), 2)}",
+              flush=True)
 
 
 index = {}
