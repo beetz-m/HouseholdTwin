@@ -1,0 +1,421 @@
+"""Structural causal model (SCM) of avocado preparation: the process laws as hypotheses, fitted to what the robot
+observes through a mechanism noisifier, with controllable uncertainty, in emulation mode (no physics stepping).
+
+The causal graph (latent nodes per fruit; laws = edges with population parameters Theta shared by Hass fruit):
+
+    ripeness s ──► flesh modulus E(s) ──┬─► cutting toughness  G = G0 (E/Eu)^bG · U_G
+     (photo, squeeze observe s)         ├─► seed adhesion      tau = tau_b(s; H_tau) · U_tau
+                                        ├─► flesh shear        sh = c_sh · E
+                                        ├─► clean release      H_clean: A logistic in s | B tau < kappa · sh
+                                        └─► peel               strip break, flesh away (logistics in s)
+    coat side (seed | flesh): a root with a population share pi_coat (no known cause; cs42 leaves it open)
+
+Mechanism noisifier. Each fruit has its own exogenous factors U_G, U_tau (log-normal, sd sigma_G, sigma_U learned):
+the "dark matter" of the fruit. They sit on the mechanism, not on the outputs, so a fruit with a strong seed-flesh
+interface twists hard AND pits hard (twist torque and spoon force share U_tau). Threshold outcomes (stall, stuck) are
+soft: P = Phi((ln load - ln limit) / sigma_th).
+
+Hypotheses (competing law forms; the posterior over them is part of the result):
+  H_tau   A: tau = tau0 (E/Eu)^a                     (food/avocado_process.seed_adhesion, a power law in E)
+          B: tau = tau_lo + (tau_hi - tau_lo) / (1 + exp((s - s_tau) / 0.4))   (the coat loosens on ripening)
+  H_clean A: P(clean) = logistic((s - s0) / 0.25)    (avocado_process.p_clean_twist, imposed)
+          B: clean iff tau < kappa · sh, P = Phi((ln(kappa sh) - ln tau) / 0.15)   (the weaker interface fails)
+H_tau = A, H_clean = A at the prior medians reproduces the twin's current process laws exactly (tested).
+
+Inference.
+  - per fruit (in the loop): a grid over s from photo + squeeze; quadrature over U_G, U_tau; for every population
+    particle j the predictive outcome probabilities p_j. The total probability is sum_j w_j p_j (aleatoric +
+    epistemic); the spread of p_j over j is the epistemic (law) uncertainty: the controllable part, it shrinks with
+    episodes and with the number of particles.
+  - across fruit: sequential Monte Carlo over Theta and the hypotheses, one episode at a time, with Liu-West kernel
+    shrinkage (approximate) and resampling when the effective sample size drops below half.
+Everything is CPU numpy; nothing is stepped.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+from scipy.special import ndtr
+
+from food import avocado_process as PRC
+from food import avocado_vignette as V
+from food import params as PR
+from food.avocado import flesh_E_MPa
+
+A_REG = PR.AVOCADO
+EU = float(flesh_E_MPa(1.0))                               # MPa, unripe modulus (farinas2021 endpoint)
+S_GRID = np.linspace(1.0, 5.0, 161)
+NU = 24                                                    # quadrature nodes per exogenous factor
+Z = np.array([float(x) for x in __import__("scipy.stats", fromlist=["norm"]).norm.ppf((np.arange(NU) + 0.5) / NU)])
+K_TABLE = ([1, 2, 3, 4, 4.5, 5], [7.0, 5.4, 3.3, 2.4, 2.1, 1.8])   # squeeze k at 4 N, N/mm (register, DERIVED)
+SIG = dict(photo_s=0.7, squeeze_k=0.10, force=0.08, torque=0.05, th=0.05, perc=0.05, clean_B=0.15)
+"""observation noise: photo ripeness sd (avocado_vision chart), squeeze k (log), force and torque readings (log,
+as the process laws' own noise), soft threshold width (log), perception error of a seen outcome, width of the
+mechanistic clean-release threshold (log). All ILLUSTRATIVE."""
+
+
+# ============================================================================================ population parameters
+# name: (prior kind, a, b, status of the law constant it stands for)
+PRIORS = {
+    "lnG0": ("normal", math.log(A_REG["flesh_cut_toughness_unripe"][1]), 0.5, "ILLUSTRATIVE"),
+    "bG": ("normal", 0.5, 0.2, "ILLUSTRATIVE"),
+    "lnsigG": ("normal", math.log(0.2), 0.4, "noisifier"),
+    "lntau0": ("normal", math.log(A_REG["seed_adhesion_unripe"][1] * 1e3), 0.7, "ILLUSTRATIVE"),
+    "a": ("normal", 0.7, 0.25, "ILLUSTRATIVE"),
+    "lntau_hi": ("normal", math.log(20e3), 0.7, "hypothesis B"),
+    "lntau_lo": ("normal", math.log(1e3), 0.7, "hypothesis B"),
+    "s_tau": ("normal", 3.0, 0.6, "hypothesis B"),
+    "lnsigU": ("normal", math.log(0.3), 0.4, "noisifier"),
+    "s0": ("normal", A_REG["clean_twist_stage"][1], 0.5, "ILLUSTRATIVE"),
+    "lnkappa": ("normal", math.log(0.3), 0.7, "hypothesis B"),
+    "lncsh": ("normal", math.log(0.08), 0.4, "ILLUSTRATIVE"),
+    "lnksp": ("normal", math.log(0.3), 0.4, "ILLUSTRATIVE"),
+    "logit_coat": ("normal", 0.0, 1.5, "SOURCED-VERIFY (side not settled)"),
+    "s_rel": ("normal", V.P("peel_release_stage"), 0.5, "ILLUSTRATIVE"),
+    "s_fl": ("normal", V.P("peel_flesh_stage"), 0.5, "ILLUSTRATIVE"),
+}
+HYP = {"H_tau": ("A", "B"), "H_clean": ("A", "B")}
+CODE_LAWS = dict({k: v[1] for k, v in PRIORS.items()}, H_tau=0, H_clean=0)   # the twin's laws as they are coded
+
+
+def sample_prior(rng, M):
+    th = {k: rng.normal(a, b, M) for k, (_, a, b, _) in PRIORS.items()}
+    for h in HYP:
+        th[h] = rng.integers(0, 2, M)
+    return th
+
+
+# ============================================================================================ the mechanism (laws)
+def E_of(s):
+    return np.asarray(flesh_E_MPa(np.clip(s, 1, 5)), float)
+
+
+def tau_base(th, s):
+    """Seed-flesh interface strength (Pa) before the fruit's own factor U_tau; th arrays broadcast against s."""
+    E = E_of(s)
+    A_ = np.exp(th["lntau0"]) * (E / EU) ** th["a"]
+    lo, hi = np.exp(th["lntau_lo"]), np.exp(th["lntau_hi"])
+    B_ = lo + (hi - lo) / (1 + np.exp((s - th["s_tau"]) / 0.4))
+    return np.where(th["H_tau"] == 0, A_, B_)
+
+
+def shear(th, s):
+    return np.exp(th["lncsh"]) * E_of(s) * 1e6
+
+
+def toughness(th, s):
+    return np.exp(th["lnG0"]) * (E_of(s) / EU) ** th["bG"]
+
+
+def p_clean(th, s, tau):
+    A_ = 1 / (1 + np.exp(-(s - th["s0"]) / 0.25))
+    B_ = ndtr((np.log(np.exp(th["lnkappa"]) * shear(th, s)) - np.log(tau)) / SIG["clean_B"])
+    return np.where(th["H_clean"] == 0, A_, B_)
+
+
+def p_peel(th, s):
+    pb = 1 / (1 + np.exp((s - th["s_rel"]) / V.P("peel_release_width")))
+    f = V.P("peel_flesh_floor")
+    pf = f + (1 - f) * 1 / (1 + np.exp(-(s - th["s_fl"]) / V.P("peel_flesh_width")))
+    return pb, pf
+
+
+def k_of(s):
+    return np.interp(s, *K_TABLE)
+
+
+def lognorm_pdf(x, mu_ln, sd):
+    return np.exp(-0.5 * ((np.log(x) - mu_ln) / sd) ** 2) / (x * sd * math.sqrt(2 * math.pi))
+
+
+# ================================================================================================= one fruit
+@dataclass
+class Geometry:
+    """What the robot knows of the fruit's geometry (measured or from the photo; treated as known here)."""
+    A: float          # m2, half the seed surface (the interface a half releases)
+    r: float          # m, its mean lever arm
+    d_max: float      # m, deepest flesh the blade crosses (skin to seed coat)
+    F_skin: float     # N, skin cutting share of the blade force
+
+
+def geometry_of(p):
+    L = p["seed_length"] * 1e-3
+    W = p["seed_width_ratio"] * L
+    a, b = L / 2, W / 2
+    q = 1.6075
+    area = 4 * math.pi * (((a * b) ** q + (a * b) ** q + (b * b) ** q) / 3) ** (1 / q)
+    gap = (A_REG["seed_coat_thickness"][1] + A_REG["endocarp_thickness"][1]) * 1e-3
+    d = p["diameter_D"] * 1e-3 / 2 - p["skin_thickness"] * 1e-3 - b - gap
+    return Geometry(area / 2, 0.6 * b, d, p.get("skin_cut_resistance", 2.25) * p["skin_thickness"])
+
+
+@dataclass
+class Episode:
+    """One fruit's observations, in the order the robot makes them (None = not made)."""
+    geom: Geometry
+    photo_s: float = None
+    squeeze_k: float = None
+    cut: dict = None          # F_max, stalled, F_peak
+    twist: dict = None        # T_max, outcome (stuck | clean | torn), T_peak
+    spoon: dict = None        # F_max, stuck, F_peak
+    coat_visible: bool = None
+    peel: dict = None         # n, n_break, n_flesh
+    truth: dict = field(default_factory=dict)
+
+
+def simulate(th, rng, geom, s, design):
+    """The world (emulation): one episode from a single Theta (scalars) and the fruit's latents."""
+    zG, zU = rng.normal(size=2)
+    coat_flesh = rng.random() < 1 / (1 + math.exp(-th["logit_coat"]))
+    ep = Episode(geom, truth=dict(s=s, zG=zG, zU=zU, coat="flesh" if coat_flesh else "seed"))
+    ep.photo_s = float(s + rng.normal(0, SIG["photo_s"]))
+    ep.squeeze_k = float(k_of(s) * math.exp(rng.normal(0, SIG["squeeze_k"])))
+    G = float(toughness(th, s)) * math.exp(math.exp(th["lnsigG"]) * zG)
+    F = geom.F_skin + G * geom.d_max
+    stalled = rng.random() < ndtr((math.log(F) - math.log(design["F_cut"])) / SIG["th"])
+    ep.cut = dict(F_max=design["F_cut"], stalled=bool(stalled),
+                  F_peak=None if stalled else float(F * math.exp(rng.normal(0, SIG["force"]))))
+    if stalled:
+        return ep
+    tau = float(tau_base(th, s)) * math.exp(math.exp(th["lnsigU"]) * zU)
+    clean = rng.random() < float(p_clean(th, s, tau))
+    t_eff = tau if clean else min(float(shear(th, s)), 1.5 * tau)
+    T = t_eff * geom.A * geom.r
+    stuck = rng.random() < ndtr((math.log(T) - math.log(design["T_max"])) / SIG["th"])
+    seen = ("clean" if clean else "torn") if rng.random() > SIG["perc"] else ("torn" if clean else "clean")
+    ep.twist = dict(T_max=design["T_max"], outcome="stuck" if stuck else seen,
+                    T_peak=None if stuck else float(T * math.exp(rng.normal(0, SIG["torque"]))))
+    ep.truth.update(tau=tau, clean=bool(clean), T_need=T)
+    if stuck:
+        return ep
+    Fs = math.exp(th["lnksp"]) * tau * geom.A
+    sstuck = rng.random() < ndtr((math.log(Fs) - math.log(design["F_spoon"])) / SIG["th"])
+    ep.spoon = dict(F_max=design["F_spoon"], stuck=bool(sstuck),
+                    F_peak=None if sstuck else float(Fs * math.exp(rng.normal(0, SIG["force"]))))
+    if sstuck:
+        return ep
+    ep.coat_visible = bool(coat_flesh) if rng.random() > SIG["perc"] else (not coat_flesh)
+    pb, pf = p_peel({k: np.float64(v) for k, v in th.items()}, s)
+    n = int(V.P("peel_segments"))
+    ep.peel = dict(n=n, n_break=int(rng.binomial(n, float(pb))), n_flesh=int(rng.binomial(n, float(pf))))
+    return ep
+
+
+# ======================================================================================== likelihood per particle
+def s_nodes(ep, n=16):
+    """Ripeness nodes from photo + squeeze (Theta-independent): equal-weight quantiles of the grid posterior over the
+    register's prior U(1, 4.6) widened to 5 (fruit past the window)."""
+    w = np.ones_like(S_GRID)
+    if ep.photo_s is not None:
+        w *= np.exp(-0.5 * ((ep.photo_s - S_GRID) / SIG["photo_s"]) ** 2)
+    if ep.squeeze_k is not None:
+        w *= np.exp(-0.5 * ((np.log(ep.squeeze_k) - np.log(k_of(S_GRID))) / SIG["squeeze_k"]) ** 2)
+    c = np.cumsum(w)
+    c /= c[-1]
+    return np.interp((np.arange(n) + 0.5) / n, c, S_GRID)
+
+
+def _P(th, sl=None):
+    return {k: (v[:, None, None] if sl is None else v[sl][:, None, None]) for k, v in th.items()}
+
+
+def episode_likelihood(th, ep, upto=None):
+    """p(observations after photo + squeeze | Theta_j) for every particle j (vector over j). `upto` limits the
+    observations used: 'cut', 'twist', 'spoon', 'coat', 'peel' (inclusive)."""
+    order = ["cut", "twist", "spoon", "coat", "peel"]
+    use = set(order[: order.index(upto) + 1]) if upto else set(order)
+    s = s_nodes(ep)[None, :, None]                         # (1, Ns, 1)
+    T = _P(th)
+    g = ep.geom
+    L = np.ones((len(th["a"]), s.shape[1], 1))
+    if "cut" in use and ep.cut is not None:
+        G = toughness(T, s) * np.exp(np.exp(T["lnsigG"]) * Z[None, None, :])
+        F = g.F_skin + G * g.d_max
+        p_st = ndtr((np.log(F) - math.log(ep.cut["F_max"])) / SIG["th"])
+        Lc = p_st if ep.cut["stalled"] else (1 - p_st) * lognorm_pdf(ep.cut["F_peak"], np.log(F), SIG["force"])
+        L = L * Lc.mean(2, keepdims=True)
+    if ep.twist is not None and "twist" in use:
+        tau = tau_base(T, s) * np.exp(np.exp(T["lnsigU"]) * Z[None, None, :])
+        pc = p_clean(T, s, tau)
+        sh = shear(T, s)
+        Lu = np.zeros_like(tau)
+        for branch, pb in (("clean", pc), ("torn", 1 - pc)):
+            t_eff = tau if branch == "clean" else np.minimum(sh, 1.5 * tau)
+            Tn = t_eff * g.A * g.r
+            p_stuck = ndtr((np.log(Tn) - math.log(ep.twist["T_max"])) / SIG["th"])
+            o = ep.twist["outcome"]
+            if o == "stuck":
+                term = p_stuck
+            else:
+                seen = (1 - SIG["perc"]) if o == branch else SIG["perc"]
+                term = (1 - p_stuck) * seen * lognorm_pdf(ep.twist["T_peak"], np.log(Tn), SIG["torque"])
+            if ep.spoon is not None and "spoon" in use:
+                Fs = np.exp(T["lnksp"]) * tau * g.A
+                ps = ndtr((np.log(Fs) - math.log(ep.spoon["F_max"])) / SIG["th"])
+                term = term * (ps if ep.spoon["stuck"] else
+                               (1 - ps) * lognorm_pdf(ep.spoon["F_peak"], np.log(Fs), SIG["force"]))
+            Lu = Lu + pb * term
+        L = L * Lu.mean(2, keepdims=True)
+    if ep.peel is not None and "peel" in use:
+        pb, pf = p_peel(T, s)
+        n, kb, kf = ep.peel["n"], ep.peel["n_break"], ep.peel["n_flesh"]
+        L = L * (pb ** kb * (1 - pb) ** (n - kb) * pf ** kf * (1 - pf) ** (n - kf))
+    out = L.mean((1, 2))
+    if ep.coat_visible is not None and "coat" in use:
+        pi = 1 / (1 + np.exp(-th["logit_coat"]))
+        pv = pi * (1 - SIG["perc"]) + (1 - pi) * SIG["perc"]
+        out = out * (pv if ep.coat_visible else 1 - pv)
+    return out
+
+
+# ================================================================================================ learning (SMC)
+class Population:
+    """Particles over the population parameters Theta and the law hypotheses."""
+
+    def __init__(self, M=3000, seed=0, fixed=None):
+        self.rng = np.random.default_rng(seed)
+        self.th = sample_prior(self.rng, M)
+        if fixed:                                          # e.g. CODE_LAWS: the twin's laws, no uncertainty
+            for k, v in fixed.items():
+                self.th[k] = np.full(M, v, type(v) if isinstance(v, int) else float)
+        self.logw = np.zeros(M)
+        self.M, self.n_episodes, self.log_evidence = M, 0, 0.0
+        self.history, self.accept, self.switches = [], [], []
+
+    @property
+    def w(self):
+        w = np.exp(self.logw - self.logw.max())
+        return w / w.sum()
+
+    def ess(self):
+        return 1 / np.sum(self.w ** 2)
+
+    def update(self, ep, learn=True):
+        lik = episode_likelihood(self.th, ep)
+        self.log_evidence += math.log(max(float(np.sum(self.w * lik)), 1e-300))
+        if learn:
+            self.logw += np.log(np.maximum(lik, 1e-300))
+            self.history.append(ep)
+            self.n_episodes += 1
+            if self.ess() < self.M / 2:
+                self._resample_move()
+
+    def _loglik_all(self, th):
+        return sum(np.log(np.maximum(episode_likelihood(th, e), 1e-300)) for e in self.history)
+
+    def _logprior(self, th):
+        return sum(-0.5 * ((th[k] - a) / b) ** 2 for k, (_, a, b, _) in PRIORS.items())
+
+    def _resample_move(self, sweeps=3):
+        """Systematic resampling, then Metropolis random-walk moves of the continuous parameters (hypotheses kept)
+        that leave the current posterior (prior x all past episodes) invariant; the step follows the particles'
+        spread within each hypothesis combination."""
+        w = self.w
+        u = (self.rng.random() + np.arange(self.M)) / self.M
+        idx = np.minimum(np.searchsorted(np.cumsum(w), u), self.M - 1)
+        th = {k: v[idx].copy() for k, v in self.th.items()}
+        combo = th["H_tau"] * 2 + th["H_clean"]
+        step = {}
+        for k in PRIORS:
+            sd = np.zeros(self.M)
+            for c in np.unique(combo):
+                m = combo == c
+                sd[m] = max(th[k][m].std(), 0.02 * PRIORS[k][2])
+            step[k] = 2.38 / math.sqrt(len(PRIORS)) * sd
+        lp = self._logprior(th) + self._loglik_all(th)
+        acc = 0
+        for _ in range(sweeps):
+            prop = dict(th)
+            for k in PRIORS:
+                prop[k] = th[k] + step[k] * self.rng.normal(size=self.M)
+            lq = self._logprior(prop) + self._loglik_all(prop)
+            ok = np.log(self.rng.random(self.M)) < lq - lp
+            for k in PRIORS:
+                th[k] = np.where(ok, prop[k], th[k])
+            lp = np.where(ok, lq, lp)
+            acc += ok.mean()
+            for h in HYP:                                  # switch a law hypothesis (Carlin-Chib: the inactive
+                prop = dict(th)                            # form's constants follow their prior, so a switch is
+                prop[h] = 1 - th[h]                        # a plain Metropolis step on the likelihood)
+                lq = self._logprior(prop) + self._loglik_all(prop)
+                ok = np.log(self.rng.random(self.M)) < lq - lp
+                th[h] = np.where(ok, prop[h], th[h])
+                lp = np.where(ok, lq, lp)
+                self.switches.append(float(ok.mean()))
+        self.accept.append(float(acc / sweeps))
+        self.th, self.logw = th, np.zeros(self.M)
+
+    def hypothesis_posterior(self):
+        w = self.w
+        return {h: {lab: float(w[self.th[h] == i].sum()) for i, lab in enumerate(HYP[h])} for h in HYP}
+
+    def summary(self, keys=None):
+        w = self.w
+        out = {}
+        for k in keys or PRIORS:
+            o = np.argsort(self.th[k])
+            c = np.cumsum(w[o])
+            q = lambda p: float(self.th[k][o][min(np.searchsorted(c, p), self.M - 1)])  # noqa: E731
+            out[k] = dict(mean=float(np.sum(w * self.th[k])), q05=q(0.05), q50=q(0.5), q95=q(0.95),
+                          sd=float(np.sqrt(np.sum(w * (self.th[k] - np.sum(w * self.th[k])) ** 2))),
+                          prior_sd=PRIORS[k][2])
+        return out
+
+
+# =============================================================================== prediction in the loop (one fruit)
+def predict_twist(pop, ep, T_max):
+    """Outcome probabilities of TwistApart(T_max) for this fruit after its photo, squeeze and cut, per population
+    particle: returns total probabilities and the epistemic 5-95 % interval of each (spread over Theta)."""
+    probe = Episode(ep.geom, ep.photo_s, ep.squeeze_k, ep.cut)
+    base = episode_likelihood(pop.th, probe, upto="cut")   # this fruit's evidence about Theta and s so far
+    s = s_nodes(probe)[None, :, None]
+    T = _P(pop.th)
+    tau = tau_base(T, s) * np.exp(np.exp(T["lnsigU"]) * Z[None, None, :])
+    pc = p_clean(T, s, tau)
+    Tc = tau * ep.geom.A * ep.geom.r
+    Tt = np.minimum(shear(T, s), 1.5 * tau) * ep.geom.A * ep.geom.r
+    st_c = ndtr((np.log(Tc) - math.log(T_max)) / SIG["th"])
+    st_t = ndtr((np.log(Tt) - math.log(T_max)) / SIG["th"])
+    p = {"clean": (pc * (1 - st_c)).mean((1, 2)), "torn": ((1 - pc) * (1 - st_t)).mean((1, 2)),
+         "stuck": (pc * st_c + (1 - pc) * st_t).mean((1, 2))}
+    w = pop.w * base
+    w = w / w.sum()
+    out = {}
+    for k, pj in p.items():
+        o = np.argsort(pj)
+        c = np.cumsum(w[o])
+        out[k] = dict(p=float(np.sum(w * pj)), lo=float(pj[o][np.searchsorted(c, 0.05)]),
+                      hi=float(pj[o][min(np.searchsorted(c, 0.95), len(c) - 1)]))
+    return out
+
+
+def dark_matter(pop, s_sd_after=0.35):
+    """Share of the variance of ln tau (the seed interface) that the fruit's ripeness can explain at all, and the
+    share left after photo + squeeze (s known to +-s_sd_after): the rest is the fruit's own U_tau, observable only by
+    loading the interface (twist, spoon)."""
+    rng = np.random.default_rng(1)
+    w = pop.w
+    j = rng.choice(pop.M, 400, p=w)
+    s = rng.uniform(1, 4.6, 400)
+    th = {k: v[j] for k, v in pop.th.items()}
+    v_s = np.var(np.log(tau_base(th, s)))
+    sig2 = float(np.mean(np.exp(th["lnsigU"]) ** 2))
+    ds = 0.01
+    slope = (np.log(tau_base(th, s + ds)) - np.log(tau_base(th, s))) / ds
+    v_left_s = float(np.mean(slope ** 2)) * s_sd_after ** 2
+    return dict(var_ln_tau_from_ripeness=float(v_s), var_ln_tau_own=sig2,
+                explainable_by_ripeness=float(v_s / (v_s + sig2)),
+                unexplained_after_photo_squeeze=float((v_left_s + sig2) / (v_s + sig2)))
+
+
+def code_law_consistency(avo, stage):
+    """H_tau = A, H_clean = A at the prior medians against the twin's coded laws (avocado_process)."""
+    th = {k: np.float64(v) for k, v in CODE_LAWS.items()}
+    return dict(
+        tau=(float(tau_base(th, stage)), PRC.seed_adhesion(stage)),
+        toughness=(float(toughness(th, stage)), PRC.flesh_toughness(stage)),
+        shear=(float(shear(th, stage)), PRC.flesh_shear_strength(stage)),
+        p_clean=(float(p_clean(th, stage, tau_base(th, stage))), PRC.p_clean_twist(stage)),
+        peel=(tuple(float(x) for x in p_peel(th, stage)), (V.p_strip_break(stage), V.p_flesh_away(stage))))
