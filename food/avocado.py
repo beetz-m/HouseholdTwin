@@ -54,13 +54,12 @@ def flesh_E_MPa(stage):
 
 
 def skin_hue(stage):
-    """Hue of the skin, deg: green (125) up to stage 2.5, then towards purple (330) by stage 3.5. Ashton 2006's hue
-    path (125 -> 250) is not used: once the chroma falls to ~3 the hue is ill-conditioned (sources disagree in
-    direction: sibeko2024 142 -> 84-119, mathaba2017 ~70 when purple) and it rendered ripe Hass cyan-grey; the
-    visible ripeness cues are L* and C* (sibeko2024: firmness x C* r 0.93, x h r 0.25 n.s.). ILLUSTRATIVE path,
-    consistent with food/avocado_vision.py, which uses hue only as 'green or not'."""
-    s = float(stage)
-    return 125.0 + (330.0 - 125.0) * float(np.clip((s - 2.5) / 1.0, 0, 1)) if s > 2.5 else 125.0
+    """Hue of the skin, deg: green (125) up to stage 2.5, then falling through olive-brown to a purple tint (-20 = 340)
+    by stage 3.5, while the chroma drops to ~3 (near black). Falling, as sibeko2024 (142 -> 84-119) and mathaba2017
+    (~70 when purple) report; ashton2006's rise to 250 is not used (ill-conditioned at chroma ~3; it rendered ripe Hass
+    cyan-grey). The visible ripeness cues are L* and C* (sibeko2024: firmness x C* r 0.93, x hue r 0.25 n.s.).
+    ILLUSTRATIVE path, consistent with food/avocado_vision.py, which uses hue only as 'green or not'."""
+    return (125.0 - 145.0 * float(np.clip((float(stage) - 2.5) / 1.0, 0, 1))) % 360.0
 
 
 def skin_colour(stage):
