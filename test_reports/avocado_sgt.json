@@ -1,8 +1,8 @@
 {
  "instance": "avocado_4",
- "git": "0973166",
+ "git": "bb1bb66",
  "stage": 2.958189042748593,
- "built_s": 267.1,
+ "built_s": 315.1,
  "whole_mass_g": 195.32139000000004,
  "whole_mass_record_g": 197.47695502860856,
  "whole_tissue_g": {
@@ -29,7 +29,7 @@
    "k_N_per_m": 3387.8030102279545,
    "k_source": "squeeze_stiffness_model (FEM table, k at 4 N)",
    "k_status": "DERIVED",
-   "damping_ratio": 0.3,
+   "damping_ratio": 1.0,
    "E_MPa": 0.4237306683738562,
    "poisson": 0.45,
    "bruise_pressure_kPa": 42.87141558745874,
@@ -42,7 +42,7 @@
    "k_N_per_m": 3360.3862734215963,
    "k_source": "Hertz, rigid pad on the flesh: k = 2 E* sqrt(R d)",
    "k_status": "DERIVED",
-   "damping_ratio": 0.3,
+   "damping_ratio": 1.0,
    "E_MPa": 0.4237306683738562,
    "poisson": 0.45,
    "bruise_pressure_kPa": 42.87141558745874,
@@ -55,7 +55,7 @@
    "k_N_per_m": 200000.0,
    "k_source": "seed_contact_stiffness",
    "k_status": "ILLUSTRATIVE",
-   "damping_ratio": 0.3,
+   "damping_ratio": 1.0,
    "E_MPa": 0.4237306683738562,
    "poisson": 0.45,
    "bruise_pressure_kPa": null,
@@ -68,7 +68,7 @@
    "k_N_per_m": 200000.0,
    "k_source": "seed_contact_stiffness",
    "k_status": "ILLUSTRATIVE",
-   "damping_ratio": 0.3,
+   "damping_ratio": 1.0,
    "E_MPa": 0.4237306683738562,
    "poisson": 0.45,
    "bruise_pressure_kPa": null,
@@ -113,10 +113,10 @@
    "indentation at which the Hertz law is linearised"
   ],
   "contact_damping_ratio": [
-   0.3,
+   1.0,
    "1",
    "ILLUSTRATIVE",
-   "of critical, per contact; soft tissue is lossy; GAP"
+   "of critical, per contact: soft tissue is lossy (and a critically damped contact is what a 1 ms rigid-body step can carry stably); GAP"
   ],
   "seed_contact_stiffness": [
    200000.0,
@@ -135,6 +135,12 @@
    "N",
    "DERIVED",
    "pull-off capacity of a bond from its torque capacity at the interface's mean lever arm (seed_interface)"
+  ],
+  "partial_cut_deg": [
+   300.0,
+   "deg",
+   "ILLUSTRATIVE",
+   "coverage of a partly scored / partly quartered fruit in the template's state (the law gives each run its own; this is a representative stall)"
   ],
   "voxel_mm": [
    1.0,
@@ -1640,20 +1646,20 @@
      "branch": "torn"
     },
     {
+     "name": "HalfA_HalfB",
+     "kind": "BridgeBond",
+     "torque_cap_Nm": 0.9110830855484284,
+     "force_cap_N": 90.94934165363051,
+     "breaks_by": "TwistApart",
+     "branch": "clean"
+    },
+    {
      "name": "Seed_HalfA",
      "kind": "SeedFleshBond",
-     "torque_cap_Nm": 0.1832202636838604,
+     "torque_cap_Nm": 0.2748303955257906,
      "force_cap_N": 3.658011574130126,
      "breaks_by": "RemoveSeed",
      "branch": "out"
-    },
-    {
-     "name": "HalfA_HalfB",
-     "kind": "BridgeBond",
-     "torque_cap_Nm": 0.0,
-     "force_cap_N": 0.0,
-     "breaks_by": "TwistApart",
-     "branch": "clean"
     }
    ],
    "mass_sum_g": 195.32139,
@@ -1787,7 +1793,7 @@
     {
      "name": "Seed_HalfA",
      "kind": "SeedFleshBond",
-     "torque_cap_Nm": 0.1832202636838604,
+     "torque_cap_Nm": 0.2748303955257906,
      "force_cap_N": 3.658011574130126,
      "breaks_by": "RemoveSeed",
      "branch": "out"
@@ -10340,14 +10346,9 @@
  ],
  "problems": [],
  "inputs": {
-  "avocado_sgt.py": "165fc0be5075",
-  "sgt_writers.py": "92a87811997f",
+  "avocado_sgt.py": "32337a55dcac",
+  "sgt_writers.py": "81fac8812f75",
   "avocado_axioms_eval.py": "eb4766b39a78",
   "manifest.json": "cfcc5983b81f"
- },
- "mjcf_compile": {
-  "mujoco": "3.11.0",
-  "compiled": 50,
-  "failed": []
  }
 }

@@ -1,0 +1,569 @@
+{
+ "mujoco": "3.11.0",
+ "rest": {
+  "Apart_HalfA_HalfB-SeedIn_HalfA-668672": {
+   "finite": true,
+   "v_max": 3.66079288671649e-09,
+   "deepest_penetration_mm": 0.6982394152653115,
+   "z_min_mm": 12.749917175718892,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_HalfA": 0.03684791544496532
+   },
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-cba15d": {
+   "finite": true,
+   "v_max": 1.1871065477283538e-05,
+   "deepest_penetration_mm": 0.5765921888615522,
+   "z_min_mm": 12.677201995281921,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "SeedIn-Whole-0d3fda": {
+   "finite": true,
+   "v_max": 0.00041840120981835154,
+   "deepest_penetration_mm": 0.6501116267686856,
+   "z_min_mm": 32.075779974965045,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedIn_HalfA-Sliced_HalfB-d5aaa8": {
+   "finite": true,
+   "v_max": 2.0751637224685373e-05,
+   "deepest_penetration_mm": 0.6982394152653081,
+   "z_min_mm": 7.736133926401441,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_HalfA": 0.036847915454473336
+   },
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedIn_HalfA-TornFlesh_HalfB-0b2dab": {
+   "finite": true,
+   "v_max": 4.182298897310647e-09,
+   "deepest_penetration_mm": 0.6962846947615471,
+   "z_min_mm": 12.749917175718348,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_HalfA": 0.0361085121180478
+   },
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-710211": {
+   "finite": true,
+   "v_max": 1.1871065477348614e-05,
+   "deepest_penetration_mm": 0.6018256388905519,
+   "z_min_mm": 5.607196041883967,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfB-f4ef04": {
+   "finite": true,
+   "v_max": 2.075163722475553e-05,
+   "deepest_penetration_mm": 0.5929419932066745,
+   "z_min_mm": 7.736133926401441,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-TestaIn_Cavity-c4288f": {
+   "finite": true,
+   "v_max": 1.1560701078947649e-05,
+   "deepest_penetration_mm": 0.5863235191692906,
+   "z_min_mm": 12.650053661030908,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-TornFlesh_HalfB-0b75bf": {
+   "finite": true,
+   "v_max": 2.488396770635406e-05,
+   "deepest_penetration_mm": 0.5766220882884032,
+   "z_min_mm": 12.677201995281921,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "PartlyScored-SeedIn-Whole-bafa8c": {
+   "finite": true,
+   "v_max": 3.0768727813607793e-06,
+   "deepest_penetration_mm": 0.5889097974034353,
+   "z_min_mm": 26.872551120837382,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_HalfB": 0.0034174223387600567,
+    "HalfA_HalfB": 0.02273664742793412,
+    "Seed_HalfA": 0.019319225089174077
+   },
+   "broken": []
+  },
+  "Scored-SeedIn-Whole-5563cd": {
+   "finite": true,
+   "v_max": 2.810013752154022e-06,
+   "deepest_penetration_mm": 0.5876280474578144,
+   "z_min_mm": 26.880650850781077,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_HalfB": 0.05012673684366584,
+    "Seed_HalfA": 0.05720470571805426
+   },
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedIn_HalfA-Sliced_HalfB-3a38ce": {
+   "finite": true,
+   "v_max": 0.0001234654625432599,
+   "deepest_penetration_mm": 0.6982394152653081,
+   "z_min_mm": 7.202995910211101,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_HalfA": 0.03684791544597667
+   },
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfA-309d31": {
+   "finite": true,
+   "v_max": 1.1871065477348614e-05,
+   "deepest_penetration_mm": 0.5833316101566816,
+   "z_min_mm": 7.173365858057224,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfB-442808": {
+   "finite": true,
+   "v_max": 0.00012346546254312106,
+   "deepest_penetration_mm": 0.596425378689128,
+   "z_min_mm": 7.202995910211108,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-Sliced_HalfB-f65d8f": {
+   "finite": true,
+   "v_max": 2.0751637224920005e-05,
+   "deepest_penetration_mm": 0.6018256388905519,
+   "z_min_mm": 5.607196041883967,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-TestaIn_Cavity-6fb18e": {
+   "finite": true,
+   "v_max": 1.0504591944195251e-05,
+   "deepest_penetration_mm": 0.6018256388905519,
+   "z_min_mm": 5.607196041883967,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-TornFlesh_HalfB-24926e": {
+   "finite": true,
+   "v_max": 2.4883967706484696e-05,
+   "deepest_penetration_mm": 0.6018256388905519,
+   "z_min_mm": 5.607196041883967,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfB-TestaIn_Cavity-fde7c0": {
+   "finite": true,
+   "v_max": 2.075163722475553e-05,
+   "deepest_penetration_mm": 0.5929419932066745,
+   "z_min_mm": 7.736133926401441,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-TestaIn_Cavity-TornFlesh_Hal-70c017": {
+   "finite": true,
+   "v_max": 1.0100925453976487e-05,
+   "deepest_penetration_mm": 0.5864006979125498,
+   "z_min_mm": 12.650053661030908,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Quartered-Scored-SeedIn-Whole-c702cd": {
+   "finite": true,
+   "v_max": 4.462006051896593e-06,
+   "deepest_penetration_mm": 0.5926673137069787,
+   "z_min_mm": 15.573454638829983,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q1": 0.03173462316407468,
+    "Seed_Q2": 0.09597778572277266,
+    "Seed_Q3": 0.02925489169316931,
+    "Seed_Q4": 0.018457947384096184
+   },
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfA-S-6beb2f": {
+   "finite": true,
+   "v_max": 0.00012346546254317662,
+   "deepest_penetration_mm": 0.596425378689128,
+   "z_min_mm": 7.173365858057224,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfA-T-ae7517": {
+   "finite": true,
+   "v_max": 1.0548599756648021e-05,
+   "deepest_penetration_mm": 0.5863235191692906,
+   "z_min_mm": 7.173365858057224,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfA-T-7bb5d0": {
+   "finite": true,
+   "v_max": 2.4883967706484696e-05,
+   "deepest_penetration_mm": 0.5833316101566816,
+   "z_min_mm": 7.173365858057224,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfB-T-8a70d6": {
+   "finite": true,
+   "v_max": 0.00012346546254312106,
+   "deepest_penetration_mm": 0.596425378689128,
+   "z_min_mm": 7.202995910211108,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-Sliced_HalfB-Te-fd2521": {
+   "finite": true,
+   "v_max": 2.0751637224920005e-05,
+   "deepest_penetration_mm": 0.6018256388905519,
+   "z_min_mm": 5.607196041883967,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-SeedOut_HalfA-Sliced_HalfA-TestaIn_Cavity--a6406a": {
+   "finite": true,
+   "v_max": 2.1572319697815336e-05,
+   "deepest_penetration_mm": 0.6018256388905519,
+   "z_min_mm": 5.607196041883967,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Quartered-Scored-SeedIn-Whole-4676cc": {
+   "finite": true,
+   "v_max": 1.3386642121657177e-05,
+   "deepest_penetration_mm": 0.5857736034120724,
+   "z_min_mm": 12.590412747264448,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q2": 0.01736177549212302,
+    "Seed_Q3": 0.017776502527203798,
+    "Seed_Q4": 0.011172194893238157
+   },
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfA-S-5756b0": {
+   "finite": true,
+   "v_max": 0.00012346546254317662,
+   "deepest_penetration_mm": 0.596425378689128,
+   "z_min_mm": 7.173365858057224,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Apart_HalfA_HalfB-Peeled_Slice1-SeedOut_HalfA-Sliced_HalfA-T-042497": {
+   "finite": true,
+   "v_max": 7.256721781936191e-06,
+   "deepest_penetration_mm": 0.5864006979125532,
+   "z_min_mm": 7.173365858057224,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Quartered-Scored-SeedIn-Whole-8a3de5": {
+   "finite": true,
+   "v_max": 1.9826034401841178e-05,
+   "deepest_penetration_mm": 0.7070831906017695,
+   "z_min_mm": 12.590412747264066,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q3": 0.018005431329230853,
+    "Seed_Q4": 0.03105615365923793
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Peeled_Q1-Quartered-Scored-SeedIn-Whole-102aab": {
+   "finite": true,
+   "v_max": 1.3386642121701509e-05,
+   "deepest_penetration_mm": 0.5857736034120758,
+   "z_min_mm": 11.99344255706198,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q2": 0.01736177549211674,
+    "Seed_Q3": 0.017776502527218584,
+    "Seed_Q4": 0.011172194893261834
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Quartered-Scored-See-ccad80": {
+   "finite": true,
+   "v_max": 0.00010600510532215094,
+   "deepest_penetration_mm": 0.5828125465393956,
+   "z_min_mm": 12.590412747264448,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Quartered-Scored-SeedIn-Whole-1c0538": {
+   "finite": true,
+   "v_max": 2.4700307145286114e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
+   "z_min_mm": 12.590412747264448,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921964
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Peeled_Q1-Quartered-Scored-SeedIn-Whole-ea12e2": {
+   "finite": true,
+   "v_max": 1.9826034401841178e-05,
+   "deepest_penetration_mm": 0.7070831906017729,
+   "z_min_mm": 11.993442557061476,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q3": 0.01800543132938698,
+    "Seed_Q4": 0.031056153660325596
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Peeled_Q2-Quartered-Scored-SeedIn-Whole-8b2ca1": {
+   "finite": true,
+   "v_max": 8.816250251093732e-07,
+   "deepest_penetration_mm": 0.7070831906017729,
+   "z_min_mm": 12.59041274726258,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q3": 0.018005431329197893,
+    "Seed_Q4": 0.03105615365954844
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Quartered--bcc72d": {
+   "finite": true,
+   "v_max": 0.0001060051053221542,
+   "deepest_penetration_mm": 0.5828125465393956,
+   "z_min_mm": 11.993442557062366,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Quartered--254a2d": {
+   "finite": true,
+   "v_max": 0.00010600510532210303,
+   "deepest_penetration_mm": 0.5828125465393956,
+   "z_min_mm": 12.590412747264084,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q3-Quartered--c73335": {
+   "finite": true,
+   "v_max": 0.00010600510532215411,
+   "deepest_penetration_mm": 0.5828125465393956,
+   "z_min_mm": 12.154334409896864,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Peeled_Q1-Quartered-Scored-See-f92829": {
+   "finite": true,
+   "v_max": 2.470030714521336e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
+   "z_min_mm": 11.993442557062366,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921968
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Peeled_Q2-Quartered-Scored-See-d47415": {
+   "finite": true,
+   "v_max": 2.4700307145286114e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
+   "z_min_mm": 12.590412747264084,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921964
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Peeled_Q3-Quartered-Scored-See-ebbfc7": {
+   "finite": true,
+   "v_max": 2.4700307145279605e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
+   "z_min_mm": 12.154334409896864,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921964
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Peeled_Q1-Peeled_Q2-Quartered-Scored-See-34c502": {
+   "finite": true,
+   "v_max": 8.816250251093732e-07,
+   "deepest_penetration_mm": 0.7070831906017729,
+   "z_min_mm": 11.993442557061533,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q3": 0.018005431329236057,
+    "Seed_Q4": 0.031056153659241394
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--eb3731": {
+   "finite": true,
+   "v_max": 0.00010600510532215094,
+   "deepest_penetration_mm": 0.5828125465393956,
+   "z_min_mm": 11.993442557062332,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q3--587cdb": {
+   "finite": true,
+   "v_max": 0.00010600510532215064,
+   "deepest_penetration_mm": 0.5828125465393956,
+   "z_min_mm": 11.993442557058698,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q2-Peeled_Q3--e0fb7e": {
+   "finite": true,
+   "v_max": 0.00010600510532215064,
+   "deepest_penetration_mm": 0.5828125465393956,
+   "z_min_mm": 12.154334409896258,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Peeled_Q1-Peeled_Q2-Quartered--e60ffd": {
+   "finite": true,
+   "v_max": 2.4700307145255075e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
+   "z_min_mm": 11.993442557062332,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740920233
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Peeled_Q1-Peeled_Q3-Quartered--08784b": {
+   "finite": true,
+   "v_max": 2.470030714527269e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
+   "z_min_mm": 11.993442557058698,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921968
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Peeled_Q2-Peeled_Q3-Quartered--792f54": {
+   "finite": true,
+   "v_max": 2.4700307145286114e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
+   "z_min_mm": 12.154334409896258,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921964
+   },
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Lifted_Q4-Peeled_Q1-Peeled_Q2--7b0353": {
+   "finite": true,
+   "v_max": 0.00010600510532215064,
+   "deepest_penetration_mm": 0.5828125465393956,
+   "z_min_mm": 11.993442557061474,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {},
+   "broken": []
+  },
+  "Lifted_Q1-Lifted_Q2-Lifted_Q3-Peeled_Q1-Peeled_Q2-Peeled_Q3--85e819": {
+   "finite": true,
+   "v_max": 2.4700307145276017e-05,
+   "deepest_penetration_mm": 0.5904467042615914,
+   "z_min_mm": 11.993442557061474,
+   "energy_gain_mJ": 0.0,
+   "bond_drift_mm": {
+    "Seed_Q4": 0.010759619740921968
+   },
+   "broken": []
+  }
+ },
+ "breaks": {
+  "twist": {
+   "cap": 0.1832202636838604,
+   "first_break": {
+    "bond": "Seed_HalfB",
+    "t": 0.5080000000000003,
+    "F_N": 0.0662069120109596,
+    "T_Nm": 0.18449785720085382,
+    "branch": "torn",
+    "by": "torque",
+    "event": "BulkTear",
+    "applied": 0.18578534737543445,
+    "applied_over_cap": 1.014
+   },
+   "config": "Scored-SeedIn-Whole-5563cd",
+   "expected_bond": "Seed_HalfB",
+   "kind": "torque",
+   "bond_load_over_cap": 1.0069729924589448
+  },
+  "lift": {
+   "cap": 0.030536710613976736,
+   "first_break": {
+    "bond": "Seed_Q1",
+    "t": 0.7730000000000006,
+    "F_N": 0.4781231020210236,
+    "T_Nm": 0.03060154594660478,
+    "branch": "out",
+    "by": "torque",
+    "event": "BulkTear",
+    "applied": 0.04714868118798008,
+    "applied_over_cap": 1.544
+   },
+   "config": "Quartered-Scored-SeedIn-Whole-c702cd",
+   "expected_bond": "Seed_Q1",
+   "kind": "torque",
+   "bond_load_over_cap": 1.0021231930789025
+  },
+  "spoon": {
+   "cap": 3.658011574130126,
+   "first_break": {
+    "bond": "Seed_HalfA",
+    "t": 0.45600000000000035,
+    "F_N": 3.707240210388436,
+    "T_Nm": 0.00032956023656166084,
+    "branch": "out",
+    "by": "force",
+    "event": "BulkTear",
+    "applied": 3.328790532458415,
+    "applied_over_cap": 0.9100000000000001
+   },
+   "config": "Apart_HalfA_HalfB-SeedIn_HalfA-668672",
+   "expected_bond": "Seed_HalfA",
+   "kind": "force",
+   "bond_load_over_cap": 1.0134577584736093
+  }
+ },
+ "problems": [],
+ "seconds": 33.4
+}

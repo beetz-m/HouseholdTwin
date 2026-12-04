@@ -112,9 +112,11 @@ def write_usd(state, inst, path, parts_lib):
     vs.SetVariantSelection("preview")
     lib = Path(parts_lib).resolve()
     rel_lib = "./" + lib.name if lib.parent == path.resolve().parent else str(lib)
+    poses = rest_layout(state)
     for pc in state["pieces"]:
         P = f"/Avocado/Pieces/{pc['name']}"
         x = UsdGeom.Xform.Define(st, P)
+        x.AddTransformOp().Set(Gf.Matrix4d(*poses[pc["name"]].T.ravel().tolist()))   # USD: row vectors
         prim = x.GetPrim()
         UsdPhysics.RigidBodyAPI.Apply(prim)
         mp = pc["mass"]
@@ -215,12 +217,58 @@ def write_usd(state, inst, path, parts_lib):
 
 
 # ================================================================================================ MJCF
+def rest_layout(state, gap=0.015, lift=0.001):
+    """At-rest poses of the pieces (4x4 world transforms of their asset frames): pieces held together by bonds form
+    one group; each group lies in the most probable stable pose of the convex hull of its collision compound
+    (trimesh compute_stable_poses), and the groups lie side by side along x with `gap` between them, on z = 0.
+    One group (an intact or scored fruit) lies on its side. The pose inside a group is the asset frame's."""
+    import trimesh
+    names = [p["name"] for p in state["pieces"]]
+    parent = {n: n for n in names}
+
+    def root(n):
+        while parent[n] != n:
+            n = parent[n]
+        return n
+    for b in state["bonds"]:
+        parent[root(b.body0)] = root(b.body1)
+    groups = {}
+    for n in names:
+        groups.setdefault(root(n), []).append(n)
+    verts = {p["name"]: np.vstack([h["vertices"] for h in p.get("collision", [])]) for p in state["pieces"]}
+    poses, x = {}, 0.0
+    for g in sorted(groups.values(), key=lambda g: -sum(len(verts[n]) for n in g)):
+        hull = trimesh.Trimesh(np.vstack([verts[n] for n in g])).convex_hull
+        Ts, prob = trimesh.poses.compute_stable_poses(hull, n_samples=1)
+        T = np.asarray(Ts[int(np.argmax(prob))]) if len(Ts) else np.eye(4)
+        V = trimesh.transform_points(hull.vertices, T)
+        lo, hi = V.min(0), V.max(0)
+        T = trimesh.transformations.translation_matrix([x - lo[0], -(lo[1] + hi[1]) / 2, lift - lo[2]]) @ T
+        x += (hi[0] - lo[0]) + gap
+        for n in g:
+            poses[n] = T
+    shift = trimesh.transformations.translation_matrix([-(x - gap) / 2, 0, 0])
+    return {n: shift @ T for n, T in poses.items()}
+
+
+def _quat(T):
+    import trimesh
+    return trimesh.transformations.quaternion_from_matrix(T)      # w, x, y, z
+
+
+ROLL = dict(torsion_m=0.005, rolling_m=0.002)
+"""Torsional and rolling friction (MuJoCo condim 6, lengths in m), ILLUSTRATIVE: a soft fruit on a board stops rolling
+through the hysteresis of its contact (contact half-width of a few mm); without it a whole fruit rolls forever."""
+TIMESTEP = 0.001
+TC_MIN = 5 * TIMESTEP
+
+
 def write_mjcf(state, inst, path, z0=0.05):
     from xml.sax.saxutils import quoteattr
     cols = part_colours(inst)
     L = ['<mujoco model=%s>' % quoteattr(f"{inst.name}_{state['state_key']}"),
          f'  <compiler angle="radian" meshdir="{inst.mesh_dir.resolve()}" autolimits="true"/>',
-         '  <option timestep="0.001" cone="elliptic" impratio="10"/>', '  <asset>']
+         f'  <option timestep="{TIMESTEP}" cone="elliptic" impratio="10"/>', '  <asset>']
     used = set()
     for pc in state["pieces"]:
         for mesh_piece, parts in pc["meshes"]:
@@ -237,10 +285,14 @@ def write_mjcf(state, inst, path, z0=0.05):
         L.append(f'    <material name="m_{part}" rgba="{rgb[0]:.3f} {rgb[1]:.3f} {rgb[2]:.3f} 1" '
                  f'specular="{0.5 if part == "skin" else 0.3}" shininess="{1 - ROUGH[part]:.2f}"/>')
     L += ['  </asset>', '  <worldbody>']
+    poses = rest_layout(state)
     for pc in state["pieces"]:
         mp = pc["mass"]
         I = mp["inertia"]
-        L.append(f'    <body name="{pc["name"]}" pos="0 0 {z0}">')
+        T = poses[pc["name"]]
+        q = _quat(T)
+        L.append(f'    <body name="{pc["name"]}" pos="{T[0, 3]:.6f} {T[1, 3]:.6f} {T[2, 3]:.6f}" '
+                 f'quat="{q[0]:.6f} {q[1]:.6f} {q[2]:.6f} {q[3]:.6f}">')
         L.append('      <freejoint/>')
         L.append(f'      <inertial pos="{mp["com"][0]:.6f} {mp["com"][1]:.6f} {mp["com"][2]:.6f}" mass="{mp["mass_kg"]:.6f}" '
                  f'fullinertia="{I[0,0]:.4e} {I[1,1]:.4e} {I[2,2]:.4e} {I[0,1]:.4e} {I[0,2]:.4e} {I[1,2]:.4e}"/>')
@@ -250,20 +302,29 @@ def write_mjcf(state, inst, path, z0=0.05):
                          f'conaffinity="0" group="1" mass="0"/>')
         for i, h in enumerate(pc.get("collision", [])):
             c = state["contact"][h["surface"]]
-            k = c["k_N_per_m"] / mp["mass_kg"]           # constraint-space stiffness ~ k / m_eff (contact on ground)
-            b = 2 * c["damping_ratio"] * math.sqrt(k)
+            # time-constant form: the contact behaves as a spring k on the piece's mass (omega = sqrt(k / m)),
+            # clamped at TC_MIN (5 time steps; stiffer contacts, the seed's, are not resolvable at this step and
+            # come out softer than stated), damped as the template says
+            tc = max(math.sqrt(mp["mass_kg"] / c["k_N_per_m"]), TC_MIN)
             L.append(f'      <geom name="{pc["name"]}_hull_{i}" type="mesh" mesh="h_{pc["name"]}_{i}" group="3" mass="0" '
-                     f'friction="{c["mu"]:.3f} 0.005 0.0001" solref="{-k:.1f} {-b:.2f}" solimp="0.95 0.99 0.001" '
-                     f'rgba="0.8 0.2 0.2 0.3"/>')
+                     f'condim="6" friction="{c["mu"]:.3f} {ROLL["torsion_m"]} {ROLL["rolling_m"]}" '
+                     f'solref="{tc:.5f} {c["damping_ratio"]:.2f}" '
+                     f'solimp="0.95 0.99 0.001" rgba="0.8 0.2 0.2 0.3"/>')
         L.append('    </body>')
     L.append('  </worldbody>')
     if state["bonds"]:
         L.append('  <equality>')
         for b in state["bonds"]:
-            L.append(f'    <weld name="{b.name}" body1="{b.body0}" body2="{b.body1}" solref="0.004 1"/>')
+            L.append(f'    <weld name="{b.name}" body1="{b.body0}" body2="{b.body1}" solref="{TC_MIN:.4f} 1"/>')
         L.append('  </equality>')
+        L.append('  <contact>')                            # bonded pieces do not collide with each other (as
+        for b in state["bonds"]:                           # PhysX joints by default); static in MuJoCo, so they
+            L.append(f'    <exclude body1="{b.body0}" body2="{b.body1}"/>')   # stay excluded after a break
+        L.append('  </contact>')
     L.append('  <custom>')
     L.append(f'    <text name="sgt:fluents" data="{";".join(state["fluents"])}"/>')
+    sc = inst.avo.seed_c
+    L.append(f'    <numeric name="sgt:bond_anchor" data="{sc[0]:.6f} {sc[1]:.6f} {sc[2]:.6f}"/>')
     for b in state["bonds"]:
         L.append(f'    <numeric name="bond:{b.name}:torque_cap_Nm" data="{b.torque_cap_Nm:.6g}"/>')
         L.append(f'    <numeric name="bond:{b.name}:force_cap_N" data="{b.force_cap_N:.6g}"/>')
@@ -277,32 +338,48 @@ def write_mjcf(state, inst, path, z0=0.05):
 
 
 class MujocoBondMonitor:
-    """Breaks a bond (deactivates its weld) when the weld's constraint wrench exceeds the bond's capacity; reports
-    the break as the force-dynamic event the L3 branch names. Call step(model, data) after each mj_step.
-    Not yet exercised in a stepped simulation (2026-12-04: compile-checked only)."""
+    """Breaks a bond (deactivates its weld) when the wrench it transmits exceeds the bond's capacity for `hold`
+    consecutive steps, and reports the break as the force-dynamic event of the L3 branch. The wrench is the bond
+    constraint's generalized force on the second body (J^T f over the weld's rows: force in the world frame,
+    torque taken about the bond anchor, the seed centre, sgt:bond_anchor). Call step(model, data) after mj_step."""
 
-    def __init__(self, model, state):
+    def __init__(self, model, state, hold=3):
         import mujoco
         self.mj = mujoco
-        self.caps = {}
+        self.caps, self.count, self.hold = {}, {}, hold
         for b in state["bonds"]:
             i = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, b.name)
-            self.caps[i] = (b, b.force_cap_N, b.torque_cap_Nm)
+            b1 = int(model.eq_obj2id[i])
+            jnt = int(model.body_jntadr[b1])
+            self.caps[i] = (b, b.force_cap_N, b.torque_cap_Nm, b1, int(model.jnt_dofadr[jnt]))
+            self.count[i] = 0
+        a = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_NUMERIC, "sgt:bond_anchor")
+        self.anchor = np.array(model.numeric_data[model.numeric_adr[a]:model.numeric_adr[a] + 3]) if a >= 0 else np.zeros(3)
         self.broken = []
 
-    def step(self, model, data, t=None):
+    def wrench(self, model, data, i, body, dof):
         mj = self.mj
-        for i, (b, Fcap, Tcap) in self.caps.items():
+        vec = np.zeros(data.nefc)
+        rows = (data.efc_type[:data.nefc] == mj.mjtConstraint.mjCNSTR_EQUALITY) & (data.efc_id[:data.nefc] == i)
+        vec[rows] = data.efc_force[:data.nefc][rows]
+        qf = np.zeros(model.nv)
+        mj.mj_mulJacTVec(model, data, qf, vec)
+        F = qf[dof:dof + 3]
+        R = data.xmat[body].reshape(3, 3)
+        T_o = R @ qf[dof + 3:dof + 6]                      # free joint: torque about the body origin, local frame
+        A = data.xpos[body] + R @ self.anchor
+        T = T_o + np.cross(data.xpos[body] - A, F)         # about the anchor
+        return float(np.linalg.norm(F)), float(np.linalg.norm(T))
+
+    def step(self, model, data, t=None):
+        for i, (b, Fcap, Tcap, body, dof) in self.caps.items():
             if not data.eq_active[i]:
                 continue
-            rows = [r for r in range(data.nefc) if data.efc_type[r] == mj.mjtConstraint.mjCNSTR_EQUALITY
-                    and data.efc_id[r] == i]
-            if len(rows) < 6:
-                continue
-            f = data.efc_force[rows]
-            F, Tq = float(np.linalg.norm(f[:3])), float(np.linalg.norm(f[3:6]))
-            if F > Fcap or Tq > Tcap:
+            F, Tq = self.wrench(model, data, i, body, dof)
+            self.count[i] = self.count[i] + 1 if (F > Fcap or Tq > Tcap) else 0
+            if self.count[i] >= self.hold:
                 data.eq_active[i] = 0
                 self.broken.append(dict(bond=b.name, t=t, F_N=F, T_Nm=Tq, branch=b.branch_on_break,
+                                        by="force" if F > Fcap else "torque",
                                         event="InterfaceFracture" if b.branch_on_break == "clean" else "BulkTear"))
         return self.broken

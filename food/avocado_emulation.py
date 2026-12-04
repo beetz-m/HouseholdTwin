@@ -35,6 +35,7 @@ from food.avocado import penetrometer_force
 
 S0 = np.linspace(1.0, 4.6, 73)                            # ripeness at t = 0 (register prior U(1, 4.6), STANDARD)
 Z = M.Z
+WZ = M.WZ
 NZ = len(Z)
 RATE = PR.AVOCADO["ripening_rate"][1][1]                  # stage / day at 20 C (SOURCED-VERIFY mean)
 EXTRA = {                                                 # law constants of the tokens beyond avocado_scm's protocol
@@ -245,7 +246,7 @@ class FruitBelief:
         """Per particle: the fruit's evidence; and the posterior over particles."""
         pi = 1 / (1 + np.exp(-self.pop.th["logit_coat"]))
         Lc = pi * self.cf[:, 0] + (1 - pi) * self.cf[:, 1]
-        L = (self.f * self.gG.mean(2) * self.hT.mean(2)).mean(1) * Lc
+        L = (self.f * (self.gG * WZ).sum(2) * (self.hT * WZ).sum(2)).mean(1) * Lc
         w = self.pop.w * L
         return w / max(w.sum(), 1e-300), L
 
@@ -341,10 +342,10 @@ class FruitBelief:
         uz = Z[None, None, :]
         w, _ = self.weights()
         # posterior over (s, u) per particle, by group
-        fs = self.f * self.gG.mean(2) * self.hT.mean(2)
+        fs = self.f * (self.gG * WZ).sum(2) * (self.hT * WZ).sum(2)
         fs = fs / np.maximum(fs.sum(1, keepdims=True), 1e-300)
-        qT = self.hT / np.maximum(self.hT.sum(2, keepdims=True), 1e-300)        # p(u_tau | s)
-        qG = self.gG / np.maximum(self.gG.sum(2, keepdims=True), 1e-300)
+        qT = self.hT * WZ / np.maximum((self.hT * WZ).sum(2, keepdims=True), 1e-300)        # p(u_tau | s)
+        qG = self.gG * WZ / np.maximum((self.gG * WZ).sum(2, keepdims=True), 1e-300)
         Es = lambda x: (fs * x).sum(1)                                          # noqa: E731 - over s
         EuT = lambda x: (qT * x).sum(2)                                          # noqa: E731
         EuG = lambda x: (qG * x).sum(2)                                          # noqa: E731
@@ -417,13 +418,13 @@ class FruitBelief:
         """Posterior of the fruit's ripeness (now) and of ln tau (seed interface), with the share of ln tau's variance
         that is still the fruit's own factor U_tau (the dark matter left)."""
         w, _ = self.weights()
-        fs = self.f * self.gG.mean(2) * self.hT.mean(2)
+        fs = self.f * (self.gG * WZ).sum(2) * (self.hT * WZ).sum(2)
         fs = fs / np.maximum(fs.sum(1, keepdims=True), 1e-300)
         s_now = self.s_at()[0, :, 0]
         ps = (w[:, None] * fs).sum(0)
         ms = float((ps * s_now).sum())
         sds = float(math.sqrt(max((ps * (s_now - ms) ** 2).sum(), 0)))
-        qT = self.hT / np.maximum(self.hT.sum(2, keepdims=True), 1e-300)
+        qT = self.hT * WZ / np.maximum((self.hT * WZ).sum(2, keepdims=True), 1e-300)
         lt = np.log(tau_of(self.T, self.s_at(), Z[None, None, :]))
         m = (w[:, None, None] * fs[:, :, None] * qT * lt).sum()
         v = (w[:, None, None] * fs[:, :, None] * qT * (lt - m) ** 2).sum()
@@ -444,12 +445,12 @@ class FruitBelief:
         capacities of the seed interface (twist: half_b side; spoon: half_a side; quarters) and the flesh modulus."""
         rng = np.random.default_rng(seed)
         w, _ = self.weights()
-        fs = self.f * self.gG.mean(2) * self.hT.mean(2)
+        fs = self.f * (self.gG * WZ).sum(2) * (self.hT * WZ).sum(2)
         out = []
         for j in rng.choice(len(w), n, p=w):
             ps = fs[j] / fs[j].sum()
             i = rng.choice(len(S0), p=ps)
-            qT = self.hT[j, i] / self.hT[j, i].sum()
+            qT = self.hT[j, i] * WZ / (self.hT[j, i] * WZ).sum()
             u = Z[rng.choice(NZ, p=qT)]
             th = {k: v[j] for k, v in self.pop.th.items()}
             s = float(self.s_at()[0, i, 0])

@@ -66,7 +66,8 @@ SGT_PARAMS = {
     # contact compliance (rigid-body simulators: a linear spring-damper at the contact)
     "pad_radius_mm": (10.0, "mm", "ILLUSTRATIVE", "radius of a rounded finger pad pressing a cut face (Hertz)"),
     "ref_indentation_mm": (1.0, "mm", "METHOD", "indentation at which the Hertz law is linearised"),
-    "contact_damping_ratio": (0.3, "1", "ILLUSTRATIVE", "of critical, per contact; soft tissue is lossy; GAP"),
+    "contact_damping_ratio": (1.0, "1", "ILLUSTRATIVE", "of critical, per contact: soft tissue is lossy (and a "
+                              "critically damped contact is what a 1 ms rigid-body step can carry stably); GAP"),
     "seed_contact_stiffness": (2.0e5, "N/m", "ILLUSTRATIVE", "the seed is near-rigid next to the flesh"),
     # bonds the robot breaks by loading them in the simulator
     "seed_side_asymmetry": (0.5, "1", "ILLUSTRATIVE",
@@ -75,6 +76,8 @@ SGT_PARAMS = {
     "bond_force_from_torque": ("F = T / r_arm", "N", "DERIVED", "pull-off capacity of a bond from its torque "
                                "capacity at the interface's mean lever arm (seed_interface)"),
     # numerical choices
+    "partial_cut_deg": (300.0, "deg", "ILLUSTRATIVE", "coverage of a partly scored / partly quartered fruit in the "
+                        "template's state (the law gives each run its own; this is a representative stall)"),
     "voxel_mm": (1.0, "mm", "METHOD", "label-field voxel size for mass properties"),
     "hulls_per_100g": (8, "1", "METHOD", "initial convex cells per 100 g of piece (2..24), then split to fit"),
     "hull_penetration_mm": (0.5, "mm", "METHOD", "a convex cell is split while its hull reaches deeper than this into "
@@ -697,7 +700,10 @@ _COMPOUNDS = {}
 def build_state(inst, S, ts: TemplateState | None = None, with_compound=True):
     """The scene graph of state S as plain data (the USD and MJCF writers render it)."""
     G = label_grid(inst.name)
-    ts = ts or TemplateState(frozenset(S))
+    if ts is None:
+        part = SGT_PARAMS["partial_cut_deg"][0]
+        ts = TemplateState(frozenset(S), covered_deg=part if "PartlyScored(Avocado)" in S else 360.0,
+                           covered2_deg=part if "PartlyQuartered(Avocado)" in S else 360.0)
     pieces, open_bonds = configuration(S, inst)
     torn = "TornFlesh(HalfB)" in S
     chunk_ml = V._chunk_ml(ts.torn_chunks) if (torn and ts.torn_chunks) else (
@@ -734,6 +740,8 @@ def build_state(inst, S, ts: TemplateState | None = None, with_compound=True):
             rec["collision"], rec["collision_quality"] = _COMPOUNDS[ckey]
         out_pieces.append(rec)
     bonds = []
+    T_b = None                                             # the half_b interface's capacity in the hidden branch
+    open_bonds = sorted(open_bonds, key=lambda b: b[1] != "HalfB")
     for b0, b1, kind in open_bonds:
         key = kind
         if kind == "SeedFleshBond":
@@ -742,6 +750,12 @@ def build_state(inst, S, ts: TemplateState | None = None, with_compound=True):
         if key == "SeedFleshBond:b":                       # hidden truth: does the flesh release at the seed?
             branch = "clean" if np.random.default_rng(inst.avo.seed).random() < PRC.p_clean_twist(inst.stage) else "torn"
         T, F, law = bond_capacity(inst, key, ts.covered_deg, branch)
+        if key == "SeedFleshBond:b":
+            T_b = T
+        if key == "SeedFleshBond:a" and T_b is not None:   # a twist must release half_b in either branch: the
+            asym = 1 + SGT_PARAMS["seed_side_asymmetry"][0]  # half_a interface is stronger than the half_b one
+            T = max(T, asym * T_b)                         # in the branch the hidden truth took (series load)
+            law += "; at least (1 + asymmetry) x the half_b interface while both hold"
         breaks_by = {"SeedFleshBond:b": "TwistApart", "BridgeBond": "TwistApart", "SeedFleshBond:a": "RemoveSeed",
                      "QuarterSeedBond": "LiftQuarter"}[key]
         bonds.append(Bond(f"{b0}_{b1}", b0, b1, kind, T, F, breaks_by, law,

@@ -47,8 +47,10 @@ from food.avocado import flesh_E_MPa
 A_REG = PR.AVOCADO
 EU = float(flesh_E_MPa(1.0))                               # MPa, unripe modulus (farinas2021 endpoint)
 S_GRID = np.linspace(1.0, 5.0, 161)
-NU = 24                                                    # quadrature nodes per exogenous factor
-Z = np.array([float(x) for x in __import__("scipy.stats", fromlist=["norm"]).norm.ppf((np.arange(NU) + 0.5) / NU)])
+NU = 81                                                    # quadrature nodes per exogenous factor: a torque reading
+Z = np.linspace(-4.0, 4.0, NU)                             # pins U to ~0.05 / sigma_U, so nodes must be dense and
+WZ = np.exp(-0.5 * Z ** 2)                                 # reach the tails (24 equal-probability nodes reached only
+WZ = WZ / WZ.sum()                                         # +-2.04 sd and biased sigma_U upward; 2026-12-04)
 K_TABLE = ([1, 2, 3, 4, 4.5, 5], [7.0, 5.4, 3.3, 2.4, 2.1, 1.8])   # squeeze k at 4 N, N/mm (register, DERIVED)
 SIG = dict(photo_s=0.7, squeeze_k=0.10, force=0.08, torque=0.05, th=0.05, perc=0.05, clean_B=0.15)
 """observation noise: photo ripeness sd (avocado_vision chart), squeeze k (log), force and torque readings (log,
@@ -235,7 +237,7 @@ def episode_likelihood(th, ep, upto=None):
         F = g.F_skin + G * g.d_max
         p_st = ndtr((np.log(F) - math.log(ep.cut["F_max"])) / SIG["th"])
         Lc = p_st if ep.cut["stalled"] else (1 - p_st) * lognorm_pdf(ep.cut["F_peak"], np.log(F), SIG["force"])
-        L = L * Lc.mean(2, keepdims=True)
+        L = L * (Lc * WZ).sum(2, keepdims=True)
     if ep.twist is not None and "twist" in use:
         tau = tau_base(T, s) * np.exp(np.exp(T["lnsigU"]) * Z[None, None, :])
         pc = p_clean(T, s, tau)
@@ -257,7 +259,7 @@ def episode_likelihood(th, ep, upto=None):
                 term = term * (ps if ep.spoon["stuck"] else
                                (1 - ps) * lognorm_pdf(ep.spoon["F_peak"], np.log(Fs), SIG["force"]))
             Lu = Lu + pb * term
-        L = L * Lu.mean(2, keepdims=True)
+        L = L * (Lu * WZ).sum(2, keepdims=True)
     if ep.peel is not None and "peel" in use:
         pb, pf = p_peel(T, s)
         n, kb, kf = ep.peel["n"], ep.peel["n_break"], ep.peel["n_flesh"]
@@ -316,7 +318,7 @@ class Population:
     def _logprior(self, th):
         return sum(-0.5 * ((th[k] - a) / b) ** 2 for k, (_, a, b, _) in PRIORS.items())
 
-    def _resample_move(self, sweeps=3):
+    def _resample_move(self, sweeps=5):
         """Systematic resampling, then Metropolis random-walk moves of the continuous parameters (hypotheses kept)
         that leave the current posterior (prior x all past episodes) invariant; the step follows the particles'
         spread within each hypothesis combination."""
@@ -330,7 +332,7 @@ class Population:
             sd = np.zeros(self.M)
             for c in np.unique(combo):
                 m = combo == c
-                sd[m] = max(th[k][m].std(), 0.02 * PRIORS[k][2])
+                sd[m] = max(th[k][m].std(), 0.10 * PRIORS[k][2])   # floor: collapsed clouds re-expand
             step[k] = 2.38 / math.sqrt(len(PRIORS)) * sd
         lp = self._logprior(th) + self._loglik_all(th)
         acc = 0
@@ -386,8 +388,8 @@ def predict_twist(pop, ep, T_max):
     Tt = np.minimum(shear(T, s), 1.5 * tau) * ep.geom.A * ep.geom.r
     st_c = ndtr((np.log(Tc) - math.log(T_max)) / SIG["th"])
     st_t = ndtr((np.log(Tt) - math.log(T_max)) / SIG["th"])
-    p = {"clean": (pc * (1 - st_c)).mean((1, 2)), "torn": ((1 - pc) * (1 - st_t)).mean((1, 2)),
-         "stuck": (pc * st_c + (1 - pc) * st_t).mean((1, 2))}
+    E = lambda x: (x * WZ).sum(2).mean(1)                 # noqa: E731 - over U (weighted nodes), then s
+    p = {"clean": E(pc * (1 - st_c)), "torn": E((1 - pc) * (1 - st_t)), "stuck": E(pc * st_c + (1 - pc) * st_t)}
     w = pop.w * base
     w = w / w.sum()
     out = {}
