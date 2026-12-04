@@ -719,8 +719,10 @@ def build_state(inst, S, ts: TemplateState | None = None, with_compound=True):
                    production=str(inst.production / pc.production) if pc.production and
                    (inst.production / pc.production).exists() else None)
         remn = {REMNANT[g]: round(v, 2) for g, v in mp["groups_g"].items() if g in REMNANT and v > 0.05}
+        bonded_seed = any(b0 == "Seed" and b1 == pc.name for b0, b1, _ in open_bonds)
         servable = (pc.name not in ("Seed",)) and "seed_core" not in [g for g, v in mp["groups_g"].items() if v > 0.05] \
-            and not (mp["groups_g"]["testa"] > 0.05)
+            and not (mp["groups_g"]["testa"] > 0.05) and not bonded_seed \
+            and f"SeedIn({pc.name})" not in S                # the L3 Serve precondition (pi_seed, pi_coat)
         rec["intent"] = dict(edible_g=round(flesh_g, 2), remnants_g=remn, servable=bool(servable),
                              role="food" if servable else ("remnant" if pc.name == "Seed" else "holds remnant"))
         if with_compound:

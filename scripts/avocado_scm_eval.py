@@ -18,6 +18,7 @@ cut force 5-40 N), so thresholds are informative. Result: test_reports/avocado_s
 """
 import json
 import math
+import os
 import subprocess
 import sys
 import time
@@ -46,17 +47,19 @@ def world(kind, seed):
 
 
 def fruits(th, n, seed):
+    """Earlier fruit as event lists from the emulation world (food/avocado_emulation.protocol_fruit): learning and
+    the in-loop belief use one likelihood (full ripeness grid, every token)."""
+    from food import avocado_emulation as EM
     rng = np.random.default_rng(seed)
-    eps = []
-    for i in range(n):
-        p = PR.sample("avocado", seed * 1000 + i)
-        s = float(rng.uniform(1.0, 4.6))                  # register prior (STANDARD scale)
-        eps.append(M.simulate({k: np.float64(v) for k, v in th.items()}, rng, M.geometry_of(p), s, design(rng)))
-    return eps
+    return [EM.protocol_fruit(th, seed * 1000 + i, seed * 1000 + i, design(rng)) for i in range(n)]
 
 
 def score(pop, eps):
-    return float(np.mean([math.log(max(float(np.sum(pop.w * M.episode_likelihood(pop.th, e))), 1e-300)) for e in eps]))
+    out = []
+    for e in eps:
+        ll = M.Population._ll(pop.th, e)
+        out.append(float(ll.max() + math.log(max(float(np.sum(pop.w * np.exp(ll - ll.max()))), 1e-300))))
+    return float(np.mean(out))
 
 
 def coverage(pop, th_true):
@@ -83,13 +86,14 @@ def coverage(pop, th_true):
 
 
 def reference_fruit():
-    rng = np.random.default_rng(7)
-    th = {k: np.float64(v) for k, v in M.CODE_LAWS.items()}
-    ep = M.simulate(th, rng, M.geometry_of(PR.sample("avocado", 4)), 3.0, dict(T_max=0.3, F_spoon=25, F_cut=40))
-    return ep
+    """A fruit at ripeness 3 after look, squeeze and cut (the twist is what is predicted)."""
+    from food import avocado_emulation as EM
+    e = EM.protocol_fruit(dict(M.CODE_LAWS), 7, 4, dict(T_max=0.3, F_spoon=25, F_cut=40))
+    e.events = [x for x in e.events if x["token"] in ("Look", "SqueezeTest", "CutRoundSeed")]
+    return e
 
 
-def run(n_worlds=3, n_train=60, n_test=30, M_part=1500):
+def run(n_worlds=3, n_train=60, n_test=30, M_part=int(os.environ.get("SCM_M", 1500))):
     t0 = time.time()
     ref = reference_fruit()
     res = dict(git=_git(), particles=M_part, train=n_train, test=n_test, worlds=[])
@@ -118,7 +122,11 @@ def run(n_worlds=3, n_train=60, n_test=30, M_part=1500):
             curve = []
             for i, ep in enumerate(train + [None]):
                 if i in CHECKPOINTS:
-                    pt = M.predict_twist(pop, ref, 0.3)["torn"]
+                    from food import avocado_emulation as EM
+                    b = EM.FruitBelief(pop, ref.geom)
+                    for x in ref.events:
+                        b.observe(x["token"], x["args"], x["obs"])
+                    pt = b.predict("TwistApart", dict(T_max_Nm=0.3))["torn"]
                     curve.append(dict(n=i, hyp=pop.hypothesis_posterior(), p_torn_ref=pt["p"],
                                       epistemic_width=pt["hi"] - pt["lo"], ess=float(pop.ess())))
                 if ep is not None:
@@ -127,8 +135,7 @@ def run(n_worlds=3, n_train=60, n_test=30, M_part=1500):
             row = dict(kind=kind, seed=seed, truth=th, hyp_posterior=pop.hypothesis_posterior(),
                        posterior_mass_on_true_laws=mass_true, coverage=cov, curve=curve,
                        score=dict(coded_laws=score(code, test), prior=score(prior, test), learned=score(pop, test)),
-                       dark_matter=M.dark_matter(pop), n_stuck=sum(1 for e in train if e.twist and
-                                                                   e.twist["outcome"] == "stuck"))
+                       dark_matter=M.dark_matter(pop), n_stuck=sum(1 for e in train for x in e.events if x["token"] == "TwistApart" and x["branch"] == "stuck"))
             res["worlds"].append(row)
             print(f"world {kind}{wi}: P(true laws) {mass_true:.2f}, coverage "
                   f"{sum(c['covered'] for c in cov.values())}/{len(cov)}, score coded {row['score']['coded_laws']:.1f} "
@@ -143,7 +150,7 @@ def run(n_worlds=3, n_train=60, n_test=30, M_part=1500):
             con.setdefault(k, []).append(c["contraction"])
     res["contraction_mean"] = {k: float(np.mean(v)) for k, v in con.items()}
     res["seconds"] = round(time.time() - t0)
-    (ROOT / "test_reports/avocado_scm.json").write_text(json.dumps(res, indent=1, default=float))
+    (ROOT / os.environ.get("SCM_REPORT", "test_reports/avocado_scm.json")).write_text(json.dumps(res, indent=1, default=float))
     print(f"coverage {res['coverage_rate']:.2f} (nominal 0.90); consistency {res['consistency_ok']}")
     return 0 if res["consistency_ok"] else 1
 

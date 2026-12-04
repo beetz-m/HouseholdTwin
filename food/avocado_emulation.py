@@ -235,6 +235,7 @@ class FruitBelief:
         self.cf = np.ones((n, 2))                          # coat side: [flesh, seed]
         self.t_h = 0.0
         self.events = []
+        self.logscale = 0.0                                # factors are rescaled; this keeps their absolute size
 
     # -- helpers
     def s_at(self):
@@ -248,10 +249,16 @@ class FruitBelief:
         w = self.pop.w * L
         return w / max(w.sum(), 1e-300), L
 
-    def _norm(self):                                       # keep the factors in range
-        for a in (self.gG, self.hT):
-            a /= max(float(a.max()), 1e-300)
-        self.f /= max(float(self.f.max()), 1e-300)
+    def _norm(self):                                       # keep the factors in range (same constant for all j)
+        for a in (self.gG, self.hT, self.f, self.cf):
+            m = max(float(a.max()), 1e-300)
+            a /= m
+            self.logscale += math.log(m)
+
+    def loglik(self):
+        """log p(events | Theta_j) for every particle j (absolute: comparable across calls)."""
+        _, L = self.weights()
+        return np.log(np.maximum(L, 1e-300)) + self.logscale
 
     # -- observe
     def observe(self, token, args, obs):
@@ -455,6 +462,47 @@ class FruitBelief:
                                      "QuarterSeedBond": float(twist_torque(th, s, tau, self.g, "clean", quarter=True))},
                             spoon_force_cap_N=float(np.exp(th["lnksp"]) * tau * self.g.A)))
         return out
+
+
+class _Particles:
+    """A bare particle set (Theta arrays, equal weights) for likelihood evaluations."""
+
+    def __init__(self, th):
+        self.th = th
+        self.M = len(next(iter(th.values())))
+        self.w = np.full(self.M, 1.0 / self.M)
+
+
+@dataclass
+class FruitEvents:
+    """One earlier fruit as the robot recorded it: its geometry and its events (for learning over fruit)."""
+    geom: Geometry2
+    events: list
+    truth: dict = field(default_factory=dict)
+
+    def loglik(self, th):
+        b = FruitBelief(_Particles(th), self.geom)
+        for e in self.events:
+            b.observe(e["token"], e["args"], e["obs"])
+        return b.loglik()
+
+
+def protocol_fruit(th_world, seed, register_seed, design):
+    """An earlier fruit under a fixed protocol: look, squeeze, cut, twist, pit with a spoon, peel (no feedback)."""
+    w = HiddenFruit.draw(th_world, seed, register_seed=register_seed)
+    ev = []
+
+    def do(token, args):
+        b, obs = w.step(token, args)
+        ev.append(dict(token=token, args=args, obs=obs, branch=b))
+        return b
+    do("Look", {})
+    do("SqueezeTest", dict(F_max_N=2.0))
+    if do("CutRoundSeed", dict(F_max_N=design["F_cut"])) == "scored":
+        if do("TwistApart", dict(T_max_Nm=design["T_max"])) != "stuck":
+            if do("RemoveSeed", dict(method="spoon", F_max_N=design["F_spoon"])) != "stuck":
+                do("PeelSkin", dict(feedback=False))
+    return FruitEvents(w.geom, ev, dict(s0=w.s0, coat=w.coat, zU=w.zU, zG=w.zG))
 
 
 def _interval(p, w):

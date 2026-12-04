@@ -292,18 +292,26 @@ class Population:
     def ess(self):
         return 1 / np.sum(self.w ** 2)
 
+    @staticmethod
+    def _ll(th, ep):
+        if hasattr(ep, "loglik"):                          # an event list (food/avocado_emulation.FruitEvents)
+            return ep.loglik(th)
+        return np.log(np.maximum(episode_likelihood(th, ep), 1e-300))
+
     def update(self, ep, learn=True):
-        lik = episode_likelihood(self.th, ep)
+        ll = self._ll(self.th, ep)
+        lik = np.exp(ll - ll.max())
+        self.log_evidence += float(ll.max()) + math.log(max(float(np.sum(self.w * lik)), 1e-300))
         self.log_evidence += math.log(max(float(np.sum(self.w * lik)), 1e-300))
         if learn:
-            self.logw += np.log(np.maximum(lik, 1e-300))
+            self.logw += ll
             self.history.append(ep)
             self.n_episodes += 1
             if self.ess() < self.M / 2:
                 self._resample_move()
 
     def _loglik_all(self, th):
-        return sum(np.log(np.maximum(episode_likelihood(th, e), 1e-300)) for e in self.history)
+        return sum(self._ll(th, e) for e in self.history)
 
     def _logprior(self, th):
         return sum(-0.5 * ((th[k] - a) / b) ** 2 for k, (_, a, b, _) in PRIORS.items())

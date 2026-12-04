@@ -1,0 +1,184 @@
+<title>Avocado Emulator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6f4ee;--panel:#fffdf8;--ink:#1f2a1c;--mute:#667060;--line:#dcd8cb;--acc:#4f6b2a;--acc2:#8a5a2b;--warn:#b5651d;--bad:#a8322d;--good:#3f7a3a;--bar:#c9d6b0;--view:#e9e6dc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15180f;--panel:#1d2117;--ink:#e6eadc;--mute:#9aa38e;--line:#323827;--acc:#a9c46c;--acc2:#d39a5d;--warn:#e0954a;--bad:#e06a62;--good:#86c27b;--bar:#45542c;--view:#22261b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15180f;--panel:#1d2117;--ink:#e6eadc;--mute:#9aa38e;--line:#323827;--acc:#a9c46c;--acc2:#d39a5d;--warn:#e0954a;--bad:#e06a62;--good:#86c27b;--bar:#45542c;--view:#22261b;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px;max-width:1500px;margin:0 auto}
+h1{font-size:22px;margin:0;font-weight:600;text-wrap:balance}
+.sub{color:var(--mute);max-width:80ch;margin:4px 0 14px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button,.btn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr) 380px;gap:12px;align-items:start}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px;font-weight:500}
+.steps{display:flex;flex-direction:column;gap:4px;max-height:560px;overflow:auto}
+.step{display:grid;grid-template-columns:22px 1fr;gap:6px;text-align:left;font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:6px;padding:5px 6px;cursor:pointer}
+.step[aria-current="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.step .n{color:var(--mute);font-family:"IBM Plex Mono",monospace;font-size:12px}
+.step .b{font-size:12px;color:var(--mute)}
+.esc{display:inline-block;font-size:11px;padding:0 5px;border-radius:4px;background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn);margin-left:4px}
+#view{position:relative;height:560px;background:var(--view);border-radius:8px;overflow:hidden}
+#view canvas{display:block;width:100%;height:100%}
+.lbl{position:absolute;font-size:11px;padding:1px 5px;border-radius:4px;background:var(--panel);border:1px solid var(--line);pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%)}
+.lbl.rem{border-color:var(--bad);color:var(--bad)}
+.viewbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;color:var(--mute);font-size:12px}
+.pred{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:12.5px}
+.track{position:relative;height:14px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:3px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:3px}
+.whisk{position:absolute;top:6px;height:2px;background:var(--ink);opacity:.55}
+.obs{font-weight:600;color:var(--acc)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:11px;padding:1px 6px;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:12px}
+td,th{padding:3px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.ok{color:var(--good)}.no{color:var(--bad)}
+.tw{overflow-x:auto}
+.sec{margin-top:12px}
+.note{font-size:12px;color:var(--mute);max-width:90ch}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+</style>
+<div class="wrap">
+  <h1>Avocado preparation in emulation mode</h1>
+  <p class="sub">A hidden fruit with unknown law constants. The robot learned a belief over earlier fruit and predicts every action's outcome, with an epistemic interval, on the scene-graph template's states. Bars show the predicted probability; whiskers show the 5–95 % range over the law constants; the observed outcome is in bold.</p>
+  <div class="tabs" id="fruits" role="group" aria-label="Episodes"></div>
+  <div class="grid">
+    <div class="card"><h2>Steps</h2><div class="steps" id="steps"></div>
+      <div class="sec"><label class="note"><input type="checkbox" id="truth"> show the hidden fruit</label><div id="truthbox" class="note mono"></div></div>
+    </div>
+    <div class="card" style="padding:8px"><div id="view"></div>
+      <div class="viewbar"><span id="cfgname" class="mono"></span><label>explode <input type="range" id="explode" min="0" max="60" value="22"></label><span>drag to orbit · scroll to zoom</span></div>
+    </div>
+    <div class="card" id="detail"></div>
+  </div>
+  <div class="foot">
+    <div class="card"><h2>Template</h2><div id="tmpl"></div></div>
+    <div class="card"><h2>Belief over the laws</h2><div id="laws"></div></div>
+    <div class="card"><h2>What this is</h2><p class="note">Emulation: no simulator is stepped. The world draws outcomes from the causal model whose law forms are hypotheses (A: the twin's coded laws; B: the seed coat loosens on ripening, the weaker interface fails). The world here uses B with constants the robot does not know. Most law constants are ILLUSTRATIVE in the twin's register. The meshes are the template's own piece meshes with preview materials; the production look is the template's USD variant, rendered in Isaac Sim. When an interval straddles a bound, the step is marked for escalation, and physics samples drawn from the belief are written into MuJoCo models (not run yet).</p></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const f2=x=>x==null?"–":(+x).toFixed(2), pct=x=>(100*x).toFixed(0)+"%";
+let fruit=0, step=0;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// ---------- 3D
+const view=$("#view");
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+renderer.outputEncoding=THREE.sRGBEncoding;
+view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,0.005,5);cam.position.set(0.2,0.14,0.24);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xfff6e8,0x3a3528,0.75));
+const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(0.3,0.5,0.2);scene.add(key);
+const rim=new THREE.DirectionalLight(0xdfe8ff,0.45);rim.position.set(-0.4,0.2,-0.3);scene.add(rim);
+const geoCache={};
+function geom(k){if(geoCache[k])return geoCache[k];const m=D.meshes[k];
+  const pb=Uint8Array.from(atob(m.p),c=>c.charCodeAt(0)),ib=Uint8Array.from(atob(m.i),c=>c.charCodeAt(0));
+  const q=new Int16Array(pb.buffer),pos=new Float32Array(q.length);for(let i=0;i<q.length;i++)pos[i]=q[i]/32767*0.07;
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  g.setIndex(new THREE.BufferAttribute(new Uint16Array(ib.buffer),1));g.computeVertexNormals();return geoCache[k]=g}
+function mat(part){const c=D.colours[part]||[.8,.8,.7];const col=new THREE.Color().setRGB(c[0],c[1],c[2]);col.convertSRGBToLinear();
+  return new THREE.MeshPhysicalMaterial({color:col,roughness:D.rough[part]||.5,clearcoat:part==="skin"?.35:0,clearcoatRoughness:.4,side:THREE.DoubleSide})}
+const mats={};
+let group=null, labels=[];
+function showConfig(ck){
+  if(group){scene.remove(group)}labels.forEach(l=>l.el.remove());labels=[];
+  group=new THREE.Group();const cfg=D.configs[ck];if(!cfg)return;
+  $("#cfgname").textContent=cfg.pieces.map(p=>p.name).join(" · ");
+  const ex=+$("#explode").value/1000;
+  cfg.pieces.forEach(p=>{const g=new THREE.Group();
+    p.meshes.forEach(m=>{g.add(new THREE.Mesh(geom(m.key),mats[m.part]||(mats[m.part]=mat(m.part))))});
+    const d=new THREE.Vector3(...p.dir);const n=d.length();
+    if(n>1e-4&&cfg.pieces.length>1)g.position.copy(d.multiplyScalar(ex/n));
+    const freeSeed=p.name==="Seed"&&!cfg.bonds.some(b=>b.name.includes("Seed"))&&cfg.fluents.some(x=>x.startsWith("SeedOut"));
+    if(freeSeed)g.position.set(0,-0.04-ex,0.03);                    // a free seed lies apart, below the pieces
+    g.userData=p;group.add(g);
+    const l=el("div","lbl"+(p.intent&&!p.intent.servable?" rem":""),p.name);view.appendChild(l);labels.push({el:l,obj:g,dir:p.dir})});
+  scene.add(group)}
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(view);resize();
+const tmp=new THREE.Vector3();
+(function loop(){requestAnimationFrame(loop);ctl.update();renderer.render(scene,cam);
+  labels.forEach(l=>{tmp.set(...l.dir).normalize().multiplyScalar(.045);if(!isFinite(tmp.x))tmp.set(0,.05,0);
+    tmp.add(l.obj.position);tmp.project(cam);l.el.style.left=((tmp.x+1)/2*view.clientWidth)+"px";l.el.style.top=((1-tmp.y)/2*view.clientHeight)+"px"})})();
+$("#explode").addEventListener("input",()=>render());
+
+// ---------- panels
+function predTable(pred,obs){const box=el("div","pred");
+  Object.entries(pred).sort((a,b)=>b[1].p-a[1].p).forEach(([b,d])=>{
+    const n=el("div",b===obs?"obs":"",b);const tr=el("div","track");const f=el("div","fill");f.style.width=pct(d.p);tr.append(f);
+    const w=el("div","whisk");w.style.left=pct(d.lo);w.style.width=pct(Math.max(0,d.hi-d.lo));tr.append(w);
+    box.append(n,tr,el("div","mono",`${f2(d.p)} [${f2(d.lo)}, ${f2(d.hi)}]`))});return box}
+function latRow(dl,k,a,b){dl.append(el("dt","",k),el("dd","mono",a===b?a:`${a} → ${b}`))}
+function renderDetail(s){const box=$("#detail");box.replaceChildren();
+  const h=el("h2","","Step "+s.step);box.append(h);
+  const t=el("div","",null);t.append(el("b","",s.token),el("span","mono"," "+(Object.keys(s.args||{}).length?JSON.stringify(s.args):"")));box.append(t);
+  if(s.note){const n=el("p","note",s.note);box.append(n)}
+  box.append(el("div","sec",null));
+  const o=el("div","",null);o.append(el("span","note","outcome: "),el("b","",s.branch||"(observation)"));box.append(o);
+  if(s.obs&&Object.keys(s.obs).length){box.append(el("div","note mono",Object.entries(s.obs).map(([k,v])=>k+" "+(typeof v==="number"?(+v).toFixed(3):v)).join(" · ")))}
+  if(s.candidates){Object.entries(s.candidates).forEach(([k,p])=>{const sec=el("div","sec",null);
+    sec.append(el("h2","","predicted "+k.replace("@"," T_max ")+(k.includes("@")?" N m":"")),predTable(p,(k===s.token||k===s.token+"@"+(s.args||{}).T_max_Nm)?s.branch:null));box.append(sec)})}
+  else if(s.predicted){const sec=el("div","sec",null);sec.append(el("h2","","predicted"),predTable(s.predicted,s.branch));box.append(sec)}
+  const lb=s.latents_before,la=s.latents;if(la){const sec=el("div","sec",null);sec.append(el("h2","","belief about this fruit (before → after)"));
+    const dl=el("dl","kv",null);
+    latRow(dl,"ripeness",lb?`${f2(lb.ripeness.mean)} ± ${f2(lb.ripeness.sd)}`:"",`${f2(la.ripeness.mean)} ± ${f2(la.ripeness.sd)}`);
+    latRow(dl,"seed interface",lb?`${f2(lb.ln_tau.tau_kPa)} kPa (ln sd ${f2(lb.ln_tau.sd)})`:"",`${f2(la.ln_tau.tau_kPa)} kPa (ln sd ${f2(la.ln_tau.sd)})`);
+    latRow(dl,"coat stays in flesh",lb?f2(lb.p_coat_stays_in_flesh):"",f2(la.p_coat_stays_in_flesh));
+    sec.append(dl);box.append(sec)}
+  const cfg=D.configs[s.configuration];if(cfg){const sec=el("div","sec",null);sec.append(el("h2","","state of the scene graph"));
+    const ch=el("div","chips",null);cfg.fluents.forEach(x=>ch.append(el("span","chip",x)));sec.append(ch);
+    const tw=el("div","tw sec",null);const tb=el("table","",null);tb.innerHTML="<tr><th>piece</th><th>mass g</th><th>edible g</th><th>remnants g</th><th>serve</th></tr>";
+    cfg.pieces.forEach(p=>{const r=el("tr","",null);const i=p.intent||{};
+      [p.name,f2(p.mass_g),f2(i.edible_g),Object.entries(i.remnants_g||{}).map(([k,v])=>k+" "+v).join(", ")||"–"].forEach(x=>r.append(el("td","mono",x)));
+      r.append(el("td",i.servable?"ok":"no",i.servable?"yes":"no"));tb.append(r)});tw.append(tb);sec.append(tw);
+    if(cfg.bonds.length){const tb2=el("table","sec",null);tb2.innerHTML="<tr><th>bond</th><th>kind</th><th>T cap N m</th><th>broken by</th></tr>";
+      cfg.bonds.forEach(b=>{const r=el("tr","",null);[b.name,b.kind,(+b.torque_cap_Nm).toFixed(3),b.breaks_by].forEach(x=>r.append(el("td","mono",x)));tb2.append(r)});
+      sec.append(tb2,el("p","note","Bond capacities in the stage use the coded laws; at an escalation they are replaced by samples from the belief."))}
+    box.append(sec)}}
+function render(){const F=D.emulation.fruits[fruit];const s=F.steps[step];
+  try{history.replaceState(null,"","#f"+fruit+"s"+step)}catch(e){}
+  document.querySelectorAll(".step").forEach((b,i)=>b.setAttribute("aria-current",i===step));
+  showConfig(s.configuration);renderDetail(s);
+  const tb=$("#truthbox");tb.textContent=$("#truth").checked?`ripeness at start ${f2(F.truth.s0)} · coat stays with the ${F.truth.coat} · U_tau ${f2(F.truth.zU)} sd · U_G ${f2(F.truth.zG)} sd`:""}
+function pickFruit(i){fruit=i;step=0;
+  document.querySelectorAll("#fruits button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  const list=$("#steps");list.replaceChildren();
+  D.emulation.fruits[i].steps.forEach((s,j)=>{const b=el("button","step",null);b.append(el("span","n",j));
+    const t=el("span","",null);t.append(el("span","",s.token));if((s.note||"").includes("ESCALATE"))t.append(el("span","esc","escalate"));
+    t.append(el("div","b",s.branch||"observation"));b.append(t);b.addEventListener("click",()=>{step=j;render()});list.append(b)});
+  render()}
+D.emulation.fruits.forEach((f,i)=>{const b=el("button","","Fruit "+(i+1));b.addEventListener("click",()=>pickFruit(i));$("#fruits").append(b)});
+$("#truth").addEventListener("change",render);
+document.addEventListener("keydown",e=>{const n=D.emulation.fruits[fruit].steps.length;
+  if(e.key==="ArrowDown"||e.key==="ArrowRight"){step=Math.min(n-1,step+1);render()}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){step=Math.max(0,step-1);render()}});
+// footer
+(function(){const t=D.template;const dl=el("dl","kv",null);
+  [["instance",`${D.instance} · ripeness ${f2(D.stage)}`],["states / configurations",`${t.states} / ${t.configurations}`],["transitions",t.transitions],
+   ["whole mass",`${f2(t.whole_g)} g (record ${f2(t.record_g)} g)`],["seed : skin : flesh",`${t.ratios.seed} : ${t.ratios.skin} : ${t.ratios.flesh} % (register ${t.register})`],
+   ["MuJoCo",t.mjcf?`${t.mjcf.compiled} models compile (${t.mjcf.mujoco}); none stepped yet`:"not checked"]].forEach(([k,v])=>{dl.append(el("dt","",k),el("dd","mono",String(v)))});
+  $("#tmpl").append(dl);const tb=el("table","sec",null);tb.innerHTML="<tr><th>surface</th><th>μ</th><th>k N/mm</th><th>source</th></tr>";
+  Object.values(t.contact).forEach(c=>{const r=el("tr","",null);[c.surface,f2(c.mu),f2(c.k_N_per_m/1000),c.k_status].forEach(x=>r.append(el("td","mono",x)));tb.append(r)});$("#tmpl").append(tb);
+  const L=$("#laws");const dl2=el("dl","kv",null);Object.entries(D.emulation.hypotheses).forEach(([h,d])=>{dl2.append(el("dt","",h==="H_tau"?"seed adhesion law":"clean release law"),el("dd","mono",Object.entries(d).map(([k,v])=>`${k} ${f2(v)}`).join(" · ")))});
+  dl2.append(el("dt","","learned over"),el("dd","mono",D.emulation.learned_on+" earlier fruit"),el("dt","","bounds"),el("dd","mono",`P(stuck) ≤ ${D.emulation.bounds.stuck}, P(torn) ≤ ${D.emulation.bounds.torn}`),el("dt","","world's laws"),el("dd","mono","B / B (hidden from the robot)"));L.append(dl2)})();
+(function(){const m=/^#f(\d+)s(\d+)$/.exec(location.hash||"");const fi=m?Math.min(+m[1],D.emulation.fruits.length-1):0;
+  pickFruit(fi);if(m){step=Math.min(+m[2],D.emulation.fruits[fi].steps.length-1);render()}})();
+window.addEventListener("hashchange",()=>{const m=/^#f(\d+)s(\d+)$/.exec(location.hash||"");if(m&&(+m[1]!==fruit||+m[2]!==step)){pickFruit(Math.min(+m[1],D.emulation.fruits.length-1));step=Math.min(+m[2],D.emulation.fruits[fruit].steps.length-1);render()}});
+</script>

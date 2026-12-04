@@ -19,3 +19,6 @@ cram/appearance_build/
 cram/robots/garmi_*/
 data/apartment_colours_*.png
 cram/cramera_data_sandwich/
+
+# generated pages (tools/avocado_emulator_view.py); published as artifacts
+artifacts/

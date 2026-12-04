@@ -185,12 +185,10 @@ def main():
     th_world.update(H_tau=1, H_clean=1)                  # the world's laws: coat loosens, weaker interface fails
     pop = M.Population(1500, seed=wseed)
     design_rng = np.random.default_rng(wseed + 1)
-    for i in range(n_learn):                             # earlier fruit (protocol episodes)
-        p = PR.sample("avocado", 20000 + i)
-        d = dict(T_max=float(np.exp(design_rng.uniform(np.log(0.05), np.log(0.6)))),
+    for i in range(n_learn):                             # earlier fruit, recorded as event lists (one likelihood
+        d = dict(T_max=float(np.exp(design_rng.uniform(np.log(0.05), np.log(0.6)))),     # for learning and loop)
                  F_spoon=float(np.exp(design_rng.uniform(0, np.log(25)))), F_cut=40.0)
-        pop.update(M.simulate({k: np.float64(v) for k, v in th_world.items()}, design_rng, M.geometry_of(p),
-                              float(design_rng.uniform(1, 4.6)), d))
+        pop.update(EM.protocol_fruit(th_world, 20000 + i, 20000 + i, d))
     print(f"learned over {n_learn} fruit: {pop.hypothesis_posterior()} ({time.time() - t0:.0f} s)", flush=True)
     inst = T.load_instance()
     runs = []

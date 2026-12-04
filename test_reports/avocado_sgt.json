@@ -1,8 +1,8 @@
 {
  "instance": "avocado_4",
- "git": "f2d97f5",
+ "git": "0973166",
  "stage": 2.958189042748593,
- "built_s": 221.2,
+ "built_s": 267.1,
  "whole_mass_g": 195.32139000000004,
  "whole_mass_record_g": 197.47695502860856,
  "whole_tissue_g": {
@@ -183,8 +183,8 @@
       "remnants_g": {
        "InedibleSkin": 14.22
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9439173221403151,
      "n_hulls": 58,
@@ -482,8 +482,8 @@
       "remnants_g": {
        "InedibleSkin": 14.22
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9439173221403151,
      "n_hulls": 58,
@@ -723,8 +723,8 @@
       "remnants_g": {
        "InedibleSkin": 14.22
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9439173221403151,
      "n_hulls": 58,
@@ -1558,8 +1558,8 @@
       "remnants_g": {
        "InedibleSkin": 14.22
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9439173221403151,
      "n_hulls": 58,
@@ -1588,8 +1588,8 @@
       "remnants_g": {
        "InedibleSkin": 14.27
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9422827730185034,
      "n_hulls": 56,
@@ -1703,8 +1703,8 @@
       "remnants_g": {
        "InedibleSkin": 14.22
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9439173221403151,
      "n_hulls": 58,
@@ -1733,8 +1733,8 @@
       "remnants_g": {
        "InedibleSkin": 14.27
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9422827730185034,
      "n_hulls": 56,
@@ -1841,8 +1841,8 @@
       "remnants_g": {
        "InedibleSkin": 14.22
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9439173221403151,
      "n_hulls": 58,
@@ -3711,8 +3711,8 @@
       "remnants_g": {
        "InedibleSkin": 7.1
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9291830813144326,
      "n_hulls": 31,
@@ -3741,8 +3741,8 @@
       "remnants_g": {
        "InedibleSkin": 7.12
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9256989045676896,
      "n_hulls": 32,
@@ -3771,8 +3771,8 @@
       "remnants_g": {
        "InedibleSkin": 7.21
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9219372882691271,
      "n_hulls": 38,
@@ -3801,8 +3801,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -5597,8 +5597,8 @@
       "remnants_g": {
        "InedibleSkin": 7.12
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9256989045676896,
      "n_hulls": 32,
@@ -5627,8 +5627,8 @@
       "remnants_g": {
        "InedibleSkin": 7.21
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9219372882691271,
      "n_hulls": 38,
@@ -5657,8 +5657,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -6429,8 +6429,8 @@
       "remnants_g": {
        "InedibleSkin": 7.21
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9219372882691271,
      "n_hulls": 38,
@@ -6459,8 +6459,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -6611,8 +6611,8 @@
       "remnants_g": {
        "InedibleSkin": 7.12
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9256989045676896,
      "n_hulls": 32,
@@ -6641,8 +6641,8 @@
       "remnants_g": {
        "InedibleSkin": 7.21
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9219372882691271,
      "n_hulls": 38,
@@ -6671,8 +6671,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -7057,8 +7057,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -7233,8 +7233,8 @@
       "remnants_g": {
        "InedibleSkin": 7.21
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9219372882691271,
      "n_hulls": 38,
@@ -7263,8 +7263,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -7446,8 +7446,8 @@
       "remnants_g": {
        "InedibleSkin": 7.21
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9219372882691271,
      "n_hulls": 38,
@@ -7476,8 +7476,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -8173,8 +8173,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -8380,8 +8380,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -8587,8 +8587,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -8761,8 +8761,8 @@
       "remnants_g": {
        "InedibleSkin": 7.21
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9219372882691271,
      "n_hulls": 38,
@@ -8791,8 +8791,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -9480,8 +9480,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -9685,8 +9685,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -9890,8 +9890,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -10250,8 +10250,8 @@
       "remnants_g": {
        "InedibleSkin": 7.06
       },
-      "servable": true,
-      "role": "food"
+      "servable": false,
+      "role": "holds remnant"
      },
      "hull_volume_ratio": 0.9244322058680208,
      "n_hulls": 31,
@@ -10340,7 +10340,7 @@
  ],
  "problems": [],
  "inputs": {
-  "avocado_sgt.py": "811182158bd9",
+  "avocado_sgt.py": "165fc0be5075",
   "sgt_writers.py": "92a87811997f",
   "avocado_axioms_eval.py": "eb4766b39a78",
   "manifest.json": "cfcc5983b81f"
