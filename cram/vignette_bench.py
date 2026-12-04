@@ -131,7 +131,9 @@ def bench(k, seeds=None):
             VR.run(k)
             rec = fruit_record(k, s)
         except Exception as e:  # noqa: BLE001 - a failed fruit is a result, recorded and counted
-            rec = dict(seed=s, robot=robot, error=f"{type(e).__name__}: {str(e)[:300]}")
+            import traceback
+            rec = dict(seed=s, robot=robot, error=f"{type(e).__name__}: {str(e)[:300]}",
+                       trace=traceback.format_exc()[-3000:])
         rec["seconds"] = round(time.time() - t0, 1)
         (out / f"{s}.json").write_text(json.dumps(rec, indent=1, default=str))
         done += 1

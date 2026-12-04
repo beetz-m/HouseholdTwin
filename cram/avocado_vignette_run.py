@@ -23,6 +23,17 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+SURPRISE_P = 0.2   # a bad outcome becomes a commitment only if the robot had judged it less probable than this
+#                    (user decision 2026-12-04): halving accepts P(torn) <= 0.6, so most tears are within the
+#                    accepted risk and say nothing new about fruit like this one; before, every tear made a
+#                    +-0.4-stage commitment and two of them covered stages 2.56-4.31 (benchmark S3 0.60 -> 0.20)
+
+
+def _surprised(k, outcome):
+    p = ((getattr(k, "route_probs", None) or {}).get("halve") or {}).get(outcome)
+    return p is None or p < SURPRISE_P
+
+
 def self_model_path():
     """Per robot; the benchmark gives each run its own file (AVOCADO_SELF_MODEL)."""
     return Path(os.environ.get("AVOCADO_SELF_MODEL") or
@@ -639,16 +650,16 @@ def finish(k, S, me, fruit, fmt, method):
                   "recover_quarters": "quarters, sliced"}[method]
         S.say(f"Here is your avocado on toast: {served}.")
         why = {"halve": "as you asked.",
-               "recover_slices": "I sliced instead of halving because the halves tore. With one like this I will "
-                                 "slice from the start.",
+               "recover_slices": "I sliced instead of halving because the halves tore." + (
+                   " With one like this I will slice from the start." if _surprised(k, "torn") else ""),
                "slice": "I quartered it instead of halving because " + (
                    "it was probably softer than any I have handled." if getattr(k, "route_reason", None) == "novel"
                    else "one like this tore last time, and I said I would slice it from the start." if
                    getattr(k, "route_reason", None) == "commitment"
                    else "halves would not have come apart with a grip that keeps the flesh unbruised."),
                "recover_quarters": "I quartered it instead of halving because the halves would not twist apart "
-                                   "with a grip that keeps the flesh unbruised. With one like this I will quarter "
-                                   "it from the start."}[method]
+                                   "with a grip that keeps the flesh unbruised." + (
+                   " With one like this I will quarter it from the start." if _surprised(k, "stuck") else "")}[method]
         S.say(why)
         kr, DES = k.knowrob, S.DES
         kr.assert_facts(pieces=DES.piece_facts(k))
@@ -661,9 +672,19 @@ def finish(k, S, me, fruit, fmt, method):
             S.say("One more thing: " + (cause + ", so " if cause else "") + "the flesh may show bruises in a day.")
             S.fact(f"bruise expected by the robot; truth bruised {k.bruised}: {k.ee_terms.get('twist')}")
         S.fact("account generated from the run's own events (decision, monitor verdicts, recovery)")
-        if method in ("recover_slices", "recover_quarters") and m is not None:
+        p_out = None                                      # how probable the robot itself judged this outcome
+        if method in ("recover_slices", "recover_quarters"):
+            ph = (getattr(k, "route_probs", None) or {}).get("halve") or {}
+            p_out = ph.get("torn" if method == "recover_slices" else "stuck")
+        surprise = p_out is None or p_out < SURPRISE_P
+        if method in ("recover_slices", "recover_quarters") and m is not None and not surprise:
+            S.say(f"I had expected that this might happen (P {p_out:.2f}, within the risk I accept), so I keep my plan "
+                  "for the next one like this.")
+            S.fact(f"outcome within the accepted risk (P {p_out:.2f} >= {SURPRISE_P}): recorded, no commitment")
+        if method in ("recover_slices", "recover_quarters") and m is not None and surprise:
             c = dict(lo=round(m - 0.4, 2), hi=round(m + 0.4, 2), action="slice from the start",
-                     why=f"halves {'tore' if method == 'recover_slices' else 'stuck'} at stage {m:.1f}",
+                     why=f"halves {'tore' if method == 'recover_slices' else 'stuck'} at stage {m:.1f}" +
+                         (f", which I had judged unlikely (P {p_out:.2f})" if p_out is not None else ""),
                      t=time.strftime("%Y-%m-%d %H:%M"))
             me.setdefault("commitments", []).append(c)
             S.fact(f"commitment stored for the next fruit: {c}")
