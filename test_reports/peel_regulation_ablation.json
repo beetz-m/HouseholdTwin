@@ -1,0 +1,41 @@
+{
+ "status": "ILLUSTRATIVE laws",
+ "rows": [
+  {
+   "stage": 2.5,
+   "piece": "slice",
+   "fixed90_paring_ok": 0.4,
+   "skin_left": 0.125
+  },
+  {
+   "stage": 3.0,
+   "piece": "slice",
+   "fixed90_paring_ok": 0.725,
+   "skin_left": 0.075
+  },
+  {
+   "stage": 3.5,
+   "piece": "slice",
+   "fixed90_paring_ok": 0.875,
+   "skin_left": 0.05
+  },
+  {
+   "stage": 4.0,
+   "piece": "slice",
+   "fixed90_paring_ok": 0.975,
+   "skin_left": 0.025
+  },
+  {
+   "stage": 4.5,
+   "piece": "slice",
+   "fixed90_paring_ok": 0.35,
+   "skin_left": 0.0
+  },
+  {
+   "stage": 5.0,
+   "piece": "slice",
+   "fixed90_paring_ok": 0.0,
+   "skin_left": 0.0
+  }
+ ]
+}
