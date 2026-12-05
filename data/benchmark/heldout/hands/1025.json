@@ -15,7 +15,7 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.1 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.25; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 1 (segment 1): lowering the angle. Flesh is coming away on quarter 1 (segment 3): finishing it with the spoon. Flesh is coming away on quarter 2 (segment 1): lowering the angle. Flesh is coming away on quarter 3 (segment 1): lowering the angle. Flesh is coming away on quarter 4 (segment 2): lowering the angle. Flesh is coming away on quarter 4 (segment 3): finishing it with the spoon. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
+ "said": "Halves or slices? It is about stage 3.1 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.25; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Flesh came away with the skin 4 times in 7 segments; I expected that with P 0.02 only. The fruit is not what I believed; re-planning the rest. Peeling the skin off at 60 degrees; I expect 67% of the quarters clean, which is below what I aim for: no peel parameters keep both skin and flesh loss in bounds. Flesh came away with the skin 3 times in 3 segments; I expected that with P 0.03 only. The fruit is not what I believed; re-planning the rest. Flesh came away with the skin 3 times in 4 segments; I expected that with P 0.04 only. The fruit is not what I believed; re-planning the rest. The skin strip broke in places; I pared 1 skin patches off with the knife. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
  "decision_limits": {
   "cut": 15.0,
   "twist": 0.09036411010344596,
@@ -39,8 +39,10 @@
   "remnant": 0.0,
   "twist_needed_Nm": null,
   "twist_outcome": null,
-  "peel_ok": 2,
-  "peel_n": 4
+  "peel_ok": 0,
+  "peel_n": 4,
+  "peel_skin_left": 0,
+  "peel_flesh_over": 4
  },
  "belief": {
   "stage_mean": 3.7744320767586053,
@@ -61,7 +63,8 @@
  "served": true,
  "account": {
   "bruise_named": false,
+  "skin_named": false,
   "deviation_named": true
  },
- "seconds": 154.4
+ "seconds": 156.0
 }

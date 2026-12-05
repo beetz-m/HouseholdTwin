@@ -15,7 +15,7 @@
  },
  "route": "halve",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.1 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. It tore. I stopped twisting. It held to the pit more firmly than I estimated. Halves would come out ragged. Same breakfast, different means: I will cut the torn halves into slices. Here is your avocado on toast: slices. I sliced instead of halving because the halves tore. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day. I had expected that this might happen (P 0.29, within the risk I accept), so I keep my plan for the next one like this.",
+ "said": "Halves or slices? It is about stage 3.1 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. It tore. I stopped twisting. It held to the pit more firmly than I estimated. Halves would come out ragged. Same breakfast, different means: I will cut the torn halves into slices. Peeling the skin off at 120 degrees; I expect 57% of the slices clean, which is below what I aim for: no peel parameters keep both skin and flesh loss in bounds. Flesh came away with the skin 2 times in 4 segments; I expected that with P 0.02 only. The fruit is not what I believed; re-planning the rest. The skin strip broke in places; I pared 23 skin patches off with the knife. Skin is left on 1 of the 8 slices: the skin strip broke, this fruit was not ripe enough to peel cleanly. Here is your avocado on toast: slices. I sliced instead of halving because the halves tore. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day. I had expected that this might happen (P 0.29, within the risk I accept), so I keep my plan for the next one like this.",
  "decision_limits": {
   "cut": 40.0,
   "twist": 0.9883713566444701,
@@ -39,8 +39,10 @@
   "remnant": 0.0,
   "twist_needed_Nm": 0.2892609952786288,
   "twist_outcome": "halved_torn",
-  "peel_ok": 0,
-  "peel_n": 8
+  "peel_ok": 5,
+  "peel_n": 8,
+  "peel_skin_left": 1,
+  "peel_flesh_over": 3
  },
  "belief": {
   "stage_mean": 2.8803439872745367,
@@ -61,7 +63,8 @@
  "served": true,
  "account": {
   "bruise_named": true,
+  "skin_named": true,
   "deviation_named": true
  },
- "seconds": 116.4
+ "seconds": 121.4
 }

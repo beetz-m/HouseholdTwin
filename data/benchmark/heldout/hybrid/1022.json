@@ -40,7 +40,9 @@
   "twist_needed_Nm": 0.11164424711910874,
   "twist_outcome": "halved",
   "peel_ok": null,
-  "peel_n": null
+  "peel_n": null,
+  "peel_skin_left": null,
+  "peel_flesh_over": null
  },
  "belief": {
   "stage_mean": 3.77020177543414,
@@ -61,7 +63,8 @@
  "served": true,
  "account": {
   "bruise_named": true,
+  "skin_named": false,
   "deviation_named": false
  },
- "seconds": 100.7
+ "seconds": 108.6
 }
