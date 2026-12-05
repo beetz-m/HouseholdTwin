@@ -178,7 +178,7 @@ def run(k):
     S = Scenes(k)
     k.vignette = S.rows
     for a in ("decision_stage", "route_taken", "decision_limits", "truth_stage_at_decision", "belief_q05", "belief_q95",
-              "experience_hi", "peel_ok", "peel_n", "route_reason", "last_twist", "truth_stage_at_exam",
+              "experience_hi", "peel_ok", "peel_n", "peel_skin_left", "peel_flesh_over", "route_reason", "last_twist", "truth_stage_at_exam",
               "twist_monitor", "belief_sd_exam", "route_probs", "applied_commitment", "looks"):
         setattr(k, a, None)                          # per fruit (the benchmark runs many fruits in one kitchen)
     ans = person_answers()
@@ -623,10 +623,14 @@ def peel(k, S, method, fmt):
         peel_motion = False
     n = 4 if kind == "quarter" else 8
     lost, switches, ok = 0.0, 0, 0
+    skin_seen, skin_left, flesh_over = 0, 0, 0
     for i in range(n):
         o = V.peel_skin(t.avo, t.rng, t.stage, kind, feedback=True, plane=t.plane, k=i % 4)
         lost += o.truth.get("flesh_lost_ml", 0.0)
         ok += bool(o.ok)
+        skin_seen += any(o.measured.get("strip_broke", []))          # a broken strip leaves a visible patch
+        skin_left += bool(o.truth.get("skin_patches"))
+        flesh_over += o.truth.get("flesh_lost_ml", 0.0) > V.P("peel_ok_loss_fraction") * o.truth.get("piece_flesh_ml", 1e9)
         for sw in o.measured.get("switches", []):
             switches += 1
             S.say(f"Flesh is coming away on {kind} {i + 1} (segment {sw['segment'] + 1}): "
@@ -634,6 +638,10 @@ def peel(k, S, method, fmt):
         if kind == "quarter":
             swap(k, [f"avocado_quarter_{i + 1}"], [f"quarter_{i + 1}_peeled"])
     k.peel_ok, k.peel_n = ok, n
+    k.peel_skin_left, k.peel_flesh_over = skin_left, flesh_over
+    if skin_seen:                                    # the account must not serve skin patches silently (S10)
+        S.say(f"Skin is left on {skin_seen} of the {n} {kind}s: the skin strip broke, this fruit was not ripe enough "
+              "to peel cleanly.")
     S.mark("PARTLY", "peeling runs on the process model with feedback (ILLUSTRATIVE laws); " + (
         "the spoon's path is a planned motion (the scoop path at each piece), the feedback does not yet change it"
         if peel_motion else "the peeling motion stalled"))

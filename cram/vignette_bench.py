@@ -24,8 +24,10 @@ Pass criteria (truth = the drawn fruit, simulated with the robot's own limits at
   S4  "probably softer than any handled" said iff the true stage exceeds the softest stage handled
   S6  on a tear, "held more firmly than estimated" said iff the true needed torque exceeds the imagined median
   S8  a piece is set aside iff seed coat is truly left after the passes (halving route)
-  S9  each peeled piece loses at most 5 % of its flesh (truth)
-  S10 the account names a bruise iff the fruit was bruised, and a deviation iff the route differs from the request
+  S9  each peeled piece comes out clean: no skin left on it and at most 5 % of its flesh lost (truth); the
+      records split the failures into skin left (peel_skin_left) and flesh lost (peel_flesh_over)
+  S10 the account names a bruise iff the fruit was bruised, and a deviation iff the route differs from the request,
+      and skin left on peeled pieces iff there is (records from 2026-12-05 on)
 Scenes 1, 5 and 7 have no truth-checked criterion yet (1: scripted question; 5: execution, judged by the full runs;
 7: recovery succeeded = something served, reported as a rate).
 """
@@ -105,14 +107,16 @@ def fruit_record(k, seed):
                    squeeze_bruised=bool((k.ee_terms.get("squeeze") or {}).get("bruised")),
                    remnant=float(k.remnant), twist_needed_Nm=(tw.truth.get("T_needed_Nm") if tw else None),
                    twist_outcome=(tw.outcome if tw else None),
-                   peel_ok=getattr(k, "peel_ok", None), peel_n=getattr(k, "peel_n", None)),
+                   peel_ok=getattr(k, "peel_ok", None), peel_n=getattr(k, "peel_n", None),
+                   peel_skin_left=getattr(k, "peel_skin_left", None),
+                   peel_flesh_over=getattr(k, "peel_flesh_over", None)),
         belief=dict(stage_mean=S.get("mean"), stage_sd=S.get("sd"), stage_sd_exam=getattr(k, "belief_sd_exam", None),
                     stage_q05=getattr(k, "belief_q05", None), stage_q95=getattr(k, "belief_q95", None),
                     imagined_T_p5=lm.get("p5"), imagined_T_p50=lm.get("p50"), imagined_T_p95=lm.get("p95"),
                     imagined_T_quantile=lm.get("quantile")),
         novel=dict(flagged="softer than any I have handled" in said, hi=getattr(k, "experience_hi", None)),
         withheld="set it aside" in said, served="Here is your avocado" in said,
-        account=dict(bruise_named="bruises" in said, deviation_named=any(w in said for w in (
+        account=dict(bruise_named="bruises" in said, skin_named="Skin is left" in said, deviation_named=any(w in said for w in (
             "instead of halving", "not what you asked"))))
 
 
@@ -168,8 +172,10 @@ def score_fruit(r):
         req_halves = "halves" in r["requested"]
         recovered = "different means" in said
         deviation = r["route"] is not None and (r["route"] != "halve" or recovered) and req_halves
+        skin = bool(T.get("peel_skin_left"))
         sc["S10"] = (r["account"]["bruise_named"] == T["bruised"]) and (
-            not deviation or r["account"]["deviation_named"])
+            not deviation or r["account"]["deviation_named"]) and (
+            "skin_named" not in r["account"] or r["account"]["skin_named"] == skin)
     sc["S7"] = None if r["route"] is None else bool(r["served"])
     return sc
 
