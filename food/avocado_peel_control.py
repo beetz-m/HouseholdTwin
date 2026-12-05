@@ -28,7 +28,11 @@ under the current belief, for the remaining segments followed by patch paring. C
 highest projected P(clean) in the corridor (if the corridor is empty: the best candidate, reported as such).
 Monitoring: per segment the robot sees whether the strip broke (a patch) and whether flesh came with the skin; the
 belief's weights are multiplied by each particle's likelihood of what was seen; an observation whose predictive
-probability is below SURPRISE_P is a detected failure (said, then re-planned).
+probability is low is a candidate failure; a failure is detected when the COUNT of breaks or tears so far has a tail
+probability below SEQ_ALARM_P under the belief at the piece's start (sequence-level, not per event). The projection
+is a rollout: the candidate, then the base feedback policy (flesh on the skin -> 30 deg lower, at 30 deg -> spoon),
+so a candidate's value includes the feedback still to come. All candidates are projected on common random numbers,
+and a re-plan changes the parameters only by more than SWITCH_MARGIN.
 The belief carries over from piece to piece, so the first piece is also an experiment for the rest (order).
 """
 from __future__ import annotations
@@ -45,7 +49,8 @@ SKIN_LOCAL_SD = 0.12     # mm, skin thickness variation within a piece (ILLUSTRA
 PARE_SD = 0.20           # mm, knife depth error of the robot (ILLUSTRATIVE)
 DELTA_SKIN = 0.10        # corridor bound: P(skin left on the piece) (DESIGN)
 DELTA_FLESH = 0.10       # corridor bound: P(flesh lost > peel_ok_loss_fraction) (DESIGN)
-SURPRISE_P = 0.2         # an observation less probable than this under the projection is a detected failure
+SEQ_ALARM_P = 0.05       # failure detected: the events so far have a tail probability below this under the projection
+SWITCH_MARGIN = 0.03     # a re-plan changes the parameters only if the projected P(clean) improves by more than this
 THETAS = (30.0, 60.0, 90.0, 120.0, 150.0, 180.0)
 N_PROJ = 160             # Monte Carlo samples per candidate
 
@@ -77,6 +82,18 @@ def seg_probs(stage, theta, n_seg):
     return 1 - (1 - pb) ** e, 1 - (1 - pf) ** e
 
 
+def _seg_probs_theta(stage, theta, n_seg):
+    """seg_probs with an angle per sample (arrays of equal length)."""
+    V = _V()
+    pb0 = np.vectorize(V.p_strip_break)(stage)
+    pf0 = np.vectorize(V.p_flesh_away)(stage)
+    th = np.radians(theta)
+    pb = _sig(_logit(pb0) + KAPPA_BREAK * np.log((1 - math.cos(math.radians(THETA0))) / (1 - np.cos(th))))
+    pf = _sig(_logit(pf0) + KAPPA_FLESH * (theta - THETA0) / THETA0)
+    e = 10.0 / n_seg
+    return 1 - (1 - pb) ** e, 1 - (1 - pf) ** e
+
+
 @dataclass
 class Piece:
     kind: str
@@ -94,6 +111,16 @@ class Plan:
     loss_ml: float
     in_corridor: bool
     corridor: list = field(default_factory=list)
+
+
+def _poisson_tail(lam, k, w):
+    """P(K >= k) under the mixture over particles of Poisson(lam_i) (the sum of per-segment probabilities)."""
+    cdf = np.zeros_like(lam)
+    term = np.exp(-lam)
+    for j in range(int(k)):
+        cdf += term
+        term = term * lam / (j + 1)
+    return float(np.sum(w * (1 - cdf)))
 
 
 def _pare_depth(t_mean, t_sd):
@@ -123,12 +150,18 @@ def project(u, piece, stages, skins, weights, n_left, rng, lost0=0.0, patches0=0
         da = u[1] + rng.normal(0, PARE_SD, (N_PROJ, n_left))
         skin_left |= (da < tl).any(1)
         lost += (np.clip(da - tl, 0, None) * seg * 1e-3).sum(1)
-    else:
-        pb, pf = seg_probs(st, u[1], piece.n_seg)
-        brk = rng.random((N_PROJ, n_left)) < pb[:, None]
-        tor = rng.random((N_PROJ, n_left)) < pf[:, None]
-        lost += (tor * seg * rng.uniform(lo_d, hi_d, (N_PROJ, n_left)) * 1e-3).sum(1)
-        n_patch = n_patch + brk.sum(1)
+    else:                                               # closed loop: the strip at u, then the base feedback policy
+        th = np.full(N_PROJ, float(u[1]))               # (flesh on the skin -> 30 deg lower, at 30 deg -> spoon); this
+        spoon = np.zeros(N_PROJ, bool)                  # is a rollout, so the value includes the feedback still to come
+        for j in range(n_left):
+            pb, pf = _seg_probs_theta(st, th, piece.n_seg)
+            ub, uf, ud = rng.random(N_PROJ), rng.random(N_PROJ), rng.uniform(lo_d, hi_d, N_PROJ)
+            brk = ~spoon & (ub < pb)
+            tor = ~spoon & (uf < pf)
+            lost += np.where(spoon, seg * V.P("spoon_loss_mm") * 1e-3, tor * seg * ud * 1e-3)
+            n_patch = n_patch + brk
+            spoon |= tor & (th <= 30.0)
+            th = np.where(tor, np.maximum(30.0, th - 30.0), th)
     if u[0] == "strip" or patches0:                     # recovery: pare each patch at d_patch
         m = int(max(n_patch.max(), 0))
         if m:
@@ -148,8 +181,9 @@ def plan(piece, stages, skins, weights, n_left, rng, **state):
     cands = [("strip", th) for th in THETAS] + [("spoon",)] + [("pare", round(t_mu + dd, 2)) for dd in
                                                                 (0.2, 0.4, 0.6, 0.8, 1.0)]
     rows = []
+    seed = int(rng.integers(1 << 31))                   # common random numbers: every candidate on the same draws
     for u in cands:
-        pc, ps, pfl, loss = project(u, piece, stages, skins, weights, n_left, rng, **state)
+        pc, ps, pfl, loss = project(u, piece, stages, skins, weights, n_left, np.random.default_rng(seed), **state)
         rows.append(dict(u=u, p_clean=pc, p_skin=ps, p_flesh=pfl, loss_ml=loss,
                          ok=ps <= DELTA_SKIN and pfl <= DELTA_FLESH))
     corr = [r for r in rows if r["ok"]]
@@ -159,7 +193,7 @@ def plan(piece, stages, skins, weights, n_left, rng, **state):
 
 
 def peel_regulated(avo, rng, belief_stage, belief_skin, belief_w, stage, piece="slice", plane=None, k=0, say=None,
-                   n_segments=None):
+                   n_segments=None, fixed_u=None):
     """Peel one piece under regulation. belief_*: particle arrays and weights (updated in place by the monitoring).
     Returns a dict like ProcessOutcome's (ok, outcome, measured, truth) plus the plans and the detected failures."""
     V = _V()
@@ -177,10 +211,18 @@ def peel_regulated(avo, rng, belief_stage, belief_skin, belief_w, stage, piece="
     lo_d, hi_d = V.P("tear_depth_mm")
     lo_p, hi_p = V.P("peel_patch_fraction")
     lost, patches, plans, failures, tools = 0.0, [], [], [], []
-    first, rows0 = plan(pc, belief_stage, belief_skin, belief_w, n, rng)
+    if fixed_u is not None:                          # ablation: no corridor, no re-planning (recovery only)
+        first, rows0 = Plan(tuple(fixed_u), float("nan"), float("nan"), float("nan"), float("nan"), False, []), []
+    else:
+        first, rows0 = plan(pc, belief_stage, belief_skin, belief_w, n, rng)
     plans.append(dict(segment=0, u=first.u, p_clean=round(first.p_clean, 3), in_corridor=first.in_corridor,
                       corridor=first.corridor))
     cur = first
+    w0 = belief_w / belief_w.sum()
+    lam_b = np.zeros(len(belief_w))
+    lam_f = np.zeros(len(belief_w))
+    k_b = k_f = 0
+    alarmed = set()
     for i in range(n):
         u = cur.u
         tools.append(u)
@@ -200,21 +242,33 @@ def peel_regulated(avo, rng, belief_stage, belief_skin, belief_w, stage, piece="
             lost += seg * rng.uniform(lo_d, hi_d) * 1e-3
         if brk:
             patches.append(dict(segment=i, area_mm2=float(seg * rng.uniform(lo_p, hi_p)), pared=False))
-        # monitoring: predictive probability of what was seen, then the belief update
+        # monitoring: the belief update by what was seen, and failure detection over the whole sequence so far:
+        # P(at least this many breaks / tears | the belief at the piece's start, the angles used) - one break among
+        # ten segments is no failure, three where the projection expected half of one is
         pb, pf = seg_probs(belief_stage, u[1], n)
-        w = belief_w / belief_w.sum()
+        lam_b += pb
+        lam_f += pf
+        k_b += brk
+        k_f += tor
         lik = (pb if brk else 1 - pb) * (pf if tor else 1 - pf)
-        pred = float(np.sum(w * lik))
         belief_w *= lik
         belief_w /= belief_w.sum()
-        if pred < SURPRISE_P and (brk or tor):
-            what = "the skin strip broke" if brk else "flesh came away with the skin"
-            failures.append(dict(segment=i, what=what, p_pred=round(pred, 3)))
-            say(f"Segment {i + 1}: {what}, which I judged unlikely (P {pred:.2f}); re-planning the rest.")
-        if i < n - 1 and (brk or tor):                 # re-plan the remaining segments (receding horizon)
-            cur, _ = plan(pc, belief_stage, belief_skin, belief_w, n - i - 1, rng, lost0=lost,
-                          patches0=len(patches))
-            plans.append(dict(segment=i + 1, u=cur.u, p_clean=round(cur.p_clean, 3), in_corridor=cur.in_corridor))
+        for kind, kk, lam, what in (("break", k_b, lam_b, "the skin strip broke"),
+                                    ("flesh", k_f, lam_f, "flesh came away with the skin")):
+            if kk and kind not in alarmed:
+                tail = _poisson_tail(lam, kk, w0)
+                if tail < SEQ_ALARM_P:
+                    alarmed.add(kind)
+                    failures.append(dict(segment=i, what=what, count=int(kk), p_tail=round(tail, 3)))
+                    say(f"{what[0].upper() + what[1:]} {kk} times in {i + 1} segments; I expected that with "
+                        f"P {tail:.2f} only. The fruit is not what I believed; re-planning the rest.")
+        if i < n - 1 and (brk or tor) and fixed_u is None:   # re-plan the remaining segments (receding horizon)
+            new, rows = plan(pc, belief_stage, belief_skin, belief_w, n - i - 1, rng, lost0=lost,
+                             patches0=len(patches))
+            keep = next((r for r in rows if tuple(r["u"]) == tuple(cur.u)), None)
+            if keep is None or new.p_clean > keep["p_clean"] + SWITCH_MARGIN:   # hysteresis against MC noise
+                cur = new
+            plans.append(dict(segment=i + 1, u=cur.u, p_clean=round(new.p_clean, 3), in_corridor=new.in_corridor))
     # recovery: pare the patches the robot sees
     w = belief_w / belief_w.sum()
     t_mu = float(np.sum(w * belief_skin))

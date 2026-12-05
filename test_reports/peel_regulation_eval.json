@@ -1,212 +1,201 @@
 {
- "git": "bb92d00",
+ "git": "9eea50d",
  "n_fruit": 40,
  "belief_sd": 0.4,
+ "seconds": 96,
  "status": "ILLUSTRATIVE laws (food/avocado_peel_control.py)",
  "rows": [
   {
    "stage": 2.5,
    "piece": "slice",
    "fixed_ok": 0.0,
-   "regulated_ok": 0.4,
-   "fixed_skin_left": 1.0,
-   "regulated_skin_left": 0.125,
-   "fixed_loss_median": 0.0,
-   "regulated_loss_median": 0.05028282301326245,
+   "ablation_ok": 0.4,
+   "regulated_ok": 0.425,
+   "projected_p_clean": 0.539375,
+   "skin_left": {
+    "fixed": 1.0,
+    "ablation": 0.125,
+    "regulated": 0.175
+   },
+   "regulated_loss_median": 0.048496100395195044,
    "corridor_nonempty": 0.125,
-   "projected_p_clean": 0.55578125,
-   "detected_failures_per_piece": 0.4,
-   "last_first_u": [
-    "strip",
-    30.0
-   ]
+   "alarms_per_piece": 0.025
   },
   {
    "stage": 2.5,
    "piece": "quarter",
    "fixed_ok": 0.0,
-   "regulated_ok": 0.375,
-   "fixed_skin_left": 1.0,
-   "regulated_skin_left": 0.15,
-   "fixed_loss_median": 0.0,
-   "regulated_loss_median": 0.050752824108638656,
+   "ablation_ok": 0.4,
+   "regulated_ok": 0.5,
+   "projected_p_clean": 0.53421875,
+   "skin_left": {
+    "fixed": 1.0,
+    "ablation": 0.125,
+    "regulated": 0.15
+   },
+   "regulated_loss_median": 0.04766703741682542,
    "corridor_nonempty": 0.125,
-   "projected_p_clean": 0.5565625,
-   "detected_failures_per_piece": 0.35,
-   "last_first_u": [
-    "strip",
-    30.0
-   ]
+   "alarms_per_piece": 0.05
   },
   {
    "stage": 3.0,
    "piece": "slice",
    "fixed_ok": 0.0,
-   "regulated_ok": 0.7,
-   "fixed_skin_left": 1.0,
-   "regulated_skin_left": 0.075,
-   "fixed_loss_median": 0.0,
-   "regulated_loss_median": 0.045761555744121926,
-   "corridor_nonempty": 0.2,
-   "projected_p_clean": 0.7587499999999999,
-   "detected_failures_per_piece": 0.8,
-   "last_first_u": [
-    "strip",
-    150.0
-   ]
+   "ablation_ok": 0.725,
+   "regulated_ok": 0.8,
+   "projected_p_clean": 0.73609375,
+   "skin_left": {
+    "fixed": 1.0,
+    "ablation": 0.075,
+    "regulated": 0.0
+   },
+   "regulated_loss_median": 0.04513694865560566,
+   "corridor_nonempty": 0.15,
+   "alarms_per_piece": 0.0
   },
   {
    "stage": 3.0,
    "piece": "quarter",
    "fixed_ok": 0.0,
-   "regulated_ok": 0.675,
-   "fixed_skin_left": 1.0,
-   "regulated_skin_left": 0.05,
-   "fixed_loss_median": 0.0,
-   "regulated_loss_median": 0.045965504976182577,
-   "corridor_nonempty": 0.225,
-   "projected_p_clean": 0.7540625000000001,
-   "detected_failures_per_piece": 0.775,
-   "last_first_u": [
-    "strip",
-    150.0
-   ]
+   "ablation_ok": 0.725,
+   "regulated_ok": 0.8,
+   "projected_p_clean": 0.7334375,
+   "skin_left": {
+    "fixed": 1.0,
+    "ablation": 0.075,
+    "regulated": 0.025
+   },
+   "regulated_loss_median": 0.0446837452000217,
+   "corridor_nonempty": 0.125,
+   "alarms_per_piece": 0.025
   },
   {
    "stage": 3.5,
    "piece": "slice",
    "fixed_ok": 0.325,
+   "ablation_ok": 0.875,
+   "regulated_ok": 0.925,
+   "projected_p_clean": 0.8748437500000001,
+   "skin_left": {
+    "fixed": 0.65,
+    "ablation": 0.05,
+    "regulated": 0.0
+   },
+   "regulated_loss_median": 0.02596722746041783,
+   "corridor_nonempty": 0.6,
+   "alarms_per_piece": 0.0
+  },
+  {
+   "stage": 3.5,
+   "piece": "quarter",
+   "fixed_ok": 0.325,
+   "ablation_ok": 0.875,
    "regulated_ok": 0.95,
-   "fixed_skin_left": 0.65,
-   "regulated_skin_left": 0.025,
-   "fixed_loss_median": 0.0,
-   "regulated_loss_median": 0.03255976444266784,
-   "corridor_nonempty": 0.7,
-   "projected_p_clean": 0.8831249999999999,
-   "detected_failures_per_piece": 0.925,
-   "last_first_u": [
-    "strip",
-    90.0
-   ]
-  },
-  {
-   "stage": 3.5,
-   "piece": "quarter",
-   "fixed_ok": 0.325,
-   "regulated_ok": 0.975,
-   "fixed_skin_left": 0.65,
-   "regulated_skin_left": 0.025,
-   "fixed_loss_median": 0.0,
-   "regulated_loss_median": 0.030717860256534092,
-   "corridor_nonempty": 0.7,
-   "projected_p_clean": 0.8800000000000001,
-   "detected_failures_per_piece": 0.925,
-   "last_first_u": [
-    "strip",
-    90.0
-   ]
+   "projected_p_clean": 0.8734375,
+   "skin_left": {
+    "fixed": 0.65,
+    "ablation": 0.05,
+    "regulated": 0.0
+   },
+   "regulated_loss_median": 0.02908047211889587,
+   "corridor_nonempty": 0.625,
+   "alarms_per_piece": 0.025
   },
   {
    "stage": 4.0,
    "piece": "slice",
    "fixed_ok": 0.8,
-   "regulated_ok": 0.875,
-   "fixed_skin_left": 0.175,
-   "regulated_skin_left": 0.025,
-   "fixed_loss_median": 0.0,
-   "regulated_loss_median": 0.015243994911674039,
-   "corridor_nonempty": 0.5,
-   "projected_p_clean": 0.85625,
-   "detected_failures_per_piece": 0.85,
-   "last_first_u": [
-    "strip",
-    90.0
-   ]
-  },
-  {
-   "stage": 4.0,
-   "piece": "quarter",
-   "fixed_ok": 0.8,
-   "regulated_ok": 0.85,
-   "fixed_skin_left": 0.175,
-   "regulated_skin_left": 0.05,
-   "fixed_loss_median": 0.0,
-   "regulated_loss_median": 0.01084315304193959,
+   "ablation_ok": 0.975,
+   "regulated_ok": 0.925,
+   "projected_p_clean": 0.8509375,
+   "skin_left": {
+    "fixed": 0.175,
+    "ablation": 0.025,
+    "regulated": 0.025
+   },
+   "regulated_loss_median": 0.009882987228165156,
    "corridor_nonempty": 0.45,
-   "projected_p_clean": 0.8571875,
-   "detected_failures_per_piece": 0.775,
-   "last_first_u": [
-    "strip",
-    90.0
-   ]
+   "alarms_per_piece": 0.0
+  },
+  {
+   "stage": 4.0,
+   "piece": "quarter",
+   "fixed_ok": 0.8,
+   "ablation_ok": 0.975,
+   "regulated_ok": 0.95,
+   "projected_p_clean": 0.8503124999999999,
+   "skin_left": {
+    "fixed": 0.175,
+    "ablation": 0.025,
+    "regulated": 0.0
+   },
+   "regulated_loss_median": 0.00967830717467762,
+   "corridor_nonempty": 0.475,
+   "alarms_per_piece": 0.025
   },
   {
    "stage": 4.5,
    "piece": "slice",
    "fixed_ok": 0.675,
-   "regulated_ok": 0.725,
-   "fixed_skin_left": 0.05,
-   "regulated_skin_left": 0.025,
-   "fixed_loss_median": 0.027926877731414987,
-   "regulated_loss_median": 0.04616895294074296,
+   "ablation_ok": 0.35,
+   "regulated_ok": 0.65,
+   "projected_p_clean": 0.6095312500000001,
+   "skin_left": {
+    "fixed": 0.05,
+    "ablation": 0.0,
+    "regulated": 0.0
+   },
+   "regulated_loss_median": 0.046199826520038616,
    "corridor_nonempty": 0.125,
-   "projected_p_clean": 0.62015625,
-   "detected_failures_per_piece": 1.2,
-   "last_first_u": [
-    "strip",
-    90.0
-   ]
+   "alarms_per_piece": 0.05
   },
   {
    "stage": 4.5,
    "piece": "quarter",
    "fixed_ok": 0.675,
+   "ablation_ok": 0.325,
    "regulated_ok": 0.7,
-   "fixed_skin_left": 0.05,
-   "regulated_skin_left": 0.025,
-   "fixed_loss_median": 0.02766207111226454,
-   "regulated_loss_median": 0.04589035812858736,
+   "projected_p_clean": 0.609375,
+   "skin_left": {
+    "fixed": 0.05,
+    "ablation": 0.0,
+    "regulated": 0.0
+   },
+   "regulated_loss_median": 0.04680148367058946,
    "corridor_nonempty": 0.125,
-   "projected_p_clean": 0.62109375,
-   "detected_failures_per_piece": 1.225,
-   "last_first_u": [
-    "strip",
-    90.0
-   ]
+   "alarms_per_piece": 0.05
   },
   {
    "stage": 5.0,
    "piece": "slice",
    "fixed_ok": 0.05,
+   "ablation_ok": 0.0,
    "regulated_ok": 0.275,
-   "fixed_skin_left": 0.025,
-   "regulated_skin_left": 0.075,
-   "fixed_loss_median": 0.07889221632599484,
-   "regulated_loss_median": 0.07146813704276203,
+   "projected_p_clean": 0.31500000000000006,
+   "skin_left": {
+    "fixed": 0.025,
+    "ablation": 0.0,
+    "regulated": 0.05
+   },
+   "regulated_loss_median": 0.09862654738352658,
    "corridor_nonempty": 0.125,
-   "projected_p_clean": 0.3359375,
-   "detected_failures_per_piece": 0.05,
-   "last_first_u": [
-    "strip",
-    30.0
-   ]
+   "alarms_per_piece": 0.05
   },
   {
    "stage": 5.0,
    "piece": "quarter",
    "fixed_ok": 0.05,
-   "regulated_ok": 0.3,
-   "fixed_skin_left": 0.025,
-   "regulated_skin_left": 0.075,
-   "fixed_loss_median": 0.0800293608825431,
-   "regulated_loss_median": 0.06857290664349244,
+   "ablation_ok": 0.0,
+   "regulated_ok": 0.25,
+   "projected_p_clean": 0.3175,
+   "skin_left": {
+    "fixed": 0.025,
+    "ablation": 0.0,
+    "regulated": 0.05
+   },
+   "regulated_loss_median": 0.08889440294768416,
    "corridor_nonempty": 0.125,
-   "projected_p_clean": 0.33921875,
-   "detected_failures_per_piece": 0.025,
-   "last_first_u": [
-    "strip",
-    30.0
-   ]
+   "alarms_per_piece": 0.025
   }
  ]
 }

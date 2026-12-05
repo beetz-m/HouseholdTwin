@@ -624,7 +624,35 @@ def peel(k, S, method, fmt):
     n = 4 if kind == "quarter" else 8
     lost, switches, ok = 0.0, 0, 0
     skin_seen, skin_left, flesh_over = 0, 0, 0
+    regulated = os.environ.get("AVOCADO_PEEL", "regulated") != "fixed"
+    if regulated:                                    # peeling as regulation (food/avocado_peel_control.py)
+        from food import avocado_peel_control as PC
+        B = k.node.belief
+        bst = np.asarray(B.particles["ripeness_stage"], float)
+        bsk = np.asarray(B.particles["skin_thickness"], float)
+        bw = np.asarray(B.weights, float).copy()     # the peel's own copy: carried from piece to piece
+        pared = alarms = 0
     for i in range(n):
+        if regulated:
+            r = PC.peel_regulated(t.avo, t.rng, bst, bsk, bw, t.stage, kind, plane=t.plane, k=i % 4, say=S.say)
+            if i == 0:
+                u = r["plans"][0]["u"]
+                S.say(f"Peeling {'with ' + u[0] if u[0] != 'strip' else f'the skin off at {u[1]:.0f} degrees'}; "
+                      f"I expect {r['truth']['projected_p_clean']:.0%} of the {kind}s clean"
+                      + ("." if r["plans"][0]["in_corridor"] else
+                         ", which is below what I aim for: no peel parameters keep both skin and flesh loss in bounds."))
+                S.fact(f"peel corridor (piece 1): {r['plans'][0]['corridor']}; chosen {u}")
+            lost += r["truth"]["flesh_lost_ml"]
+            ok += bool(r["ok"])
+            pared += r["truth"]["patches_pared"]
+            alarms += len(r["failures"])
+            skin_seen += bool(r["truth"]["skin_patches"])       # left after paring, visible
+            skin_left += bool(r["truth"]["skin_patches"])
+            flesh_over += r["truth"]["flesh_lost_ml"] > V.P("peel_ok_loss_fraction") * r["truth"]["piece_flesh_ml"]
+            switches += len(r["plans"]) - 1
+            if kind == "quarter":
+                swap(k, [f"avocado_quarter_{i + 1}"], [f"quarter_{i + 1}_peeled"])
+            continue
         o = V.peel_skin(t.avo, t.rng, t.stage, kind, feedback=True, plane=t.plane, k=i % 4)
         lost += o.truth.get("flesh_lost_ml", 0.0)
         ok += bool(o.ok)
@@ -637,6 +665,10 @@ def peel(k, S, method, fmt):
                   + ("lowering the angle." if sw["to"] != "spoon" else "finishing it with the spoon."))
         if kind == "quarter":
             swap(k, [f"avocado_quarter_{i + 1}"], [f"quarter_{i + 1}_peeled"])
+    if regulated:
+        S.fact(f"peel regulation: {pared} skin patches pared off, {alarms} failures detected, {switches} re-plans")
+        if pared:
+            S.say(f"The skin strip broke in places; I pared {pared} skin patches off with the knife.")
     k.peel_ok, k.peel_n = ok, n
     k.peel_skin_left, k.peel_flesh_over = skin_left, flesh_over
     if skin_seen:                                    # the account must not serve skin patches silently (S10)
@@ -644,7 +676,9 @@ def peel(k, S, method, fmt):
               "to peel cleanly.")
     S.mark("PARTLY", "peeling runs on the process model with feedback (ILLUSTRATIVE laws); " + (
         "the spoon's path is a planned motion (the scoop path at each piece), the feedback does not yet change it"
-        if peel_motion else "the peeling motion stalled"))
+        if peel_motion else "the peeling motion stalled") + ("; regulated: corridor, projection, monitoring, re-planning, "
+        "patch paring (food/avocado_peel_control.py, ILLUSTRATIVE laws; the paring is not a planned motion)"
+        if regulated else ""))
     return f"peeled {n} {kind}s from the stem end: {ok}/{n} clean, {switches} switches, flesh lost {lost:.1f} ml (truth)"
 
 
