@@ -11,6 +11,10 @@ Decision mode (AVOCADO_NO_MOTION=1): the motions are not planned (CRAM is not as
 belief update and the account run as in the full scenario. Motion failures are measured by the full runs
 (make scenario), not here.
 
+Parallel runs: the knowledge base's live file is per process (avocado_designators.LIVE_FILE), but the recording in
+progress is not (cramera_data_lab/scenes/__recording__): three designs started together once crashed one at start-up
+(2026-12-04, a FileNotFoundError in RecordingStorage.discard). Start parallel runs a minute apart, or one after another.
+
     run inside the lab (avocado_lab.sh --do bench), seeds from AVOCADO_BENCH_SEEDS="1000-1029"
     python cram/vignette_bench.py score [dir ...]     -> data/benchmark/scoreboard.json and a table
 

@@ -15,10 +15,10 @@
  },
  "route": null,
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 1.7 of 5 (+-0.5); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.96; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
+ "said": "Halves or slices? It is about stage 1.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.97; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9834121340047011,
+  "twist": 0.9830372459503589,
   "spoon": 25.0
  },
  "truth": {
@@ -43,11 +43,11 @@
   "peel_n": null
  },
  "belief": {
-  "stage_mean": 2.293967822042158,
-  "stage_sd": 0.36784102387623296,
-  "stage_sd_exam": 0.4666770475385852,
-  "stage_q05": 1.0683737180293311,
-  "stage_q95": 2.5177971988807113,
+  "stage_mean": 2.2966795103898243,
+  "stage_sd": 0.3586720605658956,
+  "stage_sd_exam": 0.4046703475135724,
+  "stage_q05": 1.0732413934593257,
+  "stage_q95": 2.333793015038382,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": false
  },
- "seconds": 129.7
+ "seconds": 121.2
 }

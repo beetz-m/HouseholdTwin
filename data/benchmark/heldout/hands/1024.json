@@ -4,7 +4,7 @@
  "verdicts": {
   "S1": "PARTLY",
   "S2": "SHOWN",
-  "S3": "SHOWN",
+  "S3": "PARTLY",
   "S4": "PARTLY",
   "S5": "PARTLY",
   "S6": "NOT REACHED",
@@ -15,23 +15,23 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 2.8 of 5 (+-1.0); the pit is about 47 mm long. It is ripe enough to halve. Last time one like this tore (halves stuck at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "said": "Halves or slices? It is about stage 2.8 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.29; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Quarter 1 tore at the pit; the others come off one at a time. Quarter 2 tore at the pit; the others come off one at a time. Quarter 3 tore at the pit; the others come off one at a time. Flesh is coming away on quarter 2 (segment 5): lowering the angle. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
  "decision_limits": {
   "cut": 15.0,
   "twist": 0.09117380441251123,
   "spoon": 15.0
  },
  "truth": {
-  "stage": 1.8325661492963359,
-  "stage_at_decision": 1.8325661492963359,
+  "stage": 2.3924885738351604,
+  "stage_at_decision": 2.3924885738351604,
   "stage_at_exam": 1.8325661492963359,
   "p_halve": {
    "torn": 0.0,
    "stuck": 1.0
   },
   "p_quarter": {
-   "torn": 0.0,
-   "stuck": 1.0
+   "torn": 1.0,
+   "stuck": 0.0
   },
   "rule_route": null,
   "bruised": false,
@@ -43,8 +43,8 @@
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 2.8236464049140215,
-  "stage_sd": 1.0227167269974848,
+  "stage_mean": 3.6757294798425426,
+  "stage_sd": 0.8779839888216266,
   "stage_sd_exam": 1.037676498174759,
   "stage_q05": 1.1752336776263377,
   "stage_q95": 4.427761390964767,
@@ -55,7 +55,7 @@
  },
  "novel": {
   "flagged": false,
-  "hi": 4.48
+  "hi": 4.2
  },
  "withheld": false,
  "served": true,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 101.0
+ "seconds": 155.0
 }

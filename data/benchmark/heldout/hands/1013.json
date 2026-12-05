@@ -15,10 +15,10 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.0 of 5 (+-0.9); the pit is about 47 mm long. Cutting it now could not come apart (P 0.23; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. Last time one like this tore (halves stuck at stage 3.9); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "said": "Halves or slices? It is about stage 2.8 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.30; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
  "decision_limits": {
   "cut": 15.0,
-  "twist": 0.0910953754665376,
+  "twist": 0.0911588632307026,
   "spoon": 15.0
  },
  "truth": {
@@ -43,11 +43,11 @@
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 3.9039454455937506,
-  "stage_sd": 0.7354143060721916,
-  "stage_sd_exam": 0.9170516703626997,
-  "stage_q05": 1.4500502738629755,
-  "stage_q95": 4.435060527985737,
+  "stage_mean": 3.716614133242474,
+  "stage_sd": 0.853731459574219,
+  "stage_sd_exam": 1.0265444067874967,
+  "stage_q05": 1.188662201434149,
+  "stage_q95": 4.4300374189756715,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
@@ -55,7 +55,7 @@
  },
  "novel": {
   "flagged": false,
-  "hi": 4.48
+  "hi": 4.2
  },
  "withheld": false,
  "served": true,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 164.6
+ "seconds": 157.9
 }

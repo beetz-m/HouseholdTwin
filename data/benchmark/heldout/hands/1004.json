@@ -15,10 +15,10 @@
  },
  "route": "quarter",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.6 of 5 (+-0.6); the pit is about 47 mm long. Cutting it now could tear the flesh (P 0.21; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is within the margin. This one is probably softer than any I have handled (P 0.70 that it is past stage 4.2). Quartering is also the gentler way, so I keep to it, working slower. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 1 (segment 1): lowering the angle. Flesh is coming away on quarter 1 (segment 3): finishing it with the spoon. Flesh is coming away on quarter 2 (segment 1): lowering the angle. Flesh is coming away on quarter 2 (segment 8): finishing it with the spoon. Flesh is coming away on quarter 3 (segment 1): lowering the angle. Flesh is coming away on quarter 4 (segment 1): lowering the angle. Flesh is coming away on quarter 4 (segment 3): finishing it with the spoon. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because it was probably softer than any I have handled.",
+ "said": "Halves or slices? It is about stage 3.0 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.28; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 1 (segment 1): lowering the angle. Flesh is coming away on quarter 1 (segment 3): finishing it with the spoon. Flesh is coming away on quarter 2 (segment 1): lowering the angle. Flesh is coming away on quarter 2 (segment 8): finishing it with the spoon. Flesh is coming away on quarter 3 (segment 1): lowering the angle. Flesh is coming away on quarter 4 (segment 1): lowering the angle. Flesh is coming away on quarter 4 (segment 3): finishing it with the spoon. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
  "decision_limits": {
   "cut": 15.0,
-  "twist": 0.088606741344676,
+  "twist": 0.0906257013809864,
   "spoon": 15.0
  },
  "truth": {
@@ -34,8 +34,8 @@
    "stuck": 0.0
   },
   "rule_route": "quarter",
-  "bruised": true,
-  "squeeze_bruised": true,
+  "bruised": false,
+  "squeeze_bruised": false,
   "remnant": 0.0,
   "twist_needed_Nm": null,
   "twist_outcome": null,
@@ -43,18 +43,18 @@
   "peel_n": 4
  },
  "belief": {
-  "stage_mean": 4.3116125090621615,
-  "stage_sd": 0.42454378629172085,
-  "stage_sd_exam": 0.6188980174152019,
-  "stage_q05": 2.545303665071494,
-  "stage_q95": 4.488764736383491,
+  "stage_mean": 3.824194053187191,
+  "stage_sd": 0.8192618384263225,
+  "stage_sd_exam": 0.9770538373182184,
+  "stage_q05": 1.3028888722306025,
+  "stage_q95": 4.447613358939283,
   "imagined_T_p5": null,
   "imagined_T_p50": null,
   "imagined_T_p95": null,
   "imagined_T_quantile": null
  },
  "novel": {
-  "flagged": true,
+  "flagged": false,
   "hi": 4.2
  },
  "withheld": false,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 168.0
+ "seconds": 157.7
 }

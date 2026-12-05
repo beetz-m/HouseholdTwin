@@ -15,10 +15,10 @@
  },
  "route": "halve",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.5 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day.",
+ "said": "Halves or slices? It is about stage 3.6 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9890244586246647,
+  "twist": 0.9893276782249397,
   "spoon": 25.0
  },
  "truth": {
@@ -43,15 +43,15 @@
   "peel_n": null
  },
  "belief": {
-  "stage_mean": 3.348154488604136,
-  "stage_sd": 0.26714815731045494,
-  "stage_sd_exam": 0.4435125390010739,
-  "stage_q05": 2.8694205906490318,
-  "stage_q95": 4.324730033472171,
-  "imagined_T_p5": 0.097119488993561,
-  "imagined_T_p50": 0.14525184006000158,
-  "imagined_T_p95": 0.3042696918780062,
-  "imagined_T_quantile": 0.733
+  "stage_mean": 3.376514647175185,
+  "stage_sd": 0.2596189200625694,
+  "stage_sd_exam": 0.41646323299635907,
+  "stage_q05": 2.941622680893156,
+  "stage_q95": 4.316732624649024,
+  "imagined_T_p5": 0.09398086032682021,
+  "imagined_T_p50": 0.1432472901897242,
+  "imagined_T_p95": 0.24546563607951538,
+  "imagined_T_quantile": 0.747
  },
  "novel": {
   "flagged": false,
@@ -63,5 +63,5 @@
   "bruise_named": true,
   "deviation_named": false
  },
- "seconds": 115.5
+ "seconds": 106.6
 }

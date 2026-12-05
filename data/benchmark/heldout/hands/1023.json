@@ -5,17 +5,17 @@
   "S1": "PARTLY",
   "S2": "SHOWN",
   "S3": "PARTLY",
-  "S4": "PARTLY",
-  "S5": "SHOWN",
+  "S4": "NOT REACHED",
+  "S5": "NOT REACHED",
   "S6": "NOT REACHED",
-  "S7": "PARTLY",
-  "S8": "PARTLY",
-  "S9": "PARTLY",
+  "S7": "NOT REACHED",
+  "S8": "NOT REACHED",
+  "S9": "NOT REACHED",
   "S10": "PARTLY"
  },
- "route": "quarter",
+ "route": null,
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 3.0 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.33; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. Last time one like this tore (halves stuck at stage 3.9); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Flesh is coming away on quarter 1 (segment 1): lowering the angle. Flesh is coming away on quarter 1 (segment 5): finishing it with the spoon. Flesh is coming away on quarter 2 (segment 1): lowering the angle. Flesh is coming away on quarter 2 (segment 2): finishing it with the spoon. Flesh is coming away on quarter 3 (segment 1): lowering the angle. Flesh is coming away on quarter 3 (segment 2): finishing it with the spoon. Flesh is coming away on quarter 4 (segment 1): lowering the angle. Flesh is coming away on quarter 4 (segment 4): finishing it with the spoon. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "said": "Halves or slices? It is about stage 3.0 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.33; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
  "decision_limits": {
   "cut": 15.0,
   "twist": 0.09093478489741658,
@@ -23,7 +23,7 @@
  },
  "truth": {
   "stage": 5.0,
-  "stage_at_decision": 5.0,
+  "stage_at_decision": null,
   "stage_at_exam": 3.7959699742750015,
   "p_halve": {
    "torn": 0.0,
@@ -39,12 +39,12 @@
   "remnant": 0.0,
   "twist_needed_Nm": null,
   "twist_outcome": null,
-  "peel_ok": 0,
-  "peel_n": 4
+  "peel_ok": null,
+  "peel_n": null
  },
  "belief": {
-  "stage_mean": 3.798880074546539,
-  "stage_sd": 0.7992846661312795,
+  "stage_mean": 3.9101546487797814,
+  "stage_sd": 0.9342113803643964,
   "stage_sd_exam": 0.9942090868784799,
   "stage_q05": 1.2659860202922646,
   "stage_q95": 4.43958519287098,
@@ -55,13 +55,13 @@
  },
  "novel": {
   "flagged": false,
-  "hi": 4.48
+  "hi": null
  },
  "withheld": false,
- "served": true,
+ "served": false,
  "account": {
   "bruise_named": false,
-  "deviation_named": true
+  "deviation_named": false
  },
- "seconds": 164.4
+ "seconds": 121.4
 }

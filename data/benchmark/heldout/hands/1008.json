@@ -55,7 +55,7 @@
  },
  "novel": {
   "flagged": false,
-  "hi": 4.48
+  "hi": 4.2
  },
  "withheld": false,
  "served": true,
@@ -63,5 +63,5 @@
   "bruise_named": false,
   "deviation_named": true
  },
- "seconds": 164.5
+ "seconds": 158.8
 }

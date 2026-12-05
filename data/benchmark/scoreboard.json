@@ -7,8 +7,8 @@
    "errors": 0,
    "routes": {
     "halve": 0,
-    "quarter": 30,
-    "None": 0
+    "quarter": 29,
+    "None": 1
    },
    "bruised": 0,
    "belief_sd_exam": 1.02,
@@ -23,16 +23,16 @@
      "pass_rate": 0.467
     },
     "S4": {
-     "n": 30,
-     "pass_rate": 0.7
+     "n": 29,
+     "pass_rate": 0.655
     },
     "S7": {
-     "n": 30,
+     "n": 29,
      "pass_rate": 1.0
     },
     "S9": {
-     "n": 30,
-     "pass_rate": 0.383
+     "n": 29,
+     "pass_rate": 0.431
     },
     "S10": {
      "n": 30,
@@ -44,13 +44,13 @@
    "fruits": 30,
    "errors": 0,
    "routes": {
-    "halve": 14,
-    "quarter": 10,
-    "None": 6
+    "halve": 21,
+    "quarter": 0,
+    "None": 9
    },
-   "bruised": 14,
+   "bruised": 21,
    "belief_sd_exam": 0.4,
-   "s3_misses_near_margin": 6,
+   "s3_misses_near_margin": 3,
    "scenes": {
     "S2": {
      "n": 30,
@@ -58,27 +58,27 @@
     },
     "S3": {
      "n": 30,
-     "pass_rate": 0.6
+     "pass_rate": 0.8
     },
     "S4": {
-     "n": 24,
+     "n": 21,
      "pass_rate": 1.0
     },
     "S6": {
-     "n": 1,
-     "pass_rate": 1.0
+     "n": 8,
+     "pass_rate": 0.875
     },
     "S7": {
-     "n": 24,
+     "n": 21,
      "pass_rate": 1.0
     },
     "S8": {
-     "n": 14,
+     "n": 21,
      "pass_rate": 1.0
     },
     "S9": {
-     "n": 11,
-     "pass_rate": 0.136
+     "n": 8,
+     "pass_rate": 0.0
     },
     "S10": {
      "n": 30,
@@ -90,13 +90,13 @@
    "fruits": 30,
    "errors": 0,
    "routes": {
-    "halve": 14,
-    "quarter": 10,
-    "None": 6
+    "halve": 21,
+    "quarter": 0,
+    "None": 9
    },
-   "bruised": 14,
+   "bruised": 21,
    "belief_sd_exam": 0.4,
-   "s3_misses_near_margin": 6,
+   "s3_misses_near_margin": 3,
    "scenes": {
     "S2": {
      "n": 30,
@@ -104,27 +104,27 @@
     },
     "S3": {
      "n": 30,
-     "pass_rate": 0.6
+     "pass_rate": 0.8
     },
     "S4": {
-     "n": 24,
+     "n": 21,
      "pass_rate": 1.0
     },
     "S6": {
-     "n": 1,
-     "pass_rate": 1.0
+     "n": 8,
+     "pass_rate": 0.875
     },
     "S7": {
-     "n": 24,
+     "n": 21,
      "pass_rate": 1.0
     },
     "S8": {
-     "n": 14,
+     "n": 21,
      "pass_rate": 1.0
     },
     "S9": {
-     "n": 11,
-     "pass_rate": 0.136
+     "n": 8,
+     "pass_rate": 0.0
     },
     "S10": {
      "n": 30,

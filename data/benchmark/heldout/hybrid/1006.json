@@ -7,18 +7,18 @@
   "S3": "SHOWN",
   "S4": "PARTLY",
   "S5": "PARTLY",
-  "S6": "NOT REACHED",
+  "S6": "PARTLY",
   "S7": "PARTLY",
-  "S8": "PARTLY",
+  "S8": "SHOWN",
   "S9": "PARTLY",
   "S10": "PARTLY"
  },
- "route": "quarter",
+ "route": "halve",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 2.8 of 5 (+-0.5); the pit is about 47 mm long. With a grip gentle enough not to bruise it, the halves could most likely tear the flesh (P 0.61; I accept at most 0.6). Quartering needs a quarter of the twist, so I will quarter it and serve slices instead of halves. Last time one like this tore (halves tore at stage 3.0); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "said": "Halves or slices? It is about stage 2.8 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. It tore. I stopped twisting. It held to the pit more firmly than I estimated. Halves would come out ragged. Same breakfast, different means: I will cut the torn halves into slices. Here is your avocado on toast: slices. I sliced instead of halving because the halves tore. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day. I had expected that this might happen (P 0.47, within the risk I accept), so I keep my plan for the next one like this.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9868881042234124,
+  "twist": 0.9854606699721052,
   "spoon": 25.0
  },
  "truth": {
@@ -34,24 +34,24 @@
    "stuck": 0.0
   },
   "rule_route": null,
-  "bruised": false,
+  "bruised": true,
   "squeeze_bruised": false,
   "remnant": 0.0,
-  "twist_needed_Nm": null,
-  "twist_outcome": null,
+  "twist_needed_Nm": 0.3106715832082968,
+  "twist_outcome": "halved_torn",
   "peel_ok": 0,
-  "peel_n": 4
+  "peel_n": 8
  },
  "belief": {
-  "stage_mean": 2.810166837688267,
-  "stage_sd": 0.3967599025950164,
-  "stage_sd_exam": 0.4967809384317769,
-  "stage_q05": 2.102684560823146,
-  "stage_q95": 3.749253383503171,
-  "imagined_T_p5": null,
-  "imagined_T_p50": null,
-  "imagined_T_p95": null,
-  "imagined_T_quantile": null
+  "stage_mean": 2.690657898149958,
+  "stage_sd": 0.19988915639374116,
+  "stage_sd_exam": 0.3868738975759108,
+  "stage_q05": 2.2624180366236586,
+  "stage_q95": 3.5126225918910086,
+  "imagined_T_p5": 0.139065599752263,
+  "imagined_T_p50": 0.2654968086411982,
+  "imagined_T_p95": 0.40321178914399586,
+  "imagined_T_quantile": 0.62
  },
  "novel": {
   "flagged": false,
@@ -60,8 +60,8 @@
  "withheld": false,
  "served": true,
  "account": {
-  "bruise_named": false,
+  "bruise_named": true,
   "deviation_named": true
  },
- "seconds": 110.0
+ "seconds": 113.5
 }

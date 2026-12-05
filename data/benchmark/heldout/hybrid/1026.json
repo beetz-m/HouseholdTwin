@@ -5,25 +5,25 @@
   "S1": "PARTLY",
   "S2": "SHOWN",
   "S3": "PARTLY",
-  "S4": "NOT REACHED",
-  "S5": "NOT REACHED",
-  "S6": "NOT REACHED",
-  "S7": "NOT REACHED",
-  "S8": "NOT REACHED",
-  "S9": "NOT REACHED",
+  "S4": "PARTLY",
+  "S5": "PARTLY",
+  "S6": "PARTLY",
+  "S7": "PARTLY",
+  "S8": "SHOWN",
+  "S9": "PARTLY",
   "S10": "PARTLY"
  },
- "route": null,
+ "route": "halve",
  "requested": "format=halves",
- "said": "Halves or slices? It is about stage 2.4 of 5 (+-0.5); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.76; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
+ "said": "Halves or slices? It is about stage 2.4 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.71; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day.",
  "decision_limits": {
   "cut": 40.0,
-  "twist": 0.9848467321944712,
+  "twist": 0.983407846122343,
   "spoon": 25.0
  },
  "truth": {
   "stage": 3.5072769092130476,
-  "stage_at_decision": null,
+  "stage_at_decision": 3.5072769092130476,
   "stage_at_exam": 2.489657990604358,
   "p_halve": {
    "torn": 0.06666666666666667,
@@ -34,34 +34,34 @@
    "stuck": 0.0
   },
   "rule_route": "halve",
-  "bruised": false,
+  "bruised": true,
   "squeeze_bruised": false,
   "remnant": 0.0,
-  "twist_needed_Nm": null,
-  "twist_outcome": null,
+  "twist_needed_Nm": 0.07464111018673367,
+  "twist_outcome": "halved",
   "peel_ok": null,
   "peel_n": null
  },
  "belief": {
-  "stage_mean": 2.987990523863585,
-  "stage_sd": 0.48914131985508147,
-  "stage_sd_exam": 0.5349563397787302,
-  "stage_q05": 1.5988850445581957,
-  "stage_q95": 3.3935433464189737,
-  "imagined_T_p5": null,
-  "imagined_T_p50": null,
-  "imagined_T_p95": null,
-  "imagined_T_quantile": null
+  "stage_mean": 3.4278244657893184,
+  "stage_sd": 0.3031806894749796,
+  "stage_sd_exam": 0.40937780508775046,
+  "stage_q05": 1.794276762241124,
+  "stage_q95": 3.1478898303392207,
+  "imagined_T_p5": 0.07172995940753452,
+  "imagined_T_p50": 0.13795326445208134,
+  "imagined_T_p95": 0.2759451480162884,
+  "imagined_T_quantile": 0.06
  },
  "novel": {
   "flagged": false,
-  "hi": null
+  "hi": 4.2
  },
  "withheld": false,
- "served": false,
+ "served": true,
  "account": {
-  "bruise_named": false,
+  "bruise_named": true,
   "deviation_named": false
  },
- "seconds": 130.0
+ "seconds": 161.2
 }
