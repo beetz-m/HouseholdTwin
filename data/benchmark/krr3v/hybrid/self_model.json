@@ -1,0 +1,131 @@
+{
+ "handled": [
+  {
+   "stage": 4.0,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 07:33"
+  },
+  {
+   "stage": 3.04,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-06 07:48"
+  },
+  {
+   "stage": 3.56,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 07:52"
+  },
+  {
+   "stage": 3.91,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 07:56"
+  },
+  {
+   "stage": 2.82,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-06 08:15"
+  },
+  {
+   "stage": 2.86,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-06 08:34"
+  },
+  {
+   "stage": 3.39,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 08:47"
+  },
+  {
+   "stage": 2.98,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-06 08:51"
+  },
+  {
+   "stage": 3.53,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 08:55"
+  },
+  {
+   "stage": 3.15,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-06 08:59"
+  },
+  {
+   "stage": 3.21,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-06 09:03"
+  },
+  {
+   "stage": 3.61,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 09:13"
+  },
+  {
+   "stage": 3.4,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 09:25"
+  },
+  {
+   "stage": 2.95,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-06 09:29"
+  },
+  {
+   "stage": 3.02,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-06 09:34"
+  },
+  {
+   "stage": 3.79,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 09:38"
+  },
+  {
+   "stage": 3.69,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 09:41"
+  },
+  {
+   "stage": 3.76,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 09:44"
+  },
+  {
+   "stage": 4.02,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 09:56"
+  },
+  {
+   "stage": 3.1,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 10:01"
+  },
+  {
+   "stage": 3.97,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-06 10:04"
+  }
+ ],
+ "commitments": []
+}

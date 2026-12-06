@@ -1,0 +1,141 @@
+{
+ "seed": 1018,
+ "robot": "hands",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "PARTLY",
+  "S4": "PARTLY",
+  "S5": "PARTLY",
+  "S6": "NOT REACHED",
+  "S7": "PARTLY",
+  "S8": "PARTLY",
+  "S9": "PARTLY",
+  "S10": "PARTLY"
+ },
+ "route": "quarter",
+ "route_verdicts": {
+  "halve": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_halve",
+    "bound": 0.05,
+    "estimate": 0.65,
+    "lo": 0.5576053298889572,
+    "hi": 0.7347976904589064,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "false",
+    "kind": "point",
+    "looks": 1,
+    "belief_version": "a2630189c64d",
+    "note": "two-valued baseline: point estimate vs bound",
+    "history": []
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_halve",
+    "bound": 0.6,
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.03027297257742007,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "point",
+    "looks": 1,
+    "belief_version": "a2630189c64d",
+    "note": "two-valued baseline: point estimate vs bound",
+    "history": []
+   }
+  },
+  "quarter": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_quarter",
+    "bound": 0.05,
+    "estimate": 0.025,
+    "lo": 0.0030420861648095977,
+    "hi": 0.08740715593059226,
+    "n": 80,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "point",
+    "looks": 1,
+    "belief_version": "a2630189c64d",
+    "note": "two-valued baseline: point estimate vs bound",
+    "history": []
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_quarter",
+    "bound": 0.6,
+    "estimate": 0.1375,
+    "lo": 0.07068783270387868,
+    "hi": 0.23272087082472567,
+    "n": 80,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "point",
+    "looks": 1,
+    "belief_version": "a2630189c64d",
+    "note": "two-valued baseline: point estimate vs bound",
+    "history": []
+   }
+  }
+ },
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 2.9 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.29; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Peeling with spoon; I expect 100% of the quarters clean. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
+ "decision_limits": {
+  "cut": 15.0,
+  "twist": 0.09111512938580471,
+  "spoon": 15.0
+ },
+ "truth": {
+  "stage": 4.392884934237401,
+  "stage_at_decision": 4.392884934237401,
+  "stage_at_exam": 3.3441728279552283,
+  "p_halve": {
+   "torn": 0.0,
+   "stuck": 0.0
+  },
+  "p_quarter": {
+   "torn": 0.0,
+   "stuck": 0.0
+  },
+  "n_ref": 240,
+  "rule_route": "halve",
+  "bruised": false,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": 4,
+  "peel_n": 4,
+  "peel_skin_left": 0,
+  "peel_flesh_over": 0
+ },
+ "belief": {
+  "stage_mean": 3.6939731037489456,
+  "stage_sd": 0.8253026592047042,
+  "stage_sd_exam": 1.0175551466544994,
+  "stage_q05": 1.2131191475692826,
+  "stage_q95": 4.432751700744873,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": 4.2
+ },
+ "withheld": false,
+ "served": true,
+ "account": {
+  "bruise_named": false,
+  "skin_named": false,
+  "deviation_named": true
+ },
+ "seconds": 235.3
+}

@@ -1,0 +1,77 @@
+{
+ "handled": [
+  {
+   "stage": 4.0,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 07:37"
+  },
+  {
+   "stage": 3.86,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 07:48"
+  },
+  {
+   "stage": 3.96,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 07:51"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 08:12"
+  },
+  {
+   "stage": 3.85,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 08:19"
+  },
+  {
+   "stage": 3.87,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 08:33"
+  },
+  {
+   "stage": 3.83,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 08:41"
+  },
+  {
+   "stage": 3.92,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 08:51"
+  },
+  {
+   "stage": 3.89,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 08:55"
+  },
+  {
+   "stage": 3.91,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 08:59"
+  },
+  {
+   "stage": 4.01,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 09:07"
+  },
+  {
+   "stage": 3.98,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-06 09:14"
+  }
+ ],
+ "commitments": []
+}

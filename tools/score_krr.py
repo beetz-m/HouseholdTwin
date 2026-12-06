@@ -76,7 +76,8 @@ def score(d: Path) -> dict:
 
 
 def main(argv):
-    dirs = [Path(a).resolve() for a in argv if not a.startswith("--")]
+    out_json = argv[argv.index("--json") + 1] if "--json" in argv else None
+    dirs = [Path(a).resolve() for a in argv if not a.startswith("--") and a != out_json]
     res = [score(d) for d in dirs]
     keys = ["fruits", "s3_old_rate", "definite", "s3_definite_rate", "unsafe", "overcautious", "ref_undetermined",
             "robot_undetermined_atoms"]
@@ -84,8 +85,8 @@ def main(argv):
     print("|---|" + "---|" * len(keys))
     for r in res:
         print(f"| {r['dir']} | " + " | ".join(str(r[k]) for k in keys) + " |")
-    if "--json" in argv:
-        Path(argv[argv.index("--json") + 1]).write_text(json.dumps(res, indent=1))
+    if out_json:
+        Path(out_json).write_text(json.dumps(res, indent=1))
     return res
 
 
