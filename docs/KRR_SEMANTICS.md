@@ -17,7 +17,9 @@ projection, made-up values never enter the KB).
 
 The SDT node is the identity that ties them together: one fruit part is one entity with a USD prim, an IRI
 (`sdt:represents`) and an RPL tag. A symbol in K_t, a variable in B_t and a body in a simulated world denote the same
-part because they carry the same node identity, not because names happen to match.
+part because they carry the same node identity, not because names happen to match. The SDT node is the entity anchor
+(identity, part graph, history); a world hypothesis (§3) is one executable model of it, and the belief ranges over
+world hypotheses of one node (naming agreed 2026-12-06, docs/SDT_NOTATION.md).
 
 ## 2. Signature
 
@@ -118,6 +120,16 @@ over the population's law constants). The same rule applies to that interval: �
 end > b, ? otherwise. The two kinds of "?" mean different things: the Monte Carlo "?" goes away with more draws; the
 epistemic "?" goes away only with more fruit (or measurements) that narrow θ. A decision should treat them
 differently: sample more for the first, ask, measure or choose a robust plan for the second.
+
+**Where the third value matters, and where it does not.** For a probability computed *exactly* over the weighted
+particles (bruise risk of a squeeze force, belief mass beyond the softest fruit handled), the interval covers only the
+particle approximation; with thousands of effective particles it is about ±0.02 wide, so "?" fires only when the
+probability almost equals the bound. The robot's uncertainty about the fruit is already inside that probability; the
+threshold itself ("more likely than not") is a modelling choice of the decision, not a measurement error. The third
+value earns its place where a probability is *estimated by simulation* from a modest sample (route projection: 80 to
+120 imagined fruit against bounds of 0.05) and where perception can return "not enough evidence" (§7). Converting
+the exact-probability decision points (S4 novelty, S2 squeeze) is therefore a uniformity step, not a competence step;
+the competence question for them is whether the threshold is the right one.
 
 **Mapping into the knowledge base (open world).**
 

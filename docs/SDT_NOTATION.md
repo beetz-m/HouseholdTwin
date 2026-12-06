@@ -4,6 +4,12 @@ The twin is one compositional tree, written with RPL's `:tag` construct. The ful
 designators, schemas and knowledge assertions, is in §4b of the concept document "A Conceptual CRAM Layer"
 (https://claude.ai/artifact/DaTuYZ6ftPF8YSJ1kuCmHE).
 
+**Naming (2026-12-06).** An **SDT node** is an entity anchor: the identity, part graph and history of one thing
+(one fruit and the pieces made from it). A **world hypothesis** w = (θ, ξ, x₀) is one executable model of that node
+(law constants and law form, latents, initial state); the robot's belief ranges over world hypotheses of one SDT node,
+so all hypotheses share the node's identity. "One SDT node per fruit" therefore means one anchor, not one model.
+Semantics: docs/KRR_SEMANTICS.md §1, §3.
+
 ## Rules
 
 1. **Tags name nodes; paths are implicit.**

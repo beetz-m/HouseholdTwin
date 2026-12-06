@@ -5,6 +5,7 @@ Sorts (§2): T terminological, S structural, F fluent, P projected, O observatio
   on-demand      three-valued computable atom, evaluated when the query needs it (§10)       -> meets the semantics
   pre-asserted-3 three-valued, computed before the query and asserted                       -> semantics met, not lazy
   pre-asserted-2 boolean computed in Python and asserted                                   -> GAP: rounding hides '?'
+                 (for probabilities exact under the particles the hidden '?' is tiny: KRR_SEMANTICS §6, last note)
   state          read from the execution state / SDT (fluents, structure); two-valued is right for these
   outside-kb     the decision is made in Python without any knowledge-base query          -> GAP for O2
 
