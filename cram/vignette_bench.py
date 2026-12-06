@@ -18,7 +18,8 @@ progress is not (cramera_data_lab/scenes/__recording__): three designs started t
     run inside the lab (avocado_lab.sh --do bench), seeds from AVOCADO_BENCH_SEEDS="1000-1029"
     python cram/vignette_bench.py score [dir ...]     -> data/benchmark/scoreboard.json and a table
 
-Pass criteria (truth = the drawn fruit, simulated with the robot's own limits at decision time, n = 60):
+Pass criteria (truth = the drawn fruit, simulated with the robot's own limits at decision time, n = 60 until
+2026-12-06, then N_REF = 240, recorded as truth.n_ref):
   S2  the true ripeness lies in the belief's 90 % interval after examining, and the squeeze did not bruise
   S3  the route (halve / quarter / decline) equals the decision rule applied to the true fruit's probabilities
   S4  "probably softer than any handled" said iff the true stage exceeds the softest stage handled
@@ -57,11 +58,15 @@ def seeds_from(spec):
 
 
 # %% truth of one fruit -----------------------------------------------------------------------------------------------
-def true_probabilities(k, limits, n=60, seed=99):
+N_REF = int(os.environ.get("AVOCADO_N_REF", "240"))   # 60 until 2026-12-06: 0/60 cannot certify P(stuck) <= 0.05
+
+
+def true_probabilities(k, limits, n=None, seed=99):
     """P(torn), P(stuck) of halving and of quartering on the TRUE fruit with the robot's limits (fresh random streams;
     the outcome on the bench itself is one draw of these)."""
     from food import avocado_process as PRC
     from food import avocado_vignette as V
+    n = n or N_REF
     t = k.truth
     rng = np.random.default_rng(seed)
     h = dict(torn=0, stuck=0)
@@ -99,11 +104,11 @@ def fruit_record(k, seed):
     lm = getattr(k, "twist_monitor", None) or {}
     return dict(
         seed=seed, robot=os.environ.get("AVOCADO_ROBOT"), verdicts={r["id"]: r["verdict"] for r in rows},
-        route=getattr(k, "route_taken", None), requested=os.environ.get("AVOCADO_PERSON", "format=halves"),
+        route=getattr(k, "route_taken", None), route_verdicts=getattr(k, "route_verdicts", None), requested=os.environ.get("AVOCADO_PERSON", "format=halves"),
         said=said, decision_limits=lim,
         truth=dict(stage=float(k.truth.stage), stage_at_decision=getattr(k, "truth_stage_at_decision", None),
                    stage_at_exam=getattr(k, "truth_stage_at_exam", None),
-                   p_halve=ph, p_quarter=pq, rule_route=rule(ph, pq), bruised=bool(k.bruised),
+                   p_halve=ph, p_quarter=pq, n_ref=N_REF, rule_route=rule(ph, pq), bruised=bool(k.bruised),
                    squeeze_bruised=bool((k.ee_terms.get("squeeze") or {}).get("bruised")),
                    remnant=float(k.remnant), twist_needed_Nm=(tw.truth.get("T_needed_Nm") if tw else None),
                    twist_outcome=(tw.outcome if tw else None),

@@ -3,10 +3,15 @@ resolution asks KnowRob, and the definitions from which KnowRob infers the answe
 
 The robot's services compute facts (mental simulation: route probabilities; the belief: the bruise risk of a force,
 the belief mass beyond its experience; perception: seed coat visible) and assert them with the comparison against
-their bound as booleans (the knowledge layer has no numeric facets). The DECISIONS are DL definitions over these
+their bound (the knowledge layer has no numeric facets). Since 2026-12-06 the comparison is THREE-VALUED
+(docs/KRR_SEMANTICS.md §6, krr/): a certified verdict is asserted as true or false, an undetermined one is not asserted
+at all (open world) and a ProjectedAtom individual records estimate, interval, draws and level, so "not admissible"
+is concluded only for refuted options and the KB can say which atoms the robot could not decide. The DECISIONS are DL definitions over these
 facts, classified by krrood, and the designators are resolved by KnowRob entity queries over the defined classes:
 
   AdmissibleRoute       = RouteOption and withinStuckBound value true and withinTornBound value true
+  InadmissibleRoute     = RouteOption and (withinStuckBound value false or withinTornBound value false)
+  UndeterminedAtom      = ProjectedAtom and verdict value "undetermined"
   AdmissibleSqueeze     = SqueezeForceOption and withinBruiseBound value true
   NovelFruit            = FruitBelief and beyondExperience value true
   ApplicableCommitment  = Commitment and coversBelievedStage value true
@@ -35,6 +40,8 @@ CLASSES = [  # (class, superclass, comment)
     ("FruitBelief", "DecisionEntity", "The robot's belief about the fruit at decision time."),
     ("AvocadoPiece", "DecisionEntity", "A piece of the fruit in the kitchen now (whole, half, quarter, slice, seed)."),
     ("RequestVariable", "DecisionEntity", "An open variable of the person's request."),
+    ("ProjectedAtom", "DecisionEntity", "A computable atom (a projected probability compared with a bound) as "
+                                        "evaluated under the belief: estimate, confidence interval, draws, verdict."),
 ]
 DATA = [  # (property, domain, range)
     ("routeName", "RouteOption", XSD.string), ("routeRank", "RouteOption", XSD.integer),
@@ -48,10 +55,21 @@ DATA = [  # (property, domain, range)
     ("containsSeed", "AvocadoPiece", XSD.boolean), ("seedCoatVisible", "AvocadoPiece", XSD.boolean),
     ("scrapePassesLeft", "AvocadoPiece", XSD.boolean), ("bruised", "AvocadoPiece", XSD.boolean),
     ("variableName", "RequestVariable", XSD.string), ("changesPlan", "RequestVariable", XSD.boolean),
+    ("atomPredicate", "ProjectedAtom", XSD.string), ("atomSubject", "ProjectedAtom", XSD.string),
+    ("verdict", "ProjectedAtom", XSD.string), ("atomEstimate", "ProjectedAtom", XSD.double),
+    ("atomLower", "ProjectedAtom", XSD.double), ("atomUpper", "ProjectedAtom", XSD.double),
+    ("atomBound", "ProjectedAtom", XSD.double), ("atomDraws", "ProjectedAtom", XSD.integer),
+    ("atomLevel", "ProjectedAtom", XSD.double), ("atomLooks", "ProjectedAtom", XSD.integer),
+    ("atomKind", "ProjectedAtom", XSD.string), ("beliefVersion", "ProjectedAtom", XSD.string),
 ]
 DEFINED = [
     ("AdmissibleRoute", "A route whose imagined P(stuck) and P(torn) stay within the mission's bounds.",
      ("and", "RouteOption", ("value", "withinStuckBound", True), ("value", "withinTornBound", True))),
+    ("InadmissibleRoute", "A route certified to exceed a bound: P(stuck) or P(torn) above it even at the optimistic "
+                          "end of the interval.",
+     ("and", "RouteOption", ("or", ("value", "withinStuckBound", False), ("value", "withinTornBound", False)))),
+    ("UndeterminedAtom", "A computable atom the robot's evaluation could not decide at its confidence level.",
+     ("and", "ProjectedAtom", ("value", "verdict", "undetermined"))),
     ("AdmissibleSqueeze", "A squeeze force whose bruise risk under the belief stays within its bound.",
      ("and", "SqueezeForceOption", ("value", "withinBruiseBound", True))),
     ("NovelFruit", "A fruit the robot believes more likely than not to lie beyond what it has handled.",
@@ -83,12 +101,12 @@ def tbox(g: Graph) -> Graph:
         if e[0] == "value":
             r = BNode()
             g.add((r, RDF.type, OWL.Restriction)), g.add((r, OWL.onProperty, AVO[e[1]]))
-            g.add((r, OWL.hasValue, Literal(e[2])))
+            g.add((r, OWL.hasValue, Literal(e[2], datatype=XSD.string) if isinstance(e[2], str) else Literal(e[2])))
             return r
         n = BNode()
         g.add((n, RDF.type, OWL.Class))
         Collection(g, (lst := BNode()), [expr(x) for x in e[1:]])
-        g.add((n, OWL.intersectionOf, lst))
+        g.add((n, OWL.intersectionOf if e[0] == "and" else OWL.unionOf, lst))
         return n
 
     for name, com, e in DEFINED:
@@ -111,15 +129,17 @@ def abox(g: Graph, d: dict) -> Graph:
             g.add((s, AVO[p], Literal(v, datatype=dt)))
 
     B, I, Dd, S = XSD.boolean, XSD.integer, XSD.double, XSD.string
+    opt = lambda v: None if v is None else bool(v)     # noqa: E731 - None = undetermined: asserted as nothing
     for r in d.get("routes", []):
         n = ind(f"route_{r['name']}", "RouteOption", f"route: {r['name']}")
         lit(n, "routeName", r["name"], S), lit(n, "routeRank", int(r["rank"]), I)
-        lit(n, "pTorn", float(r["torn"]), Dd), lit(n, "pStuck", float(r["stuck"]), Dd)
-        lit(n, "withinStuckBound", bool(r["stuck_ok"]), B), lit(n, "withinTornBound", bool(r["torn_ok"]), B)
+        num = lambda v: None if v is None else float(v)   # noqa: E731 - not yet evaluated (demand-driven, §10)
+        lit(n, "pTorn", num(r["torn"]), Dd), lit(n, "pStuck", num(r["stuck"]), Dd)
+        lit(n, "withinStuckBound", opt(r["stuck_ok"]), B), lit(n, "withinTornBound", opt(r["torn_ok"]), B)
     for f in d.get("forces", []):
         n = ind(f"squeeze_{f['F']:g}N".replace(".", "_"), "SqueezeForceOption", f"squeeze {f['F']:g} N")
         lit(n, "forceN", float(f["F"]), Dd), lit(n, "pBruise", float(f["p"]), Dd)
-        lit(n, "withinBruiseBound", bool(f["ok"]), B)
+        lit(n, "withinBruiseBound", opt(f["ok"]), B)
     if d.get("belief"):
         b = d["belief"]
         n = ind("fruit_belief", "FruitBelief", f"believed stage {b['stage']:.2f}")
@@ -138,6 +158,14 @@ def abox(g: Graph, d: dict) -> Graph:
                           ("bruised", "bruised")):
             if p.get(key) is not None:
                 lit(n, prop, bool(p[key]), B)
+    for j, a in enumerate(d.get("atoms", [])):          # krr.ProjectedAtom.as_dict(), every verdict incl. undetermined
+        n = ind(f"atom_{a['predicate']}_{a['subject']}", "ProjectedAtom",
+                f"{a['predicate']}({a['subject']}): {a['verdict']}")
+        for prop, key, dt in (("atomPredicate", "predicate", S), ("atomSubject", "subject", S), ("verdict", "verdict", S),
+                              ("atomEstimate", "estimate", Dd), ("atomLower", "lo", Dd), ("atomUpper", "hi", Dd),
+                              ("atomBound", "bound", Dd), ("atomDraws", "n", I), ("atomLevel", "alpha", Dd),
+                              ("atomLooks", "looks", I), ("atomKind", "kind", S), ("beliefVersion", "belief_version", S)):
+            lit(n, prop, a.get(key), dt)
     for v in d.get("request", []):
         n = ind(f"request_{v['name']}", "RequestVariable", f"request: {v['name']}")
         lit(n, "variableName", v["name"], S), lit(n, "changesPlan", bool(v["changes"]), B)

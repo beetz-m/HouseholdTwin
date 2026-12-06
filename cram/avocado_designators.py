@@ -45,8 +45,25 @@ class KnowRob:
             sys.path.insert(0, str(EXPLORER))
         self.k, self.decisions, self.trace = k, {}, []
         self.proc, self.dirty, self.load_s = None, True, None
+        import avocado_decision_kb as D
+        if str(HERE.parent) not in sys.path:
+            sys.path.insert(0, str(HERE.parent))
+        from krr import Demand
+        self.demand = Demand(D.DEFINED)                    # computable atoms, evaluated when a query needs them
         import atexit
         atexit.register(lambda: (self.close(), LIVE_FILE.unlink(missing_ok=True)))
+
+    def version(self) -> str:
+        """the belief version the computable atoms are evaluated at (weights + history length + time)"""
+        from krr import version_of
+        b = getattr(getattr(self.k, "node", None), "belief", None)
+        return version_of(b.weights, len(b.history), b.time_h) if b is not None else "none"
+
+    def store_atoms(self, atoms):
+        """record evaluated atoms (krr.ProjectedAtom) as ProjectedAtom individuals, one per predicate and subject"""
+        cur = {(a["predicate"], a["subject"]): a for a in self.decisions.get("atoms", [])}
+        cur.update({(a.predicate, a.subject): a.as_dict() for a in atoms})
+        self.decisions["atoms"] = list(cur.values())
 
     def assert_facts(self, **section):
         """add or replace parts of the decision facts (routes, forces, belief, commitments, pieces, request)"""
@@ -95,7 +112,7 @@ class KnowRob:
 
     def ask(self, query: str, why: str = "") -> list[list[str]]:
         import json
-        if not LIVE_FILE.exists():
+        if self.demand.ensure(query, self.version()) or not LIVE_FILE.exists():   # demand-driven evaluation (§10)
             self.refresh()
         p = self._worker()
         p.stdin.write(json.dumps(dict(query=query)) + "\n")
@@ -169,12 +186,61 @@ def route_facts(ph: dict, pq: dict) -> list[dict]:
     return out
 
 
-def force_facts(node, forces=(4.0, 3.0, 2.0, 1.5, 1.0)) -> list[dict]:
+def force_facts(node, forces=(4.0, 3.0, 2.0, 1.5, 1.0), kr=None) -> list[dict]:
+    """bruise risk of each squeeze force under the particle belief, as a three-valued atom (krr.weighted_atom: exact
+    under the particles, interval from the effective sample size); ``ok`` None = undetermined (not asserted)"""
     import numpy as np
+    from krr import Verdict, weighted_atom
     thr = node.bruise_forces(node.squeeze_instrument)
     w = node.belief.weights
-    return [dict(F=f, p=float(np.sum(w * (f > thr)) / np.sum(w)), ok=float(np.sum(w * (f > thr)) / np.sum(w)) < BRUISE_BOUND)
-            for f in forces]
+    out, atoms = [], []
+    for f in forces:
+        p = float(np.sum(w * (f > thr)) / np.sum(w))
+        a = weighted_atom("withinBruiseBound", f"squeeze_{f:g}N".replace(".", "_"), p, node.belief.ess(), BRUISE_BOUND,
+                          belief_version=kr.version() if kr else "")
+        atoms.append(a)
+        out.append(dict(F=f, p=p, ok=None if a.verdict is Verdict.UNKNOWN else a.verdict is Verdict.TRUE))
+    if kr is not None:
+        kr.store_atoms(atoms)
+    return out
+
+
+def register_routes(kr, count_halve, count_quarter, n1=(120, 80), max_looks=4, alpha=0.05):
+    """Make withinStuckBound / withinTornBound of the two routes computable atoms (docs/KRR_SEMANTICS.md §6, §10):
+    evaluated by sequential projection the first time a query needs them at the current belief version.
+    ``count_<route>(n, j)`` -> {"withinStuckBound": (k_stuck, n), "withinTornBound": (k_torn, n)} for a fresh sample of
+    n imagined fruit (seed j). The route individuals carry the verdicts (undetermined = not asserted) and the
+    estimates; kr.route_atoms keeps the atoms for the scene's facts."""
+    from krr import Verdict, refine_many
+    bounds = {"withinStuckBound": STUCK_BOUND, "withinTornBound": TORN_BOUND}
+    counters = {"halve": (count_halve, n1[0]), "quarter": (count_quarter, n1[1])}
+    kr.route_atoms = {}
+    kr.decisions["routes"] = [dict(name=r, rank=i, torn=None, stuck=None, stuck_ok=None, torn_ok=None)
+                              for i, r in enumerate(ROUTES, start=1)]
+
+    boolean = os.environ.get("AVOCADO_ROUTE_SEMANTICS", "three-valued") == "boolean"   # the A/B baseline (O3)
+
+    def oracle(subject):
+        route = subject.removeprefix("route_")
+        count, n = counters[route]
+        if boolean:                                   # the pre-2026-12-06 semantics: one sample, p_hat <= bound
+            from krr import point_atom
+            c = count(n, 1)
+            return {p: point_atom(p, subject, *c[p], b) for p, b in bounds.items()}
+        return refine_many(count, bounds, subject, n1=n, max_looks=max_looks, alpha=alpha)
+
+    def on_result(subject, atoms):
+        route = subject.removeprefix("route_")
+        kr.route_atoms[route] = atoms
+        val = lambda a: None if a.verdict is Verdict.UNKNOWN else a.verdict is Verdict.TRUE   # noqa: E731
+        for r in kr.decisions["routes"]:
+            if r["name"] == route:
+                r.update(stuck=atoms["withinStuckBound"].estimate, torn=atoms["withinTornBound"].estimate,
+                         stuck_ok=val(atoms["withinStuckBound"]), torn_ok=val(atoms["withinTornBound"]))
+        kr.store_atoms(atoms.values())
+
+    kr.demand.computables = [c for c in kr.demand.computables if "withinStuckBound" not in c.properties]
+    kr.demand.register(tuple(bounds), lambda: [f"route_{r}" for r in ROUTES], oracle, on_result)
 
 
 def piece_facts(k, coat_seen=None, passes_left=None) -> list[dict]:

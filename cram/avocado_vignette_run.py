@@ -179,7 +179,7 @@ def run(k):
     k.vignette = S.rows
     for a in ("decision_stage", "route_taken", "decision_limits", "truth_stage_at_decision", "belief_q05", "belief_q95",
               "experience_hi", "peel_ok", "peel_n", "peel_skin_left", "peel_flesh_over", "route_reason", "last_twist", "truth_stage_at_exam",
-              "twist_monitor", "belief_sd_exam", "route_probs", "applied_commitment", "looks"):
+              "twist_monitor", "belief_sd_exam", "route_probs", "route_verdicts", "applied_commitment", "looks"):
         setattr(k, a, None)                          # per fruit (the benchmark runs many fruits in one kitchen)
     ans = person_answers()
     me = load_self_model()
@@ -229,7 +229,7 @@ def run(k):
     sd0 = k.node.belief.summary()["ripeness_stage"]["sd"]
     squeezes = 0
     while squeezes < 2:
-        kr.assert_facts(forces=DES.force_facts(k.node), pieces=DES.piece_facts(k))
+        kr.assert_facts(forces=DES.force_facts(k.node, kr=kr), pieces=DES.piece_facts(k))
         kr.refresh()
         d = DES.squeeze_designator()
         g = d.resolve(kr)
@@ -505,30 +505,68 @@ def p_quartering(node, wait_h=0.0, n=80, seed=5):
 
 def choose_route(k, S):
     """The plan that clears the margin now (halve first, then quarter), or None. Margin: P(stuck) <= 0.05 and
-    P(torn) <= 0.6 (the mission's bounds on halves apart and torn flesh)."""
-    ph, pq = p_halving(k.node), p_quartering(k.node)
-    k.route_probs = dict(halve=ph, quarter=pq)
-    S.fact(f"imagined halving: P(clean) {ph['clean']:.2f}, P(torn) {ph['torn']:.2f}, P(stuck) {ph['stuck']:.2f}")
-    S.fact(f"imagined quartering: P(torn) {pq['torn']:.2f}, P(stuck) {pq['stuck']:.2f}")
-    ok = lambda p: p["stuck"] <= 0.05 and p["torn"] <= 0.6   # noqa: E731
-    S.cur["cleared"] = ok(ph) or ok(pq)
-    def why(p):                                       # the bound that fails, in words of the right strength
-        if p["stuck"] > 0.05:
-            return (f"{'most likely ' if p['stuck'] >= 0.5 else ''}not come apart (P {p['stuck']:.2f}; I accept at most "
-                    "0.05)")
-        return f"{'most likely ' if p['torn'] >= 0.5 else ''}tear the flesh (P {p['torn']:.2f}; I accept at most 0.6)"
-    S.cur["cause"] = why(ph if ph["torn"] + ph["stuck"] <= pq["torn"] + pq["stuck"] else pq)
-    # the decision: the OpenAvocado designator's route, resolved by KnowRob over AdmissibleRoute (DL definition over
-    # the asserted probabilities and bound comparisons); the preferred admissible route by rank, none -> decline
+    P(torn) <= 0.6 (the mission's bounds on halves apart and torn flesh).
+
+    Since 2026-12-06 (docs/KRR_SEMANTICS.md §6, §10) the bound comparisons are three-valued computable atoms that the
+    knowledge base evaluates when the OpenAvocado designator's query needs them: sequential projection over the belief
+    (fresh samples of 120 / 80 imagined fruit, doubled up to 4 looks, Clopper-Pearson at alpha / 2**look). A route is
+    admissible only when both atoms are certified; an atom still undetermined after the last look is not asserted, and
+    the policy treats that route as not admissible (safety default), saying so."""
     kr, DES = k.knowrob, S.DES
-    kr.assert_facts(routes=DES.route_facts(ph, pq), pieces=DES.piece_facts(k))
+    extra = {}
+
+    def count_halve(n, j):
+        r = k.node.imagine({"halve": "spoon"}, n=n, seed=j)[0]
+        extra["halve"] = dict(clean=float(r.p_clean_halves), ok=float(r.p_success))
+        return {"withinStuckBound": (round(r.p_stuck * n), n), "withinTornBound": (round(r.p_torn * n), n)}
+
+    def count_quarter(n, j):
+        q = p_quartering(k.node, n=n, seed=5 + j)
+        return {"withinStuckBound": (round(q["stuck"] * n), n), "withinTornBound": (round(q["torn"] * n), n)}
+
+    DES.register_routes(kr, count_halve, count_quarter)
+    kr.assert_facts(pieces=DES.piece_facts(k))
     kr.refresh()
     d = DES.open_designator()
-    g = d.resolve(kr)
+    g = d.resolve(kr)                                 # the query triggers the projection of both routes
+    A = kr.route_atoms
+    ph = dict(torn=A["halve"]["withinTornBound"].estimate, stuck=A["halve"]["withinStuckBound"].estimate,
+              **extra.get("halve", {}))
+    pq = dict(torn=A["quarter"]["withinTornBound"].estimate, stuck=A["quarter"]["withinStuckBound"].estimate)
+    k.route_probs = dict(halve=ph, quarter=pq)
+    k.route_verdicts = {r: {p: a.as_dict() for p, a in A[r].items()} for r in A}
+
+    def atom_text(a):
+        return (f"{a.estimate:.2f} [{a.lo:.2f}, {a.hi:.2f}] n={a.n}, {a.verdict.value}")
+    for r in ("halve", "quarter"):
+        S.fact(f"imagined {'halving' if r == 'halve' else 'quartering'}: P(stuck) {atom_text(A[r]['withinStuckBound'])}"
+               f" (bound 0.05); P(torn) {atom_text(A[r]['withinTornBound'])} (bound 0.6)")
+    if "clean" in ph:
+        S.fact(f"imagined halving: P(clean) {ph['clean']:.2f}")
+    certified = lambda r: all(a.verdict.value == "true" for a in A[r].values())    # noqa: E731
+    undetermined = [r for r in A if any(a.verdict.value == "undetermined" for a in A[r].values())]
+    S.cur["cleared"] = certified("halve") or certified("quarter")
+
+    def why(r):                                       # the bound that fails, in words of the right strength
+        a_s, a_t = A[r]["withinStuckBound"], A[r]["withinTornBound"]
+        if a_s.verdict.value == "false":
+            return (f"{'most likely ' if a_s.estimate >= 0.5 else ''}not come apart (P {a_s.estimate:.2f}; I accept at "
+                    "most 0.05)")
+        if a_t.verdict.value == "false":
+            return (f"{'most likely ' if a_t.estimate >= 0.5 else ''}tear the flesh (P {a_t.estimate:.2f}; I accept at "
+                    "most 0.6)")
+        u = a_s if a_s.verdict.value == "undetermined" else a_t
+        what = "not come apart" if u is a_s else "tear the flesh"
+        return (f"perhaps {what}: I cannot tell whether the chance stays within my limit of {u.bound:g} "
+                f"(between {u.lo:.2f} and {u.hi:.2f} after {u.n} imagined fruit)")
+    S.cur["cause"] = why("halve" if ph["torn"] + ph["stuck"] <= pq["torn"] + pq["stuck"] else "quarter")
     S.fact("designator " + d.text().replace("\n", " ") + f" -> {g}")
+    if undetermined and not g.get("route"):
+        S.fact(f"policy: route(s) {undetermined} undetermined after refinement -> treated as not admissible "
+               "(safety default)")
     route = g.get("route")
     if route == "quarter":
-        S.cur["cause"] = why(ph)
+        S.cur["cause"] = why("halve")
     return route
 
 
