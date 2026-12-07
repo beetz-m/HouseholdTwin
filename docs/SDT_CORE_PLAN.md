@@ -198,7 +198,7 @@ reach by construction (a law that returns a wrong but well-formed outcome; it ne
 checks). Detection is relative to the unfaulted template, because of the open seed-holder defect.
 
 **Motion lab (GARMI hybrid, 2026-12-07).** Probe: detect → squeeze → cut → twist → spoon with motion and collision
-avoidance (scratchpad launcher, own ports and data). Three causes, found in this order:
+avoidance (scratchpad launcher, own ports and data). Four findings, in the order found:
 1. **The look lowered the lift and it stayed low.** The full-body look at the board drops the lift from 0.20 to
    0.07 m; `pin_lift()` then froze it there, the shoulders stood 26 cm lower than the stance was laid out for and
    the next drive put them 19 mm into the worktop. Fixed: the working height is restored after the look, before the
