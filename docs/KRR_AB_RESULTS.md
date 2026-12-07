@@ -44,3 +44,26 @@ Reference x robot (hands): boolean quartered 9 fruit the reference would halve a
 - The sequential schedule spends alpha fast (last level 0.003). An alpha-spending schedule with a larger first look or
   a likelihood-ratio test (SPRT) would decide p = 0.039 vs 0.05 sooner; it cannot remove the cost when p is this close
   to b.
+
+## Rerun with reasons (krr3vr, 2026-12-07)
+
+Third arm `data/benchmark/krr3vr/` (same seeds 1000-1029, decision mode), with step 1 of phase 2 (docs/SDT_CORE_PLAN.md):
+pooled sequential refinement (union bound over looks, 3 extra looks, cap 10000 draws) and a reason for every
+undetermined atom — *budget* (more draws would decide) or *belief* (the believed probability lies within 0.01 of the
+bound: no number of draws decides it). Scored with `tools/score_krr.py` and `cram/vignette_bench.py score` (into the
+scratchpad; the committed scoreboard is unchanged).
+
+| robot | arm | S3 | S3 definite | unsafe | overcautious | undetermined route atoms | routes (halve / quarter / decline) | S9 |
+|---|---|---|---|---|---|---|---|---|
+| hybrid | krrbool | 0.867 | 0.857 | 0 | 4 | 0 | 21 / 0 / 9 | 0.625 |
+| hybrid | krr3v | 0.867 | 0.857 | 0 | 4 | 4 | 21 / 0 / 9 | 0.625 |
+| hybrid | krr3vr | 0.867 | 0.857 | 0 | 4 | 2 | 21 / 0 / 9 | 0.625 |
+| hands | krrbool | 0.300 | 0.296 | 0 | 10 | 0 | 0 / 12 / 18 | 0.396 |
+| hands | krr3v | 0.200 | 0.185 | 0 | 10 | 27 | 0 / 1 / 29 | 0.000 |
+| hands | krr3vr | 0.267 | 0.259 | 0 | 10 | 24 | 0 / 4 / 26 | 0.125 |
+
+Hybrid: every scene identical in all three arms. Hands: the pooled refinement decides 3 more atoms (27 -> 24) and
+recovers 3 quartered fruit, still short of the boolean arm. **All 24 remaining undetermined atoms have reason
+*belief*** (none *budget*): the hands robot declines because its belief about the fruit straddles the bound, not
+because it simulated too little. More computation cannot help; only evidence can (a better ripeness measurement for
+hands, or a value-of-information test before deciding) — which is phase 3's perception work, not a semantics change.
