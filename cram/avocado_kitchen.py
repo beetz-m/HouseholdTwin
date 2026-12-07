@@ -502,6 +502,7 @@ class AvocadoKitchen:
     # %% scene
     def new_avocado(self):
         self.truth = TrueAvocado(INSTANCE)
+        self.colour_looks, self._colour_looks = [], 0        # per fruit (colour in the loop)
         fseed = os.environ.get("AVOCADO_FRUIT_SEED")
         if fseed:                        # a fruit drawn from the register (vignette_bench.py): new hidden truth, same mesh
             from food.params import sample
@@ -780,6 +781,29 @@ class AvocadoKitchen:
 
     def do_wait(self):
         return self.advance_time(48.0, "counter")
+
+    def look_colour(self):
+        """Colour in the loop (phase 3, docs/COLOUR_ABS.md): a photo of the hidden fruit at its true stage under a
+        random light (rendered, SIMULATION), read by the robot's own vision against the cutting board and folded into
+        the belief with the model fitted by analysis by synthesis. AVOCADO_COLOUR_LOOP=1 switches it on."""
+        from food import avocado_colour as COL
+        self._colour_looks = getattr(self, "_colour_looks", 0) + 1
+        fseed = int(os.environ.get("AVOCADO_FRUIT_SEED") or 0)
+        out = Path(os.environ.get("CRAMERA_DATA", "/tmp")) / f"colour_{fseed}_{self._colour_looks}.png"
+        shot = COL.render_photo(self.truth.stage, fseed * 10 + self._colour_looks, out)
+        f = COL.reference_features(out)
+        before = self.node.belief.summary()["ripeness_stage"]
+        self.node.perceive([SDT.AB.Observation("skin_colour_ref", f, self.node.belief.time_h,
+                                           f"rendered photo {out.name} ({shot['light']}, {shot['kelvin']} K)")])
+        after = self.node.belief.summary()["ripeness_stage"]
+        self.__dict__.setdefault("colour_looks", []).append(dict(truth=round(float(self.truth.stage), 3), **shot,
+                                                                 features={k: round(v, 2) for k, v in f.items()
+                                                                           if k in ("rL", "ra", "rb")},
+                                                                 mask_px=f["mask_px"],
+                                                                 before=[round(before["mean"], 2), round(before["sd"], 2)],
+                                                                 after=[round(after["mean"], 2), round(after["sd"], 2)]))
+        return (f"colour ({shot['kelvin']} K light, board reference): ripeness {before['mean']:.2f} +- "
+                f"{before['sd']:.2f} -> {after['mean']:.2f} +- {after['sd']:.2f}")
 
     def advance_time(self, hours, storage="counter"):
         """Simulated time passes: the whole fruit ripens in ``storage`` (hidden truth and belief), cut halves brown

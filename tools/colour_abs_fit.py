@@ -38,42 +38,7 @@ OUT = ROOT / "data" / "colour_abs"
 GRID = np.linspace(1.0, 5.0, 401)
 
 
-BOARD_ALBEDO = np.array([0.42, 0.28, 0.16])   # linear RGB of the cutting board: KNOWN to the robot (its own board,
-                                              # measured once; here the render's value - ILLUSTRATIVE)
-
-
-def _lin(x):
-    return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
-
-
-def _srgb(x):
-    x = np.clip(x, 0, 1)
-    return np.where(x <= 0.0031308, 12.92 * x, 1.055 * np.power(x, 1 / 2.4) - 0.055)
-
-
-def reference_lab(bgr, mask):
-    """Skin albedo estimated against the board (known reflectance): per-channel gains = board albedo / the board's
-    median linear colour around the fruit (cast shadow and highlights excluded by luminance percentiles); the skin's
-    median linear colour (highlights and deep shadow out) times the gains, as CIELAB."""
-    rgb = _lin(bgr[..., ::-1].astype(np.float64) / 255.0)
-    ys, xs = np.nonzero(mask)
-    H, W = mask.shape
-    y0, y1 = max(0, ys.min() - 80), min(H, ys.max() + 80)
-    x0, x1 = max(0, xs.min() - 80), min(W, xs.max() + 80)
-    near = np.zeros_like(mask)
-    near[y0:y1, x0:x1] = True
-    k = 41
-    board = near & ~cv2.dilate(mask.astype(np.uint8), np.ones((k, k), np.uint8)).astype(bool)
-    lum = rgb[board] @ [0.2126, 0.7152, 0.0722]
-    keep = (lum > np.percentile(lum, 40)) & (lum < np.percentile(lum, 90))
-    gains = BOARD_ALBEDO / np.maximum(np.median(rgb[board][keep], axis=0), 1e-6)
-    m = cv2.erode(mask.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
-    sk = rgb[m]
-    sl = sk @ [0.2126, 0.7152, 0.0722]
-    keep = (sl > np.percentile(sl, 5)) & (sl < np.percentile(sl, 90))
-    alb = np.median(sk[keep], axis=0) * gains
-    lab = cv2.cvtColor(_srgb(alb).reshape(1, 1, 3).astype(np.float32), cv2.COLOR_RGB2Lab)[0, 0]
-    return float(lab[0]), float(lab[1]), float(lab[2]), gains
+from food.avocado_colour import reference_lab  # noqa: E402  (shared with the robot)
 
 
 def features(png, true_mask_path=None):
@@ -82,7 +47,7 @@ def features(png, true_mask_path=None):
     L, C, h, _, gains, n_hi = AV.skin_lch(bgr, mask)
     out = dict(L=L, a=C * math.cos(math.radians(h)), b=C * math.sin(math.radians(h)), C=C, h=h, n_hi=int(n_hi))
     rL, ra, rb, _ = reference_lab(bgr, mask)
-    out.update(rL=rL, ra=ra, rb=rb)
+    out.update(rL=rL, ra=ra, rb=rb, mask_px=int(mask.sum()))
     if true_mask_path is not None and Path(true_mask_path).exists():
         tm = np.load(true_mask_path)
         if tm.shape != mask.shape:
@@ -107,6 +72,15 @@ def fit(rows, keys=("L", "a", "b")):
     res = F - np.column_stack([np.polyval(c, s) for c in coef])
     return dict(coef=[c.tolist() for c in coef], cov=np.cov(res.T).tolist(), n=len(rows),
                 features=list(keys), stage_range=[float(s.min()), float(s.max())])
+
+
+GUARD_TOL = 0.30                               # the mask's area within +-30 % of the training median
+
+
+def guarded(e, rows, model):
+    g = model["guard"]
+    area = {r["id"]: r["mask_px"] for r in rows}
+    return [x for x in e if abs(area[x["id"]] / g["area_ref"] - 1) <= g["tol"]]
 
 
 def fit_lolo(rows, keys):
@@ -168,6 +142,11 @@ def main():
     models = {"wb": fit(sets["train"], ("L", "a", "b")),          # the robot's highlight white balance
               "ref": fit(sets["train"], ("rL", "ra", "rb")),      # against the board (added after test 1)
               "ref_rand": fit_lolo(sets["trainrand"], ("rL", "ra", "rb"))}   # + random lights, LOLO noise (after test2)
+    # segmentation guard, fixed on the TRAINING renders only (2026-12-07, before the guard was evaluated): the mask's
+    # area must lie within GUARD_TOL of the median area of the robot's own segmentations of the training images
+    areas = np.array([r["mask_px"] for r in sets["trainrand"]])
+    models["ref_rand"]["guard"] = dict(area_ref=float(np.median(areas)), tol=GUARD_TOL,
+                                       train_rejected=float(np.mean(np.abs(areas / np.median(areas) - 1) > GUARD_TOL)))
     sets_eval = {w: r for w, r in sets.items() if w != "trainrand"}
     ev = {w: evaluate(models, rows) for w, rows in sets_eval.items()}
     names = ("wb", "ref", "ref_rand", "chart")
@@ -185,15 +164,22 @@ def main():
                       for L in sorted({x["light"] for x in e})} for w, e in ev.items() if w != "train"},
         segmentation_iou={w: dict(median=round(float(np.median([r["iou"] for r in rows])), 3),
                                   min=round(float(np.min([r["iou"] for r in rows])), 3)) for w, rows in sets.items()},
-        features={w: [{k: r[k] for k in ("id", "stage", "light", "L", "a", "b", "rL", "ra", "rb", "n_hi")} for r in rows]
+        features={w: [{k: r[k] for k in ("id", "stage", "light", "L", "a", "b", "rL", "ra", "rb", "n_hi", "mask_px")}
+                      for r in rows]
                   for w, rows in sets.items()},
         per_image={w: e for w, e in ev.items() if w != "train"})
+    res["guard"] = dict(models["ref_rand"]["guard"], **{
+        w: dict(kept=len(guarded(ev[w], sets_eval[w], models["ref_rand"])), of=len(ev[w]),
+                ref_rand=agg(guarded(ev[w], sets_eval[w], models["ref_rand"]), "ref_rand"),
+                rejected_iou=[round(x["iou"], 2) for x in ev[w]
+                              if x not in guarded(ev[w], sets_eval[w], models["ref_rand"])])
+        for w in ("test", "test2", "test3") if w in ev})
     res["exit"] = {w: {n: dict(coverage=res["results"][w][n]["coverage_90"] >= 0.85,
                                sharpness=res["results"][w][n]["mean_sd"] < 0.6) for n in names}
                    for w in ("test", "test2", "test3") if w in res["results"]}
     (OUT / "model.json").write_text(json.dumps(models, indent=1))
     (OUT / "eval.json").write_text(json.dumps(res, indent=1))
-    print(json.dumps({k: res[k] for k in ("results", "segmentation_iou", "exit")}, indent=1))
+    print(json.dumps({k: res[k] for k in ("results", "segmentation_iou", "guard", "exit")}, indent=1))
 
 
 if __name__ == "__main__":

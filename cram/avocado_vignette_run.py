@@ -225,6 +225,8 @@ def run(k):
                 S.fact(f"RoboKudo {q} failed: {type(e).__name__}: {str(e)[:120]}")
         S.mark("PARTLY", "RoboKudo detects and measures the fruit from rendered depth; the object's identity comes "
                          "from the rendered segmentation (an ideal classifier), the image has no textures")
+    if os.environ.get("AVOCADO_COLOUR_LOOP") == "1":     # phase 3: colour in the loop (docs/COLOUR_ABS.md)
+        S.fact("looked at the skin colour: " + k.look_colour())
     S.fact(f"after looking: {SDT.summary_line(k.node.belief)}")
     sd0 = k.node.belief.summary()["ripeness_stage"]["sd"]
     squeezes = 0
@@ -280,6 +282,8 @@ def run(k):
             return finish(k, S, me, fruit, fmt, "declined")
         k.advance_time(48.0, "counter")
         k.decision_limits = None
+        if os.environ.get("AVOCADO_COLOUR_LOOP") == "1":
+            S.fact("two days later, looked at the skin colour again: " + k.look_colour())
         if k.node.squeeze_force()[0] is not None:
             S.fact("two days later, pressed again: " + k.do_squeeze())
         route = choose_route(k, S)

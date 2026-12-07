@@ -145,6 +145,11 @@
    1.0,
    5.0
   ],
-  "cov_from": "leave-one-light-out residuals"
+  "cov_from": "leave-one-light-out residuals",
+  "guard": {
+   "area_ref": 19919.0,
+   "tol": 0.3,
+   "train_rejected": 0.1697530864197531
+  }
  }
 }

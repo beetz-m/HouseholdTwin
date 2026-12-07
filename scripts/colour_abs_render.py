@@ -181,12 +181,23 @@ def jobs(which, seed):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=("train", "test", "test2", "trainrand", "test3"), required=True)
+    ap.add_argument("--set", choices=("train", "test", "test2", "trainrand", "test3"))
     ap.add_argument("--spp", type=int, default=64)
     ap.add_argument("--res", default="640x480")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--one", type=float, default=None, help="render one photo at this stage (colour in the loop)")
+    ap.add_argument("--light-seed", type=int, default=0)
+    ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
+    if a.one is not None:                      # one photo for the robot: a random light from the training distribution
+        W, H = map(int, a.res.split("x"))
+        ensure_mesh()
+        L = random_lights(1, 100000 + a.light_seed)[0]
+        img = np.array(mi.render(mi.load_dict(scene(a.one, L, a.spp, (W, H)))))
+        to_png(img[..., :3], a.out)
+        print(json.dumps(dict(out=a.out, stage=a.one, light=L[0], kelvin=round(L[1]), intensity=round(L[2], 2))))
+        return
     W, H = map(int, a.res.split("x"))
     ensure_mesh()
     out = OUT / a.set

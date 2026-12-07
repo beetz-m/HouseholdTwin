@@ -187,6 +187,10 @@ class AvocadoBelief:
             is_green = 90.0 <= v["h"] <= 150.0
             p_hue = green * 0.9 + (1 - green) * 0.1 if is_green else green * 0.1 + (1 - green) * 0.9
             lik = np.exp(ll + min(1.0, v["C"] / 8.0) * np.log(p_hue))
+        elif k == "skin_colour_ref":                          # skin albedo against the board, the model fitted by
+            from food import avocado_colour as COL            # analysis by synthesis (docs/COLOUR_ABS.md; SIMULATION)
+            ll = COL.loglik(P["ripeness_stage"], v)
+            lik = np.exp(ll - ll.max())
         elif k == "squeeze":                                  # gripper squeeze: stiffness at 4 N, model sd 20 %
             pred = Dv["squeeze_k_N_per_mm"]
             sd = math.hypot(v.get("sd", 0.1 * v["k"]), 0.2 * v["k"])

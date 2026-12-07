@@ -55,6 +55,23 @@ Results after the camera fix (coverage of the 90 % interval / mean posterior sd 
   first ripeness evidence the hands design gets; whether it decides any of its 24 belief-limited routes is the next
   measurement (colour in the loop of the benchmark).
 
+## Segmentation guard (fixed on training renders, then evaluated)
+
+The mask's area within ±30 % of the median area of the robot's segmentations of the training images (19919 px).
+It removes every gross failure (IoU 0.01-0.46) but also 21-27 % of merely mediocre readings (IoU 0.6-0.7: the cast
+shadow inside the outline under some lights). test3: kept 38/48, coverage 1.0, sd 0.635, error 0.47 (unguarded: 0.979 /
+0.634 / 0.50). Not used in the loop: the unguarded model is already calibrated, and a quarter of the readings is a high
+price for 0.03 stage. The better fix is a segmentation that excludes the cast shadow.
+
+## Colour in the loop
+
+`food/avocado_colour.py` (features, model, `render_photo`), observation kind `skin_colour_ref` in
+`food/avocado_belief.py`, `look_colour()` in the kitchen; the scenario looks in S2 and again after a two-day wait
+(`AVOCADO_COLOUR_LOOP=1`). Each look renders the hidden fruit at its true stage under a random light from the
+training distribution (seeds 100000 + 10 x fruit seed + look: no training or test set uses them). Probe, two hands fruit:
+true 4.1 -> belief 2.81 ± 1.04 to 3.72 ± 0.55; true 1.65 -> 1.63 ± 0.44. Benchmark arms `krr3vc` (hands, hybrid,
+seeds 1000-1029) running.
+
 ## Next
 
 1. Colour in the loop: render each benchmark fruit at its true stage under a random light from the training
