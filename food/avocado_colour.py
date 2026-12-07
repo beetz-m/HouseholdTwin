@@ -160,10 +160,11 @@ def coat_verdict(q):
     return "true" if q >= m["q_accept"] else "false" if q <= m["q_reject"] else "undetermined"
 
 
-def render_cavity(remnant, seed, out):
-    """A rendered look into the pitted half's cavity with the given seed-coat remnant (subprocess, render venv)."""
+def render_cavity(remnant, seed, out, view_az=0.0):
+    """A rendered look into the pitted half's cavity with the given seed-coat remnant (subprocess, render venv);
+    view_az = 180: the half turned round (the second look). The same seed gives the same remnant patches."""
     cmd = [str(RENDER_PY), str(ROOT / "scripts" / "coat_abs_render.py"), "--one", f"{float(remnant):.4f}",
-           "--light-seed", str(int(seed)), "--out", str(out)]
+           "--light-seed", str(int(seed)), "--out", str(out), "--view-az", f"{float(view_az):g}"]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
         raise RuntimeError(f"render failed: {r.stderr[-400:]}")

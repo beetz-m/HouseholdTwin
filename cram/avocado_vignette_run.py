@@ -174,8 +174,17 @@ def cavity_seen(k, S):
         q = COL.coat_fraction(out, str(out).replace(".png", "_height.npy"))
         v = COL.coat_verdict(q["q"])
         S.fact(f"looked into the cavity ({shot['kelvin']} K light): seed-coat pixels {q['coat_px']} of {q['half_px']} "
-               f"(q {q['q']:.4f}) -> CoatVisible {v}" + (" (undetermined: treated as visible, scrape once more)"
-                                                          if v == "undetermined" else ""))
+               f"(q {q['q']:.4f}) -> CoatVisible {v}")
+        if v != "true":                               # the second look, the half turned round (docs/COAT_ABS.md: one
+            out2 = out.with_name(out.stem + "_turned.png")   # look 0.883, either of two looks 1.0 detection, 0 false
+            COL.render_cavity(k.remnant, fseed * 10 + n, out2, view_az=180.0)   # alarms; the turn is not a motion)
+            q2 = COL.coat_fraction(out2, str(out2).replace(".png", "_height.npy"))
+            v2 = COL.coat_verdict(q2["q"])
+            S.fact(f"turned the half and looked again: seed-coat pixels {q2['coat_px']} (q {q2['q']:.4f}) -> "
+                   f"CoatVisible {v2}")
+            v = "true" if v2 == "true" else ("false" if v == "false" and v2 == "false" else "undetermined")
+        if v == "undetermined":
+            S.fact("CoatVisible undetermined after the looks: treated as visible, scrape once more")
         k.looks = (getattr(k, "looks", None) or []) + [dict(seen=v != "false", verdict=v, q=round(q["q"], 4),
                                                             truth=k.remnant > 0.05, remnant=round(k.remnant, 3))]
         return v != "false"

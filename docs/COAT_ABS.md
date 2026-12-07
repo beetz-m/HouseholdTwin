@@ -19,5 +19,18 @@
 | certification (120, 30 fresh lights, model frozen) | 0 / 60, one-sided 95 % upper bound 0.049: **certified** | 53 / 2 / 5 of 60 (0.883), lower bound 0.792: **not certified** |
 
 The misses are visibility misses: q = 0 with remnants 0.07-0.11 on the cavity's steep walls, out of the head camera's
-view. The atom states what is visible; the remedy is active perception (a second look from another side, or after a
-scrape), not a lower threshold.
+view. The atom states what is visible; the remedy is active perception, not a lower threshold.
+
+## Two looks (the half turned round)
+
+The same 120 certification cavities (same patches, same lights) rendered with the half turned by 180 degrees:
+
+| rule | false alarms | detection (remnant > 0.05) |
+|---|---|---|
+| front look | 0/60, upper 0.049 | 53/60 = 0.883, lower 0.792 |
+| turned look | 0/60, upper 0.049 | 59/60 = 0.983, lower 0.923 |
+| **either look says visible** | **0/60, upper 0.049 - certified** | **60/60, lower 0.951 - certified** |
+
+S8 now looks a second time, the half turned, whenever the first look is not TRUE (the turn is not executed as a
+motion: PARTLY). Verdict: TRUE if either look is TRUE, FALSE only if both are FALSE, else UNDETERMINED (treated as
+visible). The claims rest on 60 + 60 renders of the twin's meshes and colours (SIMULATION).

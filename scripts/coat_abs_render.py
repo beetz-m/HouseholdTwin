@@ -88,11 +88,16 @@ def prepare(r, seed):
     return files, {p: parts[p]["rgb"] for p in PARTS}, true_r
 
 
+VIEW_AZ = 0.0                                  # the camera's azimuth about the cavity (180: the half turned round)
+
+
 def scene(files, rgb, light, spp, res):
     name, T, I, pos, amb, Tamb = light
     W, H = res
     target = np.array([0.0, 0.0, CR.BOARD_TOP + 0.03])
-    cam = target + 0.55 * np.array([-math.cos(math.radians(45)), 0.0, math.sin(math.radians(45))])
+    az = math.radians(VIEW_AZ)
+    cam = target + 0.55 * np.array([-math.cos(math.radians(45)) * math.cos(az), -math.cos(math.radians(45)) * math.sin(az),
+                                    math.sin(math.radians(45))])
     to = mi.ScalarTransform4f
     d = {"type": "scene",
          "integrator": {"type": "aov", "aovs": "si:shape_index,pos:position", "img": {"type": "path", "max_depth": 6}},
@@ -145,7 +150,7 @@ def jobs(which):
         L = CR.random_lights(30, 61)
         rs = (0.0, 0.0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4)
         return [dict(r=r, light=l) for l in L for r in rs]
-    if which == "testbig":                       # the certification set (defined after the first test, model frozen)
+    if which in ("testbig", "testbig_b"):        # the certification set; _b: the same cavities seen from the other side
         rng = np.random.default_rng(97)
         L = CR.random_lights(30, 89)
         return [dict(r=r, light=l) for l in L
@@ -157,26 +162,31 @@ def jobs(which):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=("train", "test", "testbig"))
+    ap.add_argument("--set", choices=("train", "test", "testbig", "testbig_b"))
     ap.add_argument("--spp", type=int, default=64)
     ap.add_argument("--res", default="640x480")
     ap.add_argument("--one", type=float, default=None)
     ap.add_argument("--light-seed", type=int, default=0)
     ap.add_argument("--out", default=None)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--view-az", type=float, default=0.0, help="--one: the camera's azimuth (180: the half turned)")
     a = ap.parse_args(argv)
     W, H = map(int, a.res.split("x"))
     if a.one is not None:
+        global VIEW_AZ
+        VIEW_AZ = a.view_az
         L = CR.random_lights(1, 200000 + a.light_seed)[0]
         true_r, _, _ = render(a.one, L, 200000 + a.light_seed, a.spp, (W, H), a.out)
         print(json.dumps(dict(out=a.out, r=a.one, true_r=true_r, light=L[0], kelvin=round(L[1]))))
         return
+    if a.set == "testbig_b":
+        VIEW_AZ = 180.0
     out = OUT / a.set
     out.mkdir(parents=True, exist_ok=True)
     index = []
     for i, j in enumerate(jobs(a.set)[: a.limit or None]):
         name = f"{a.set}_{i:03d}"
-        seed = {"train": 1, "test": 2, "testbig": 3}[a.set] * 100000 + i
+        seed = {"train": 1, "test": 2, "testbig": 3, "testbig_b": 3}[a.set] * 100000 + i   # _b: the same patches
         true_r, si, names = render(j["r"], j["light"], seed, a.spp, (W, H), out / f"{name}.png")
         np.save(out / f"{name}_truth.npy", si.astype(np.int16))
         index.append(dict(id=name, r=true_r, light=j["light"][0], kelvin=round(j["light"][1]), shapes=names))
