@@ -125,7 +125,7 @@ ASSERTIONS = {
                          "validity range is the 198 configurations of the 438 reachable states)", "abstraction",
                          "438/438 reachable states in the package index, 0 stale, after the 2026-12-07 precondition "
                          "fixes (the package is gitignored: rebuild with food/avocado_sgt.py, then recheck)", "-",
-                         "a state outside the index has no physics model: the emulator must refuse it", "all reachable "
+                         "not monitored: a state outside the index is built on demand by build_state, unchecked (MuJoCo rest and bond tests ran only on the 198)", "all reachable "
                          "states", "holds", ""),
     "A-no-fracture": ("V-template", "process laws stand in for fracture (cut, peel, scrape outcomes)",
                       "abstraction", "no finer model in the twin", "-", "-", "-", "unchecked",
