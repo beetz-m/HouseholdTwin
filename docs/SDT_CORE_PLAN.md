@@ -204,15 +204,21 @@ avoidance (scratchpad launcher, own ports and data). Three causes, found in this
    the next drive put them 19 mm into the worktop. Fixed: the working height is restored after the look, before the
    lift is pinned (the drives pass now).
 2. **`go()` trusted the remembered pose name.** Fixed: it drives back when the base strayed more than 2 cm.
-3. **Open — the two hands' orientations are incompatible from any stance.** The left hand's hold from above
-   (`TOP_ACROSS`, pinch at the middle) is reachable only with the fruit about 0.6 m to the robot's left: from every
-   start tried (stance offsets −0.24 … +0.13 m, centred or 0.1–0.2 m right) the hold's first arm motion drives the base
-   to the same point (1.887, 1.578), whatever the base's velocity weight (10× and 1000× agree within 2 cm). From there
-   the right arm cannot take the knife flat round the seed (`CartesianPositionTrajectory`/`AlignPlanes` stall; also
-   without collision avoidance). The capability maps of 2026-11-29 checked only the right arm; the left hand's hold
-   was never checked together with the cut. Next: a joint reach analysis over hold orientations (pinch from above,
-   from the side, rotated 90°) and cut stances for both arms; the squeeze's knife lay-down stalls too, with the base
-   drifted 0.5 m left of its stance, so the analysis covers the tool rests as well.
+3. **Arm motions drove the base.** With full-body control the left hand's approach to its hold carried the base
+   0.5 m sideways (to (1.887, 1.578), from any start), whatever the base's velocity weight (10× and 1000× within
+   2 cm); the cut then started from there. Fixed: arm motions run with the base locked
+   (`mobile_base.full_body_controlled = False`, as the reach maps were measured; drives, look and detect keep the full
+   body; `GARMI_ARM_BASE_LOCK=0` restores the old behaviour).
+4. **Open — the two hands want different distances.** With the base locked: at the standard stance (1.75, 2.20),
+   0.65 m from the fruit, the left hand takes its hold from above (as the left reach map says) but the right arm cannot
+   take the knife flat round the seed (`CartesianPositionTrajectory`/`AlignPlanes` stall, also without collision
+   avoidance); at 1.88 the left hand's hold fails. Under the 2026-11-29 rules the reach maps show the right arm's
+   knife-flat pose at the fruit reached in 0 of 60–84 points at every lift height (50/84 in the older map without
+   them). Next: a kinematic sweep over stances (x 1.75–1.88, y ±0.1) × hold orientations (from above, from the side,
+   rotated 90°) × knife grip height, with both arms, before more episodes. The squeeze's knife lay-down at its rest
+   (2.38, 1.77) stalls from the standard stance too (43 cm right of the base); the sweep covers the tool rests.
+   (Corrected the same day: an earlier note said "incompatible from any stance" — the drift in 3 had hidden the
+   fixed-stance results.)
 The diagnostics stay in the lab: lift and base at every failed step; `GARMI_TRACE_BASE=1` traces every step's base
 motion, every `go()` and the cut's targets.
 

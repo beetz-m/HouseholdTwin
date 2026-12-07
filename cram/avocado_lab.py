@@ -334,6 +334,8 @@ PANEL_HTML = (Path(HERE) / "avocado_lab.html").read_text() if (Path(HERE) / "avo
 # the BWS invariant: the robot avoids its surroundings and itself while it moves (Giskard collision avoidance);
 # AVOCADO_COLLISION_AVOIDANCE=0 switches it off (the former kinematic runs)
 COLLISION_AVOIDANCE = os.environ.get("AVOCADO_COLLISION_AVOIDANCE", "1") == "1"
+ARM_BASE_LOCK = os.environ.get("GARMI_ARM_BASE_LOCK", "1") == "1"
+FULL_BODY_STEPS = {"NavigateAction", "LookAtAction", "ParkArmsAction", "MoveTorsoAction", "DetectAction"}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -354,8 +356,21 @@ def main():
             for i, st in enumerate(steps):
                 try:
                     k._step_start_base = k.pr2.root.global_pose.to_np()[:3, 3].round(3).tolist()
-                    perform_steps(k.world, k.pr2, [st], extensions=[viz.progress()],
-                                  collision_avoidance=COLLISION_AVOIDANCE, natural_base=True)
+                    # arm motions with the base locked, as the reach maps were measured (garmi_reach.py): with
+                    # full-body control the holding hand's approach drove the base 0.5 m sideways, whatever the
+                    # base's cost, and the knife then could not go round the seed (2026-12-07); drives and the look
+                    # keep the full body
+                    mb = getattr(k.pr2, "mobile_base", None)
+                    lock = ARM_BASE_LOCK and mb is not None and type(st).__name__ not in FULL_BODY_STEPS
+                    prev = getattr(mb, "full_body_controlled", None)
+                    if lock:
+                        mb.full_body_controlled = False
+                    try:
+                        perform_steps(k.world, k.pr2, [st], extensions=[viz.progress()],
+                                      collision_avoidance=COLLISION_AVOIDANCE, natural_base=True)
+                    finally:
+                        if lock:
+                            mb.full_body_controlled = prev
                     if os.environ.get("GARMI_TRACE_BASE"):
                         b1 = k.pr2.root.global_pose.to_np()[:3, 3].round(3).tolist()
                         K.say(f"   step {i + 1}/{len(steps)} {type(st).__name__}: base {k._step_start_base} -> {b1}")
