@@ -96,12 +96,28 @@ def rule(ph, pq):
     return "halve" if ok(ph) else ("quarter" if ok(pq) else None)
 
 
+def oracle_limits(k, lim):
+    """The limits a robot with perfect knowledge of THIS fruit would set: the twist limit from grips at the fruit's
+    true bruise force (true diameter); cut and spoon are tool capacities, unchanged. A reference that does not move
+    with the robot's belief (added 2026-12-07: the reference with the robot's own limits is partly circular)."""
+    import avocado_kitchen as KM
+    from food import end_effector as EE
+    r = float(k.truth.avo.p["diameter_D"]) * 0.5e-3
+    caps = [1.5]
+    for role in ("hold", "twist"):
+        inst = EE.DESIGNS[KM.ROBOT][role]
+        caps.append(EE.grasp_capacity(inst, bruise_N=float(k.truth.bruise_force(inst)), r_m=r)[1])
+    return dict(lim, twist=float(min(caps)))
+
+
 def fruit_record(k, seed):
     """What the scorer needs from one finished scenario: the scenes, the robot's choices and the hidden truth."""
     rows = getattr(k, "vignette", [])
     said = " ".join(l["text"] for r in rows for l in r.get("lines", []) if l["who"] == "robot")
     lim = getattr(k, "decision_limits", None) or (k.node.ee_limits if k.node else {}) or {}
     ph, pq = true_probabilities(k, lim)
+    olim = oracle_limits(k, lim) if lim else {}
+    oph, opq = true_probabilities(k, olim) if olim else (None, None)
     S = k.node.belief.summary()["ripeness_stage"] if k.node else {}
     tw = getattr(k, "last_twist", None)
     lm = getattr(k, "twist_monitor", None) or {}
@@ -111,7 +127,9 @@ def fruit_record(k, seed):
         said=said, decision_limits=lim,
         truth=dict(stage=float(k.truth.stage), stage_at_decision=getattr(k, "truth_stage_at_decision", None),
                    stage_at_exam=getattr(k, "truth_stage_at_exam", None),
-                   p_halve=ph, p_quarter=pq, n_ref=N_REF, rule_route=rule(ph, pq), bruised=bool(k.bruised),
+                   p_halve=ph, p_quarter=pq, n_ref=N_REF, rule_route=rule(ph, pq),
+                   oracle_limits=olim, p_halve_oracle=oph, p_quarter_oracle=opq,
+                   rule_route_oracle=rule(oph, opq) if oph else None, bruised=bool(k.bruised),
                    squeeze_bruised=bool((k.ee_terms.get("squeeze") or {}).get("bruised")),
                    remnant=float(k.remnant), twist_needed_Nm=(tw.truth.get("T_needed_Nm") if tw else None),
                    twist_outcome=(tw.outcome if tw else None),

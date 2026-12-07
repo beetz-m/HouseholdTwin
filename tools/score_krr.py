@@ -32,10 +32,16 @@ def route_verdict(p: dict, n: int = N_REF) -> Verdict:
     return s & t
 
 
+ORACLE = False                                       # --oracle: the reference under perfect-knowledge limits
+
+
 def reference(truth: dict):
-    """the rule's route on the true fruit, three-valued: 'halve' | 'quarter' | None (decline) | '?'"""
+    """the rule's route on the true fruit, three-valued: 'halve' | 'quarter' | None (decline) | '?'. With --oracle the
+    true fruit is rolled out under the limits a robot with perfect knowledge of it would set (vignette_bench.
+    oracle_limits), not the robot's own belief-dependent limits."""
     n = truth.get("n_ref", N_REF)                    # 60 in records before 2026-12-06
-    h, q = route_verdict(truth["p_halve"], n), route_verdict(truth["p_quarter"], n)
+    ph, pq = (truth["p_halve_oracle"], truth["p_quarter_oracle"]) if ORACLE else (truth["p_halve"], truth["p_quarter"])
+    h, q = route_verdict(ph, n), route_verdict(pq, n)
     if h is Verdict.TRUE:
         return "halve", h, q
     if h is Verdict.FALSE:
@@ -54,7 +60,7 @@ def score(d: Path) -> dict:
     for r in rows:
         T = r["truth"]
         ref, h, q = reference(T)
-        out["s3_old"] += r["route"] == T["rule_route"]
+        out["s3_old"] += r["route"] == T["rule_route_oracle" if ORACLE else "rule_route"]
         if ref == "?":
             out["ref_undetermined"] += 1
         else:
@@ -76,6 +82,8 @@ def score(d: Path) -> dict:
 
 
 def main(argv):
+    global ORACLE
+    ORACLE = "--oracle" in argv
     out_json = argv[argv.index("--json") + 1] if "--json" in argv else None
     dirs = [Path(a).resolve() for a in argv if not a.startswith("--") and a != out_json]
     res = [score(d) for d in dirs]
