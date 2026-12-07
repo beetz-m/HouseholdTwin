@@ -132,3 +132,16 @@ def test_adequacy_table_matches_the_definitions():
             assert set(props) == properties_of(defined[cls]), cls
         if mode_of(props) == "outside-kb":
             assert (sc, dec) in OUTSIDE_KB
+
+
+def test_abstraction_ledger_is_consistent():
+    from krr import abstraction_ledger as L
+    for k, a in L.ASSERTIONS.items():
+        assert a[0] in L.VIEWS, k
+        assert a[2] in ("abstraction", "idealization", "discretization", "model-conflict"), k
+        assert a[7] in ("holds", "false", "unchecked", "conflict", "partly"), k
+    for k, c in L.CONFLICTS.items():
+        assert c[0] in L.VIEWS, k
+    for task, (refs, _, _) in L.TASKS.items():
+        for r in refs:
+            assert r in L.ASSERTIONS or r in L.CONFLICTS, (task, r)

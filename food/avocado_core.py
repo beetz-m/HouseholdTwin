@@ -3,8 +3,8 @@
 Before (tag baseline-disconnected-2026-12-07) the twin had two unlinked beliefs: A = food/avocado_belief.AvocadoBelief
 (register particle filter: size, shape, seed, ripeness) and B = food/avocado_emulation.FruitBelief (causal-model
 latents x population laws), and B took the fruit's geometry from the hidden truth ("treated as known"). Under the same
-evidence they contradicted each other on P(clean twist) for 26 of 199 fruit, because they read the twist torque through
-two different seed-interface laws (data/coherence/baseline.json).
+evidence they contradicted each other on P(clean twist) for 26 of 199 fruit (data/coherence/baseline.json); the laws
+are identical, the measurement idealizations differ (docs/ABSTRACTION_LEDGER.md).
 
 The core keeps ONE evidence log and derives everything from it:
     geometry   A's particle filter, fed only the geometry channels (calliper, scale, photo shape, stem button, seed

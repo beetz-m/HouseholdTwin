@@ -10,9 +10,9 @@ SAME evidence, mapped into each one's observation format:
     E1 squeeze at 2 N (probe): stiffness k            -> A: squeeze{k, force_N}; B: SqueezeTest{k}
     E2 twist (T_max 1.5 N*m) if not stuck: clean/torn  -> A: twist{clean}; B: TwistApart{outcome, T_peak}
     E3 spoon pitting if not stuck: seed coat seen     -> A: testa_seen{seen}; B: RemoveSeed{..., testa_visible}
-(the twist torque goes to both; A's twist model uses it only for clean twists, through its own seed-adhesion law
- avocado_process.seed_adhesion, B through the causal model's tau law: a real difference between the views. B also
- sees the pitting force, which A has no model for.)
+(the twist torque goes to both; A's twist model uses it only for clean twists. The seed-adhesion and torque laws are
+ numerically identical in A and B under the coded laws; the views differ in their measurement idealizations, see the
+ ablation flags and docs/ABSTRACTION_LEDGER.md. B also sees the cut and pitting forces, which A has no model for.)
 
 Cross-view questions, asked of both after each evidence step, and the contradiction criteria (fixed before running):
     Q1 ripeness now          contradiction if the two 90 % intervals are disjoint
@@ -43,6 +43,7 @@ from food import avocado_process as PRC  # noqa: E402
 from food import avocado_scm as M  # noqa: E402
 
 T_MAX = 1.5
+PMEAN = None
 
 
 def wq(x, w, q):
@@ -76,10 +77,13 @@ def compare(qa, qb):
                 d_coat=abs(qa["p_coat_flesh"] - qb["p_coat_flesh"]))
 
 
+ABL = dict(b_geom="truth", b_cut=True)
+
+
 def run_fruit(i, th, pop, nA):
     world = EM.HiddenFruit.draw(th, i, register_seed=10000 + i)
     A = AB.AvocadoBelief.prior(n=nA, seed=1000 + i)
-    B = EM.FruitBelief(pop, world.geom)
+    B = EM.FruitBelief(pop, world.geom if ABL["b_geom"] == "truth" else EM.geometry(PMEAN))
     rng = np.random.default_rng(i)
     rec = dict(fruit=i, truth=dict(s0=world.s0, coat=world.coat), steps=[])
 
@@ -96,7 +100,8 @@ def run_fruit(i, th, pop, nA):
     A.observe(AB.Observation("squeeze", dict(k=obs["k"], force_N=2.0, instrument="probe"), 0.0, "sim"), rng)
     snap("squeeze")
     br, obs = world.step("CutRoundSeed", dict(F_max_N=40.0))
-    B.observe("CutRoundSeed", dict(F_max_N=40.0), obs)       # A has no cut model without blade depths
+    if ABL["b_cut"]:
+        B.observe("CutRoundSeed", dict(F_max_N=40.0), obs)   # A has no cut model without blade depths
     if br != "scored":
         rec["stopped"] = f"cut {br}"
         return rec
@@ -152,8 +157,33 @@ def main(argv=None):
     ap.add_argument("--fruit", type=int, default=60)
     ap.add_argument("--nA", type=int, default=3000)
     ap.add_argument("--out", default=str(ROOT / "data" / "coherence" / "baseline.json"))
+    ap.add_argument("--b-geom", choices=("truth", "prior"), default="truth",
+                    help="ablation: B on the true geometry (as the code was) or on the register's prior-mean geometry")
+    ap.add_argument("--no-b-cut", action="store_true", help="ablation: B does not see the cut force (A has no cut model)")
+    ap.add_argument("--torque-sd", type=float, default=None,
+                    help="ablation: log-sd of the twist-torque reading in world and B (A assumes 0.3, B 0.05)")
+    ap.add_argument("--squeeze-sd", type=float, default=None,
+                    help="ablation: log-sd of the squeeze stiffness reading in world and B (B 0.10; A ~0.2 relative)")
+    ap.add_argument("--perc", type=float, default=None,
+                    help="ablation: outcome misperception rate in world and B (B 0.05; A assumes 0)")
+    ap.add_argument("--sigU", type=float, default=None,
+                    help="override the fruit's own seed-interface factor sd (world and B), e.g. 0.01 = A's idealization")
     a = ap.parse_args(argv)
     th = dict(M.CODE_LAWS)
+    ABL.update(b_geom=a.b_geom, b_cut=not a.no_b_cut)
+    global PMEAN
+    from food import params as PR
+    PMEAN = {k: float(np.mean([PR.sample("avocado", 900000 + j)[k] for j in range(2000)]))
+             for k in ("seed_length", "seed_width_ratio", "diameter_D", "skin_thickness", "length_L")}
+    PMEAN["skin_cut_resistance"] = float(PR.AVOCADO["skin_cut_resistance"][1][1])
+    if a.perc is not None:
+        M.SIG["perc"] = a.perc
+    if a.squeeze_sd is not None:
+        M.SIG["squeeze_k"] = a.squeeze_sd
+    if a.torque_sd is not None:
+        M.SIG["torque"] = a.torque_sd
+    if a.sigU is not None:
+        th["lnsigU"] = float(np.log(a.sigU))
     pop = M.Population(4, fixed=th)
     recs = [run_fruit(i, th, pop, a.nA) for i in range(a.fruit)]
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()

@@ -6,6 +6,17 @@ and each experiment starts as soon as the phase it needs is done. Ontology side:
 `foundation/okf/cram/avocado-krr/` and `L2-conceptual-framework/ontology/avocado-krr-dl.md`; axioms the core must
 satisfy: `L3-logical-axiomatization/axioms/avocado-episode-chronicles-axioms.md` (EC28–EC33).
 
+## Method (author decision 2026-12-07)
+
+Views disagree because of abstractions, idealizations and discretizations. For a correctness proof task, find the
+abstraction that removes the disagreement relevant to the task (its cone of influence), prove under the assertions
+it needs, then check that the assertions are reasonable: (1) they hold in a finer model, (2) the robot's belief
+certifies them (P_B ≥ 1 − b, the proof becomes b-sound), (3) they are monitored at run time (a violation is a
+surprise blaming the view's validity range); and report the **scope** — the share of fruit or belief mass that
+satisfies them, so assertions cannot be strengthened until the proof is vacuous. Assertions are declared before the
+proof. A disagreement no refinement relation explains is a **model conflict**: kept as competing hypotheses, decided
+by evidence, never axiomatized away. Record: `docs/ABSTRACTION_LEDGER.md` (generated from `krr/abstraction_ledger.py`).
+
 ## Requirements: which hypothesis needs which capability
 
 | Hypothesis | Needs from the SDT | Exists | Missing | Phase |
@@ -84,7 +95,7 @@ Two defects found on the way:
    mixture component from its register prior. **Not yet fixed in `geometry_of` itself** (the emulation world uses the
    true value; the default only bites beliefs): a decision for the causal-model code, flagged.
 
-Next in phase 1: the emulator logs lineage and masses at every division and declares read/write sets per rule, with
+Next in phase 1: keep the abstraction ledger current with every proof task (author decision 2026-12-07); the emulator logs lineage and masses at every division and declares read/write sets per rule, with
 designators created by `derive` at each division; then the entity axioms EC28–EC31 checked on simulated runs.
 
 ## Coherence baseline (phase 0, 2026-12-07)
@@ -104,9 +115,13 @@ Reading:
 - At decision time (after the squeeze, before the cut) the two beliefs nearly agree: they share the squeeze table and
   the clean-twist law under the coded laws.
 - After the twist, 26 of 199 fruit contradict on P(clean) (15 by more than 0.2, 12 on opposite sides of 0.8; largest
-  difference 0.58). The cause is a real difference between the views: A reads the twist torque through
-  `avocado_process.seed_adhesion`, B through the causal model's τ law. Two laws for one interface — exactly what one
-  canonical model removes.
+  difference 0.58). **Correction (2026-12-07, ablations in the ledger):** the first reading — two different
+  seed-interface laws — is wrong; A's and B's laws are numerically identical under the coded laws (ratio 1.000).
+  The disagreement comes from **measurement idealizations**: equalizing the squeeze noise, the torque noise and the
+  outcome misperception brings it from 26 to 20 (17 after pitting); geometry, the cut evidence and the per-fruit
+  interface factor change nothing. About 20 contradictions remain unexplained (candidates: A's resampling jitter,
+  particles vs grid, the torque of torn twists). P(clean) is a steep function of ripeness near stage 2.8, so ripeness
+  differences of 0.2 become probability differences of 0.2 there.
 - Brier score of P(clean) before the twist: A 0.073, B 0.064; of P(coat stays in flesh) after pitting: A 0.031,
   B 0.032. Neither belief dominates.
 - Limits: the world is B's own model family (coded laws), which favours B; A's register-only channels (size, colour,

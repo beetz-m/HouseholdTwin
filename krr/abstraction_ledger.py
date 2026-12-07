@@ -1,0 +1,138 @@
+"""The abstraction ledger (author decision 2026-12-07, docs/SDT_CORE_PLAN.md).
+
+Method: views disagree because of abstractions, idealizations and discretizations. For a correctness proof task, find
+the abstraction that removes the disagreement relevant to the task (its cone of influence), prove under the
+assertions that abstraction needs, and then check that those assertions are reasonable. A disagreement that no
+refinement relation explains is a MODEL CONFLICT, kept as competing hypotheses and decided by evidence, never
+axiomatized away.
+
+Every assertion is checked in up to three ways, plus one guard against assumption shopping:
+    finer    holds in a finer model (simulation: refuted exactly by one counterexample, otherwise bounded)
+    belief   certified probability under the robot's belief, P_B(assertion) >= 1 - b (the proof becomes b-sound)
+    monitor  watched at run time; a violation is a surprise that blames the view's validity range
+    scope    the share of the fruit population (or of the belief's mass) that satisfies the assertion;
+             assertions are declared before the proof, never fitted after it
+
+    python -m krr.abstraction_ledger      -> docs/ABSTRACTION_LEDGER.md (generated; edit this file)
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+# view -> (what it is, where, abstraction it makes)
+VIEWS = {
+    "V-table": ("discrete action table (L3)", "ResearchSpace .../scripts/avocado_axioms_eval.py AXIOMS",
+                "fluents and outcome branches instead of continuous state; damage fluents projected out of the theorem "
+                "graph; quarters lifted in order"),
+    "V-scm": ("causal model + its belief (B)", "food/avocado_scm.py, food/avocado_emulation.py",
+              "laws as parametric hypotheses; per-fruit mechanism factors U_G, U_tau; event-level outcomes, no flows"),
+    "V-register": ("register particle filter (A)", "food/avocado_belief.py",
+                   "adhesion a function of ripeness only; measurement errors absorb what the laws leave out"),
+    "V-template": ("scene-graph template, MuJoCo/PhysX", "food/avocado_sgt.py, food/sgt_writers.py",
+                   "rigid pieces joined by breakable bonds; no fracture physics"),
+    "V-render": ("renderer (expected images)", "scripts/render_items.py",
+                 "appearance of template states for a given camera"),
+    "V-core": ("SDT core belief", "food/avocado_core.py",
+               "geometry filter x causal model as a mixture over geometry draws"),
+}
+
+# id -> view, assertion, kind, finer, belief, monitor, scope, status, note
+#   kind: abstraction | idealization | discretization | model-conflict
+#   status: holds | false | unchecked | conflict | partly
+ASSERTIONS = {
+    "A-exist": ("V-table", "a piece exists exactly as EC3b says (fruit as remainder until the last lift; slicing "
+                "consumes the half)", "abstraction",
+                "EC28-EC30 on the physics state graph: hold (the earlier EC3b failed all three)", "-", "-",
+                "all states of the action table", "holds",
+                "revised 2026-12-07 after the checks refuted the earlier rule"),
+    "A-project": ("V-table", "damage fluents can be projected out of the theorem graph",
+                  "abstraction", "syntactic: no precondition and no prohibition reads them", "-", "-", "all", "holds",
+                  "re-check whenever a precondition or prohibition changes"),
+    "A-geom-known": ("V-scm", "the fruit's geometry is known", "idealization",
+                     "core_eval: B's 90 % ripeness coverage after pitting 0.93 on true geometry, 0.85 on prior "
+                     "geometry", "not available to a robot: geometry is hidden until measured", "-", "-", "false",
+                     "replaced in the core by estimation (calliper, scale, seed length) with a geometry mixture"),
+    "A-skin-cut": ("V-scm", "skin cut resistance is 2.25 N/mm (geometry_of default)", "idealization",
+                   "register: random, lognormal median 0.45 N/mm (ANALOGUE); core v1 coverage 0.71 with the default",
+                   "-", "-", "-", "false", "core draws it per component; the default in geometry_of is still there"),
+    "A-sigU-0": ("V-register", "seed adhesion is a function of ripeness (no per-fruit factor)", "idealization",
+                 "world model has sd 0.3 (log); removing it changes the A/B contradictions 26 -> 28 of 199",
+                 "-", "-", "-", "false", "false in the world model, but not what makes A and B disagree"),
+    "A-torque-30": ("V-register", "twist-torque readings have 30 % error (vs 5 % in B)", "idealization",
+                    "equalizing it leaves the contradictions at 26", "-", "-", "-", "partly",
+                    "an error budget that absorbs model error; not a sensor property"),
+    "A-squeeze-20": ("V-register", "squeeze stiffness has about 20 % error (vs 10 % log in B)", "idealization",
+                     "equalizing it narrows the ripeness gap after the squeeze 0.21 -> 0.13; twist contradictions "
+                     "unchanged", "-", "-", "-", "partly", ""),
+    "A-perc-0": ("V-register", "the robot never misperceives an outcome (B: 5 %)", "idealization",
+                 "removing misperception from world and B: contradictions 26 -> 21", "-", "-", "-", "partly", ""),
+    "A-laws-same": ("V-register", "A's twist laws equal B's (seed adhesion, torque, clean twist) under the coded laws",
+                    "abstraction", "checked numerically: ratio 1.000 at every ripeness 1-5", "-", "-", "all", "holds",
+                    "the phase-0 disagreement is NOT a law conflict (corrected 2026-12-07)"),
+    "A-bond-cap": ("V-template", "a bond breaks when the load reaches its capacity", "abstraction",
+                   "MuJoCo 76/76 configurations consistent; twist breaks at 1.01 x capacity", "-", "-",
+                   "the 76 template configurations", "holds", ""),
+    "A-no-fracture": ("V-template", "process laws stand in for fracture (cut, peel, scrape outcomes)",
+                      "abstraction", "no finer model in the twin", "-", "-", "-", "unchecked",
+                      "theorems about these outcomes are theorems about the law emulator"),
+    "A-render-valid": ("V-render", "an expected image is valid for the observation (accept/reject thresholds)",
+                       "abstraction", "evaluation used the same renderer (circular)", "-", "-", "-", "unchecked", ""),
+    "A-channels-indep": ("V-core", "geometry and mechanical evidence are conditionally independent given the fruit",
+                         "abstraction", "merge of two logs = full log (test)", "-", "-", "all", "holds",
+                         "an assumption of the measurement models, not of the world"),
+    "A-mixture": ("V-core", "64 geometry draws represent the geometry posterior for the mechanical answers",
+                  "discretization", "effective sample size 9-23 on spot checks; coverage 0.93 (core_eval)", "-", "-",
+                  "-", "partly", "watch the effective sample size per fruit"),
+}
+
+CONFLICTS = {
+    "C-clean-law": ("V-scm", "two hypotheses for clean release: ripeness threshold (H_clean A) vs interface mechanics "
+                    "(H_clean B)", "kept in the belief as law hypotheses; decided by evidence (real fruit)"),
+    "C-tau-law": ("V-scm", "two hypotheses for the interface strength: power law in modulus (H_tau A) vs logistic in "
+                  "ripeness (H_tau B)", "kept in the belief as law hypotheses; decided by evidence (real fruit)"),
+}
+
+# proof or comparison task -> assertions it rests on, result, note
+TASKS = {
+    "EC-T1..T11 (chronicle theorems)": (["A-exist", "A-project"], "all hold on the action table",
+                                        "domain theorems; relative to the action table"),
+    "Coherence A vs B (phase 0)": (["A-laws-same", "A-sigU-0", "A-torque-30", "A-squeeze-20", "A-perc-0",
+                                    "A-geom-known"],
+                                   "26 -> 20 contradictions of 199 when the measurement idealizations are equalized",
+                                   "about 20 unexplained: candidates A's resampling jitter, particle vs grid "
+                                   "representation, the torque of torn twists (B uses it, A not)"),
+    "Core calibration (phase 1 step 1)": (["A-channels-indep", "A-mixture", "A-skin-cut", "A-geom-known"],
+                                          "coverage 0.93 with estimated geometry",
+                                          "replaced the two false assertions by estimation"),
+    "Route certification (krr/verdict)": (["A-bond-cap", "A-no-fracture", "C-clean-law", "C-tau-law"],
+                                          "certified relative to the belief (Prop. 1)",
+                                          "adequacy to real fruit unmeasured"),
+}
+
+
+def table():
+    rows = ["| id | view | assertion | kind | finer model | belief | monitor | scope | status | note |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for k, (v, a, kind, fin, bel, mon, sc, st, note) in ASSERTIONS.items():
+        rows.append(f"| {k} | {v} | {a} | {kind} | {fin} | {bel} | {mon} | {sc} | **{st}** | {note} |")
+    return "\n".join(rows)
+
+
+def main():
+    lines = ["# Abstraction ledger (generated by `python -m krr.abstraction_ledger`; edit `krr/abstraction_ledger.py`)",
+             "", __doc__.split("\n\n")[1].strip(), "", "## Views", "",
+             "| id | view | where | abstraction |", "| --- | --- | --- | --- |"]
+    lines += [f"| {k} | {a} | `{b}` | {c} |" for k, (a, b, c) in VIEWS.items()]
+    lines += ["", "## Assertions", "", table(), "", "## Model conflicts (not axiomatized away)", "",
+              "| id | view | conflict | treatment |", "| --- | --- | --- | --- |"]
+    lines += [f"| {k} | {v} | {c} | {t} |" for k, (v, c, t) in CONFLICTS.items()]
+    lines += ["", "## Tasks and the assertions they rest on", "", "| task | rests on | result | note |",
+              "| --- | --- | --- | --- |"]
+    lines += [f"| {k} | {', '.join(a)} | {r} | {n} |" for k, (a, r, n) in TASKS.items()]
+    out = Path(__file__).resolve().parents[1] / "docs" / "ABSTRACTION_LEDGER.md"
+    out.write_text("\n".join(lines) + "\n")
+    print(out)
+
+
+if __name__ == "__main__":
+    main()
