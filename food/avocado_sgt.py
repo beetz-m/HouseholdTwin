@@ -291,10 +291,11 @@ def configuration(S, inst=None, n_slices=4):
     torn = "TornFlesh(HalfB)" in S
     for side, P in (("a", "HalfA"), ("b", "HalfB")):
         if f"Sliced({P})" in S:
-            peeled = "Peeled(Slice1)" in S
-            for j in range(1, n_slices + 1):
-                pieces.append(Piece(f"{P}_Slice{j}", dict(slice=(side, j), testa="piece" if testa_in else "none", peeled=peeled),
-                                    _slice_meshes(side, j, testa_in, peeled), None, sorted(x for x in S if "Slice" in x)))
+            for j in range(1, n_slices + 1):              # each slice carries its own peel (named by its half; the
+                q = f"{P}_Slice{j}"                       # generic Slice1 was a false abstraction, A-generic-slice)
+                peeled = f"Peeled({q})" in S
+                pieces.append(Piece(q, dict(slice=(side, j), testa="piece" if testa_in else "none", peeled=peeled),
+                                    _slice_meshes(side, j, testa_in, peeled), None, sorted(x for x in S if f"({q})" in x)))
             continue
         if side == "a":
             if seed_in:
@@ -530,7 +531,7 @@ TOKENS = {
                        prohibited=["slicing a piece with the seed in it"]),
     "PeelSkin": dict(mode="EVENT", step="PeelSkin", template="PeelSkinTemplate", corridor="InterfaceLoadCorridor",
                      law="avocado_vignette.peel_skin",
-                     params={"piece": ("-", "Q1", None, "L3 piece (Q1..Q4 or Slice1)"),
+                     params={"piece": ("-", "Q1", None, "L3 piece (Q1..Q4 or HalfA_Slice1 .. HalfB_Slice4)"),
                              "feedback": ("bool", True, None, "switch angle / spoon on flesh seen on the skin")},
                      loads=["SkinFleshBond"], lower="LimitReached", upper=["StripBreak", "BulkTear"],
                      telos="PeelTelos", prohibited=[]),
@@ -570,10 +571,14 @@ def enabled_tokens(S):
     cand += [("LiftQuarter", dict(k=lifted + 1))] if lifted < 4 else []
     cand += [("PitQuarter", dict(k=k)) for k in range(1, 5)]
     cand += [("SlicePiece", dict(piece=p)) for p in ("HalfA", "HalfB")]
-    cand += [("PeelSkin", dict(piece=p, switches=[])) for p in ("Q1", "Q2", "Q3", "Q4", "Slice1")]
+    cand += [("PeelSkin", dict(piece=p, switches=[])) for p in ("Q1", "Q2", "Q3", "Q4")]
+    for P in ("HalfA", "HalfB"):                          # slices are peeled in order within their half (symmetry,
+        nxt = next((j for j in range(1, 5) if f"Peeled({P}_Slice{j})" not in S), None)   # as quarters are lifted)
+        if nxt is not None:
+            cand.append(("PeelSkin", dict(piece=f"{P}_Slice{nxt}", switches=[])))
     for a, at in cand:
         if AX[a]["pre"](set(S), at):
-            if a == "PeelSkin" and not l3().exists(at["piece"], set(S)) and not at["piece"].startswith("Slice"):
+            if a == "PeelSkin" and not l3().exists(at["piece"], set(S)):
                 continue
             out.append((a, at))
     return out

@@ -107,19 +107,22 @@ simulated step. `tools/lineage_eval.py` → `data/lineage/report.json`; tests `t
 
 | Check | Result |
 | --- | --- |
-| bond-graph entities vs the L3 existence rule EC3b, all 316 reachable states | 316 / 316 agree (after the revision below) |
-| EC28–EC31 over all 1903 reachable transitions | 1887 hold; 16 fail, all from the generic slice |
-| 60 episodes with the template's laws (1800 steps): EC28–EC31 on 404 divisions | 403 / 404 (the generic slice) |
-| designators: 444 derived at divisions, 228 persisted through change of matter (E7) | lineage = material lineage, no cycles, every entity has one |
+| bond-graph entities vs the L3 existence rule EC3b, all reachable states | 438 / 438 agree (after both fixes below) |
+| EC28–EC31 over all reachable transitions | 2649 / 2649 hold (before the slice fix: 1887 / 1903) |
+| 60 episodes with the template's laws (1800 steps): EC28–EC31 on the divisions | 390 / 390 (before: 403 / 404) |
+| designators: 488 derived at divisions, 200 persisted through change of matter (E7) | lineage = material lineage, no cycles, every entity has one |
 | frame contract (declared write sets) | 0 violations in 1800 steps |
 
 Found by comparing with the finer model (the method):
 1. **EC3b revised a second time** (L3 evaluator): the third quarter's lift divides the remainder into the third and
    the fourth quarter (the fourth carries the seed); before, the fruit was said to exist until the last lift, which
    moves material without dividing anything. The L3 theorems and classes are unchanged (one more physics state).
-2. **The generic slice is a false abstraction** (A-generic-slice): one `Slice1` for both halves lets `Peeled(Slice1)`
-   mark the other half's later slices peeled, and their skin belongs to no piece. Fix proposed: slice names per half
-   in the L3 action table — it touches the recorded episodes, so it is a separate step.
+2. **The generic slice was a false abstraction** (A-generic-slice): one slice name for both halves let one half's
+   peel mark the other half's slices peeled, and their skin belonged to no piece. **Fixed** (A-slice-by-half): slices
+   are named by their half in the L3 action table, the chronicle evaluator and the template, each slice carries its
+   own peel. The same fix found that the episode reconstruction served the torn-twist episodes' slices as
+   `Serve(HalfA, HalfB)`; served as slices, the four episodes classify as **repaired** again (they had briefly been
+   called incoherent, and I had wrongly blamed the runner).
 
 Next in phase 1: the masses of the twin's pieces against the explorer's `PieceDerivation` shares; then phase 2
 (the projection service with reasons over all 13 decision points, the chronicle extractor, the motion lab).

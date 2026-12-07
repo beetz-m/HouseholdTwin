@@ -77,8 +77,7 @@ def _entity_name(bodies):
     if not flesh:
         return "Seed"
     if len(flesh) == 1:
-        b = flesh[0]
-        return "Slice1" if "_Slice" in b else b
+        return flesh[0]
     if all(b.startswith("Q") for b in flesh) or set(flesh) == {"HalfA", "HalfB"}:
         return "Avocado"                     # bonded halves or bonded unlifted quarters: the fruit (remainder)
     return "+".join(flesh)                   # unexpected: reported by the agreement check
@@ -98,7 +97,7 @@ def entities(inst, G, S):
 
 
 def l3_names(ents):
-    """Entity names as L3 counts them: slices collapse into one generic slice, the seed is not an L3 piece."""
+    """Entity names as L3 counts them (slices by their half; the seed is not an L3 piece)."""
     return {e["name"] for e in ents if e["name"] != "Seed"}
 
 

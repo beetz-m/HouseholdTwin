@@ -50,10 +50,16 @@ ASSERTIONS = {
                            "agrees with the L3 existence rule EC3b in 316/316 reachable states (after EC3b's second "
                            "revision: the third lift divides the remainder into Q3 and Q4)", "-", "-",
                            "all reachable template states", "holds", "tools/lineage_eval.py part A"),
-    "A-generic-slice": ("V-table", "one generic slice piece 'Slice1' stands for the slices of both halves", "abstraction",
-                        "template: Peeled(Slice1) marks the other half's later slices peeled; their skin (14.2 g) "
-                        "belongs to no piece - EC28/EC31 fail in 16 of 1903 transitions", "-", "-", "-", "false",
-                        "fix proposed: slice names per half in the L3 action table (touches the recorded episodes)"),
+    "A-generic-slice": ("V-table", "one generic slice piece stands for the slices of both halves", "abstraction",
+                        "template: one half's peel marked the other half's later slices peeled; their skin (14.2 g) "
+                        "belonged to no piece - EC28/EC31 failed in 16 of 1903 transitions", "-", "-", "-", "false",
+                        "replaced 2026-12-07 by A-slice-by-half"),
+    "A-slice-by-half": ("V-table", "slices are named by their half (HalfA_Slice1 .. HalfB_Slice4) and exist once that "
+                        "half is sliced", "abstraction",
+                        "template: 438/438 states agree with L3, EC28-EC31 hold in 2649/2649 transitions and 390/390 "
+                        "simulated divisions", "-", "-", "all reachable template states", "holds",
+                        "recorded slices are assigned to halves in slicing order; the four torn -> slices episodes "
+                        "classify as repaired again"),
     "A-frame-template": ("V-template", "each update rule writes only its declared TemplateState cells "
                          "(food/avocado_lineage.RULES)", "abstraction",
                          "0 violations in 1800 simulated steps with the real laws (60 episodes)", "-",
@@ -125,11 +131,11 @@ TASKS = {
                                    "posterior - candidates: the torque of torn twists (B uses it, A not), lognormal vs "
                                    "Gaussian torque likelihood. Contradicting fruit lie at true ripeness 2.3-3.6, where "
                                    "P(clean) is steep"),
-    "Entities, lineage, mass (phase 1 step 2)": (["A-entity-component", "A-exist", "A-generic-slice",
+    "Entities, lineage, mass (phase 1 step 2)": (["A-entity-component", "A-exist", "A-slice-by-half",
                                                   "A-frame-template"],
-                                                 "EC28-EC31 hold in 1887/1903 template transitions and 403/404 simulated "
+                                                 "EC28-EC31 hold in 2649/2649 template transitions and 390/390 simulated "
                                                  "divisions; designator lineage = material lineage, no cycles",
-                                                 "all failures are the generic slice"),
+                                                 "after replacing the generic slice (A-generic-slice false)"),
     "Core calibration (phase 1 step 1)": (["A-channels-indep", "A-mixture", "A-skin-cut", "A-geom-known"],
                                           "coverage 0.93 with estimated geometry",
                                           "replaced the two false assertions by estimation"),

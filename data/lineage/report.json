@@ -1,32 +1,25 @@
 {
  "about": "SDT core phase 1 step 2: entities, lineage, mass and designators on the template (tools/lineage_eval.py). SIMULATION, instance avocado_4.",
- "commit": "1f65a3e",
+ "commit": "ef7b6a2",
  "A": {
-  "states": 316,
+  "states": 438,
   "l3_disagree": 0,
   "disagree_examples": [],
-  "transitions": 1903,
-  "fails": {
-   "EC28_owned": 16,
-   "EC31_mass": 16
-  },
-  "causes": {
-   "generic slice: Peeled(Slice1) marks the other half's new slices peeled": 16
-  }
+  "transitions": 2649,
+  "fails": {},
+  "causes": {}
  },
  "BC": {
   "episodes": 60,
   "stats": {
    "steps": 1800,
-   "EC28_owned_ok": 403,
-   "EC29_division_ok": 404,
-   "EC30_parent_existed_ok": 404,
-   "EC31_mass_ok": 403,
-   "designators_persisted_through_matter_change": 228,
-   "designators_derived": 444,
-   "lineages_ok": 396,
-   "EC28_owned_fail": 1,
-   "EC31_mass_fail": 1
+   "EC28_owned_ok": 390,
+   "EC29_division_ok": 390,
+   "EC30_parent_existed_ok": 390,
+   "EC31_mass_ok": 390,
+   "designators_persisted_through_matter_change": 200,
+   "designators_derived": 488,
+   "lineages_ok": 424
   },
   "frame_violations": [],
   "n_frame_violations": 0,
@@ -49,35 +42,35 @@
       "HalfA"
      ],
      [
-      "Slice1",
+      "HalfA_Slice1",
       "HalfA"
      ],
      [
-      "Slice1",
+      "HalfA_Slice2",
       "HalfA"
      ],
      [
-      "Slice1",
+      "HalfA_Slice3",
       "HalfA"
      ],
      [
-      "Slice1",
+      "HalfA_Slice4",
       "HalfA"
      ],
      [
-      "Slice1",
+      "HalfB_Slice1",
       "HalfB"
      ],
      [
-      "Slice1",
+      "HalfB_Slice2",
       "HalfB"
      ],
      [
-      "Slice1",
+      "HalfB_Slice3",
       "HalfB"
      ],
      [
-      "Slice1",
+      "HalfB_Slice4",
       "HalfB"
      ]
     ],
@@ -86,7 +79,35 @@
       "d2",
       "d1"
      ],
-     "Slice1": [
+     "HalfA_Slice1": [
+      "d2",
+      "d1"
+     ],
+     "HalfA_Slice2": [
+      "d2",
+      "d1"
+     ],
+     "HalfA_Slice3": [
+      "d2",
+      "d1"
+     ],
+     "HalfA_Slice4": [
+      "d2",
+      "d1"
+     ],
+     "HalfB_Slice1": [
+      "d3",
+      "d1"
+     ],
+     "HalfB_Slice2": [
+      "d3",
+      "d1"
+     ],
+     "HalfB_Slice3": [
+      "d3",
+      "d1"
+     ],
+     "HalfB_Slice4": [
       "d3",
       "d1"
      ]
@@ -94,6 +115,93 @@
    },
    {
     "episode": 1,
+    "derivations": [
+     [
+      "HalfA",
+      "Avocado"
+     ],
+     [
+      "HalfB",
+      "Avocado"
+     ],
+     [
+      "Seed",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice1",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice2",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice3",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice4",
+      "HalfA"
+     ],
+     [
+      "HalfB_Slice1",
+      "HalfB"
+     ],
+     [
+      "HalfB_Slice2",
+      "HalfB"
+     ],
+     [
+      "HalfB_Slice3",
+      "HalfB"
+     ],
+     [
+      "HalfB_Slice4",
+      "HalfB"
+     ]
+    ],
+    "final": {
+     "Seed": [
+      "d14",
+      "d13"
+     ],
+     "HalfA_Slice1": [
+      "d14",
+      "d13"
+     ],
+     "HalfA_Slice2": [
+      "d14",
+      "d13"
+     ],
+     "HalfA_Slice3": [
+      "d14",
+      "d13"
+     ],
+     "HalfA_Slice4": [
+      "d14",
+      "d13"
+     ],
+     "HalfB_Slice1": [
+      "d15",
+      "d13"
+     ],
+     "HalfB_Slice2": [
+      "d15",
+      "d13"
+     ],
+     "HalfB_Slice3": [
+      "d15",
+      "d13"
+     ],
+     "HalfB_Slice4": [
+      "d15",
+      "d13"
+     ]
+    }
+   },
+   {
+    "episode": 2,
     "derivations": [
      [
       "Q1",
@@ -118,79 +226,20 @@
     ],
     "final": {
      "Q1": [
-      "d13"
+      "d25"
      ],
      "Q2": [
-      "d13"
+      "d25"
      ],
      "Q3": [
-      "d13"
+      "d25"
      ],
      "Q4": [
-      "d13"
+      "d25"
      ],
      "Seed": [
-      "d17",
-      "d13"
-     ]
-    }
-   },
-   {
-    "episode": 2,
-    "derivations": [
-     [
-      "HalfA",
-      "Avocado"
-     ],
-     [
-      "HalfB",
-      "Avocado"
-     ],
-     [
-      "Seed",
-      "HalfA"
-     ],
-     [
-      "Slice1",
-      "HalfB"
-     ],
-     [
-      "Slice1",
-      "HalfB"
-     ],
-     [
-      "Slice1",
-      "HalfB"
-     ],
-     [
-      "Slice1",
-      "HalfB"
-     ],
-     [
-      "Slice1",
-      "HalfA"
-     ],
-     [
-      "Slice1",
-      "HalfA"
-     ],
-     [
-      "Slice1",
-      "HalfA"
-     ],
-     [
-      "Slice1",
-      "HalfA"
-     ]
-    ],
-    "final": {
-     "Seed": [
-      "d20",
-      "d19"
-     ],
-     "Slice1": [
-      "d20",
-      "d19"
+      "d29",
+      "d25"
      ]
     }
    }

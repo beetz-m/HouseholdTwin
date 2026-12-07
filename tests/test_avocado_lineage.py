@@ -41,12 +41,19 @@ def test_third_lift_divides_the_remainder(ig):
     assert r["EC29_division"] and r["EC31_mass"]
 
 
+def test_slices_belong_to_their_half(ig):
+    inst, G = ig
+    pre = frozenset({"Apart(HalfA,HalfB)", "SeedOut(HalfA)", "Sliced(HalfA)", "Peeled(HalfA_Slice1)"})
+    r = LN.transition(inst, G, pre, pre | {"Sliced(HalfB)"}, "SlicePiece")   # was the generic-slice defect
+    assert r["EC28_owned"] and r["EC31_mass"] and sorted(r["created"]) == [f"HalfB_Slice{j}" for j in range(1, 5)]
+
+
 def test_undeclared_removal_is_caught(ig):
     inst, G = ig
-    pre = frozenset({"Apart(HalfA,HalfB)", "SeedOut(HalfA)", "Sliced(HalfA)", "Peeled(Slice1)"})
-    post = pre | {"Sliced(HalfB)"}
-    r = LN.transition(inst, G, pre, post, "SlicePiece")        # the generic-slice defect: HalfB's skin vanishes
+    pre = frozenset({"Apart(HalfA,HalfB)", "SeedOut(HalfA)", "Sliced(HalfA)"})
+    r = LN.transition(inst, G, pre, pre | {"Peeled(HalfA_Slice1)"}, "SlicePiece")   # skin gone without a peel
     assert not r["EC28_owned"] and "skin" in r["undeclared_removal_g"]
+    assert LN.transition(inst, G, pre, pre | {"Peeled(HalfA_Slice1)"}, "PeelSkin")["EC28_owned"]
 
 
 def test_frame_contract():
