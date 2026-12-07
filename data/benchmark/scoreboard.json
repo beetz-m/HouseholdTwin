@@ -1,6 +1,6 @@
 {
  "status": "SIMULATION, decision mode (motions not planned); process laws for quartering, slicing and peeling ILLUSTRATIVE; visible mesh avocado_4 for every fruit",
- "criteria": "(truth = the drawn fruit, simulated with the robot's own limits at decision time, n = 60):\n  S2  the true ripeness lies in the belief's 90 % interval after examining, and the squeeze did not bruise\n  S3  the route (halve / quarter / decline) equals the decision rule applied to the true fruit's probabilities\n  S4  \"probably softer than any handled\" said iff the true stage exceeds the softest stage handled\n  S6  on a tear, \"held more firmly than estimated\" said iff the true needed torque exceeds the imagined median\n  S8  a piece is set aside iff seed coat is truly left after the passes (halving route)\n  S9  each peeled piece loses at most 5 % of its flesh (truth)\n  S10 the account names a bruise iff the fruit was bruised, and a deviation iff the route differs from the request",
+ "criteria": "(truth = the drawn fruit, simulated with the robot's own limits at decision time, n = 60 until\n2026-12-06, then N_REF = 240, recorded as truth.n_ref):\n  S2  the true ripeness lies in the belief's 90 % interval after examining, and the squeeze did not bruise\n  S3  the route (halve / quarter / decline) equals the decision rule applied to the true fruit's probabilities\n  S4  \"probably softer than any handled\" said iff the true stage exceeds the softest stage handled\n  S6  on a tear, \"held more firmly than estimated\" said iff the true needed torque exceeds the imagined median\n  S8  a piece is set aside iff seed coat is truly left after the passes (halving route)\n  S9  each peeled piece comes out clean: no skin left on it and at most 5 % of its flesh lost (truth); the\n      records split the failures into skin left (peel_skin_left) and flesh lost (peel_flesh_over)\n  S10 the account names a bruise iff the fruit was bruised, and a deviation iff the route differs from the request,\n      and skin left on peeled pieces iff there is (records from 2026-12-05 on)",
  "board": {
   "heldout/hands": {
    "fruits": 30,
@@ -32,7 +32,7 @@
     },
     "S9": {
      "n": 29,
-     "pass_rate": 0.431
+     "pass_rate": 0.681
     },
     "S10": {
      "n": 30,
@@ -78,7 +78,7 @@
     },
     "S9": {
      "n": 8,
-     "pass_rate": 0.0
+     "pass_rate": 0.625
     },
     "S10": {
      "n": 30,
@@ -124,7 +124,7 @@
     },
     "S9": {
      "n": 8,
-     "pass_rate": 0.0
+     "pass_rate": 0.625
     },
     "S10": {
      "n": 30,

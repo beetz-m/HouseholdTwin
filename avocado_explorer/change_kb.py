@@ -101,7 +101,7 @@ PHRASE = [("Whole(Avocado)", "whole"), ("PartlyScored(Avocado)", "partly scored"
           ("SeedOut(HalfA)", "pitted"), ("TestaIn(Cavity)", "coat sheets in the cavity"),
           ("PartlyQuartered(Avocado)", "partly quartered"), ("Quartered(Avocado)", "quartered"),
           ("SeedIn(Q4)", "seed in quarter 4"), ("SeedOut(Q4)", "quarter 4 pitted"),
-          ("Sliced(HalfA)", "half a sliced"), ("Sliced(HalfB)", "half b sliced"), ("Peeled(Slice1)", "slices peeled")]
+          ("Sliced(HalfA)", "half a sliced"), ("Sliced(HalfB)", "half b sliced")]
 
 
 def data():
@@ -119,6 +119,10 @@ def config_label(fluents) -> str:
     peeled = sorted(x[7:9] for x in f if x.startswith("Peeled(Q"))
     if peeled:
         words.append("quarters " + ", ".join(q[1] for q in peeled) + " peeled")
+    for h in ("A", "B"):                     # slices are named by their half (HalfA_Slice1 .. HalfB_Slice4)
+        js = sorted(x.split("_Slice")[1][0] for x in f if x.startswith(f"Peeled(Half{h}_Slice"))
+        if js:
+            words.append(f"half {h.lower()} slices " + ", ".join(js) + " peeled")
     return ", ".join(words) or "whole"
 
 
