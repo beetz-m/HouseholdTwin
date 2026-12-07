@@ -61,6 +61,7 @@ DATA = [  # (property, domain, range)
     ("atomBound", "ProjectedAtom", XSD.double), ("atomDraws", "ProjectedAtom", XSD.integer),
     ("atomLevel", "ProjectedAtom", XSD.double), ("atomLooks", "ProjectedAtom", XSD.integer),
     ("atomKind", "ProjectedAtom", XSD.string), ("beliefVersion", "ProjectedAtom", XSD.string),
+    ("undeterminedReason", "ProjectedAtom", XSD.string), ("atomDrawsNeeded", "ProjectedAtom", XSD.integer),
 ]
 DEFINED = [
     ("AdmissibleRoute", "A route whose imagined P(stuck) and P(torn) stay within the mission's bounds.",
@@ -164,8 +165,9 @@ def abox(g: Graph, d: dict) -> Graph:
         for prop, key, dt in (("atomPredicate", "predicate", S), ("atomSubject", "subject", S), ("verdict", "verdict", S),
                               ("atomEstimate", "estimate", Dd), ("atomLower", "lo", Dd), ("atomUpper", "hi", Dd),
                               ("atomBound", "bound", Dd), ("atomDraws", "n", I), ("atomLevel", "alpha", Dd),
-                              ("atomLooks", "looks", I), ("atomKind", "kind", S), ("beliefVersion", "belief_version", S)):
-            lit(n, prop, a.get(key), dt)
+                              ("atomLooks", "looks", I), ("atomKind", "kind", S), ("beliefVersion", "belief_version", S),
+                              ("undeterminedReason", "reason", S), ("atomDrawsNeeded", "n_needed", I)):
+            lit(n, prop, None if a.get(key) == "" else a.get(key), dt)   # no reason for a definite atom
     for v in d.get("request", []):
         n = ind(f"request_{v['name']}", "RequestVariable", f"request: {v['name']}")
         lit(n, "variableName", v["name"], S), lit(n, "changesPlan", bool(v["changes"]), B)

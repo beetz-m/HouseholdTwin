@@ -145,3 +145,36 @@ def test_abstraction_ledger_is_consistent():
     for task, (refs, _, _) in L.TASKS.items():
         for r in refs:
             assert r in L.ASSERTIONS or r in L.CONFLICTS, (task, r)
+
+
+def test_pooled_refinement_keeps_the_error_bound():
+    """Pooling the looks (union bound, no independence needed): wrong definite verdicts at most alpha, with the true
+    probability just past the bound (the hardest case)."""
+    import numpy as np
+    from krr import verdict as V
+    rng = np.random.default_rng(11)
+    p_true, b, alpha, wrong, reps = 0.06, 0.05, 0.05, 0, 600
+    for _ in range(reps):
+        a = V.refine_many(lambda n, j: {"x": (int(rng.binomial(n, p_true)), n)}, {"x": b}, "s", n1=80, max_looks=4,
+                          alpha=alpha, pooled=True)["x"]
+        wrong += a.verdict is V.Verdict.TRUE                    # certified within the bound although p > b
+    assert wrong / reps <= alpha
+
+
+def test_undetermined_reasons():
+    from krr import verdict as V
+    assert V.undetermined_reason(39, 1000, 0.05, 0.003)[0] == "budget"
+    assert V.undetermined_reason(50, 1000, 0.05, 0.003) == ("belief", 0)
+    r, need = V.undetermined_reason(25, 640, 0.05, 0.0016)
+    assert r == "budget" and 1000 < need < 10000
+
+
+def test_extra_looks_decide_a_budget_atom():
+    import numpy as np
+    from krr import verdict as V
+    rng = np.random.default_rng(3)
+    cnt = lambda n, j: {"x": (int(rng.binomial(n, 0.039)), n)}   # noqa: E731  (the hands quarter atom)
+    short = V.refine_many(cnt, {"x": 0.05}, "s", n1=80, max_looks=4, extra_looks=0)["x"]
+    assert short.verdict is V.Verdict.UNKNOWN and short.reason == "budget"
+    long_ = V.refine_many(cnt, {"x": 0.05}, "s", n1=80, max_looks=4, extra_looks=3, n_cap=20000)["x"]
+    assert long_.verdict is V.Verdict.TRUE and long_.n <= 20000

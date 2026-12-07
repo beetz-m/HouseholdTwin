@@ -206,7 +206,10 @@ def force_facts(node, forces=(4.0, 3.0, 2.0, 1.5, 1.0), kr=None) -> list[dict]:
 
 
 def register_routes(kr, count_halve, count_quarter, n1=(120, 80), max_looks=4, alpha=0.05):
-    """Make withinStuckBound / withinTornBound of the two routes computable atoms (docs/KRR_SEMANTICS.md §6, §10):
+    """Make withinStuckBound / withinTornBound of the two routes computable atoms (docs/KRR_SEMANTICS.md §6, §10).
+    Since 2026-12-07 the refinement pools its looks and, for an atom undetermined for lack of draws ('budget'),
+    continues up to AVOCADO_REFINE_EXTRA (3) more looks within AVOCADO_REFINE_CAP (10000) draws; an atom at the bound
+    ('belief') stops with that reason. AVOCADO_REFINE_POOLED=0 / EXTRA=0 reproduce the 2026-12-06 arm.
     evaluated by sequential projection the first time a query needs them at the current belief version.
     ``count_<route>(n, j)`` -> {"withinStuckBound": (k_stuck, n), "withinTornBound": (k_torn, n)} for a fresh sample of
     n imagined fruit (seed j). The route individuals carry the verdicts (undetermined = not asserted) and the
@@ -227,7 +230,10 @@ def register_routes(kr, count_halve, count_quarter, n1=(120, 80), max_looks=4, a
             from krr import point_atom
             c = count(n, 1)
             return {p: point_atom(p, subject, *c[p], b) for p, b in bounds.items()}
-        return refine_many(count, bounds, subject, n1=n, max_looks=max_looks, alpha=alpha)
+        return refine_many(count, bounds, subject, n1=n, max_looks=max_looks, alpha=alpha,
+                           pooled=os.environ.get("AVOCADO_REFINE_POOLED", "1") == "1",
+                           extra_looks=int(os.environ.get("AVOCADO_REFINE_EXTRA", "3")),
+                           n_cap=int(os.environ.get("AVOCADO_REFINE_CAP", "10000")))
 
     def on_result(subject, atoms):
         route = subject.removeprefix("route_")

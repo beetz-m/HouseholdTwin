@@ -557,13 +557,16 @@ def choose_route(k, S):
                     "most 0.6)")
         u = a_s if a_s.verdict.value == "undetermined" else a_t
         what = "not come apart" if u is a_s else "tear the flesh"
+        tail = (" - the fruit sits at my limit, only a measurement or your word can settle it" if u.reason == "belief"
+                else f" - about {u.n_needed} imagined fruit would settle it" if u.reason == "budget" else "")
         return (f"perhaps {what}: I cannot tell whether the chance stays within my limit of {u.bound:g} "
-                f"(between {u.lo:.2f} and {u.hi:.2f} after {u.n} imagined fruit)")
+                f"(between {u.lo:.2f} and {u.hi:.2f} after {u.n} imagined fruit{tail})")
     S.cur["cause"] = why("halve" if ph["torn"] + ph["stuck"] <= pq["torn"] + pq["stuck"] else "quarter")
     S.fact("designator " + d.text().replace("\n", " ") + f" -> {g}")
     if undetermined and not g.get("route"):
-        S.fact(f"policy: route(s) {undetermined} undetermined after refinement -> treated as not admissible "
-               "(safety default)")
+        reasons = {r: sorted({a.reason for a in A[r].values() if a.verdict.value == "undetermined"}) for r in undetermined}
+        S.fact(f"policy: route(s) {undetermined} undetermined after refinement (reasons {reasons}: budget = more "
+               "draws would decide, belief = at the bound, measure or ask) -> treated as not admissible (safety default)")
     route = g.get("route")
     if route == "quarter":
         S.cur["cause"] = why("halve")
