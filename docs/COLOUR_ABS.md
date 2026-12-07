@@ -92,6 +92,16 @@ training distribution (seeds 100000 + 10 x fruit seed + look: no training or tes
 true 4.1 -> belief 2.81 ± 1.04 to 3.72 ± 0.55; true 1.65 -> 1.63 ± 0.44. Benchmark arms `krr3vc` (hands, hybrid,
 seeds 1000-1029) running.
 
+## Without a reference: the chart is dropped
+
+The hand-set chart (the lab photo's colour channel, no board in view) cannot be rescued by widening it: with its
+noise scaled by k = 1, 1.5, 2, 3, 4 the 90 % intervals cover 0.50 / 0.67 / 0.73 / 0.75 / 0.77 of the training renders
+(test4: 0.56 ... 0.88) while the posterior sd approaches the flat prior (1.09 vs 1.15): without a reference the skin
+colour tracks the light, not the ripeness. The lab photo agrees: 3.98 ± 0.53 for a fruit at 2.96. Since 2026-12-08 the
+photo contributes shape, neck and stem button only (`cram/avocado_sdt.photo_observations`,
+`scripts/avocado_observe.py`; `AVOCADO_COLOUR_CHART=1` restores the chart). Colour enters the belief only through
+`skin_colour_ref`, i.e. with the board in view.
+
 ## Next
 
 1. Colour in the loop: render each benchmark fruit at its true stage under a random light from the training

@@ -24,11 +24,13 @@ def photo_observations(img, t):
     obs, _ = AV.estimate(img)
     E = obs.estimates
     src = f"photo {os.path.basename(img)} ({obs.image_sha1})"
-    return [AB.Observation("photo_shape", dict(aspect=float(E["aspect_L_over_D"].value), aspect_sd=0.05,
-                                               neck=float(E["neck"].value), neck_sd=0.05), t, src),
-            AB.Observation("skin_colour", dict(L=float(E["skin_Lab_L"].value), C=float(E["skin_chroma"].value),
-                                               h=float(E["skin_hue"].value)), t, src),
-            AB.Observation("stem_button", dict(present=E["stem_button"].value == "present"), t, src)], obs
+    out = [AB.Observation("photo_shape", dict(aspect=float(E["aspect_L_over_D"].value), aspect_sd=0.05,
+                                              neck=float(E["neck"].value), neck_sd=0.05), t, src),
+           AB.Observation("stem_button", dict(present=E["stem_button"].value == "present"), t, src)]
+    if os.environ.get("AVOCADO_COLOUR_CHART") == "1":   # without a reference the chart tracks the light (COLOUR_ABS.md)
+        out.insert(1, AB.Observation("skin_colour", dict(L=float(E["skin_Lab_L"].value), C=float(E["skin_chroma"].value),
+                                                         h=float(E["skin_hue"].value)), t, src))
+    return out, obs
 
 
 def write_node(node, b):

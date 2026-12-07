@@ -132,11 +132,17 @@ def photo_observations(img, t):
     obs, _ = AV.estimate(img)
     E = obs.estimates
     src = f"photo {os.path.basename(img)} ({obs.image_sha1})"
-    return [AB.Observation("photo_shape", dict(aspect=float(E["aspect_L_over_D"].value), aspect_sd=0.05,
-                                               neck=float(E["neck"].value), neck_sd=0.05), t, src),
-            AB.Observation("skin_colour", dict(L=float(E["skin_Lab_L"].value), C=float(E["skin_chroma"].value),
-                                               h=float(E["skin_hue"].value)), t, src),
-            AB.Observation("stem_button", dict(present=E["stem_button"].value == "present"), t, src)], obs
+    out = [AB.Observation("photo_shape", dict(aspect=float(E["aspect_L_over_D"].value), aspect_sd=0.05,
+                                              neck=float(E["neck"].value), neck_sd=0.05), t, src),
+           AB.Observation("stem_button", dict(present=E["stem_button"].value == "present"), t, src)]
+    # The colour chart's likelihood is NOT used without a reference of known reflectance in view (2026-12-07,
+    # docs/COLOUR_ABS.md): on renders under unseen light it covered 0.52-0.77 of true stages, and even with 4x its
+    # noise 0.77 at sd 1.09 (the flat prior: 1.15) - without a reference the skin colour tracks the light, not the
+    # ripeness (the lab photo: 3.98 +- 0.53 for a fruit at 2.96). AVOCADO_COLOUR_CHART=1 restores it.
+    if os.environ.get("AVOCADO_COLOUR_CHART") == "1":
+        out.insert(1, AB.Observation("skin_colour", dict(L=float(E["skin_Lab_L"].value), C=float(E["skin_chroma"].value),
+                                                         h=float(E["skin_hue"].value)), t, src))
+    return out, obs
 
 
 def summary_line(belief, keys=("ripeness_stage", "seed_length", "testa_adheres_to_flesh")):
