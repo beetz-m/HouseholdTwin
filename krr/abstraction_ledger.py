@@ -132,6 +132,15 @@ ASSERTIONS = {
                       "theorems about these outcomes are theorems about the law emulator"),
     "A-render-valid": ("V-render", "an expected image is valid for the observation (accept/reject thresholds)",
                        "abstraction", "evaluation used the same renderer (circular)", "-", "-", "-", "unchecked", ""),
+    "A-colour-model": ("V-render", "the skin's colour follows the twin's colour model (skin_colour: ashton2006 L*/C* "
+                       "path SOURCED, hue path and albedo factor ILLUSTRATIVE)", "idealization",
+                       "no finer model; renders invert it under unseen light (coverage 0.98, sd 0.63, docs/COLOUR_ABS.md)"
+                       " - that tests the inversion, not the model", "-", "-", "-", "unchecked",
+                       "needs real photos with measured ripeness, or a second renderer for the light transport"),
+    "A-board-reference": ("V-render", "the cutting board's reflectance is known and it is lit like the fruit",
+                          "abstraction", "renders: recovers the skin albedo's chromaticity, a constant L* offset from "
+                          "shading; with a clipping camera it failed (fixed by auto-exposure)", "-", "-",
+                          "the 36 randomised training lights", "partly", "the robot must know its board"),
     "A-channels-indep": ("V-core", "geometry and mechanical evidence are conditionally independent given the fruit",
                          "abstraction", "merge of two logs = full log (test)", "-", "-", "all", "holds",
                          "an assumption of the measurement models, not of the world"),

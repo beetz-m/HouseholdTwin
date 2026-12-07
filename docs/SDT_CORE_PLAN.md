@@ -233,6 +233,13 @@ avoidance (scratchpad launcher, own ports and data). Four findings, in the order
 The diagnostics stay in the lab: lift and base at every failed step; `GARMI_TRACE_BASE=1` traces every step's base
 motion, every `go()` and the cut's targets.
 
+**Phase 3, step 1 — ripeness from colour by analysis by synthesis (docs/COLOUR_ABS.md).** Mitsuba renders of the
+twin's colour model under randomised lighting; the robot's own vision; board as a reflectance reference; noise from
+leave-one-light-out residuals. Clean test (24 unseen random lights): coverage 0.979 (>= 0.85 met), mean sd 0.634
+(< 0.6 missed by 0.034), error 0.50 stage. The robot's current hand-set chart model is overconfident (coverage
+0.52–0.77). Four attempts, each judged on a test set rendered after it was defined. GPU driver missing on the running
+kernel (7.0.0-44): Isaac renders wait for it.
+
 ## Coherence baseline (phase 0, 2026-12-07)
 
 SIMULATION. 200 fruit drawn from the emulation world with the twin's coded laws; both beliefs get the same evidence
