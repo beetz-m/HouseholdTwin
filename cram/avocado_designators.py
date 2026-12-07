@@ -205,6 +205,36 @@ def force_facts(node, forces=(4.0, 3.0, 2.0, 1.5, 1.0), kr=None) -> list[dict]:
     return out
 
 
+def register_squeeze(kr, node, forces=(4.0, 3.0, 2.0, 1.5, 1.0)):
+    """S2 on demand (docs/KRR_SEMANTICS.md §10; krr/adequacy.py): the squeeze forces are asserted WITHOUT their bruise
+    verdicts; withinBruiseBound of each force is a computable atom that the knowledge base evaluates when a query needs
+    it (AdmissibleSqueeze in the squeeze designator), at the current belief version, so every squeeze's belief update
+    leads to a fresh evaluation. Same three-valued semantics as force_facts (weighted atom, exact under the particles,
+    interval from the effective sample size)."""
+    import numpy as np
+    from krr import Verdict, weighted_atom
+    kr.assert_facts(forces=[dict(F=f, p=None, ok=None) for f in forces])
+    by_subject = {f"squeeze_{f:g}N".replace(".", "_"): f for f in forces}
+
+    def oracle(subject):
+        f = by_subject[subject]
+        thr = node.bruise_forces(node.squeeze_instrument)
+        w = node.belief.weights
+        p = float(np.sum(w * (f > thr)) / np.sum(w))
+        return {"withinBruiseBound": weighted_atom("withinBruiseBound", subject, p, node.belief.ess(), BRUISE_BOUND,
+                                                   belief_version=kr.version())}
+
+    def on_result(subject, atoms):
+        a = atoms["withinBruiseBound"]
+        for d in kr.decisions["forces"]:
+            if f"squeeze_{d['F']:g}N".replace(".", "_") == subject:
+                d.update(p=a.estimate, ok=None if a.verdict is Verdict.UNKNOWN else a.verdict is Verdict.TRUE)
+        kr.store_atoms(atoms.values())
+
+    kr.demand.computables = [c for c in kr.demand.computables if "withinBruiseBound" not in c.properties]
+    kr.demand.register(("withinBruiseBound",), lambda: list(by_subject), oracle, on_result)
+
+
 def register_routes(kr, count_halve, count_quarter, n1=(120, 80), max_looks=4, alpha=0.05):
     """Make withinStuckBound / withinTornBound of the two routes computable atoms (docs/KRR_SEMANTICS.md §6, §10).
     Since 2026-12-07 the refinement pools its looks and, for an atom undetermined for lack of draws ('budget'),

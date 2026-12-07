@@ -19,7 +19,7 @@ from pathlib import Path
 ATOMS = {
     "withinStuckBound": ("P", "on-demand", "route projection, avocado_designators.register_routes"),
     "withinTornBound": ("P", "on-demand", "route projection, avocado_designators.register_routes"),
-    "withinBruiseBound": ("P", "pre-asserted-3", "bruise risk under the particles, avocado_designators.force_facts"),
+    "withinBruiseBound": ("P", "on-demand", "bruise risk under the particles, avocado_designators.register_squeeze"),
     "beyondExperience": ("P", "pre-asserted-2", "P(beyond the softest stage handled) > 0.5, avocado_vignette_run"),
     "coversBelievedStage": ("P", "pre-asserted-2", "commitment range vs believed stage, avocado_vignette_run"),
     "changesPlan": ("P", "pre-asserted-2", "value of information of a request variable, avocado_vignette_run"),

@@ -142,6 +142,26 @@ from the template with EC28–EC31 holding everywhere, declared read/write sets,
 refine/measure rule), the chronicle extractor (simulated runs → chronicles → the L3 theorems on simulations, not only
 on the action table), validity ranges per view, and in parallel the motion lab.
 
+## Phase 2 (started 2026-12-07)
+
+**Step 1, reasons for undetermined atoms.** `krr/verdict.py`: the refinement pools its looks (the union bound needs no
+independence; far fewer draws), and an atom still undetermined after the planned looks gets a reason: **belief** (the
+estimate within ε = 0.01 of the bound: more draws cannot settle it, a measurement, waiting or a question can) or
+**budget** (continue up to 3 more looks within 10 000 draws). The route decision records the reason, the robot says it,
+the decision KB stores it (`undeterminedReason`). Smoke run, hands, fruit 1000: the quartering stuck atom ends as
+**belief** after 1200 pooled draws (estimate ≈ 0.043 against 0.05) — the case that declined most hands fruit in the
+A/B is "at the bound". The hands design has no bruise-safe squeeze, so measuring is not available to it; waiting two
+days is, and the policy does it. Full held-out arms (hands, hybrid; tag `krr3vr`) running.
+
+**Step 2, S2 on demand.** `avocado_designators.register_squeeze`: the squeeze forces are asserted without verdicts;
+the knowledge base computes each force's bruise atom when the squeeze designator's query asks for
+`AdmissibleSqueeze`, at the current belief version. Smoke run (hybrid, fruit 1001): first squeeze 3 N, belief updated,
+re-evaluated, second squeeze 4 N. Decision points on demand: 2 of 13 (route, squeeze), 3 from state.
+
+**Open policy question (author):** S4 novelty and S10 bruise are still two-valued. Made three-valued, each needs a
+rule for "undetermined" — treat as novel / bruised (cautious) or not, and how the robot says it ("may be softer than
+any I have handled") — and the benchmark's S4/S10 scoring must then score hedged statements.
+
 ## Coherence baseline (phase 0, 2026-12-07)
 
 SIMULATION. 200 fruit drawn from the emulation world with the twin's coded laws; both beliefs get the same evidence

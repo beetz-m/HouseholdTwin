@@ -139,7 +139,7 @@ def abox(g: Graph, d: dict) -> Graph:
         lit(n, "withinStuckBound", opt(r["stuck_ok"]), B), lit(n, "withinTornBound", opt(r["torn_ok"]), B)
     for f in d.get("forces", []):
         n = ind(f"squeeze_{f['F']:g}N".replace(".", "_"), "SqueezeForceOption", f"squeeze {f['F']:g} N")
-        lit(n, "forceN", float(f["F"]), Dd), lit(n, "pBruise", float(f["p"]), Dd)
+        lit(n, "forceN", float(f["F"]), Dd), lit(n, "pBruise", None if f["p"] is None else float(f["p"]), Dd)
         lit(n, "withinBruiseBound", opt(f["ok"]), B)
     if d.get("belief"):
         b = d["belief"]

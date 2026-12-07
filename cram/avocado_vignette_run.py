@@ -229,7 +229,8 @@ def run(k):
     sd0 = k.node.belief.summary()["ripeness_stage"]["sd"]
     squeezes = 0
     while squeezes < 2:
-        kr.assert_facts(forces=DES.force_facts(k.node, kr=kr), pieces=DES.piece_facts(k))
+        DES.register_squeeze(kr, k.node)                # S2 on demand: verdicts computed when the query asks
+        kr.assert_facts(pieces=DES.piece_facts(k))
         kr.refresh()
         d = DES.squeeze_designator()
         g = d.resolve(kr)
