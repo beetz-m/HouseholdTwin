@@ -503,6 +503,7 @@ class AvocadoKitchen:
     def new_avocado(self):
         self.truth = TrueAvocado(INSTANCE)
         self.colour_looks, self._colour_looks = [], 0        # per fruit (colour in the loop)
+        self.looks = []                                       # per fruit (cavity looks, S8)
         fseed = os.environ.get("AVOCADO_FRUIT_SEED")
         if fseed:                        # a fruit drawn from the register (vignette_bench.py): new hidden truth, same mesh
             from food.params import sample

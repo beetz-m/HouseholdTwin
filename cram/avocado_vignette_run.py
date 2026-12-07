@@ -164,6 +164,21 @@ def cavity_seen(k, S):
                f"{r.get('target_tissues')}; all avocado bodies {r['tissues']}); truth remnant {k.remnant:.2f}")
         k.looks = (getattr(k, "looks", None) or []) + [dict(seen=r["seed_coat_visible"], truth=k.remnant > 0.05)]
         return r["seed_coat_visible"]
+    if os.environ.get("AVOCADO_COAT_LOOK") == "render":   # phase 3: a rendered look and the calibrated atom
+        from pathlib import Path
+        from food import avocado_colour as COL
+        n = len(getattr(k, "looks", None) or []) + 1
+        fseed = int(os.environ.get("AVOCADO_FRUIT_SEED") or 0)
+        out = Path(os.environ.get("CRAMERA_DATA", "/tmp")) / f"cavity_{fseed}_{n}.png"
+        shot = COL.render_cavity(k.remnant, fseed * 10 + n, out)
+        q = COL.coat_fraction(out, str(out).replace(".png", "_height.npy"))
+        v = COL.coat_verdict(q["q"])
+        S.fact(f"looked into the cavity ({shot['kelvin']} K light): seed-coat pixels {q['coat_px']} of {q['half_px']} "
+               f"(q {q['q']:.4f}) -> CoatVisible {v}" + (" (undetermined: treated as visible, scrape once more)"
+                                                          if v == "undetermined" else ""))
+        k.looks = (getattr(k, "looks", None) or []) + [dict(seen=v != "false", verdict=v, q=round(q["q"], 4),
+                                                            truth=k.remnant > 0.05, remnant=round(k.remnant, 3))]
+        return v != "false"
     return k.remnant > 0.05
 
 

@@ -69,8 +69,11 @@ random lights, rendered after the model was defined).
 | `ref_rand` | 0.917 / 0.66 / 0.54 |
 | **`ref_depth`** | **0.938 / 0.58 / 0.47** - both exit criteria met |
 
-The loop uses `ref_depth` from now on (the render writes the height map beside the photo). The `krr3vc` arms started
-before the switch and use `ref_rand`.
+The loop uses `ref_depth` from now on (the render writes the height map beside the photo). The `krr3vc` arms (colour
+outline) were stopped at 17/30 (hands) and 9/30 (hybrid). Their hands records are **invalid**: they ran with the S6
+grip-query bug (twist limit 0, every route stuck), and the scorer's reference uses the robot's own limits, so the
+apparent S3 1.0 (vs 0.176 without colour) means nothing. What they do show: colour halves the hands' belief sd at the
+exam (1.02 -> 0.51 over 17 fruit).
 
 ## Segmentation guard (fixed on training renders, then evaluated)
 

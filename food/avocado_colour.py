@@ -149,3 +149,22 @@ def coat_fraction(path, height_path):
     bright = np.percentile(lum[half], 90)
     coat = half & (rg >= 1.8) & (lum < 0.5 * bright) & (lum > 0.02 * bright)
     return dict(q=float(coat.sum() / max(half.sum(), 1)), coat_px=int(coat.sum()), half_px=int(half.sum()))
+
+
+COAT_MODEL = ROOT / "data" / "coat_abs" / "model.json"
+
+
+def coat_verdict(q):
+    """CoatVisible as a three-valued observational atom (thresholds calibrated on renders, tools/coat_abs_fit.py)."""
+    m = json.loads(COAT_MODEL.read_text())
+    return "true" if q >= m["q_accept"] else "false" if q <= m["q_reject"] else "undetermined"
+
+
+def render_cavity(remnant, seed, out):
+    """A rendered look into the pitted half's cavity with the given seed-coat remnant (subprocess, render venv)."""
+    cmd = [str(RENDER_PY), str(ROOT / "scripts" / "coat_abs_render.py"), "--one", f"{float(remnant):.4f}",
+           "--light-seed", str(int(seed)), "--out", str(out)]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError(f"render failed: {r.stderr[-400:]}")
+    return json.loads(r.stdout.strip().splitlines()[-1])

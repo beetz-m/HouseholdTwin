@@ -1,0 +1,7 @@
+{
+ "q_reject": 0.0010277492291880781,
+ "q_accept": 0.003,
+ "clean_max": 0.0010277492291880781,
+ "n_clean": 60,
+ "rule": "see tools/coat_abs_fit.py"
+}

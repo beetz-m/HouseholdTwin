@@ -169,8 +169,11 @@ n_eff and n from int(n_eff), so p = 1 gave k > n and an "undetermined" verdict (
 **Step 4, commitments, S6 and the peel corridor.** Commitments: a weighted atom on P(stage outside the range) against
 0.5, undetermined applied (cautious). S1's "value of information" is a deterministic comparison of plans (two-valued is
 right; it had been listed as a probability). S6: the strongest bruise-safe grip comes from the knowledge base
-(`AdmissibleGrip`, on demand, 0.5 N grid, certified within 2 %); hybrid fruit 1002 gets the same 0.986 N·m (the
-device's 30 N minimum grip sets it). S9: the peel corridor is certified (Clopper–Pearson on the 160 rollouts per
+(`AdmissibleGrip`, on demand, 0.5 N grid, certified within 2 %). **Corrected the same day:** the grip query used one
+variable for the grip and its force and returned nothing for every instrument; the check on hybrid fruit 1002 passed
+only because the device's 30 N minimum grip sets its limit anyway, and the hands design got twist limit 0 (every route
+stuck). Fixed (`grip_designator`, regression test `tests/test_decision_kb_queries.py`): hands fruit 1007 now 0.074
+N·m (belief quantile: 0.091). S9: the peel corridor is certified (Clopper–Pearson on the 160 rollouts per
 candidate); peel evaluation: identical outcomes in every stage × piece cell, the corridor is non-empty less often
 (stage 3.5–4: about 0.6 → 0.2) — certification changes what the robot can claim, not what it does. Decision points:
 on demand 3, three-valued pre-asserted 3, two-valued 2 (the seed-coat look, S8 — phase 3), state 4, outside 1 (the

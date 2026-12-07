@@ -146,9 +146,10 @@ ASSERTIONS = {
                          "an assumption of the measurement models, not of the world"),
     "A-grip-grid": ("V-core", "the strongest bruise-safe grip is chosen on a 0.5 N grid (0.5-40 N) and must be "
                     "certified within 2 % bruise risk (was: the belief's continuous 2 % quantile)", "discretization",
-                    "hybrid fruit 1002: same twist limit (0.986 N m; the device's 30 N minimum grip sets it)", "-", "-",
-                    "-", "partly", "certification is stricter than the quantile: limits can only drop; the 0.5 N grid "
-                                   "loses at most 0.5 N; hands to be measured"),
+                    "hands fruit 1007: twist limit 0.074 N m vs 0.091 from the quantile (after fixing the grip query, "
+                    "which had returned nothing for every instrument; the hybrid's 30 N minimum grip had masked it)",
+                    "-", "-", "-", "partly", "certification is stricter than the quantile: limits can only drop; the "
+                                             "0.5 N grid loses at most 0.5 N"),
     "A-mixture": ("V-core", "64 geometry draws represent the geometry posterior for the mechanical answers",
                   "discretization",
                   "core_eval v3 (200 fruit): mixture ESS 64 after the squeeze, median 20.9 after pitting, below the range "

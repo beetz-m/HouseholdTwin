@@ -75,3 +75,10 @@ presses with the same hand cannot resolve a belief-limited atom, so a measure-fi
 change nothing. The benchmark fruit have no photo, so the colour channel (the lab fruit's head-camera reading) never
 runs for them, and the core does not route the register's skin-colour channel. The evidence that could settle the
 24 belief-limited atoms is ripeness from colour: phase 3 (analysis by synthesis over rendered expectations).
+
+**Caution on the S3 reference (found 2026-12-07).** `vignette_bench.true_probabilities` rolls the TRUE fruit out with
+the ROBOT's limits (`decision_limits`), which come from its belief (the bruise-safe grip sets the twist limit). Arms
+whose beliefs differ (e.g. with and without colour) therefore get different references, and S3 can rise because the
+reference moved, not because the decision improved. Comparisons across arms are valid only where the limits agree
+(checked: krr3v / krr3vr / krrbool use identical limits per fruit). A belief-independent reference - the limits a robot
+with perfect knowledge of the fruit would set - is a proposed scoring change, not yet made.

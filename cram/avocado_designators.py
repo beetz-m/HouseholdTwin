@@ -271,11 +271,18 @@ def register_grips(kr, node, instrument):
                        lambda: [subj(g["instrument"], g["F"]) for g in kr.decisions["grips"]], oracle, on_result)
 
 
+def grip_designator(instrument) -> EntityDesignator:
+    """The admissible grips of ``instrument`` with their force (columns: grip, force)."""
+    return EntityDesignator(f"[a, 'AdmissibleGrip', ['gripInstrument', '{instrument}'], ['gripForceN', F]]", "G")
+
+
 def safe_grip_from_kb(kr, node, instrument) -> float:
     """The strongest grip of ``instrument`` the knowledge base admits (AdmissibleGrip), 0 if none is certified."""
     register_grips(kr, node, instrument)
-    rows = EntityDesignator(f"[a, 'AdmissibleGrip', ['gripInstrument', '{instrument}'], ['gripForceN', F]]",
-                            "F").resolve(kr, f"strongest bruise-safe grip of the {instrument}")
+    # the entity variable must differ from the force variable: with both named F the query asked for a grip whose
+    # force IS the grip, found nothing, and the safe grip was 0 for every instrument (2026-12-07 to the fix; masked on
+    # the hybrid design by its 30 N minimum grip, the hands design got twist limit 0)
+    rows = grip_designator(instrument).resolve(kr, f"strongest bruise-safe grip of the {instrument}")
     return max((float(r[1]) for r in rows), default=0.0)
 
 
