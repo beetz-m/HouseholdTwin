@@ -121,6 +121,12 @@ ASSERTIONS = {
     "A-bond-cap": ("V-template", "a bond breaks when the load reaches its capacity", "abstraction",
                    "MuJoCo: 198/198 configurations at rest (rebuilt 2026-12-07; was 76/76); twist 1.01, spoon 0.89, "
                    "pit 0.97 x capacity", "-", "-", "the 198 template configurations", "holds", ""),
+    "A-template-range": ("V-template", "every state the robot can reach has a built configuration (the template's "
+                         "validity range is the 198 configurations of the 438 reachable states)", "abstraction",
+                         "438/438 reachable states in the package index, 0 stale, after the 2026-12-07 precondition "
+                         "fixes (the package is gitignored: rebuild with food/avocado_sgt.py, then recheck)", "-",
+                         "a state outside the index has no physics model: the emulator must refuse it", "all reachable "
+                         "states", "holds", ""),
     "A-no-fracture": ("V-template", "process laws stand in for fracture (cut, peel, scrape outcomes)",
                       "abstraction", "no finer model in the twin", "-", "-", "-", "unchecked",
                       "theorems about these outcomes are theorems about the law emulator"),
