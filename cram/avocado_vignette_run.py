@@ -319,8 +319,19 @@ def run(k):
     a_exp = weighted_atom("withinExperience", "fruit", p_softer, k.node.belief.ess(), 0.5)
     beyond = None if a_exp.verdict is Verdict.UNKNOWN else a_exp.verdict is Verdict.FALSE
     kr.store_atoms([a_exp])
+    # commitments three-valued (2026-12-07): covers = more than half the belief's mass in the commitment's stage range,
+    # a weighted atom on P(outside) against 0.5; undetermined -> applied (cautious rule: the commitments are gentler)
+    st_p = k.node.belief.particles["ripeness_stage"]
+    covers, hedged_commit = [], []
+    for c in commits:
+        p_out = float(np.sum(w * ~((st_p >= c["lo"]) & (st_p <= c["hi"]))) / np.sum(w))
+        a_c = weighted_atom("withinCommitmentRange", f"commitment_{len(covers)}", p_out, k.node.belief.ess(), 0.5)
+        kr.store_atoms([a_c])
+        covers.append(None if a_c.verdict is Verdict.UNKNOWN else a_c.verdict is Verdict.TRUE)
+        if covers[-1] is None:
+            hedged_commit.append(len(covers) - 1)
     kr.assert_facts(belief=dict(stage=m, p_beyond=p_softer, beyond=beyond),
-                    commitments=[dict(c, covers=c["lo"] <= m <= c["hi"]) for c in commits])
+                    commitments=[dict(c, covers=cv) for c, cv in zip(commits, covers)])
     kr.refresh()
     novel = bool(DES.novelty_query().resolve(kr, "is this fruit beyond my experience?"))
     k.novel_hedged = beyond is None
@@ -333,6 +344,9 @@ def run(k):
     if applicable:                                    # the KnowRob answer, mapped back to the stored commitment
         j = int(DES.local(applicable[0][0]).rsplit("_", 1)[-1])
         commit = commits[j] if j < len(commits) else None
+    elif hedged_commit:                               # undetermined coverage: applied (cautious rule), said so
+        commit = commits[hedged_commit[0]]
+        S.fact(f"commitment coverage undetermined -> applied (cautious rule): {commit}")
     method = "halve" if (fmt == "halves" and route == "halve") else "slice"
     k.route_reason = "grip" if route == "quarter" else None
     if novel:                                         # KnowRob: NovelFruit (belief mass beyond experience > 0.5)

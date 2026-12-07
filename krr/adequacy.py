@@ -22,8 +22,10 @@ ATOMS = {
     "withinBruiseBound": ("P", "on-demand", "bruise risk under the particles, avocado_designators.register_squeeze"),
     "beyondExperience": ("P", "pre-asserted-3", "weighted atom: P(beyond the softest stage handled) vs 0.5; undetermined "
                                                 "= novel (cautious), avocado_vignette_run S4"),
-    "coversBelievedStage": ("P", "pre-asserted-2", "commitment range vs believed stage, avocado_vignette_run"),
-    "changesPlan": ("P", "pre-asserted-2", "value of information of a request variable, avocado_vignette_run"),
+    "coversBelievedStage": ("P", "pre-asserted-3", "weighted atom: P(stage outside the commitment's range) vs 0.5; "
+                                                   "undetermined = applied (cautious), avocado_vignette_run S4"),
+    "changesPlan": ("S", "state", "the plans for the variable's values differ (plan library, deterministic: "
+                                  "two-valued is right; reclassified 2026-12-07, it was listed as a probability)"),
     "bruised": ("P", "pre-asserted-3", "grip bruise atom: P(grip > bruise threshold) vs 2 %; undetermined = named "
                                        "as 'may' (cautious), avocado_kitchen.twist_limit"),
     "seedCoatVisible": ("O", "pre-asserted-2", "RoboKudo look into the cavity, avocado_vignette_run"),
