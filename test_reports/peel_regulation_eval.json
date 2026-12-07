@@ -1,5 +1,5 @@
 {
- "git": "9eea50d",
+ "git": "ef87b4f",
  "n_fruit": 40,
  "belief_sd": 0.4,
  "seconds": 96,
@@ -50,7 +50,7 @@
     "regulated": 0.0
    },
    "regulated_loss_median": 0.04513694865560566,
-   "corridor_nonempty": 0.15,
+   "corridor_nonempty": 0.125,
    "alarms_per_piece": 0.0
   },
   {
@@ -75,14 +75,14 @@
    "fixed_ok": 0.325,
    "ablation_ok": 0.875,
    "regulated_ok": 0.925,
-   "projected_p_clean": 0.8748437500000001,
+   "projected_p_clean": 0.8754687499999999,
    "skin_left": {
     "fixed": 0.65,
     "ablation": 0.05,
     "regulated": 0.0
    },
    "regulated_loss_median": 0.02596722746041783,
-   "corridor_nonempty": 0.6,
+   "corridor_nonempty": 0.175,
    "alarms_per_piece": 0.0
   },
   {
@@ -91,14 +91,14 @@
    "fixed_ok": 0.325,
    "ablation_ok": 0.875,
    "regulated_ok": 0.95,
-   "projected_p_clean": 0.8734375,
+   "projected_p_clean": 0.874375,
    "skin_left": {
     "fixed": 0.65,
     "ablation": 0.05,
     "regulated": 0.0
    },
-   "regulated_loss_median": 0.02908047211889587,
-   "corridor_nonempty": 0.625,
+   "regulated_loss_median": 0.027187155411917248,
+   "corridor_nonempty": 0.225,
    "alarms_per_piece": 0.025
   },
   {
@@ -114,7 +114,7 @@
     "regulated": 0.025
    },
    "regulated_loss_median": 0.009882987228165156,
-   "corridor_nonempty": 0.45,
+   "corridor_nonempty": 0.175,
    "alarms_per_piece": 0.0
   },
   {
@@ -130,7 +130,7 @@
     "regulated": 0.0
    },
    "regulated_loss_median": 0.00967830717467762,
-   "corridor_nonempty": 0.475,
+   "corridor_nonempty": 0.175,
    "alarms_per_piece": 0.025
   },
   {

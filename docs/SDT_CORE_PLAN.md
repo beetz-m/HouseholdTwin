@@ -166,6 +166,16 @@ S10 grip within 15 % of the true bruise force), otherwise as the claim it leans 
 three-valued pre-asserted 2, two-valued 4, state 3, outside the KB 2. Found on the way: `weighted_atom` drew k from
 n_eff and n from int(n_eff), so p = 1 gave k > n and an "undetermined" verdict (fixed, tested).
 
+**Step 4, commitments, S6 and the peel corridor.** Commitments: a weighted atom on P(stage outside the range) against
+0.5, undetermined applied (cautious). S1's "value of information" is a deterministic comparison of plans (two-valued is
+right; it had been listed as a probability). S6: the strongest bruise-safe grip comes from the knowledge base
+(`AdmissibleGrip`, on demand, 0.5 N grid, certified within 2 %); hybrid fruit 1002 gets the same 0.986 N·m (the
+device's 30 N minimum grip sets it). S9: the peel corridor is certified (Clopper–Pearson on the 160 rollouts per
+candidate); peel evaluation: identical outcomes in every stage × piece cell, the corridor is non-empty less often
+(stage 3.5–4: about 0.6 → 0.2) — certification changes what the robot can claim, not what it does. Decision points:
+on demand 3, three-valued pre-asserted 3, two-valued 2 (the seed-coat look, S8 — phase 3), state 4, outside 1 (the
+peel, three-valued in Python).
+
 ## Coherence baseline (phase 0, 2026-12-07)
 
 SIMULATION. 200 fruit drawn from the emulation world with the twin's coded laws; both beliefs get the same evidence

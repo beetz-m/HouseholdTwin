@@ -58,8 +58,10 @@ DECISION_POINTS = [
 
 OUTSIDE_KB = {   # decisions made in Python without a query: what would represent them
     ("S9", "peel method and parameters (angle, depth), re-planning"):
-        "peel corridor in food/avocado_peel_control.py; candidate: PeelSetting options with projected atoms "
-        "withinSkinLeftBound / withinFleshLossBound, re-evaluated per segment as the belief changes",
+        "peel corridor in food/avocado_peel_control.py, three-valued since 2026-12-07 (a candidate is in the corridor "
+        "only if P(skin left) and P(flesh lost) are certified within their bounds on the rollouts); still decided in "
+        "Python per segment - a KB query per segment would cost ~80 refreshes per fruit. Peel eval: same outcomes "
+        "in every stage x piece cell, corridor non-empty less often (stage 3.5-4: 0.6 -> 0.2)",
 }
 
 

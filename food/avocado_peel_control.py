@@ -24,7 +24,8 @@ Laws (ILLUSTRATIVE; they extend food/avocado_vignette.peel_skin, which is the ca
   skin thickness from the belief (particles 'skin_thickness', SOURCED register 1.5 +- 0.22 mm)
 
 Corridor: candidates u whose projected P(skin left on the piece) <= DELTA_SKIN and P(flesh lost > 5 %) <= DELTA_FLESH,
-under the current belief, for the remaining segments followed by patch paring. Chosen: the candidate with the
+CERTIFIED (since 2026-12-07: Clopper-Pearson on the N_PROJ rollouts, an undetermined candidate is out;
+AVOCADO_PEEL_CERTIFY=0 = the point estimates) under the current belief, for the remaining segments followed by patch paring. Chosen: the candidate with the
 highest projected P(clean) in the corridor (if the corridor is empty: the best candidate, reported as such).
 Monitoring: per segment the robot sees whether the strip broke (a patch) and whether flesh came with the skin; the
 belief's weights are multiplied by each particle's likelihood of what was seen; an observation whose predictive
@@ -38,6 +39,7 @@ The belief carries over from piece to piece, so the first piece is also an exper
 from __future__ import annotations
 
 import math
+import os
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -182,10 +184,18 @@ def plan(piece, stages, skins, weights, n_left, rng, **state):
                                                                 (0.2, 0.4, 0.6, 0.8, 1.0)]
     rows = []
     seed = int(rng.integers(1 << 31))                   # common random numbers: every candidate on the same draws
+    certify = os.environ.get("AVOCADO_PEEL_CERTIFY", "1") == "1"
     for u in cands:
         pc, ps, pfl, loss = project(u, piece, stages, skins, weights, n_left, np.random.default_rng(seed), **state)
-        rows.append(dict(u=u, p_clean=pc, p_skin=ps, p_flesh=pfl, loss_ml=loss,
-                         ok=ps <= DELTA_SKIN and pfl <= DELTA_FLESH))
+        if certify:                                     # three-valued corridor (2026-12-07, docs/KRR_SEMANTICS.md §6):
+            from krr import Verdict, bound_verdict      # a candidate is in it only if both risks are CERTIFIED within
+            vs = bound_verdict(round(ps * N_PROJ), N_PROJ, DELTA_SKIN)     # their bounds (Clopper-Pearson on the
+            vf = bound_verdict(round(pfl * N_PROJ), N_PROJ, DELTA_FLESH)   # N_PROJ rollouts); undetermined = out
+            ok = vs is Verdict.TRUE and vf is Verdict.TRUE                 # (cautious)
+            verdicts = dict(skin=vs.value, flesh=vf.value)
+        else:
+            ok, verdicts = ps <= DELTA_SKIN and pfl <= DELTA_FLESH, None
+        rows.append(dict(u=u, p_clean=pc, p_skin=ps, p_flesh=pfl, loss_ml=loss, ok=ok, verdicts=verdicts))
     corr = [r for r in rows if r["ok"]]
     best = max(corr or rows, key=lambda r: (r["p_clean"], -r["loss_ml"]))
     return Plan(best["u"], best["p_clean"], best["p_skin"], best["p_flesh"], best["loss_ml"], bool(corr),
