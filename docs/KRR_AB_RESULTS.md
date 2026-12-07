@@ -67,3 +67,11 @@ recovers 3 quartered fruit, still short of the boolean arm. **All 24 remaining u
 *belief*** (none *budget*): the hands robot declines because its belief about the fruit straddles the bound, not
 because it simulated too little. More computation cannot help; only evidence can (a better ripeness measurement for
 hands, or a value-of-information test before deciding) — which is phase 3's perception work, not a semantics change.
+
+**Which evidence would decide the hands' routes (checked 2026-12-07, one hands fruit, seed 1000, recording
+`bench_probe_hands`).** The hands robot does measure: S2 presses twice, but the only bruise-safe force for a hand is
+1 N, and two presses (stiffness readings 2.44 and 6.36 N/mm) narrow the ripeness sd only from 1.04 to 0.96. More
+presses with the same hand cannot resolve a belief-limited atom, so a measure-first rule with this instrument would
+change nothing. The benchmark fruit have no photo, so the colour channel (the lab fruit's head-camera reading) never
+runs for them, and the core does not route the register's skin-colour channel. The evidence that could settle the
+24 belief-limited atoms is ripeness from colour: phase 3 (analysis by synthesis over rendered expectations).
