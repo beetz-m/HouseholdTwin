@@ -408,15 +408,25 @@ class AvocadoKitchen:
 
     def go(self, name):
         """Drive the omni base to one of its work poses at the counter (GARMI only)."""
-        if not GARMI or getattr(self, "work_pose", "standard") == name:
+        if not GARMI:
             return
         import counter_world as CW
         bx, by = CW.base_xy(Y)
         dx, dy = WORK_POSE[name]
+        # the remembered pose name is not enough: full-body motions (taking a tool from its holder) move the base,
+        # and the cut then started wherever the last pick left it (diagnosed 2026-12-07: the base stood 0.2 m
+        # forward and 0.2 m right of the fruit stance whatever the stance was set to). Drive back if it strayed.
+        here = self.pr2.root.global_pose.to_np()[:2, 3]
+        if getattr(self, "work_pose", "standard") == name and np.hypot(here[0] - bx - dx, here[1] - by - dy) < 0.02:
+            return
         self.__dict__.setdefault("base_moves", []).append(dict(t=time.time(), to=name))
         self.perform([ParkArmsAction(arms=self.pr2.all_arms),
                       NavigateAction(target_location=Pose.from_xyz_rpy(bx + dx, by + dy, 0, reference_frame=self.world.root))])
         self.work_pose = name
+        if os.environ.get("GARMI_TRACE_BASE"):
+            now = self.pr2.root.global_pose.to_np()[:2, 3]
+            say(f"go({name}): target ({bx + dx:.3f}, {by + dy:.3f}), from ({here[0]:.3f}, {here[1]:.3f}), "
+                f"now ({now[0]:.3f}, {now[1]:.3f})")
 
     def pin_lift(self):
         """Keep GARMI's lift at its working height during manipulation: the planner otherwise uses the lift to ease a
@@ -718,6 +728,11 @@ class AvocadoKitchen:
                  DetectAction(technique=DetectionTechnique.TYPES, object_sem_annotation=Avocado)]
         self.perform(steps)
         if GARMI:
+            # the full-body look lowers the lift to bring the board into the head's 45-degree gaze (to 0.07 m from
+            # 0.2 m); pinned there, the shoulders stood 26 cm lower than the stance was laid out for and met the
+            # worktop on the next drive (diagnosed 2026-12-07: 'at the failure: lift 0.071'). Back to the working
+            # height before the lift is pinned.
+            self.perform([ParkArmsAction(arms=self.pr2.all_arms), MoveTorsoAction(torso_state=GARMI_LIFT)])
             self.go("standard")
         self.pin_lift()
         self.at_counter = True
@@ -814,6 +829,9 @@ class AvocadoKitchen:
                 self.ee.held["right"] = "knife"
         if self.hold is None:
             _, self.hold = AG.plan_hold(g)
+        if os.environ.get("GARMI_TRACE_BASE") and self.hold is not None:
+            say(f"cut: fruit origin {np.round(g.origin, 3).tolist()}, hold {self.hold}, left arm "
+                f"{getattr(self.L, 'name', self.L)}, right arm {getattr(self.R, 'name', self.R)}")
         if self.hold is None:
             raise RuntimeError("no hold keeps the gripper 10 mm clear of the blade: not cutting")
         tag = "avocado_whole" if "avocado_whole" in self.pieces else "avocado_half_a"

@@ -353,12 +353,24 @@ def main():
         def _perform(steps):
             for i, st in enumerate(steps):
                 try:
+                    k._step_start_base = k.pr2.root.global_pose.to_np()[:3, 3].round(3).tolist()
                     perform_steps(k.world, k.pr2, [st], extensions=[viz.progress()],
                                   collision_avoidance=COLLISION_AVOIDANCE, natural_base=True)
+                    if os.environ.get("GARMI_TRACE_BASE"):
+                        b1 = k.pr2.root.global_pose.to_np()[:3, 3].round(3).tolist()
+                        K.say(f"   step {i + 1}/{len(steps)} {type(st).__name__}: base {k._step_start_base} -> {b1}")
                 except Exception as e:                    # name the failed step (diagnosis of motion failures)
                     tgt = getattr(st, "target_pose", None) or getattr(st, "target_location", None)
                     K.say(f"STEP FAILED {i + 1}/{len(steps)}: {type(st).__name__} "
                           f"{getattr(getattr(st, 'arm', None), 'name', '')} target {tgt}: {type(e).__name__}")
+                    try:                          # the body state at the failure (lift and base), for the diagnosis
+                        lift = {c.name.name: round(float(c.position), 3) for c in k.world.connections
+                                if c.name.name in ("lift_0_lower_joint", "lift_0_upper_joint")}
+                        base = k.pr2.root.global_pose.to_np()[:3, 3].round(3).tolist()
+                        K.say(f"   at the failure: lift {lift}, base {base} (at the step's start "
+                              f"{getattr(k, '_step_start_base', None)}); root body {k.pr2.root.name.name}")
+                    except Exception as d:
+                        K.say(f"   at the failure: state not readable ({type(d).__name__})")
                     raise
         k.perform = _perform
     else:

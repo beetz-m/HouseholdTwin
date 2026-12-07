@@ -197,6 +197,25 @@ Result: 8 of 10 detected, 1 inert (a dead write: the robot's options are the sam
 reach by construction (a law that returns a wrong but well-formed outcome; it needs the statistical coherence
 checks). Detection is relative to the unfaulted template, because of the open seed-holder defect.
 
+**Motion lab (GARMI hybrid, 2026-12-07).** Probe: detect → squeeze → cut → twist → spoon with motion and collision
+avoidance (scratchpad launcher, own ports and data). Three causes, found in this order:
+1. **The look lowered the lift and it stayed low.** The full-body look at the board drops the lift from 0.20 to
+   0.07 m; `pin_lift()` then froze it there, the shoulders stood 26 cm lower than the stance was laid out for and
+   the next drive put them 19 mm into the worktop. Fixed: the working height is restored after the look, before the
+   lift is pinned (the drives pass now).
+2. **`go()` trusted the remembered pose name.** Fixed: it drives back when the base strayed more than 2 cm.
+3. **Open — the two hands' orientations are incompatible from any stance.** The left hand's hold from above
+   (`TOP_ACROSS`, pinch at the middle) is reachable only with the fruit about 0.6 m to the robot's left: from every
+   start tried (stance offsets −0.24 … +0.13 m, centred or 0.1–0.2 m right) the hold's first arm motion drives the base
+   to the same point (1.887, 1.578), whatever the base's velocity weight (10× and 1000× agree within 2 cm). From there
+   the right arm cannot take the knife flat round the seed (`CartesianPositionTrajectory`/`AlignPlanes` stall; also
+   without collision avoidance). The capability maps of 2026-11-29 checked only the right arm; the left hand's hold
+   was never checked together with the cut. Next: a joint reach analysis over hold orientations (pinch from above,
+   from the side, rotated 90°) and cut stances for both arms; the squeeze's knife lay-down stalls the same way (the
+   rest is reached only after the base drifts 0.5 m left), so the analysis covers the tool rests too.
+The diagnostics stay in the lab: lift and base at every failed step; `GARMI_TRACE_BASE=1` traces every step's base
+motion, every `go()` and the cut's targets.
+
 ## Coherence baseline (phase 0, 2026-12-07)
 
 SIMULATION. 200 fruit drawn from the emulation world with the twin's coded laws; both beliefs get the same evidence
