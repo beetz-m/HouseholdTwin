@@ -1,0 +1,75 @@
+# SDT core plan: build the canonical model on what exists, then extend it incrementally
+
+Agreed with the author 2026-12-07: start with the semantic digital twin and the simulation and rendering
+infrastructure, build on what exists, make a core, extend it in phases. Every phase ends with a test that can fail,
+and each experiment starts as soon as the phase it needs is done. Ontology side: ResearchSpace
+`foundation/okf/cram/avocado-krr/` and `L2-conceptual-framework/ontology/avocado-krr-dl.md`; axioms the core must
+satisfy: `L3-logical-axiomatization/axioms/avocado-episode-chronicles-axioms.md` (EC28–EC33).
+
+## Requirements: which hypothesis needs which capability
+
+| Hypothesis | Needs from the SDT | Exists | Missing | Phase |
+| --- | --- | --- | --- | --- |
+| Certification (H-cert) | projection under one belief, three-valued with reasons, a fruit family with risks near the bounds | Monte Carlo projection, route atoms (`krr/`) | reasons (budget/belief), one belief, near-bound family | 1, 2 |
+| Necessity (H1) | lineage and structural facts at query time, request variants | change KB (explorer), decision KB | lineage logged by the emulator, designators with equate, variants | 1 |
+| Coherence | views derived from one model; a disconnected baseline | two beliefs (A, B) | **baseline measured (below)**; the merged core | 0, 1 |
+| Repair | diagnosable model components, fault injection | surprise rule, peel re-planning | component-level diagnosis, injection harness | 2 |
+| Adequacy | class probabilities comparable with real fruit | register, size-from-board | real fruit (author's decision) | — |
+| Embodiment (O2) | decisions executed by the motion stack | designators via KnowRob | motion lab (broken since 2026-11-29), perception in the loop | 2, 3 |
+
+## Phases
+
+**0. Baseline and requirements (done 2026-12-07).** Git tag `baseline-disconnected-2026-12-07` on HouseholdTwin;
+coherence baseline `tools/coherence_baseline.py` → `data/coherence/baseline.json`; this table.
+
+**1. The SDT core.**
+- One belief: grounding hypotheses (entity designator → executable SDT node w = (θ, ξ, x₀)), weighted, versioned
+  (`avocado-krr-dl.md`: GroundingHypothesis, GroundingBelief). Built from belief B's causal model (it carries the laws
+  and the latents) with belief A's register measurement models (size, mass, colour, photo) as additional evidence
+  channels — one set of laws for every channel.
+- Entity designators with equate; pieces' designators derived at every division.
+- The emulator logs lineage and masses at every division; read/write sets declared per update rule.
+- Exit: the coherence questions on the merged core give 0 contradictions by construction **and** the merged belief's
+  Brier/coverage are no worse than the better of A and B on the baseline set; EC28–EC31 hold on simulated runs (not
+  only the action table); mass conservation holds on `PieceDerivation`.
+
+**2. Simulation as a query service.**
+- Projection on demand with reasons (`krr/verdict.py`), cost-ordered, cached by belief version, for all 13 decision
+  points; an extractor that turns every simulated run into a chronicle (satisfaction semantics); validity ranges per
+  view; fault-injection harness.
+- In parallel: repair the motion lab (GARMI squeeze progress, cut approach clearance).
+- Exit: 13/13 decision points on demand; a seeded fault in one rule is detected by the chronicle checks; a full
+  episode runs with motion.
+
+**3. Rendering as reasoning.**
+- Observational atoms against expected images (accept/reject thresholds, validity range); perception in the loop
+  instead of truth reads; analysis-by-synthesis for one hidden quantity (seed-coat side or ripeness from colour).
+- Exit: thresholds calibrated on held-out runs; evaluation with a different renderer or real photos.
+
+**4. Experiments** (start as their phase completes): H-cert on a near-bound family (after 2), necessity on request
+variants (after 1), coherence re-run (after 1), repair by fault injection (after 2), adequacy (real fruit).
+
+## Coherence baseline (phase 0, 2026-12-07)
+
+SIMULATION. 200 fruit drawn from the emulation world with the twin's coded laws; both beliefs get the same evidence
+(squeeze at 2 N, twist outcome and torque, seed coat seen after pitting); three cross-view questions with criteria
+fixed before running (script docstring).
+
+| After | Fruit | Ripeness intervals disjoint | P(clean twist) contradicts | Coat contradicts | Mean |ΔP(clean)| | 90 % coverage A / B |
+| --- | --- | --- | --- | --- | --- | --- |
+| prior | 200 | 0 | 0 | 0 | 0.007 | 0.90 / 0.96 |
+| squeeze | 200 | 0 | 1 | 0 | 0.064 | 0.97 / 0.96 |
+| twist | 199 | 1 | 26 | 0 | 0.059 | 0.93 / 0.92 |
+| pitting | 198 | 1 | 25 | 0 | 0.059 | 0.93 / 0.93 |
+
+Reading:
+- At decision time (after the squeeze, before the cut) the two beliefs nearly agree: they share the squeeze table and
+  the clean-twist law under the coded laws.
+- After the twist, 26 of 199 fruit contradict on P(clean) (15 by more than 0.2, 12 on opposite sides of 0.8; largest
+  difference 0.58). The cause is a real difference between the views: A reads the twist torque through
+  `avocado_process.seed_adhesion`, B through the causal model's τ law. Two laws for one interface — exactly what one
+  canonical model removes.
+- Brier score of P(clean) before the twist: A 0.073, B 0.064; of P(coat stays in flesh) after pitting: A 0.031,
+  B 0.032. Neither belief dominates.
+- Limits: the world is B's own model family (coded laws), which favours B; A's register-only channels (size, colour,
+  photo) are not exercised.
