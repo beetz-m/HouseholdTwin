@@ -124,8 +124,19 @@ Found by comparing with the finer model (the method):
    `Serve(HalfA, HalfB)`; served as slices, the four episodes classify as **repaired** again (they had briefly been
    called incoherent, and I had wrongly blamed the runner).
 
-Next in phase 1: the masses of the twin's pieces against the explorer's `PieceDerivation` shares; then phase 2
-(the projection service with reasons over all 13 decision points, the chronicle extractor, the motion lab).
+**Mass check, and why the explorer's shares are not one.** The explorer's `PieceDerivation` shares
+(`scripts/build_avocado_sgt.py structural_changes`) use the same `region_mask` over the same label grid as
+`avocado_lineage`: comparing them would test one code path against itself. The independent mass check that exists is
+the label field against the part graph's meshes: 195.3 g vs 197.5 g for the whole fruit (1.1 %, 2026-12-04). The
+build's own partition check counted the generic slice's vanished skin as "discarded peel", which is how the defect
+stayed hidden.
+
+**Stale package (next increment).** The template package `assets/food/avocado_4/sgt/` (≈50 configurations as USD and
+MJCF, `index.json`, `changes.json` of 2026-12-04) is keyed by the old fluents (`Peeled(Slice1)`); the explorer's
+chapter 11 (401 changes, 50/50 gold answers) and the MuJoCo check (76/76) are built from it. Rebuild with
+`scripts/build_avocado_sgt.py`, re-run the MuJoCo stepping and the explorer's gold questions, and give the laptop the
+new explorer data. Then phase 2 (the projection service with reasons over all 13 decision points, the chronicle
+extractor, the motion lab).
 
 ## Coherence baseline (phase 0, 2026-12-07)
 
