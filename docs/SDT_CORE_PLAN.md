@@ -209,16 +209,19 @@ avoidance (scratchpad launcher, own ports and data). Four findings, in the order
    2 cm); the cut then started from there. Fixed: arm motions run with the base locked
    (`mobile_base.full_body_controlled = False`, as the reach maps were measured; drives, look and detect keep the full
    body; `GARMI_ARM_BASE_LOCK=0` restores the old behaviour).
-4. **Open — the two hands want different distances.** With the base locked: at the standard stance (1.75, 2.20),
-   0.65 m from the fruit, the left hand takes its hold from above (as the left reach map says) but the right arm cannot
-   take the knife flat round the seed (`CartesianPositionTrajectory`/`AlignPlanes` stall, also without collision
-   avoidance); at 1.88 the left hand's hold fails. Under the 2026-11-29 rules the reach maps show the right arm's
-   knife-flat pose at the fruit reached in 0 of 60–84 points at every lift height (50/84 in the older map without
-   them). Next: a kinematic sweep over stances (x 1.75–1.88, y ±0.1) × hold orientations (from above, from the side,
-   rotated 90°) × knife grip height, with both arms, before more episodes. The squeeze's knife lay-down at its rest
-   (2.38, 1.77) stalls from the standard stance too (43 cm right of the base); the sweep covers the tool rests.
-   (Corrected the same day: an earlier note said "incompatible from any stance" — the drift in 3 had hidden the
-   fixed-stance results.)
+4. **Open — no collision-free working height for the flat-knife cut (a design question).** With the base locked, the
+   left hold from above works at stances 1.75–1.84 m (fails at 1.88), but the right arm's stroke round the seed
+   stalls at all of them, also without collision avoidance. The successful hybrid run of 2026-11-28 (recording
+   `garmi_hybrid_halve_pit`: detect → spoon all done) cut with the lift at 0.058 m — the shoulders just above the
+   worktop, the flat knife at shoulder level — but it ran without collision avoidance with the counter front at 2.07,
+   where (as the 2026-11-29 commit found) GARMI stood 165 mm inside the counter: it is not a valid reference. Today,
+   at that working height the parked shoulders are 50–61 mm inside the worktop at the standard stance; at mid height
+   (shoulders 1.21 m) the flat knife does not reach the cut plane; a raised counter (1.05 m) still stalls, 1.15 m puts
+   the parked shoulders into the worktop at mid height. The reach maps agree: the knife-flat pose at the fruit is
+   reached in 0 of 60–84 points under the 2026-11-29 rules, at every lift and counter height mapped. Candidate
+   remedies, each a design decision: another cut orientation (blade tilted, or the fruit turned against a fixed
+   blade), another knife grip (blade further below the wrist), a raised board on its own riser, or a sideways stance.
+   `CutRoundSeedAction` controls from the robot root and moved the base 15 cm during one stroke despite the lock.
 The diagnostics stay in the lab: lift and base at every failed step; `GARMI_TRACE_BASE=1` traces every step's base
 motion, every `go()` and the cut's targets.
 
