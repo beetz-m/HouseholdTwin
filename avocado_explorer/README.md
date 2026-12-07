@@ -100,8 +100,8 @@ Artifact. Free queries need the live explorer.
   chose; a bruise limit the flesh; an end effector (or its parameter) the parts its steps work on
   (`explorer_kb.py`).
 
-  **How actions change the structure** (chapter 11, `change_kb.py`): the scene-graph template's 76 piece
-  configurations and the 1147 structural changes between them (198 configurations since 2026-12-07; 401 before) (scripts/build_avocado_sgt.py → `changes.json` in the
+  **How actions change the structure** (chapter 11, `change_kb.py`): the scene-graph template's 198 piece
+  configurations and the 1147 structural changes between them (76 and 401 before 2026-12-07) (scripts/build_avocado_sgt.py → `changes.json` in the
   template package). Each change names its step and outcome branch, the configuration before and after, the pieces
   it creates, removes, keeps and reshapes, the bonds it breaks and forms, the peel it discards, and per new piece the
   old piece it takes material from (shared mass over the anatomical label field). Further visualization goals:
