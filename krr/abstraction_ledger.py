@@ -96,8 +96,8 @@ ASSERTIONS = {
                     "abstraction", "checked numerically: ratio 1.000 at every ripeness 1-5", "-", "-", "all", "holds",
                     "the phase-0 disagreement is NOT a law conflict (corrected 2026-12-07)"),
     "A-bond-cap": ("V-template", "a bond breaks when the load reaches its capacity", "abstraction",
-                   "MuJoCo 76/76 configurations consistent; twist breaks at 1.01 x capacity", "-", "-",
-                   "the 76 template configurations", "holds", ""),
+                   "MuJoCo: 198/198 configurations at rest (rebuilt 2026-12-07; was 76/76); twist 1.01, spoon 0.89, "
+                   "pit 0.97 x capacity", "-", "-", "the 198 template configurations", "holds", ""),
     "A-no-fracture": ("V-template", "process laws stand in for fracture (cut, peel, scrape outcomes)",
                       "abstraction", "no finer model in the twin", "-", "-", "-", "unchecked",
                       "theorems about these outcomes are theorems about the law emulator"),

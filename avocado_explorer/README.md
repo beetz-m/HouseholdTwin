@@ -101,7 +101,7 @@ Artifact. Free queries need the live explorer.
   (`explorer_kb.py`).
 
   **How actions change the structure** (chapter 11, `change_kb.py`): the scene-graph template's 76 piece
-  configurations and the 401 structural changes between them (scripts/build_avocado_sgt.py → `changes.json` in the
+  configurations and the 1147 structural changes between them (198 configurations since 2026-12-07; 401 before) (scripts/build_avocado_sgt.py → `changes.json` in the
   template package). Each change names its step and outcome branch, the configuration before and after, the pieces
   it creates, removes, keeps and reshapes, the bonds it breaks and forms, the peel it discards, and per new piece the
   old piece it takes material from (shared mass over the anatomical label field). Further visualization goals:

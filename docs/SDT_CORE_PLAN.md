@@ -131,12 +131,16 @@ the label field against the part graph's meshes: 195.3 g vs 197.5 g for the whol
 build's own partition check counted the generic slice's vanished skin as "discarded peel", which is how the defect
 stayed hidden.
 
-**Stale package (next increment).** The template package `assets/food/avocado_4/sgt/` (≈50 configurations as USD and
-MJCF, `index.json`, `changes.json` of 2026-12-04) is keyed by the old fluents (`Peeled(Slice1)`); the explorer's
-chapter 11 (401 changes, 50/50 gold answers) and the MuJoCo check (76/76) are built from it. Rebuild with
-`scripts/build_avocado_sgt.py`, re-run the MuJoCo stepping and the explorer's gold questions, and give the laptop the
-new explorer data. Then phase 2 (the projection service with reasons over all 13 decision points, the chronicle
-extractor, the motion lab).
+**Package rebuilt (2026-12-07).** `scripts/build_avocado_sgt.py`: 438 states, 198 configurations (was 76), 6729
+transitions, 0 problems; MJCF 198/198 compile; MuJoCo stepping 0 problems (rest 198/198, deepest penetration 0.64 mm;
+twist 1.01, spoon 0.89, pit 0.97 x capacity). Explorer: 198 configurations, 1147 structural changes, 50/50 = gold,
+26 tests; new `avocado_explorer_data.tar.gz` on branch `lab-data` (sha256 becd8f1e2dbd85c5) for the laptop.
+
+**Phase 1 is complete**: one belief (CoreBelief), entity designators with equate and derive, entities, lineage and mass
+from the template with EC28–EC31 holding everywhere, declared read/write sets, the abstraction ledger. Next: **phase 2**
+— the projection service with reasons over all 13 decision points (krr/verdict.py: budget vs belief reasons and the
+refine/measure rule), the chronicle extractor (simulated runs → chronicles → the L3 theorems on simulations, not only
+on the action table), validity ranges per view, and in parallel the motion lab.
 
 ## Coherence baseline (phase 0, 2026-12-07)
 

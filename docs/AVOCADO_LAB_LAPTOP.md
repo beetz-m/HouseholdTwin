@@ -115,7 +115,7 @@ the same environment as the lab (step 2). The 3D parts ship in the `lab-data` br
 ```bash
 cd ~/Documents/HouseholdTwin
 git show origin/lab-data:avocado_explorer_data.tar.gz > avocado_explorer_data.tar.gz && tar xzf avocado_explorer_data.tar.gz
-sha256sum avocado_explorer_data.tar.gz     # starts with 8e71d35388c3b5f1
+sha256sum avocado_explorer_data.tar.gz     # starts with becd8f1e2dbd85c5
 avocado_explorer/run.sh                    # http://127.0.0.1:8774/ (AVOCADO_EXPLORER_PORT if taken)
 ```
 
