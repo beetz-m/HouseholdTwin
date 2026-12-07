@@ -158,9 +158,13 @@ the knowledge base computes each force's bruise atom when the squeeze designator
 `AdmissibleSqueeze`, at the current belief version. Smoke run (hybrid, fruit 1001): first squeeze 3 N, belief updated,
 re-evaluated, second squeeze 4 N. Decision points on demand: 2 of 13 (route, squeeze), 3 from state.
 
-**Open policy question (author):** S4 novelty and S10 bruise are still two-valued. Made three-valued, each needs a
-rule for "undetermined" — treat as novel / bruised (cautious) or not, and how the robot says it ("may be softer than
-any I have handled") — and the benchmark's S4/S10 scoring must then score hedged statements.
+**Step 3, S4 and S10 three-valued (author decision: cautious rule, hedges scored on borderline truth).** Novelty is a
+weighted atom on P(stage past the softest handled) against 0.5; undetermined → treated as novel, said "may be softer".
+The grip bruise is a weighted atom on P(grip > bruise threshold) against 2 % per grasp; undetermined → named as "may".
+The benchmark records hedges; a hedge scores correct when the truth is borderline (S4 within 0.25 stage of the limit,
+S10 grip within 15 % of the true bruise force), otherwise as the claim it leans to. Decision points: on demand 2,
+three-valued pre-asserted 2, two-valued 4, state 3, outside the KB 2. Found on the way: `weighted_atom` drew k from
+n_eff and n from int(n_eff), so p = 1 gave k > n and an "undetermined" verdict (fixed, tested).
 
 ## Coherence baseline (phase 0, 2026-12-07)
 
