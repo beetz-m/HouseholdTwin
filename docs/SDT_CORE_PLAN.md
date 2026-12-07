@@ -211,8 +211,8 @@ avoidance (scratchpad launcher, own ports and data). Three causes, found in this
    the right arm cannot take the knife flat round the seed (`CartesianPositionTrajectory`/`AlignPlanes` stall; also
    without collision avoidance). The capability maps of 2026-11-29 checked only the right arm; the left hand's hold
    was never checked together with the cut. Next: a joint reach analysis over hold orientations (pinch from above,
-   from the side, rotated 90°) and cut stances for both arms; the squeeze's knife lay-down stalls the same way (the
-   rest is reached only after the base drifts 0.5 m left), so the analysis covers the tool rests too.
+   from the side, rotated 90°) and cut stances for both arms; the squeeze's knife lay-down stalls too, with the base
+   drifted 0.5 m left of its stance, so the analysis covers the tool rests as well.
 The diagnostics stay in the lab: lift and base at every failed step; `GARMI_TRACE_BASE=1` traces every step's base
 motion, every `go()` and the cut's targets.
 
