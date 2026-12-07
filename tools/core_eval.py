@@ -76,7 +76,8 @@ def run(i, th, pop, nA):
         out["A"] = dict(cover=lo <= s <= hi, p_clean=float(np.sum(w * np.array([PRC.p_clean_twist(x) for x in st]))),
                         p_coat=float(np.sum(w * A.particles["testa_flesh"])))
         r = core.ripeness()
-        out["core"] = dict(cover=r["lo"] <= s <= r["hi"], p_clean=core.p_clean(T_MAX), p_coat=core.p_coat_in_flesh())
+        out["core"] = dict(cover=r["lo"] <= s <= r["hi"], p_clean=core.p_clean(T_MAX), p_coat=core.p_coat_in_flesh(),
+                           validity=core.validity())
         rec["steps"][label] = out
 
     def mech(eid, token, args, obs):

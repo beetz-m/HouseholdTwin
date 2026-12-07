@@ -39,6 +39,10 @@ from food import params as PR
 GEOMETRY_KINDS = {"length_mm", "diameter_mm", "mass_g", "photo_shape", "stem_button", "seed_length_mm", "seed_depths"}
 MECHANICS_TOKENS = {"Look", "Waiting", "SqueezeTest", "CutRoundSeed", "QuarterRoundSeed", "TwistApart", "LiftQuarter",
                     "RemoveSeed", "PitQuarter", "PeelSeedCoat", "SlicePiece", "PeelSkin"}
+# The core's validity range, declared 2026-12-07 BEFORE it was evaluated (tools/core_eval.py, data/coherence/core_v3.json):
+# the geometry mixture must keep at least 1/8 of its K = 64 components effective (ledger A-mixture: ESS 9-23 on spot
+# checks). The other effective sample sizes are recorded, not thresholded.
+VALIDITY = dict(ess_mix_min=8.0)
 GEOM_KEYS = ("seed_length", "seed_width_ratio", "diameter_D", "skin_thickness", "length_L")
 # skin cut resistance (N/mm) is a random register parameter (ANALOGUE, lognormal median 0.45) that no geometry channel
 # observes; avocado_scm.geometry_of used to fall back to 2.25 when it was missing (5x the median; now it raises).
@@ -144,6 +148,23 @@ class CoreBelief:
             self._scr = scr
             self._mech = (w / w.sum(), comps)
         return self._mech
+
+    # ------------------------------------------------------------------ validity range (ledger A-mixture)
+    def validity(self):
+        """Effective sample sizes of the core's three approximations and whether the declared range holds:
+        the geometry mixture (K components weighted by the mechanical evidence), the geometry filter's particles, and
+        the weakest component that carries weight (its causal-model particles). The range is declared in VALIDITY
+        before any evaluation; outside it the answers are flagged, not suppressed (docs/ABSTRACTION_LEDGER.md)."""
+        w, comps = self.mechanics()
+        a = self.geometry_belief()
+        ess_mix = float(1.0 / np.sum(w ** 2))
+        # after resampling the weights are uniform and degeneracy shows as duplicated particles instead
+        distinct = len(np.unique(np.column_stack([np.asarray(a.particles[k]) for k in GEOM_KEYS]), axis=0))
+        ess_geom = float(min(1.0 / np.sum(np.asarray(a.weights) ** 2), distinct))
+        ess_comp = min(float(1.0 / np.sum(b.weights()[0] ** 2)) for wk, (_, b) in zip(w, comps) if wk >= 0.01)
+        inside = ess_mix >= VALIDITY["ess_mix_min"]
+        return dict(ess_mix=round(ess_mix, 2), ess_geom=round(ess_geom, 1), ess_comp_min=round(ess_comp, 1),
+                    inside=bool(inside))
 
     # ------------------------------------------------------------------ answers (one belief, one set of laws)
     def ripeness(self):

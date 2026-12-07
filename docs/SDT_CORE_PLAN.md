@@ -197,6 +197,14 @@ Result: 8 of 10 detected, 1 inert (a dead write: the robot's options are the sam
 reach by construction (a law that returns a wrong but well-formed outcome; it needs the statistical coherence
 checks). Detection is relative to the unfaulted template, because of the open seed-holder defect.
 
+**Step 6, validity ranges (started with the core).** `CoreBelief.validity()` reports the effective sample sizes of
+the core's approximations (geometry mixture, geometry particles, the weakest weighted component); one range was
+declared before evaluating it: mixture ESS ≥ 8. Result (`data/coherence/core_v3.json`, 200 fruit): 24/198 fruit leave
+it after pitting, without worse answers (ripeness coverage 0.958 outside vs 0.925 inside; P(coat) Brier difference
+not significant). A range is kept only if leaving it predicts error, so this one does not flag answers; the ESS is
+recorded at every question. Ranges of the other views (register's calibrated measurement ranges, the template's 198
+configurations, the renderer's thresholds in phase 3) follow the same test.
+
 **Motion lab (GARMI hybrid, 2026-12-07).** Probe: detect → squeeze → cut → twist → spoon with motion and collision
 avoidance (scratchpad launcher, own ports and data). Four findings, in the order found:
 1. **The look lowered the lift and it stayed low.** The full-body look at the board drops the lift from 0.20 to

@@ -135,8 +135,14 @@ ASSERTIONS = {
                     "-", "partly", "certification is stricter than the quantile: limits can only drop; the 0.5 N grid "
                                    "loses at most 0.5 N; hands to be measured"),
     "A-mixture": ("V-core", "64 geometry draws represent the geometry posterior for the mechanical answers",
-                  "discretization", "effective sample size 9-23 on spot checks; coverage 0.93 (core_eval)", "-", "-",
-                  "-", "partly", "watch the effective sample size per fruit"),
+                  "discretization",
+                  "core_eval v3 (200 fruit): mixture ESS 64 after the squeeze, median 20.9 after pitting, below the range "
+                  "declared beforehand (ESS >= 8) for 24/198 fruit (down to 1.0); outside the range ripeness coverage is "
+                  "not worse (0.958 vs 0.925 inside) and the P(coat) Brier difference is not significant (+0.0045, 95 % CI "
+                  "-0.037..+0.066, n = 24)", "-", "CoreBelief.validity() at every question (recorded, not used to flag)",
+                  "the 200-fruit population", "holds",
+                  "a collapsed mixture means the evidence decided the geometry; the declared range has no demonstrated "
+                  "teeth, so it does not flag answers (2026-12-07)"),
 }
 
 CONFLICTS = {
