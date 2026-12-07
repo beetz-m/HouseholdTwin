@@ -57,7 +57,8 @@ def _registry_of(d):
 
 def derive(parent: EntityDesignator, description: dict, belief_factory):
     """A piece made from parent: its designator derives from parent's; its belief starts from parent's evidence."""
-    child = EntityDesignator(description, belief_factory(list(parent.belief.events)), derived_from=[parent.id])
+    belief = None if parent.belief is None else belief_factory(list(parent.belief.events))
+    child = EntityDesignator(description, belief, derived_from=[parent.id])
     _PARENT[child.id] = parent
     return child
 

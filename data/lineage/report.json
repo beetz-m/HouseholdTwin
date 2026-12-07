@@ -1,0 +1,199 @@
+{
+ "about": "SDT core phase 1 step 2: entities, lineage, mass and designators on the template (tools/lineage_eval.py). SIMULATION, instance avocado_4.",
+ "commit": "1f65a3e",
+ "A": {
+  "states": 316,
+  "l3_disagree": 0,
+  "disagree_examples": [],
+  "transitions": 1903,
+  "fails": {
+   "EC28_owned": 16,
+   "EC31_mass": 16
+  },
+  "causes": {
+   "generic slice: Peeled(Slice1) marks the other half's new slices peeled": 16
+  }
+ },
+ "BC": {
+  "episodes": 60,
+  "stats": {
+   "steps": 1800,
+   "EC28_owned_ok": 403,
+   "EC29_division_ok": 404,
+   "EC30_parent_existed_ok": 404,
+   "EC31_mass_ok": 403,
+   "designators_persisted_through_matter_change": 228,
+   "designators_derived": 444,
+   "lineages_ok": 396,
+   "EC28_owned_fail": 1,
+   "EC31_mass_fail": 1
+  },
+  "frame_violations": [],
+  "n_frame_violations": 0,
+  "lineage_problems": [],
+  "n_lineage_problems": 0,
+  "examples": [
+   {
+    "episode": 0,
+    "derivations": [
+     [
+      "HalfA",
+      "Avocado"
+     ],
+     [
+      "HalfB",
+      "Avocado"
+     ],
+     [
+      "Seed",
+      "HalfA"
+     ],
+     [
+      "Slice1",
+      "HalfA"
+     ],
+     [
+      "Slice1",
+      "HalfA"
+     ],
+     [
+      "Slice1",
+      "HalfA"
+     ],
+     [
+      "Slice1",
+      "HalfA"
+     ],
+     [
+      "Slice1",
+      "HalfB"
+     ],
+     [
+      "Slice1",
+      "HalfB"
+     ],
+     [
+      "Slice1",
+      "HalfB"
+     ],
+     [
+      "Slice1",
+      "HalfB"
+     ]
+    ],
+    "final": {
+     "Seed": [
+      "d2",
+      "d1"
+     ],
+     "Slice1": [
+      "d3",
+      "d1"
+     ]
+    }
+   },
+   {
+    "episode": 1,
+    "derivations": [
+     [
+      "Q1",
+      "Avocado"
+     ],
+     [
+      "Q2",
+      "Avocado"
+     ],
+     [
+      "Q3",
+      "Avocado"
+     ],
+     [
+      "Q4",
+      "Avocado"
+     ],
+     [
+      "Seed",
+      "Q4"
+     ]
+    ],
+    "final": {
+     "Q1": [
+      "d13"
+     ],
+     "Q2": [
+      "d13"
+     ],
+     "Q3": [
+      "d13"
+     ],
+     "Q4": [
+      "d13"
+     ],
+     "Seed": [
+      "d17",
+      "d13"
+     ]
+    }
+   },
+   {
+    "episode": 2,
+    "derivations": [
+     [
+      "HalfA",
+      "Avocado"
+     ],
+     [
+      "HalfB",
+      "Avocado"
+     ],
+     [
+      "Seed",
+      "HalfA"
+     ],
+     [
+      "Slice1",
+      "HalfB"
+     ],
+     [
+      "Slice1",
+      "HalfB"
+     ],
+     [
+      "Slice1",
+      "HalfB"
+     ],
+     [
+      "Slice1",
+      "HalfB"
+     ],
+     [
+      "Slice1",
+      "HalfA"
+     ],
+     [
+      "Slice1",
+      "HalfA"
+     ],
+     [
+      "Slice1",
+      "HalfA"
+     ],
+     [
+      "Slice1",
+      "HalfA"
+     ]
+    ],
+    "final": {
+     "Seed": [
+      "d20",
+      "d19"
+     ],
+     "Slice1": [
+      "d20",
+      "d19"
+     ]
+    }
+   }
+  ]
+ }
+}

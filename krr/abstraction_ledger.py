@@ -40,11 +40,25 @@ VIEWS = {
 #   kind: abstraction | idealization | discretization | model-conflict
 #   status: holds | false | unchecked | conflict | partly
 ASSERTIONS = {
-    "A-exist": ("V-table", "a piece exists exactly as EC3b says (fruit as remainder until the last lift; slicing "
+    "A-exist": ("V-table", "a piece exists exactly as EC3b says (fruit as remainder until the third lift; slicing "
                 "consumes the half)", "abstraction",
                 "EC28-EC30 on the physics state graph: hold (the earlier EC3b failed all three)", "-", "-",
                 "all states of the action table", "holds",
                 "revised 2026-12-07 after the checks refuted the earlier rule"),
+    "A-entity-component": ("V-template", "an entity is a connected component of the bond graph over the template's "
+                           "rigid bodies (a scored fruit = two halves and the seed, bonded)", "abstraction",
+                           "agrees with the L3 existence rule EC3b in 316/316 reachable states (after EC3b's second "
+                           "revision: the third lift divides the remainder into Q3 and Q4)", "-", "-",
+                           "all reachable template states", "holds", "tools/lineage_eval.py part A"),
+    "A-generic-slice": ("V-table", "one generic slice piece 'Slice1' stands for the slices of both halves", "abstraction",
+                        "template: Peeled(Slice1) marks the other half's later slices peeled; their skin (14.2 g) "
+                        "belongs to no piece - EC28/EC31 fail in 16 of 1903 transitions", "-", "-", "-", "false",
+                        "fix proposed: slice names per half in the L3 action table (touches the recorded episodes)"),
+    "A-frame-template": ("V-template", "each update rule writes only its declared TemplateState cells "
+                         "(food/avocado_lineage.RULES)", "abstraction",
+                         "0 violations in 1800 simulated steps with the real laws (60 episodes)", "-",
+                         "checked on every simulated step", "all simulated steps", "holds",
+                         "the read sets give the cones of influence (meta-theorem T3)"),
     "A-project": ("V-table", "damage fluents can be projected out of the theorem graph",
                   "abstraction", "syntactic: no precondition and no prohibition reads them", "-", "-", "all", "holds",
                   "re-check whenever a precondition or prohibition changes"),
@@ -111,6 +125,11 @@ TASKS = {
                                    "posterior - candidates: the torque of torn twists (B uses it, A not), lognormal vs "
                                    "Gaussian torque likelihood. Contradicting fruit lie at true ripeness 2.3-3.6, where "
                                    "P(clean) is steep"),
+    "Entities, lineage, mass (phase 1 step 2)": (["A-entity-component", "A-exist", "A-generic-slice",
+                                                  "A-frame-template"],
+                                                 "EC28-EC31 hold in 1887/1903 template transitions and 403/404 simulated "
+                                                 "divisions; designator lineage = material lineage, no cycles",
+                                                 "all failures are the generic slice"),
     "Core calibration (phase 1 step 1)": (["A-channels-indep", "A-mixture", "A-skin-cut", "A-geom-known"],
                                           "coverage 0.93 with estimated geometry",
                                           "replaced the two false assertions by estimation"),

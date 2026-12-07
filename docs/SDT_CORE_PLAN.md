@@ -95,8 +95,34 @@ Two defects found on the way:
    mixture component from its register prior. **Not yet fixed in `geometry_of` itself** (the emulation world uses the
    true value; the default only bites beliefs): a decision for the causal-model code, flagged.
 
-Next in phase 1: keep the abstraction ledger current with every proof task (author decision 2026-12-07); the emulator logs lineage and masses at every division and declares read/write sets per rule, with
-designators created by `derive` at each division; then the entity axioms EC28–EC31 checked on simulated runs.
+Next in phase 1: keep the abstraction ledger current with every proof task (author decision 2026-12-07); lineage, masses, read/write sets and designators: done in step 2 below.
+
+## Phase 1, step 2: entities, lineage, mass and designators (done 2026-12-07)
+
+`food/avocado_lineage.py`: on the scene-graph template, an **entity is a connected component of the bond graph** over
+the rigid bodies (abstraction A-entity-component); its material is the union of its bodies' voxels in the 1 mm label
+grid; a transition reports created / ended entities, lineage (the earlier entity sharing most voxels), masses and
+removed material, and checks EC28–EC31; the update rules declare read and write sets (`RULES`), checked on every
+simulated step. `tools/lineage_eval.py` → `data/lineage/report.json`; tests `tests/test_avocado_lineage.py`.
+
+| Check | Result |
+| --- | --- |
+| bond-graph entities vs the L3 existence rule EC3b, all 316 reachable states | 316 / 316 agree (after the revision below) |
+| EC28–EC31 over all 1903 reachable transitions | 1887 hold; 16 fail, all from the generic slice |
+| 60 episodes with the template's laws (1800 steps): EC28–EC31 on 404 divisions | 403 / 404 (the generic slice) |
+| designators: 444 derived at divisions, 228 persisted through change of matter (E7) | lineage = material lineage, no cycles, every entity has one |
+| frame contract (declared write sets) | 0 violations in 1800 steps |
+
+Found by comparing with the finer model (the method):
+1. **EC3b revised a second time** (L3 evaluator): the third quarter's lift divides the remainder into the third and
+   the fourth quarter (the fourth carries the seed); before, the fruit was said to exist until the last lift, which
+   moves material without dividing anything. The L3 theorems and classes are unchanged (one more physics state).
+2. **The generic slice is a false abstraction** (A-generic-slice): one `Slice1` for both halves lets `Peeled(Slice1)`
+   mark the other half's later slices peeled, and their skin belongs to no piece. Fix proposed: slice names per half
+   in the L3 action table — it touches the recorded episodes, so it is a separate step.
+
+Next in phase 1: the masses of the twin's pieces against the explorer's `PieceDerivation` shares; then phase 2
+(the projection service with reasons over all 13 decision points, the chronicle extractor, the motion lab).
 
 ## Coherence baseline (phase 0, 2026-12-07)
 
