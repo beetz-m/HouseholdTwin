@@ -49,6 +49,44 @@ coherence baseline `tools/coherence_baseline.py` → `data/coherence/baseline.js
 **4. Experiments** (start as their phase completes): H-cert on a near-bound family (after 2), necessity on request
 variants (after 1), coherence re-run (after 1), repair by fault injection (after 2), adequacy (real fruit).
 
+## Phase 1, step 1: one belief (done 2026-12-07)
+
+`food/avocado_core.py` `CoreBelief`: one append-only evidence log; geometry from the register particle filter fed only
+the geometry channels; mechanics from the causal model as a **mixture over 64 geometry draws**, each replayed on the
+mechanical evidence and weighted by it; version = hash of the log (geometry evidence commutes, mechanics is a
+sequence); `merge` = union of logs; `nodes()` = explicit grounding hypotheses w = (θ, ξ, x₀) with geometry.
+`krr/designator.py`: entity designators with `equate` (shared, merged belief), `derive` (pieces inherit the evidence;
+lineage on the designators), `grounding`. Tests `tests/test_avocado_core.py`.
+
+Exit test `tools/core_eval.py` → `data/coherence/core_v2.json` (SIMULATION, same 200 fruit as the baseline; the core
+gets calliper length, diameter and scale mass before the squeeze and the seed length after halving):
+
+| | A | B, true geometry | B, prior geometry | **core** |
+| --- | --- | --- | --- | --- |
+| 90 % ripeness coverage after the squeeze | 0.97 | 0.955 | 0.955 | 0.955 |
+| 90 % ripeness coverage after pitting | 0.93 | 0.93 | 0.85 | **0.93** |
+| Brier P(clean) before the twist | 0.073 | 0.064 | 0.064 | 0.064 |
+| Brier P(coat in flesh) after pitting | 0.031 | 0.032 | 0.032 | 0.032 |
+
+Exit criteria met: one belief answers every cross-view question (no contradiction possible); coverage and Brier no
+worse than the better honest arm; structural checks pass (version reproducible, merge = full log, equate shares the
+belief, derive records lineage, grounding hypotheses drawn). The core with **estimated** geometry is as calibrated as
+belief B reading the **true** geometry.
+
+Two defects found on the way:
+1. **Belief B read the fruit's true geometry** (`FruitBelief(pop, world.geom)`, also in `scripts/avocado_emulate.py`).
+   Its calibration after pitting rested on it: on prior geometry its coverage drops to 0.85 (0.69 with the default
+   below). The core replaces that read by estimation.
+2. **`avocado_scm.geometry_of` defaults `skin_cut_resistance` to 2.25 N/mm**, while the register gives a random
+   parameter with median 0.45 (ANALOGUE). Whoever builds a geometry without it (every belief) overstates the skin's
+   share of the cut force about 5x and misreads ripeness from the cut: the first core version (posterior-mean geometry,
+   the default) covered only 0.71 after pitting (`data/coherence/core_v1.json`). The core draws the parameter per
+   mixture component from its register prior. **Not yet fixed in `geometry_of` itself** (the emulation world uses the
+   true value; the default only bites beliefs): a decision for the causal-model code, flagged.
+
+Next in phase 1: the emulator logs lineage and masses at every division and declares read/write sets per rule, with
+designators created by `derive` at each division; then the entity axioms EC28–EC31 checked on simulated runs.
+
 ## Coherence baseline (phase 0, 2026-12-07)
 
 SIMULATION. 200 fruit drawn from the emulation world with the twin's coded laws; both beliefs get the same evidence
