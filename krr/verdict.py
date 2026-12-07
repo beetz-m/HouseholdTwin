@@ -109,10 +109,11 @@ def point_atom(predicate, subject, k, n, bound, alpha=0.05, belief_version="") -
 def weighted_atom(predicate, subject, p, n_eff, bound, alpha=0.05, belief_version="", note="") -> ProjectedAtom:
     """An exact probability under a weighted particle set; the interval treats it as a proportion of n_eff
     independent draws (an approximation for the particle error, labelled as such)."""
-    k = round(p * n_eff)
-    lo, hi = clopper_pearson(k, max(int(n_eff), 1), alpha)
+    n = max(int(round(n_eff)), 1)            # the same n for k and the interval (k <= n; fixed 2026-12-07: k came
+    k = min(n, max(0, round(p * n)))         # from n_eff and n from int(n_eff), so k could exceed n)
+    lo, hi = clopper_pearson(k, n, alpha)
     lo, hi = min(lo, p), max(hi, p)
-    return ProjectedAtom(predicate, subject, bound, p, lo, hi, int(n_eff), alpha, interval_verdict(lo, hi, bound),
+    return ProjectedAtom(predicate, subject, bound, p, lo, hi, n, alpha, interval_verdict(lo, hi, bound),
                          "weighted", 1, belief_version, note or "interval from the effective sample size")
 
 

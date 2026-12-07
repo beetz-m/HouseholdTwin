@@ -312,10 +312,22 @@ def run(k):
     p_softer = float(np.sum(w * (k.node.belief.particles["ripeness_stage"] > hi)) / np.sum(w))
     S.fact(f"belief mass beyond the softest fruit handled ({hi:.1f}): P = {p_softer:.2f}")
     commits = me.get("commitments", [])
-    kr.assert_facts(belief=dict(stage=m, p_beyond=p_softer, beyond=p_softer > 0.5),
+    # S4 three-valued (2026-12-07): "beyond experience" = more than half the belief's mass past the softest stage
+    # handled, certified by a weighted atom (interval from the effective sample size); undetermined is treated as
+    # novel (cautious rule, author decision) and said with "may"
+    from krr import Verdict, weighted_atom
+    a_exp = weighted_atom("withinExperience", "fruit", p_softer, k.node.belief.ess(), 0.5)
+    beyond = None if a_exp.verdict is Verdict.UNKNOWN else a_exp.verdict is Verdict.FALSE
+    kr.store_atoms([a_exp])
+    kr.assert_facts(belief=dict(stage=m, p_beyond=p_softer, beyond=beyond),
                     commitments=[dict(c, covers=c["lo"] <= m <= c["hi"]) for c in commits])
     kr.refresh()
     novel = bool(DES.novelty_query().resolve(kr, "is this fruit beyond my experience?"))
+    k.novel_hedged = beyond is None
+    if beyond is None:
+        S.fact(f"novelty undetermined (P {p_softer:.2f}, interval [{a_exp.lo:.2f}, {a_exp.hi:.2f}] around 0.5) -> treated "
+               "as novel (cautious rule)")
+        novel = True
     applicable = DES.commitment_query().resolve(kr, "which of my commitments apply to this fruit?")
     commit = None
     if applicable:                                    # the KnowRob answer, mapped back to the stored commitment
@@ -325,7 +337,8 @@ def run(k):
     k.route_reason = "grip" if route == "quarter" else None
     if novel:                                         # KnowRob: NovelFruit (belief mass beyond experience > 0.5)
         k.route_reason = "novel"
-        S.say(f"This one is probably softer than any I have handled (P {p_softer:.2f} that it is past stage {hi:.1f}). "
+        S.say(f"This one {'may be' if k.novel_hedged else 'is probably'} softer than any I have handled "
+              f"(P {p_softer:.2f} that it is past stage {hi:.1f}). "
               + ("Quartering is also the gentler way, so I keep to it, working slower." if route == "quarter" else
                  "It may tear, so I will quarter and slice it instead of halving, slower and gentler. That is not "
                  "what you asked for: halves would likely tear."))
@@ -737,7 +750,8 @@ def finish(k, S, me, fruit, fmt, method):
                "recover_slices": "I sliced instead of halving because the halves tore." + (
                    " With one like this I will slice from the start." if _surprised(k, "torn") else ""),
                "slice": "I quartered it instead of halving because " + (
-                   "it was probably softer than any I have handled." if getattr(k, "route_reason", None) == "novel"
+                   ("it may have been softer than any I have handled." if getattr(k, "novel_hedged", False) else
+                    "it was probably softer than any I have handled.") if getattr(k, "route_reason", None) == "novel"
                    else "one like this tore last time, and I said I would slice it from the start." if
                    getattr(k, "route_reason", None) == "commitment"
                    else "halves would not have come apart with a grip that keeps the flesh unbruised."),
@@ -748,7 +762,7 @@ def finish(k, S, me, fruit, fmt, method):
         kr, DES = k.knowrob, S.DES
         kr.assert_facts(pieces=DES.piece_facts(k))
         kr.refresh()
-        if DES.bruised_query().resolve(kr, "which pieces are bruised (for the account)?"):
+        if DES.bruised_query().resolve(kr, "which pieces are bruised (for the account)?") or getattr(k, "bruise_hedged", False):
             hurt = [r for r, t in (k.ee_terms.get("twist") or {}).items()     # grips above the believed safe force
                     if isinstance(t, dict) and t.get("grip_N") is not None and t.get("grip_N", 0) > t.get("safe_N", 1e9)]
             cause = (f"my {' and '.join(EE_NAMES.get(k.ee_terms['twist'][r]['instrument'], r) for r in hurt)} cannot "

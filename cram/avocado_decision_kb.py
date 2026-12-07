@@ -145,7 +145,7 @@ def abox(g: Graph, d: dict) -> Graph:
         b = d["belief"]
         n = ind("fruit_belief", "FruitBelief", f"believed stage {b['stage']:.2f}")
         lit(n, "believedStage", float(b["stage"]), Dd), lit(n, "pBeyondExperience", float(b["p_beyond"]), Dd)
-        lit(n, "beyondExperience", bool(b["beyond"]), B)
+        lit(n, "beyondExperience", opt(b["beyond"]), B)
     for j, c in enumerate(d.get("commitments", [])):
         n = LIVE[f"commitment_{j}"]                       # the scenario's commitment individuals (live_kb.py)
         g.add((n, RDF.type, AVO["Commitment"])), g.add((n, AVO.label_text, Literal(c.get("action", "commitment"))))

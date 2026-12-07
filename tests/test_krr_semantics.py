@@ -178,3 +178,13 @@ def test_extra_looks_decide_a_budget_atom():
     assert short.verdict is V.Verdict.UNKNOWN and short.reason == "budget"
     long_ = V.refine_many(cnt, {"x": 0.05}, "s", n1=80, max_looks=4, extra_looks=3, n_cap=20000)["x"]
     assert long_.verdict is V.Verdict.TRUE and long_.n <= 20000
+
+
+def test_weighted_atom_at_certainty_with_fractional_ess():
+    """p = 1 with a fractional effective sample size: k must not exceed n (it did: NaN interval, 'undetermined')."""
+    from krr import Verdict, weighted_atom
+    for ne in (1.5, 2000.6, 3000.5):
+        assert weighted_atom("x", "s", 1.0, ne, 0.02).verdict is Verdict.FALSE
+    for ne in (2000.6, 3000.5):                  # certifying p <= 0.02 from p = 0 needs a large effective sample
+        assert weighted_atom("x", "s", 0.0, ne, 0.02).verdict is Verdict.TRUE
+    assert weighted_atom("x", "s", 0.0, 1.5, 0.02).verdict is Verdict.UNKNOWN

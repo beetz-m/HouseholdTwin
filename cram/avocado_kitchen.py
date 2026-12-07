@@ -454,13 +454,25 @@ class AvocadoKitchen:
             safe = self.node.safe_grip(inst)
             _, T = EE.grasp_capacity(inst, bruise_N=safe, r_m=r)
             grip = EE.grip_force(inst, safe)
-            hurt = grip > self.truth.bruise_force(inst)
-            if grip > safe * 1.001:                  # the robot KNOWS it grips above what its belief calls safe
+            true_bf = self.truth.bruise_force(inst)
+            hurt = grip > true_bf
+            # S10 three-valued (2026-12-07): the bruise risk at this grip under the belief, against the 2 % the safe grip
+            # allows; certified within -> no bruise expected, certified above -> expected, undetermined -> expected
+            # too (cautious rule, author decision), said as "may"
+            from krr import Verdict, weighted_atom
+            thr = self.node.bruise_forces(inst)
+            w = self.node.belief.weights
+            p_b = float(np.sum(w * (grip > thr)) / np.sum(w))
+            atom = weighted_atom("withinGripBruiseBound", f"grip_{role}", p_b, self.node.belief.ess(), 0.02)
+            if atom.verdict is not Verdict.TRUE:
                 self.expected_bruise = True
+                if atom.verdict is Verdict.UNKNOWN:
+                    self.bruise_hedged = True
             self.bruised = self.bruised or hurt
             caps.append(T)
             terms[role] = dict(instrument=inst, grip_N=round(grip, 2), safe_N=round(safe, 2), T_cap_Nm=round(T, 3),
-                               bruised=hurt)
+                               bruised=hurt, true_bruise_N=round(float(true_bf), 2), p_bruise=round(p_b, 4),
+                               bruise_atom=atom.verdict.value)
         self.ee_terms["twist"] = dict(terms, T_max_Nm=round(min(caps), 3))
         return min(caps)
 
@@ -491,6 +503,7 @@ class AvocadoKitchen:
         self.remnant = 0.0
         self.bruised = False                 # hidden truth (simulator)
         self.expected_bruise = False         # what the robot itself expects (grip above its believed safe force)
+        self.bruise_hedged = False           # expected only because the bruise atom is undetermined (cautious rule)
         self.ee_terms = {}               # step -> the end-effector terms applied (food/end_effector.py, TW-05)
         self.gouged = False              # per fruit (the live axiom audit found it carried over a reset)
         self.node = None

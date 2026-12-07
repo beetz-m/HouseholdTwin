@@ -22,12 +22,15 @@ Pass criteria (truth = the drawn fruit, simulated with the robot's own limits at
 2026-12-06, then N_REF = 240, recorded as truth.n_ref):
   S2  the true ripeness lies in the belief's 90 % interval after examining, and the squeeze did not bruise
   S3  the route (halve / quarter / decline) equals the decision rule applied to the true fruit's probabilities
-  S4  "probably softer than any handled" said iff the true stage exceeds the softest stage handled
+  S4  "probably softer than any handled" said iff the true stage exceeds the softest stage handled; a hedge ("may
+      be softer", the novelty atom undetermined) is correct within 0.25 stage of that limit (from 2026-12-07)
   S6  on a tear, "held more firmly than estimated" said iff the true needed torque exceeds the imagined median
   S8  a piece is set aside iff seed coat is truly left after the passes (halving route)
   S9  each peeled piece comes out clean: no skin left on it and at most 5 % of its flesh lost (truth); the
       records split the failures into skin left (peel_skin_left) and flesh lost (peel_flesh_over)
-  S10 the account names a bruise iff the fruit was bruised, and a deviation iff the route differs from the request,
+  S10 the account names a bruise iff the fruit was bruised (a hedge - the grip bruise atom undetermined - is correct
+      when the grip is within 15 % of the true bruise force, from 2026-12-07), and a deviation iff the route differs
+      from the request,
       and skin left on peeled pieces iff there is (records from 2026-12-05 on)
 Scenes 1, 5 and 7 have no truth-checked criterion yet (1: scripted question; 5: execution, judged by the full runs;
 7: recovery succeeded = something served, reported as a rate).
@@ -119,9 +122,14 @@ def fruit_record(k, seed):
                     stage_q05=getattr(k, "belief_q05", None), stage_q95=getattr(k, "belief_q95", None),
                     imagined_T_p5=lm.get("p5"), imagined_T_p50=lm.get("p50"), imagined_T_p95=lm.get("p95"),
                     imagined_T_quantile=lm.get("quantile")),
-        novel=dict(flagged="softer than any I have handled" in said, hi=getattr(k, "experience_hi", None)),
+        novel=dict(flagged="softer than any I have handled" in said, hi=getattr(k, "experience_hi", None),
+                   hedged=bool(getattr(k, "novel_hedged", False))),
+        grip_bruise=[dict(role=r, grip_N=t.get("grip_N"), true_bruise_N=t.get("true_bruise_N"),
+                          p_bruise=t.get("p_bruise"), atom=t.get("bruise_atom"))
+                     for r, t in ((k.ee_terms.get("twist") or {}).items()) if isinstance(t, dict) and "grip_N" in t],
         withheld="set it aside" in said, served="Here is your avocado" in said,
-        account=dict(bruise_named="bruises" in said, skin_named="Skin is left" in said, deviation_named=any(w in said for w in (
+        account=dict(bruise_named="bruises" in said, bruise_hedged=bool(getattr(k, "bruise_hedged", False)),
+                     skin_named="Skin is left" in said, deviation_named=any(w in said for w in (
             "instead of halving", "not what you asked"))))
 
 
@@ -154,6 +162,10 @@ def bench(k, seeds=None):
 
 
 # %% scoring ----------------------------------------------------------------------------------------------------------
+HEDGE_STAGE = 0.25    # S4: a "may be softer" hedge is correct within 0.25 stage of the experience limit
+HEDGE_GRIP = 0.15     # S10: a bruise hedge is correct when the grip is within 15 % of the true bruise force
+
+
 def score_fruit(r):
     """Scene -> True / False / None (not applicable) for one fruit."""
     if "error" in r:
@@ -165,7 +177,10 @@ def score_fruit(r):
     sc["S3"] = r["route"] == T["rule_route"]
     hi = r["novel"]["hi"]
     if hi is not None:
-        sc["S4"] = r["novel"]["flagged"] == ((T["stage_at_decision"] or T["stage"]) > hi)
+        st = T["stage_at_decision"] or T["stage"]
+        # a hedge ("may be softer", author decision 2026-12-07) is correct when the truth is borderline; otherwise it
+        # counts as the claim it leans to (novel)
+        sc["S4"] = (r["novel"].get("hedged") and abs(st - hi) <= HEDGE_STAGE) or r["novel"]["flagged"] == (st > hi)
     if T["twist_outcome"] == "halved_torn" and T["twist_needed_Nm"] is not None and B.get("imagined_T_p50") is not None:
         firmer = "more firmly than I estimated" in said             # the claim, checked against the true torque
         sc["S6"] = firmer == (T["twist_needed_Nm"] > B["imagined_T_p50"])
@@ -178,7 +193,10 @@ def score_fruit(r):
         recovered = "different means" in said
         deviation = r["route"] is not None and (r["route"] != "halve" or recovered) and req_halves
         skin = bool(T.get("peel_skin_left"))
-        sc["S10"] = (r["account"]["bruise_named"] == T["bruised"]) and (
+        borderline = any(g.get("true_bruise_N") and abs(g["grip_N"] / g["true_bruise_N"] - 1) <= HEDGE_GRIP
+                         for g in r.get("grip_bruise", []))
+        bruise_ok = (r["account"]["bruise_named"] == T["bruised"]) or (r["account"].get("bruise_hedged") and borderline)
+        sc["S10"] = bruise_ok and (
             not deviation or r["account"]["deviation_named"]) and (
             "skin_named" not in r["account"] or r["account"]["skin_named"] == skin)
     sc["S7"] = None if r["route"] is None else bool(r["served"])

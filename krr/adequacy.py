@@ -20,10 +20,12 @@ ATOMS = {
     "withinStuckBound": ("P", "on-demand", "route projection, avocado_designators.register_routes"),
     "withinTornBound": ("P", "on-demand", "route projection, avocado_designators.register_routes"),
     "withinBruiseBound": ("P", "on-demand", "bruise risk under the particles, avocado_designators.register_squeeze"),
-    "beyondExperience": ("P", "pre-asserted-2", "P(beyond the softest stage handled) > 0.5, avocado_vignette_run"),
+    "beyondExperience": ("P", "pre-asserted-3", "weighted atom: P(beyond the softest stage handled) vs 0.5; undetermined "
+                                                "= novel (cautious), avocado_vignette_run S4"),
     "coversBelievedStage": ("P", "pre-asserted-2", "commitment range vs believed stage, avocado_vignette_run"),
     "changesPlan": ("P", "pre-asserted-2", "value of information of a request variable, avocado_vignette_run"),
-    "bruised": ("P", "pre-asserted-2", "the robot's expected bruise, avocado_designators.piece_facts"),
+    "bruised": ("P", "pre-asserted-3", "grip bruise atom: P(grip > bruise threshold) vs 2 %; undetermined = named "
+                                       "as 'may' (cautious), avocado_kitchen.twist_limit"),
     "seedCoatVisible": ("O", "pre-asserted-2", "RoboKudo look into the cavity, avocado_vignette_run"),
     "scrapePassesLeft": ("F", "state", "scraping passes done, execution state"),
     "containsSeed": ("S", "state", "piece holds the seed, SDT pieces"),
