@@ -37,6 +37,7 @@ CLASSES = [  # (class, superclass, comment)
                                           "beliefs, commitments, pieces."),
     ("RouteOption", "DecisionEntity", "A way to open the fruit (halve / quarter) with its imagined outcome."),
     ("SqueezeForceOption", "DecisionEntity", "A squeeze force with its bruise risk under the belief."),
+    ("GripForceOption", "DecisionEntity", "A grip force of one instrument with its bruise risk under the belief."),
     ("FruitBelief", "DecisionEntity", "The robot's belief about the fruit at decision time."),
     ("AvocadoPiece", "DecisionEntity", "A piece of the fruit in the kitchen now (whole, half, quarter, slice, seed)."),
     ("RequestVariable", "DecisionEntity", "An open variable of the person's request."),
@@ -49,6 +50,8 @@ DATA = [  # (property, domain, range)
     ("withinStuckBound", "RouteOption", XSD.boolean), ("withinTornBound", "RouteOption", XSD.boolean),
     ("forceN", "SqueezeForceOption", XSD.double), ("pBruise", "SqueezeForceOption", XSD.double),
     ("withinBruiseBound", "SqueezeForceOption", XSD.boolean),
+    ("gripForceN", "GripForceOption", XSD.double), ("gripInstrument", "GripForceOption", XSD.string),
+    ("pGripBruise", "GripForceOption", XSD.double), ("withinGripBruiseBound", "GripForceOption", XSD.boolean),
     ("believedStage", "FruitBelief", XSD.double), ("pBeyondExperience", "FruitBelief", XSD.double),
     ("beyondExperience", "FruitBelief", XSD.boolean), ("coversBelievedStage", "Commitment", XSD.boolean),
     ("pieceTag", "AvocadoPiece", XSD.string), ("pieceKind", "AvocadoPiece", XSD.string),
@@ -73,6 +76,9 @@ DEFINED = [
      ("and", "ProjectedAtom", ("value", "verdict", "undetermined"))),
     ("AdmissibleSqueeze", "A squeeze force whose bruise risk under the belief stays within its bound.",
      ("and", "SqueezeForceOption", ("value", "withinBruiseBound", True))),
+    ("AdmissibleGrip", "A grip force whose bruise risk under the belief is certified within its bound (the twist "
+                       "and lift torque limits rest on the largest one).",
+     ("and", "GripForceOption", ("value", "withinGripBruiseBound", True))),
     ("NovelFruit", "A fruit the robot believes more likely than not to lie beyond what it has handled.",
      ("and", "FruitBelief", ("value", "beyondExperience", True))),
     ("ApplicableCommitment", "A commitment whose stage range covers the believed stage of this fruit.",
@@ -137,6 +143,12 @@ def abox(g: Graph, d: dict) -> Graph:
         num = lambda v: None if v is None else float(v)   # noqa: E731 - not yet evaluated (demand-driven, §10)
         lit(n, "pTorn", num(r["torn"]), Dd), lit(n, "pStuck", num(r["stuck"]), Dd)
         lit(n, "withinStuckBound", opt(r["stuck_ok"]), B), lit(n, "withinTornBound", opt(r["torn_ok"]), B)
+    for f in d.get("grips", []):
+        n = ind(f"grip_{f['instrument']}_{f['F']:g}N".replace(".", "_"), "GripForceOption",
+                f"grip {f['instrument']} {f['F']:g} N")
+        lit(n, "gripForceN", float(f["F"]), Dd), lit(n, "gripInstrument", f["instrument"], S)
+        lit(n, "pGripBruise", None if f["p"] is None else float(f["p"]), Dd)
+        lit(n, "withinGripBruiseBound", opt(f["ok"]), B)
     for f in d.get("forces", []):
         n = ind(f"squeeze_{f['F']:g}N".replace(".", "_"), "SqueezeForceOption", f"squeeze {f['F']:g} N")
         lit(n, "forceN", float(f["F"]), Dd), lit(n, "pBruise", None if f["p"] is None else float(f["p"]), Dd)

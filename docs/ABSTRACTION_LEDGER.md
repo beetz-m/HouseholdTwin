@@ -39,6 +39,7 @@ axiomatized away.
 | A-no-fracture | V-template | process laws stand in for fracture (cut, peel, scrape outcomes) | abstraction | no finer model in the twin | - | - | - | **unchecked** | theorems about these outcomes are theorems about the law emulator |
 | A-render-valid | V-render | an expected image is valid for the observation (accept/reject thresholds) | abstraction | evaluation used the same renderer (circular) | - | - | - | **unchecked** |  |
 | A-channels-indep | V-core | geometry and mechanical evidence are conditionally independent given the fruit | abstraction | merge of two logs = full log (test) | - | - | all | **holds** | an assumption of the measurement models, not of the world |
+| A-grip-grid | V-core | the strongest bruise-safe grip is chosen on a 0.5 N grid (0.5-40 N) and must be certified within 2 % bruise risk (was: the belief's continuous 2 % quantile) | discretization | hybrid fruit 1002: same twist limit (0.986 N m; the device's 30 N minimum grip sets it) | - | - | - | **partly** | certification is stricter than the quantile: limits can only drop; the 0.5 N grid loses at most 0.5 N; hands to be measured |
 | A-mixture | V-core | 64 geometry draws represent the geometry posterior for the mechanical answers | discretization | effective sample size 9-23 on spot checks; coverage 0.93 (core_eval) | - | - | - | **partly** | watch the effective sample size per fruit |
 
 ## Model conflicts (not axiomatized away)

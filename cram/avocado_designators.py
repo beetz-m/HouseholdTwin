@@ -235,6 +235,50 @@ def register_squeeze(kr, node, forces=(4.0, 3.0, 2.0, 1.5, 1.0)):
     kr.demand.register(("withinBruiseBound",), lambda: list(by_subject), oracle, on_result)
 
 
+GRIP_GRID = tuple(round(0.5 * i, 1) for i in range(1, 81))      # 0.5 .. 40 N (a discretization: ledger A-grip-grid)
+GRIP_BOUND = 0.02                                               # the bruise risk a safe grip may carry
+
+
+def register_grips(kr, node, instrument):
+    """S6 on demand (2026-12-07): the grip forces of one instrument as options, each with a computable bruise atom
+    withinGripBruiseBound (weighted atom, P(force > the fruit's bruise threshold) vs 2 %), evaluated when the grip
+    query asks for AdmissibleGrip at the current belief version. Replaces the belief quantile in safe_grip: the
+    largest force CERTIFIED within the bound, a little below the 2 % quantile."""
+    import numpy as np
+    from krr import Verdict, weighted_atom
+    grips = [g for g in kr.decisions.get("grips", []) if g["instrument"] != instrument]
+    grips += [dict(instrument=instrument, F=f, p=None, ok=None) for f in GRIP_GRID]
+    kr.assert_facts(grips=grips)
+    subj = lambda inst, f: f"grip_{inst}_{f:g}N".replace(".", "_")   # noqa: E731
+
+    def oracle(subject):
+        g = next(x for x in kr.decisions["grips"] if subj(x["instrument"], x["F"]) == subject)
+        thr = node.bruise_forces(g["instrument"])
+        w = node.belief.weights
+        p = float(np.sum(w * (g["F"] > thr)) / np.sum(w))
+        return {"withinGripBruiseBound": weighted_atom("withinGripBruiseBound", subject, p, node.belief.ess(),
+                                                       GRIP_BOUND, belief_version=kr.version())}
+
+    def on_result(subject, atoms):
+        a = atoms["withinGripBruiseBound"]
+        for g in kr.decisions["grips"]:
+            if subj(g["instrument"], g["F"]) == subject:
+                g.update(p=a.estimate, ok=None if a.verdict is Verdict.UNKNOWN else a.verdict is Verdict.TRUE)
+        kr.store_atoms(atoms.values())
+
+    kr.demand.computables = [c for c in kr.demand.computables if "withinGripBruiseBound" not in c.properties]
+    kr.demand.register(("withinGripBruiseBound",),
+                       lambda: [subj(g["instrument"], g["F"]) for g in kr.decisions["grips"]], oracle, on_result)
+
+
+def safe_grip_from_kb(kr, node, instrument) -> float:
+    """The strongest grip of ``instrument`` the knowledge base admits (AdmissibleGrip), 0 if none is certified."""
+    register_grips(kr, node, instrument)
+    rows = EntityDesignator(f"[a, 'AdmissibleGrip', ['gripInstrument', '{instrument}'], ['gripForceN', F]]",
+                            "F").resolve(kr, f"strongest bruise-safe grip of the {instrument}")
+    return max((float(r[1]) for r in rows), default=0.0)
+
+
 def register_routes(kr, count_halve, count_quarter, n1=(120, 80), max_looks=4, alpha=0.05):
     """Make withinStuckBound / withinTornBound of the two routes computable atoms (docs/KRR_SEMANTICS.md §6, §10).
     Since 2026-12-07 the refinement pools its looks and, for an atom undetermined for lack of draws ('budget'),

@@ -29,6 +29,8 @@ ATOMS = {
     "bruised": ("P", "pre-asserted-3", "grip bruise atom: P(grip > bruise threshold) vs 2 %; undetermined = named "
                                        "as 'may' (cautious), avocado_kitchen.twist_limit"),
     "seedCoatVisible": ("O", "pre-asserted-2", "RoboKudo look into the cavity, avocado_vignette_run"),
+    "withinGripBruiseBound": ("P", "on-demand", "grip bruise risk under the particles, "
+                                                "avocado_designators.register_grips (S6 torque limit)"),
     "scrapePassesLeft": ("F", "state", "scraping passes done, execution state"),
     "containsSeed": ("S", "state", "piece holds the seed, SDT pieces"),
     "pieceKind": ("S", "state", "piece kind, SDT pieces"),
@@ -44,7 +46,8 @@ DECISION_POINTS = [
     ("S4", "which commitments apply", "commitment_query", "ApplicableCommitment", ["coversBelievedStage"]),
     ("S5", "object and tool of the first cut", "step_designator CutRoundSeed", "AvocadoPiece, Knife", ["pieceKind"]),
     ("S6", "object of the twist; torque limit", "step_designator TwistApart", "AvocadoPiece", ["pieceKind"]),
-    ("S6", "twist torque limit", "(none)", "-", []),
+    ("S6", "twist torque limit (strongest bruise-safe grip)", "safe_grip_from_kb", "AdmissibleGrip",
+     ["withinGripBruiseBound"]),
     ("S8", "piece to scrape", "scrape_designator", "PieceToScrape", ["seedCoatVisible", "scrapePassesLeft"]),
     ("S8", "piece to set aside", "withhold_query", "PieceToWithhold", ["seedCoatVisible", "scrapePassesLeft"]),
     ("S8", "object and tool of seed removal", "step_designator RemoveSeed", "SeedHoldingPiece, Spoon",
@@ -54,7 +57,6 @@ DECISION_POINTS = [
 ]
 
 OUTSIDE_KB = {   # decisions made in Python without a query: what would represent them
-    ("S6", "twist torque limit"): "self model's limit (decision_limits); candidate: within(twist, stuck, b) over torques",
     ("S9", "peel method and parameters (angle, depth), re-planning"):
         "peel corridor in food/avocado_peel_control.py; candidate: PeelSetting options with projected atoms "
         "withinSkinLeftBound / withinFleshLossBound, re-evaluated per segment as the belief changes",

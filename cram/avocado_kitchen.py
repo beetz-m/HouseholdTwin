@@ -438,11 +438,20 @@ class AvocadoKitchen:
         itself; the mental simulation uses them)."""
         D = EE.DESIGNS[ROBOT]
         r = self.node.belief.summary()["diameter_D"]["mean"] * 0.5e-3
-        twist = min([1.5] + [EE.grasp_capacity(D[role], bruise_N=self.node.safe_grip(D[role]), r_m=r)[1]
+        twist = min([1.5] + [EE.grasp_capacity(D[role], bruise_N=self._safe_grip(D[role]), r_m=r)[1]
                              for role in ("hold", "twist")])
         L = dict(cut=min(40.0, EE.tool_capacity(D["knife"])), twist=twist, spoon=min(25.0, EE.tool_capacity(D["spoon"])))
         self.node.ee_limits = L
         return L
+
+    def _safe_grip(self, instrument):
+        """S6: the strongest bruise-safe grip, from the knowledge base when the scenario has one (AdmissibleGrip, a
+        certified choice on a force grid), else the belief's 2 % quantile (the plain lab)."""
+        kr = getattr(self, "knowrob", None)
+        if kr is None or os.environ.get("AVOCADO_GRIP_FROM_KB", "1") != "1":
+            return self.node.safe_grip(instrument)
+        import avocado_designators as DES
+        return DES.safe_grip_from_kb(kr, self.node, instrument)
 
     def twist_limit(self, g):
         """Torque the two grasps on the halves transmit: friction grasps gripping at the strongest force the belief
@@ -451,7 +460,7 @@ class AvocadoKitchen:
         caps, terms = [1.5], {}
         for role in ("hold", "twist"):
             inst = EE.DESIGNS[ROBOT][role]
-            safe = self.node.safe_grip(inst)
+            safe = self._safe_grip(inst)
             _, T = EE.grasp_capacity(inst, bruise_N=safe, r_m=r)
             grip = EE.grip_force(inst, safe)
             true_bf = self.truth.bruise_force(inst)
