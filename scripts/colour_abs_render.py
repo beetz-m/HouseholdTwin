@@ -114,7 +114,7 @@ def scene(stage, light, spp, res):
     to = mi.ScalarTransform4f
     return {
         "type": "scene",
-        "integrator": {"type": "aov", "aovs": "si:shape_index", "img": {"type": "path", "max_depth": 6}},
+        "integrator": {"type": "aov", "aovs": "si:shape_index,pos:position", "img": {"type": "path", "max_depth": 6}},
         "sensor": {"type": "perspective", "fov": 32.0,
                    "to_world": to().look_at(origin=cam.tolist(), target=cam_target.tolist(), up=[0, 0, 1]),
                    "sampler": {"type": "independent", "sample_count": spp},
@@ -167,6 +167,19 @@ def to_png(rgb_lin, path, exposure=None):
     Image.fromarray((s * 255 + 0.5).astype(np.uint8)).save(path)
 
 
+DEPTH_SD = 0.002                           # RGB-D depth noise at 0.55 m (ILLUSTRATIVE, typical structured light)
+
+
+def heights(img, seed):
+    """The camera's height map above the board (from the position AOV; background = NaN) with Gaussian depth noise
+    along the viewing direction (45 deg: height noise = depth noise x sin 45)."""
+    z = img[..., 6].astype(np.float64)
+    h = z - BOARD_TOP
+    h[~np.isfinite(h) | (np.abs(img[..., 4:7]).sum(axis=2) == 0)] = np.nan
+    rng = np.random.default_rng(seed)
+    return h + rng.normal(0.0, DEPTH_SD * math.sin(math.radians(45)), h.shape)
+
+
 def jobs(which, seed):
     rng = np.random.default_rng(seed)
     if which == "train":                       # a stage grid under every training condition
@@ -175,13 +188,15 @@ def jobs(which, seed):
         return [dict(stage=float(s), light=L) for L in random_lights(36, 11) for s in np.arange(1.0, 5.01, 0.5)]
     if which == "test3":                       # 24 fresh random lights, two random stages each
         return [dict(stage=float(rng.uniform(1.0, 5.0)), light=L) for L in random_lights(24, 23) for _ in range(2)]
+    if which == "test4":                       # the clean test of the depth segmentation (defined 2026-12-07)
+        return [dict(stage=float(rng.uniform(1.0, 5.0)), light=L) for L in random_lights(24, 47) for _ in range(2)]
     lights = TEST2 if which == "test2" else TEST
     return [dict(stage=float(rng.uniform(1.0, 5.0)), light=L) for L in lights for _ in range(12)]
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=("train", "test", "test2", "trainrand", "test3"))
+    ap.add_argument("--set", choices=("train", "test", "test2", "trainrand", "test3", "test4"))
     ap.add_argument("--spp", type=int, default=64)
     ap.add_argument("--res", default="640x480")
     ap.add_argument("--seed", type=int, default=7)
@@ -196,19 +211,21 @@ def main(argv=None):
         L = random_lights(1, 100000 + a.light_seed)[0]
         img = np.array(mi.render(mi.load_dict(scene(a.one, L, a.spp, (W, H)))))
         to_png(img[..., :3], a.out)
+        np.save(str(a.out).replace(".png", "_height.npy"), heights(img, a.light_seed).astype(np.float16))
         print(json.dumps(dict(out=a.out, stage=a.one, light=L[0], kelvin=round(L[1]), intensity=round(L[2], 2))))
         return
     W, H = map(int, a.res.split("x"))
     ensure_mesh()
     out = OUT / a.set
     out.mkdir(parents=True, exist_ok=True)
-    J = jobs(a.set, a.seed + {"test2": 100, "test3": 300}.get(a.set, 0))[: a.limit or None]
+    J = jobs(a.set, a.seed + {"test2": 100, "test3": 300, "test4": 500}.get(a.set, 0))[: a.limit or None]
     index = []
     for i, j in enumerate(J):
         name = f"{a.set}_{i:03d}"
         sc = mi.load_dict(scene(j["stage"], j["light"], a.spp, (W, H)))
         img = np.array(mi.render(sc))
         rgb, si = img[..., :3], img[..., 3]
+        np.save(out / f"{name}_height.npy", heights(img, a.seed + i).astype(np.float16))
         si = np.rint(si).astype(int)
         mask = si == si[H // 2, W // 2]           # the fruit sits at the image centre (the camera's target)
         to_png(rgb, out / f"{name}.png")

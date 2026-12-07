@@ -235,8 +235,9 @@ motion, every `go()` and the cut's targets.
 
 **Phase 3, step 1 — ripeness from colour by analysis by synthesis (docs/COLOUR_ABS.md).** Mitsuba renders of the
 twin's colour model under randomised lighting; the robot's own vision; board as a reflectance reference; noise from
-leave-one-light-out residuals. Clean test (24 unseen random lights): coverage 0.979 (>= 0.85 met), mean sd 0.634
-(< 0.6 missed by 0.034), error 0.50 stage. The robot's current hand-set chart model is overconfident (coverage
+leave-one-light-out residuals; the fruit segmented by height above the board (RGB-D). Clean test (24 unseen random
+lights): coverage 0.938, mean sd 0.582, error 0.47 stage - both exit criteria met (the colour outline: 0.979 / 0.634,
+sharpness missed). Colour in the loop: the robot looks in S2 and after waiting. The robot's current hand-set chart model is overconfident (coverage
 0.52–0.77). Four attempts, each judged on a test set rendered after it was defined. GPU driver missing on the running
 kernel (7.0.0-44): Isaac renders wait for it.
 

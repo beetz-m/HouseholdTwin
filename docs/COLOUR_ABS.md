@@ -39,8 +39,8 @@ Results after the camera fix (coverage of the 90 % interval / mean posterior sd 
 
 ## Reading
 
-- **The exit test is half met.** `ref_rand` is calibrated on unseen lighting (coverage 0.98, slightly conservative) but
-  misses the sharpness bar (sd 0.634 vs 0.6). It is not shrunk to pass: that would be tuning on test3.
+- **The exit test is met by model 4** (`ref_depth`, below): coverage 0.938, sd 0.582 on test4. Model 3 (`ref_rand`)
+  was calibrated (0.98 on test3) but missed the sharpness bar (sd 0.634); it was not shrunk to pass.
 - **Lighting dominates absolute colour.** Across lights the skin's L\* ranged 14-55, while stage 1 -> 5 moves it 2-7.
   The robot's highlight white balance corrects the colour cast but not exposure; a reference of known reflectance in
   the same image (the board) recovers the albedo's chromaticity; only training over many lights with noise estimated
@@ -54,6 +54,23 @@ Results after the camera fix (coverage of the 90 % interval / mean posterior sd 
 - **Value for the hands robot.** A colour reading with sd ~0.63 against the hand's squeeze (sd 1.04 -> 0.96) is the
   first ripeness evidence the hands design gets; whether it decides any of its 24 belief-limited routes is the next
   measurement (colour in the loop of the benchmark).
+
+## The depth outline (model 4, `ref_depth`)
+
+The colour segmentation included the fruit's cast shadow under some lights (IoU down to 0.44); a colour rule against
+the shadow failed (under warm light the dark skin has the board's chromaticity). The robot's head camera is RGB-D:
+the fruit is the connected region more than 8 mm above the board (2 mm depth noise, ILLUSTRATIVE), IoU 0.984-0.986
+on every render. Fitted like `ref_rand` (36 random lights, leave-one-light-out noise); clean test: test4 (24 fresh
+random lights, rendered after the model was defined).
+
+| model | test4: coverage / sd / error |
+|---|---|
+| hand-set chart | 0.562 / 0.73 / 1.30 |
+| `ref_rand` | 0.917 / 0.66 / 0.54 |
+| **`ref_depth`** | **0.938 / 0.58 / 0.47** - both exit criteria met |
+
+The loop uses `ref_depth` from now on (the render writes the height map beside the photo). The `krr3vc` arms started
+before the switch and use `ref_rand`.
 
 ## Segmentation guard (fixed on training renders, then evaluated)
 

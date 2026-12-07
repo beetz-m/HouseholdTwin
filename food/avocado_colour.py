@@ -3,9 +3,10 @@ model fitted by analysis by synthesis.
 
     reference_features(path)   the skin's albedo in CIELAB, estimated against the cutting board (known reflectance)
                                on the robot's own segmentation (food/avocado_vision.segment); also the mask's area
-    loglik(stages, f)          log-likelihood of the features under the fitted model 'ref_rand' (data/colour_abs/
+    loglik(stages, f)          log-likelihood of the features under the fitted model f['model'] (data/colour_abs/
                                model.json: cubic means in the stage, noise from leave-one-light-out residuals over 36
-                               randomised training lights), for an array of stages (clipped to the fitted 1..5)
+                               randomised training lights; 'ref_depth' with the RGB-D outline, 'ref_rand' with the
+                               colour outline), for an array of stages (clipped to the fitted 1..5)
     render_photo(stage, seed, out)   a rendered photo of a fruit at ``stage`` under a random light (Mitsuba, venv
                                household-render; the light drawn from the training distribution with a seed no
                                training or test set uses)
@@ -63,14 +64,41 @@ def reference_lab(bgr, mask):
     return float(lab[0]), float(lab[1]), float(lab[2]), gains
 
 
-def reference_features(path):
+def depth_mask(height_m, min_height=0.008):
+    """The fruit from the RGB-D camera: the connected region more than ``min_height`` above the board around the
+    image centre, holes filled. A colour rule (shadow = the board's chromaticity, darker) failed: under warm light the
+    dark skin has the board's chromaticity too (2026-12-07); the shadow lies on the board, the fruit rises above it."""
+    m = (np.nan_to_num(height_m, nan=0.0) > min_height).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, lab, stats, cent = cv2.connectedComponentsWithStats(m)
+    if n <= 1:
+        return m.astype(bool)
+    H, W = m.shape
+    d = [np.hypot(cent[k][0] - W / 2, cent[k][1] - H / 2) if stats[k, cv2.CC_STAT_AREA] > 500 else 1e9
+         for k in range(1, n)]
+    keep = (lab == 1 + int(np.argmin(d))).astype(np.uint8)
+    cnts, _ = cv2.findContours(keep, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    cv2.drawContours(keep, cnts, -1, 1, thickness=-1)
+    return keep.astype(bool)
+
+
+def reference_features(path, height_path=None):
+    """Colour features of the photo at ``path``; with the camera's height map (RGB-D) the fruit is segmented by
+    height above the board, otherwise by colour (food/avocado_vision.segment)."""
     from food import avocado_vision as AV
     bgr = cv2.imread(str(path), cv2.IMREAD_COLOR)
     if bgr is None:
         raise FileNotFoundError(path)
-    mask, _, _ = AV.segment(bgr, None)
+    if height_path is not None:
+        mask = depth_mask(np.load(height_path).astype(np.float32))
+    else:
+        mask, _, _ = AV.segment(bgr, None)
     rL, ra, rb, gains = reference_lab(bgr, mask)
-    return dict(rL=rL, ra=ra, rb=rb, mask_px=int(mask.sum()), gains=[round(float(g), 3) for g in gains])
+    out = dict(rL=rL, ra=ra, rb=rb, mask_px=int(mask.sum()), gains=[round(float(g), 3) for g in gains],
+               model="ref_rand")
+    if height_path is not None:                    # the depth outline: features of the model ref_depth
+        out.update(dL=rL, da=ra, db=rb, model="ref_depth")
+    return out
 
 
 @lru_cache(maxsize=2)
@@ -78,8 +106,8 @@ def model(name="ref_rand"):
     return json.loads(MODEL.read_text())[name]
 
 
-def loglik(stages, f, name="ref_rand"):
-    m = model(name)
+def loglik(stages, f, name=None):
+    m = model(name or f.get("model", "ref_rand"))
     s = np.clip(np.asarray(stages, float), *m["stage_range"])
     mu = np.column_stack([np.polyval(np.array(c), s) for c in m["coef"]])
     d = np.array([f[k] for k in m["features"]])[None, :] - mu
@@ -95,3 +123,29 @@ def render_photo(stage, seed, out):
     if r.returncode != 0:
         raise RuntimeError(f"render failed: {r.stderr[-400:]}")
     return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+def coat_fraction(path, height_path):
+    """Seed-coat pixels on the pitted half (S8 by analysis by synthesis, tools/coat_abs_fit.py): the half segmented by
+    height above the board, every pixel normalised against the board (known reflectance), a pixel counted as coat
+    when clearly red over green (r/g >= 1.8, linear) and darker than the flesh (luminance below half the 90th
+    percentile on the half). Returns q = coat pixels / half pixels and the counts."""
+    bgr = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if bgr is None:
+        raise FileNotFoundError(path)
+    half = depth_mask(np.load(height_path).astype(np.float32))
+    rgb = _lin(bgr[..., ::-1].astype(np.float64) / 255.0)
+    ys, xs = np.nonzero(half)
+    H, W = half.shape
+    near = np.zeros_like(half)
+    near[max(0, ys.min() - 80):min(H, ys.max() + 80), max(0, xs.min() - 80):min(W, xs.max() + 80)] = True
+    board = near & ~cv2.dilate(half.astype(np.uint8), np.ones((41, 41), np.uint8)).astype(bool)
+    lum_b = rgb[board] @ [0.2126, 0.7152, 0.0722]
+    keep = (lum_b > np.percentile(lum_b, 40)) & (lum_b < np.percentile(lum_b, 90))
+    gains = BOARD_ALBEDO / np.maximum(np.median(rgb[board][keep], axis=0), 1e-6)
+    alb = rgb * gains
+    lum = alb @ [0.2126, 0.7152, 0.0722]
+    rg = alb[..., 0] / np.maximum(alb[..., 1], 1e-4)
+    bright = np.percentile(lum[half], 90)
+    coat = half & (rg >= 1.8) & (lum < 0.5 * bright) & (lum > 0.02 * bright)
+    return dict(q=float(coat.sum() / max(half.sum(), 1)), coat_px=int(coat.sum()), half_px=int(half.sum()))

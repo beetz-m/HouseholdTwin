@@ -791,7 +791,8 @@ class AvocadoKitchen:
         fseed = int(os.environ.get("AVOCADO_FRUIT_SEED") or 0)
         out = Path(os.environ.get("CRAMERA_DATA", "/tmp")) / f"colour_{fseed}_{self._colour_looks}.png"
         shot = COL.render_photo(self.truth.stage, fseed * 10 + self._colour_looks, out)
-        f = COL.reference_features(out)
+        hp = Path(str(out).replace(".png", "_height.npy"))
+        f = COL.reference_features(out, hp if hp.exists() else None)   # the RGB-D outline when the depth map exists
         before = self.node.belief.summary()["ripeness_stage"]
         self.node.perceive([SDT.AB.Observation("skin_colour_ref", f, self.node.belief.time_h,
                                            f"rendered photo {out.name} ({shot['light']}, {shot['kelvin']} K)")])

@@ -48,6 +48,15 @@ def features(png, true_mask_path=None):
     out = dict(L=L, a=C * math.cos(math.radians(h)), b=C * math.sin(math.radians(h)), C=C, h=h, n_hi=int(n_hi))
     rL, ra, rb, _ = reference_lab(bgr, mask)
     out.update(rL=rL, ra=ra, rb=rb, mask_px=int(mask.sum()))
+    hp = Path(str(png).replace(".png", "_height.npy"))
+    if hp.exists():                               # RGB-D: the fruit segmented by height above the board
+        from food.avocado_colour import depth_mask
+        dm = depth_mask(np.load(hp).astype(np.float32))
+        dL, da, db, _ = reference_lab(bgr, dm)
+        out.update(dL=dL, da=da, db=db, dmask_px=int(dm.sum()))
+        if true_mask_path is not None and Path(true_mask_path).exists():
+            tm = np.load(true_mask_path)
+            out["diou"] = float((dm & tm).sum() / max((dm | tm).sum(), 1))
     if true_mask_path is not None and Path(true_mask_path).exists():
         tm = np.load(true_mask_path)
         if tm.shape != mask.shape:
@@ -119,6 +128,8 @@ def evaluate(models, rows):
     for r in rows:
         e = dict(id=r["id"], light=r["light"], stage=r["stage"], iou=r.get("iou"))
         for name, model in models.items():
+            if any(k not in r for k in model["features"]):
+                continue
             m, sd, lo, hi = summarise(posterior(model, r))
             e[name] = dict(mean=m, sd=sd, lo=lo, hi=hi, cover=lo <= r["stage"] <= hi)
         _, _, _, pc = AV.ripeness_posterior(r["L"], r["C"], r["h"])          # the hand-set chart model
@@ -130,6 +141,9 @@ def evaluate(models, rows):
 
 
 def agg(ev, key):
+    ev = [e for e in ev if key in e]
+    if not ev:
+        return None
     cov = float(np.mean([e[key]["cover"] for e in ev]))
     sd = float(np.mean([e[key]["sd"] for e in ev]))
     err = float(np.mean([abs(e[key]["mean"] - e["stage"]) for e in ev]))
@@ -138,10 +152,12 @@ def agg(ev, key):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    sets = {w: load(w) for w in ("train", "trainrand", "test", "test2", "test3") if (R / w / "index.json").exists()}
+    sets = {w: load(w) for w in ("train", "trainrand", "test", "test2", "test3", "test4") if (R / w / "index.json").exists()}
     models = {"wb": fit(sets["train"], ("L", "a", "b")),          # the robot's highlight white balance
               "ref": fit(sets["train"], ("rL", "ra", "rb")),      # against the board (added after test 1)
               "ref_rand": fit_lolo(sets["trainrand"], ("rL", "ra", "rb"))}   # + random lights, LOLO noise (after test2)
+    if all("dL" in r for r in sets["trainrand"]):     # + depth segmentation (after test3; clean test: test4)
+        models["ref_depth"] = fit_lolo(sets["trainrand"], ("dL", "da", "db"))
     # segmentation guard, fixed on the TRAINING renders only (2026-12-07, before the guard was evaluated): the mask's
     # area must lie within GUARD_TOL of the median area of the robot's own segmentations of the training images
     areas = np.array([r["mask_px"] for r in sets["trainrand"]])
@@ -149,13 +165,15 @@ def main():
                                        train_rejected=float(np.mean(np.abs(areas / np.median(areas) - 1) > GUARD_TOL)))
     sets_eval = {w: r for w, r in sets.items() if w != "trainrand"}
     ev = {w: evaluate(models, rows) for w, rows in sets_eval.items()}
-    names = ("wb", "ref", "ref_rand", "chart")
+    names = ("wb", "ref", "ref_rand", "chart") + (("ref_depth",) if "ref_depth" in models else ())
     res = dict(
         about="Ripeness from colour by analysis by synthesis (tools/colour_abs_fit.py). SIMULATION: Mitsuba 3 renders "
               "of the twin's colour model; train, test and test2 lights disjoint. 'ref' was introduced after test "
               "was evaluated; test2 (new lights, new stages) is its clean test. ref_rand (36 random training lights, noise from "
               "leave-one-light-out residuals) was introduced after test2 was evaluated; test3 (24 fresh random lights) "
-              "is its clean test. Every attempt is reported.",
+              "is its clean test. ref_depth (the fruit segmented by height above the board from the RGB-D camera, with 2 mm "
+              "depth noise) was introduced after test3; test4 (24 fresh random lights) is its clean test. Every attempt "
+              "is reported.",
         commit=subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True,
                               text=True).stdout.strip(),
         criteria=dict(coverage_min=0.85, mean_sd_max=0.6),
@@ -163,9 +181,14 @@ def main():
         by_light={w: {L: {n: agg([x for x in e if x["light"] == L], n) for n in names}
                       for L in sorted({x["light"] for x in e})} for w, e in ev.items() if w != "train"},
         segmentation_iou={w: dict(median=round(float(np.median([r["iou"] for r in rows])), 3),
-                                  min=round(float(np.min([r["iou"] for r in rows])), 3)) for w, rows in sets.items()},
-        features={w: [{k: r[k] for k in ("id", "stage", "light", "L", "a", "b", "rL", "ra", "rb", "n_hi", "mask_px")}
-                      for r in rows]
+                                  min=round(float(np.min([r["iou"] for r in rows])), 3),
+                                  depth_median=(round(float(np.median([r["diou"] for r in rows])), 3)
+                                                if all("diou" in r for r in rows) else None),
+                                  depth_min=(round(float(np.min([r["diou"] for r in rows])), 3)
+                                             if all("diou" in r for r in rows) else None))
+                          for w, rows in sets.items()},
+        features={w: [{k: r.get(k) for k in ("id", "stage", "light", "L", "a", "b", "rL", "ra", "rb", "dL", "da", "db",
+                                              "n_hi", "mask_px", "dmask_px")} for r in rows]
                   for w, rows in sets.items()},
         per_image={w: e for w, e in ev.items() if w != "train"})
     res["guard"] = dict(models["ref_rand"]["guard"], **{
@@ -173,10 +196,11 @@ def main():
                 ref_rand=agg(guarded(ev[w], sets_eval[w], models["ref_rand"]), "ref_rand"),
                 rejected_iou=[round(x["iou"], 2) for x in ev[w]
                               if x not in guarded(ev[w], sets_eval[w], models["ref_rand"])])
-        for w in ("test", "test2", "test3") if w in ev})
+        for w in ("test", "test2", "test3", "test4") if w in ev})
     res["exit"] = {w: {n: dict(coverage=res["results"][w][n]["coverage_90"] >= 0.85,
-                               sharpness=res["results"][w][n]["mean_sd"] < 0.6) for n in names}
-                   for w in ("test", "test2", "test3") if w in res["results"]}
+                               sharpness=res["results"][w][n]["mean_sd"] < 0.6) for n in names
+                       if res["results"][w][n] is not None}
+                   for w in ("test", "test2", "test3", "test4") if w in res["results"]}
     (OUT / "model.json").write_text(json.dumps(models, indent=1))
     (OUT / "eval.json").write_text(json.dumps(res, indent=1))
     print(json.dumps({k: res[k] for k in ("results", "segmentation_iou", "guard", "exit")}, indent=1))
