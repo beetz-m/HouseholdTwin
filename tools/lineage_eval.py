@@ -2,7 +2,9 @@
 entity designators created at every division. SIMULATION (instance avocado_4, its hidden register draw).
 
     A  every reachable template state (L3 closure, food/avocado_sgt.reachable_states): the entities of the bond-graph
-       abstraction agree with the L3 existence rule EC3b; every transition satisfies EC28 (material owned), EC29 (an
+       abstraction agree with the L3 existence rule EC3b; the seed's holder exists; every transition satisfies
+       EC7 (its patient exists), effect locality (it adds facts only about its patient, the patient's derived pieces
+       or the fruit's parts), EC28 (material owned), EC29 (an
        entity ends only by division), EC30 (parent existed), EC31 (mass conserved up to the token's declared removal);
        failures are attributed
     B  N episodes executed with the template's laws (food/avocado_sgt.apply, a random policy over the enabled tokens):
@@ -34,14 +36,51 @@ from krr import designator as D  # noqa: E402
 L3 = Path.home() / "ResearchSpace/foundation/okf/cram/L3-logical-axiomatization/scripts/avocado_chronicle_eval.py"
 
 
-def l3_existing():
+def l3_module():
     spec = importlib.util.spec_from_file_location("avocado_chronicle_eval", L3)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.existing
+    return mod
 
 
-def successors(S):
+def l3_existing():
+    return l3_module().existing
+
+
+PARTS = {"Mesocarp", "Cavity", "Seed"}                  # parts of the fruit, whichever piece holds them
+
+
+def fluent_args(f):
+    return [x for x in f[f.index("(") + 1:-1].split(",")] if "(" in f else []
+
+
+def lineage_of(p, parent):
+    up, x = [], p
+    while x in parent:
+        x = parent[x]
+        up.append(x)
+    return up
+
+
+def effect_local(a, at, S, S2, parent):
+    """Effect locality (the frame contract at the fluent level): a step ADDS facts only about its patients, pieces
+    derived from them, or the fruit's parts; it may REMOVE also the facts of the patients' ancestors (cleaning up
+    after a division). Returns the offending fluents."""
+    pats = set(LN.patients(a, at, S))
+    down = {q for q in parent if pats & set(lineage_of(q, parent))}
+    up = {u for p in pats for u in lineage_of(p, parent)}
+    ok_add, ok_rm = pats | down | PARTS, pats | down | up | PARTS
+    bad = [f"+{f}" for f in S2 - S if not set(fluent_args(f)) <= ok_add]
+    bad += [f"-{f}" for f in S - S2 if not set(fluent_args(f)) <= ok_rm]
+    return bad
+
+
+def seed_holder_ok(S, ex):
+    """State invariant: the seed is in a piece that exists (or out)."""
+    return all(h in ex for f in S if f.startswith("SeedIn(") for h in fluent_args(f))
+
+
+def successors(S, unchanged=False):
     AX, inst_rel = T.l3().AXIOMS, T.l3().inst
     for a, at in T.enabled_tokens(S):
         for br, (Ad, Rm) in AX[a]["branches"].items():
@@ -49,32 +88,48 @@ def successors(S):
                 continue
             S2 = frozenset(x for x in (set(S) | {inst_rel(x, at) for x in Ad}) - {inst_rel(x, at) for x in Rm}
                            if not x.startswith(T.GEOMETRY_IRRELEVANT))
-            if S2 != S:
-                yield a, br, S2
+            if S2 != S or unchanged:
+                yield a, at, br, S2
 
 
 def part_a(inst, G):
-    existing = l3_existing()
+    L3m = l3_module()
+    existing, parent = L3m.existing, L3m.PARENT
     states = T.reachable_states()
     disagree = [dict(S=sorted(S), template=sorted(LN.l3_names(LN.entities(inst, G, S))), l3=sorted(existing(S)))
                 for S in states if LN.l3_names(LN.entities(inst, G, S)) != existing(S)]
     fails, cause, n = collections.Counter(), collections.Counter(), 0
     for S in states:
-        for a, br, S2 in successors(S):
+        ex = existing(S)
+        if not seed_holder_ok(S, ex):
+            fails["seed_holder_exists"] += 1
+            cause[f"seed holder: {sorted(f for f in S if f.startswith('SeedIn('))} with {sorted(ex)}"] += 1
+        for a, at, br, S2 in successors(S, unchanged=True):
+            pat_ok = all(p in ex for p in LN.patients(a, at, S))
+            loc = effect_local(a, at, S, S2, parent)
+            if S2 == S:                                  # a step that changes nothing: only EC7 applies
+                if not pat_ok:
+                    fails["EC7_patient_exists"] += 1
+                    cause[f"{a}·{br} (no change)"] += 1
+                continue
             r = LN.transition(inst, G, S, S2, a)
+            r["EC7_patient_exists"] = pat_ok
+            r["effect_local"] = not loc
             n += 1
-            bad = [k for k in ("EC28_owned", "EC29_division", "EC30_parent_existed", "EC31_mass") if not r[k]]
+            bad = [k for k in ("EC7_patient_exists", "effect_local", "EC28_owned", "EC29_division",
+                               "EC30_parent_existed", "EC31_mass") if not r[k]]
             for k in bad:
                 fails[k] += 1
             if bad:
                 why = "generic slice: Peeled(Slice1) marks the other half's new slices peeled" \
-                    if a == "SlicePiece" and "Peeled(Slice1)" in S else f"{a}·{br}"
+                    if a == "SlicePiece" and "Peeled(Slice1)" in S else f"{a}·{br}" + (f" {loc[:2]}" if loc else "")
                 cause[why] += 1
     return dict(states=len(states), l3_disagree=len(disagree), disagree_examples=disagree[:5], transitions=n,
                 fails=dict(fails), causes=dict(cause))
 
 
 def part_bc(inst, G, n_episodes, seed):
+    existing = l3_existing()
     rng = np.random.default_rng(seed)
     stats = collections.Counter()
     frame_viol, lineage_bad, examples = [], [], []
@@ -88,6 +143,8 @@ def part_bc(inst, G, n_episodes, seed):
             if not opts:
                 break
             a, at = opts[rng.integers(len(opts))]
+            S_pre = frozenset(x for x in ts.S if not x.startswith(T.GEOMETRY_IRRELEVANT))
+            stats[f"EC7_patient_exists_{'ok' if all(p in existing(S_pre) for p in LN.patients(a, at, S_pre)) else 'fail'}"] += 1
             new, out, br = T.apply(inst, ts, a, at, rng)
             changed, viol = LN.frame_check(ts, new, a)
             stats["steps"] += 1

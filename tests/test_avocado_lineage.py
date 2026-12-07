@@ -62,3 +62,24 @@ def test_frame_contract():
     assert LN.frame_check(a, b, "CutRoundSeed") == ({"covered_deg"}, set())
     assert LN.frame_check(a, b, "TwistApart") == ({"covered_deg"}, {"covered_deg"})
     assert set(LN.RULES) >= set(T.l3().AXIOMS) - {"Waiting", "Serve"}
+
+
+def test_implicit_patients():
+    assert LN.patients("TwistApart", {}) == ["Avocado"]
+    assert LN.patients("LiftQuarter", dict(k=3)) == ["Avocado"] and LN.patients("LiftQuarter", dict(k=4)) == ["Q4"]
+    assert LN.patients("PeelSeedCoat", {}, frozenset({"Apart(HalfA,HalfB)"})) == ["HalfA"]
+    assert LN.patients("PeelSeedCoat", {}, frozenset({"Sliced(HalfA)"}))[0] == "HalfA_Slice1"
+
+
+def test_effect_locality_and_seed_holder():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import lineage_eval as LE
+    L3 = LE.l3_module()
+    S = frozenset({"Apart(HalfA,HalfB)", "SeedOut(HalfA)", "Sliced(HalfA)"})
+    at = dict(piece="HalfA_Slice1", switches=[])
+    assert LE.effect_local("PeelSkin", at, S, S | {"Peeled(HalfA_Slice1)"}, L3.PARENT) == []
+    assert LE.effect_local("PeelSkin", at, S, S | {"Peeled(Q1)"}, L3.PARENT) == ["+Peeled(Q1)"]   # fault F4
+    assert LE.seed_holder_ok(frozenset({"SeedIn(HalfA)", "Apart(HalfA,HalfB)"}), {"HalfA", "HalfB"})
+    assert not LE.seed_holder_ok(frozenset({"SeedIn(HalfA)"}), {"Avocado"})                     # fault F2

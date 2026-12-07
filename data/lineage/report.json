@@ -1,25 +1,30 @@
 {
  "about": "SDT core phase 1 step 2: entities, lineage, mass and designators on the template (tools/lineage_eval.py). SIMULATION, instance avocado_4.",
- "commit": "ef7b6a2",
+ "commit": "1790a31",
  "A": {
   "states": 438,
   "l3_disagree": 0,
   "disagree_examples": [],
   "transitions": 2649,
-  "fails": {},
-  "causes": {}
+  "fails": {
+   "seed_holder_exists": 64
+  },
+  "causes": {
+   "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64
+  }
  },
  "BC": {
   "episodes": 60,
   "stats": {
+   "EC7_patient_exists_ok": 1800,
    "steps": 1800,
-   "EC28_owned_ok": 390,
-   "EC29_division_ok": 390,
-   "EC30_parent_existed_ok": 390,
-   "EC31_mass_ok": 390,
-   "designators_persisted_through_matter_change": 200,
-   "designators_derived": 488,
-   "lineages_ok": 424
+   "EC28_owned_ok": 399,
+   "EC29_division_ok": 399,
+   "EC30_parent_existed_ok": 399,
+   "EC31_mass_ok": 399,
+   "designators_persisted_through_matter_change": 213,
+   "designators_derived": 465,
+   "lineages_ok": 409
   },
   "frame_violations": [],
   "n_frame_violations": 0,
@@ -129,22 +134,6 @@
       "HalfA"
      ],
      [
-      "HalfA_Slice1",
-      "HalfA"
-     ],
-     [
-      "HalfA_Slice2",
-      "HalfA"
-     ],
-     [
-      "HalfA_Slice3",
-      "HalfA"
-     ],
-     [
-      "HalfA_Slice4",
-      "HalfA"
-     ],
-     [
       "HalfB_Slice1",
       "HalfB"
      ],
@@ -159,26 +148,26 @@
      [
       "HalfB_Slice4",
       "HalfB"
+     ],
+     [
+      "HalfA_Slice1",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice2",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice3",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice4",
+      "HalfA"
      ]
     ],
     "final": {
      "Seed": [
-      "d14",
-      "d13"
-     ],
-     "HalfA_Slice1": [
-      "d14",
-      "d13"
-     ],
-     "HalfA_Slice2": [
-      "d14",
-      "d13"
-     ],
-     "HalfA_Slice3": [
-      "d14",
-      "d13"
-     ],
-     "HalfA_Slice4": [
       "d14",
       "d13"
      ],
@@ -197,6 +186,22 @@
      "HalfB_Slice4": [
       "d15",
       "d13"
+     ],
+     "HalfA_Slice1": [
+      "d14",
+      "d13"
+     ],
+     "HalfA_Slice2": [
+      "d14",
+      "d13"
+     ],
+     "HalfA_Slice3": [
+      "d14",
+      "d13"
+     ],
+     "HalfA_Slice4": [
+      "d14",
+      "d13"
      ]
     }
    },
@@ -204,41 +209,85 @@
     "episode": 2,
     "derivations": [
      [
-      "Q1",
+      "HalfA",
       "Avocado"
      ],
      [
-      "Q2",
+      "HalfB",
       "Avocado"
      ],
      [
-      "Q3",
-      "Avocado"
+      "HalfB_Slice1",
+      "HalfB"
      ],
      [
-      "Q4",
-      "Avocado"
+      "HalfB_Slice2",
+      "HalfB"
+     ],
+     [
+      "HalfB_Slice3",
+      "HalfB"
+     ],
+     [
+      "HalfB_Slice4",
+      "HalfB"
      ],
      [
       "Seed",
-      "Q4"
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice1",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice2",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice3",
+      "HalfA"
+     ],
+     [
+      "HalfA_Slice4",
+      "HalfA"
      ]
     ],
     "final": {
-     "Q1": [
+     "HalfB_Slice1": [
+      "d27",
       "d25"
      ],
-     "Q2": [
+     "HalfB_Slice2": [
+      "d27",
       "d25"
      ],
-     "Q3": [
+     "HalfB_Slice3": [
+      "d27",
       "d25"
      ],
-     "Q4": [
+     "HalfB_Slice4": [
+      "d27",
       "d25"
      ],
      "Seed": [
-      "d29",
+      "d26",
+      "d25"
+     ],
+     "HalfA_Slice1": [
+      "d26",
+      "d25"
+     ],
+     "HalfA_Slice2": [
+      "d26",
+      "d25"
+     ],
+     "HalfA_Slice3": [
+      "d26",
+      "d25"
+     ],
+     "HalfA_Slice4": [
+      "d26",
       "d25"
      ]
     }

@@ -1,0 +1,391 @@
+{
+ "about": "Fault injection for the SDT core's structural checks (tools/fault_injection.py). SIMULATION, instance avocado_4.",
+ "commit": "1790a31",
+ "episodes": 20,
+ "seed": 0,
+ "faults": [
+  {
+   "fault": "F0 none",
+   "what": "null fault (baseline)",
+   "layer": "-",
+   "verdict": "-",
+   "by": [],
+   "summary": {
+    "l3_disagree": 0,
+    "transitions": 2649,
+    "A_fails": {
+     "seed_holder_exists": 64
+    },
+    "BC_fails": {},
+    "frame_violations": 0,
+    "lineage_problems": 0,
+    "divisions": 166,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64
+    },
+    "examples": []
+   },
+   "seconds": 0.0
+  },
+  {
+   "fault": "F1 twist keeps whole",
+   "what": "table: TwistApart\u00b7clean does not remove Whole(Avocado)",
+   "layer": "table",
+   "verdict": "DETECTED",
+   "by": [
+    "EC7_patient_exists on the closure (468)",
+    "EC7_patient_exists in episodes (8)"
+   ],
+   "summary": {
+    "l3_disagree": 0,
+    "transitions": 4221,
+    "A_fails": {
+     "seed_holder_exists": 64,
+     "EC7_patient_exists": 468
+    },
+    "BC_fails": {
+     "EC7_patient_exists_fail": 8
+    },
+    "frame_violations": 0,
+    "lineage_problems": 0,
+    "divisions": 166,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64,
+     "CutRoundSeed\u00b7scored": 156,
+     "CutRoundSeed\u00b7partly scored (no change)": 78,
+     "CutRoundSeed\u00b7no entry (no change)": 156
+    },
+    "examples": []
+   },
+   "seconds": 41.4
+  },
+  {
+   "fault": "F2 twist not apart",
+   "what": "table: TwistApart\u00b7clean does not add Apart(HalfA,HalfB)",
+   "layer": "table",
+   "verdict": "DETECTED",
+   "by": [
+    "seed_holder_exists on the closure (65)"
+   ],
+   "summary": {
+    "l3_disagree": 0,
+    "transitions": 2649,
+    "A_fails": {
+     "seed_holder_exists": 65
+    },
+    "BC_fails": {},
+    "frame_violations": 0,
+    "lineage_problems": 0,
+    "divisions": 73,
+    "steps": 354,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64,
+     "seed holder: ['SeedIn(HalfA)'] with ['Avocado']": 1
+    },
+    "examples": []
+   },
+   "seconds": 23.7
+  },
+  {
+   "fault": "F3 last lift no division",
+   "what": "table: LiftQuarter\u00b7seed in quarter does not remove Whole(Avocado)",
+   "layer": "table",
+   "verdict": "inert",
+   "by": [],
+   "summary": {
+    "l3_disagree": 0,
+    "transitions": 3833,
+    "A_fails": {
+     "seed_holder_exists": 64
+    },
+    "BC_fails": {},
+    "frame_violations": 0,
+    "lineage_problems": 0,
+    "divisions": 166,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64
+    },
+    "examples": []
+   },
+   "seconds": 32.1
+  },
+  {
+   "fault": "F4 peel names wrong piece",
+   "what": "table: PeelSkin\u00b7peeled marks Q1 peeled whatever piece was peeled",
+   "layer": "table",
+   "verdict": "DETECTED",
+   "by": [
+    "effect_local on the closure (528)"
+   ],
+   "summary": {
+    "l3_disagree": 0,
+    "transitions": 3309,
+    "A_fails": {
+     "seed_holder_exists": 64,
+     "effect_local": 528
+    },
+    "BC_fails": {},
+    "frame_violations": 0,
+    "lineage_problems": 0,
+    "divisions": 166,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64,
+     "PeelSkin\u00b7peeled ['+Peeled(Q1)']": 528
+    },
+    "examples": []
+   },
+   "seconds": 34.1
+  },
+  {
+   "fault": "F5 slice marks other half",
+   "what": "table: SlicePiece\u00b7sliced marks HalfA sliced whatever piece was sliced",
+   "layer": "table",
+   "verdict": "DETECTED",
+   "by": [
+    "seed_holder_exists on the closure (124)",
+    "EC7_patient_exists on the closure (300)",
+    "effect_local on the closure (6)",
+    "EC7_patient_exists in episodes (5)"
+   ],
+   "summary": {
+    "l3_disagree": 0,
+    "transitions": 3143,
+    "A_fails": {
+     "seed_holder_exists": 124,
+     "EC7_patient_exists": 300,
+     "effect_local": 6
+    },
+    "BC_fails": {
+     "EC7_patient_exists_fail": 5
+    },
+    "frame_violations": 0,
+    "lineage_problems": 0,
+    "divisions": 122,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64,
+     "seed holder: ['SeedIn(HalfA)'] with ['HalfA_Slice1', 'HalfA_Slice2', 'HalfA_Slice3', 'HalfA_Slice4', 'HalfB']": 10,
+     "RemoveSeed\u00b7out": 60,
+     "RemoveSeed\u00b7out+gouge": 60
+    },
+    "examples": []
+   },
+   "seconds": 28.5
+  },
+  {
+   "fault": "F6 peel writes coverage",
+   "what": "cell: PeelSkin also resets covered_deg (undeclared write)",
+   "layer": "cell",
+   "verdict": "DETECTED",
+   "by": [
+    "frame contract (20)"
+   ],
+   "summary": {
+    "l3_disagree": 0,
+    "transitions": 2649,
+    "A_fails": {
+     "seed_holder_exists": 64
+    },
+    "BC_fails": {},
+    "frame_violations": 20,
+    "lineage_problems": 0,
+    "divisions": 136,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64
+    },
+    "examples": [
+     {
+      "episode": 0,
+      "step": 5,
+      "token": "PeelSkin",
+      "outside": [
+       "covered_deg"
+      ]
+     }
+    ]
+   },
+   "seconds": 27.3
+  },
+  {
+   "fault": "F7 twist writes testa",
+   "what": "cell: TwistApart also sets testa_remnant (undeclared write)",
+   "layer": "cell",
+   "verdict": "DETECTED",
+   "by": [
+    "frame contract (11)"
+   ],
+   "summary": {
+    "l3_disagree": 0,
+    "transitions": 2649,
+    "A_fails": {
+     "seed_holder_exists": 64
+    },
+    "BC_fails": {},
+    "frame_violations": 11,
+    "lineage_problems": 0,
+    "divisions": 166,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64
+    },
+    "examples": [
+     {
+      "episode": 0,
+      "step": 1,
+      "token": "TwistApart",
+      "outside": [
+       "testa_remnant"
+      ]
+     }
+    ]
+   },
+   "seconds": 23.7
+  },
+  {
+   "fault": "F8 slice 4 lost",
+   "what": "geometry: slicing HalfB builds only three slices",
+   "layer": "geometry",
+   "verdict": "DETECTED",
+   "by": [
+    "L3 existence (130 states)",
+    "EC28_owned on the closure (52)",
+    "EC31_mass on the closure (52)",
+    "EC28_owned in episodes (11)",
+    "EC31_mass in episodes (11)"
+   ],
+   "summary": {
+    "l3_disagree": 130,
+    "transitions": 2649,
+    "A_fails": {
+     "seed_holder_exists": 64,
+     "EC28_owned": 52,
+     "EC31_mass": 52
+    },
+    "BC_fails": {
+     "EC28_owned_fail": 11,
+     "EC31_mass_fail": 11
+    },
+    "frame_violations": 0,
+    "lineage_problems": 0,
+    "divisions": 155,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64,
+     "SlicePiece\u00b7sliced": 26,
+     "SlicePiece\u00b7sliced partly mashed": 26
+    },
+    "examples": [
+     {
+      "S": [
+       "Apart(HalfA,HalfB)",
+       "Peeled(HalfA_Slice1)",
+       "Peeled(HalfA_Slice2)",
+       "Peeled(HalfA_Slice3)",
+       "Peeled(HalfB_Slice1)",
+       "SeedOut(HalfA)",
+       "Sliced(HalfA)",
+       "Sliced(HalfB)",
+       "TornFlesh(HalfB)"
+      ],
+      "template": [
+       "HalfA_Slice1",
+       "HalfA_Slice2",
+       "HalfA_Slice3",
+       "HalfA_Slice4",
+       "HalfB_Slice1",
+       "HalfB_Slice2",
+       "HalfB_Slice3"
+      ],
+      "l3": [
+       "HalfA_Slice1",
+       "HalfA_Slice2",
+       "HalfA_Slice3",
+       "HalfA_Slice4",
+       "HalfB_Slice1",
+       "HalfB_Slice2",
+       "HalfB_Slice3",
+       "HalfB_Slice4"
+      ]
+     }
+    ]
+   },
+   "seconds": 24.0
+  },
+  {
+   "fault": "F9 seed not bonded",
+   "what": "geometry: the seed is not bonded to HalfA after the twist",
+   "layer": "geometry",
+   "verdict": "DETECTED",
+   "by": [
+    "L3 existence (2 states)",
+    "EC29_division on the closure (2)",
+    "EC29_division in episodes (9)"
+   ],
+   "summary": {
+    "l3_disagree": 2,
+    "transitions": 2649,
+    "A_fails": {
+     "seed_holder_exists": 64,
+     "EC29_division": 2
+    },
+    "BC_fails": {
+     "EC29_division_fail": 9
+    },
+    "frame_violations": 0,
+    "lineage_problems": 0,
+    "divisions": 193,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64,
+     "QuarterRoundSeed\u00b7quartered": 2
+    },
+    "examples": [
+     {
+      "S": [
+       "Scored(Avocado)",
+       "SeedIn(Avocado)",
+       "Whole(Avocado)"
+      ],
+      "template": [
+       "HalfA",
+       "HalfB"
+      ],
+      "l3": [
+       "Avocado"
+      ]
+     }
+    ]
+   },
+   "seconds": 23.7
+  },
+  {
+   "fault": "F10 twist always clean",
+   "what": "law: the twist law reports every torn or stuck twist as clean",
+   "layer": "law",
+   "verdict": "MISSED",
+   "by": [],
+   "summary": {
+    "l3_disagree": 0,
+    "transitions": 2649,
+    "A_fails": {
+     "seed_holder_exists": 64
+    },
+    "BC_fails": {},
+    "frame_violations": 0,
+    "lineage_problems": 0,
+    "divisions": 166,
+    "steps": 600,
+    "A_causes": {
+     "seed holder: ['SeedIn(Avocado)'] with ['Q1', 'Q2', 'Q3', 'Q4']": 64
+    },
+    "examples": []
+   },
+   "seconds": 24.0
+  }
+ ]
+}

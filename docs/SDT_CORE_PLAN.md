@@ -176,6 +176,27 @@ candidate); peel evaluation: identical outcomes in every stage × piece cell, th
 on demand 3, three-valued pre-asserted 3, two-valued 2 (the seed-coat look, S8 — phase 3), state 4, outside 1 (the
 peel, three-valued in Python).
 
+**Step 5, fault injection (the phase-2 exit criterion).** `tools/fault_injection.py` seeds one fault at a time in
+the action table, the simulator's cell writes, the geometry or a law, and reruns the structural checks of
+`tools/lineage_eval.py` unchanged (`data/lineage/fault_injection.json`). First run: 6 of 10 detected — the checks
+were weaker than they looked. What the misses taught:
+- **EC7 was checked only for steps that name a piece.** A twist that left `Whole(Avocado)` behind re-enabled
+  `CutRoundSeed` on two separated halves and nothing noticed (cutting them changes no piece and no mass). With
+  implicit patients (the fruit, the remainder, Q4 at the fourth lift, the cavity's host for the seed-coat peel) and
+  EC7 as a theorem over the L3 physics graph, the **unfaulted** table failed: `SlicePiece` re-applicable to a sliced
+  half (504 edges) and `SqueezeTest`/`Waiting` enabled after the third lift had divided the fruit. Three
+  preconditions now include the patient's existence (L3 `avocado_axioms_eval.py`, prose in both axiom files); no
+  recorded episode changes class; graph edges 4177 → 3166 (conforming), 8355 → 6336 (physics).
+- **Effect locality** (the frame contract at the fluent level): a step asserts facts only about its patient, the
+  pieces derived from it and the fruit's parts. Catches a peel that marks another piece.
+- **The seed's holder exists** (a state invariant). Catches a twist that forgets `Apart` — and fails in 64 unfaulted
+  states: between the third and the fourth lift the table keeps `SeedIn(Avocado)` though the fruit is divided. Inert
+  now (no enabled action reads it); the fix (move the seed to Q4 at the third lift) touches the template's bond kinds
+  and the run reconstruction — open.
+Result: 8 of 10 detected, 1 inert (a dead write: the robot's options are the same in every situation), 1 out of
+reach by construction (a law that returns a wrong but well-formed outcome; it needs the statistical coherence
+checks). Detection is relative to the unfaulted template, because of the open seed-holder defect.
+
 ## Coherence baseline (phase 0, 2026-12-07)
 
 SIMULATION. 200 fruit drawn from the emulation world with the twin's coded laws; both beliefs get the same evidence

@@ -56,7 +56,7 @@ ASSERTIONS = {
                         "replaced 2026-12-07 by A-slice-by-half"),
     "A-slice-by-half": ("V-table", "slices are named by their half (HalfA_Slice1 .. HalfB_Slice4) and exist once that "
                         "half is sliced", "abstraction",
-                        "template: 438/438 states agree with L3, EC28-EC31 hold in 2649/2649 transitions and 390/390 "
+                        "template: 438/438 states agree with L3, EC28-EC31 hold in 2649/2649 transitions and 399/399 "
                         "simulated divisions", "-", "-", "all reachable template states", "holds",
                         "recorded slices are assigned to halves in slicing order; the four torn -> slices episodes "
                         "classify as repaired again"),
@@ -65,6 +65,29 @@ ASSERTIONS = {
                          "0 violations in 1800 simulated steps with the real laws (60 episodes)", "-",
                          "checked on every simulated step", "all simulated steps", "holds",
                          "the read sets give the cones of influence (meta-theorem T3)"),
+    "A-ec7-named": ("V-table", "EC7 (a piece is acted on only while it exists) needs checking only for steps that name "
+                    "a piece", "abstraction",
+                    "fault injection F1 (the twist leaves Whole(Avocado)) re-enabled CutRoundSeed on separated halves "
+                    "unseen; with implicit patients the EC7 theorem on the physics graph found SlicePiece re-applicable "
+                    "to a sliced half (504 edges) and SqueezeTest/Waiting enabled after the third lift", "-", "-", "-",
+                    "false", "replaced 2026-12-07 by implicit patients; the three preconditions now include the "
+                    "patient's existence; no recorded episode changes class"),
+    "A-cavity-host": ("V-table", "PeelSeedCoat acts on the cavity's host: HalfA, or HalfA's slices once it is sliced "
+                      "(TestaIn(Cavity) names a place, not a piece)", "abstraction",
+                      "template: slice regions carry the seed coat; EC7 holds on all 2649 transitions with it (120 "
+                      "failures with HalfA as patient)", "-", "-", "all reachable template states", "holds", ""),
+    "A-effect-local": ("V-table", "a step adds facts only about its patients, their derived pieces or the fruit's parts "
+                       "(mesocarp, cavity, seed); it may remove its ancestors' facts", "abstraction",
+                       "holds on all 2649 template transitions; catches fault F4 (a peel that marks another piece)",
+                       "-", "-", "all reachable template states", "holds",
+                       "the frame contract at the fluent level (A-frame-template is the cell level)"),
+    "A-seed-holder": ("V-table", "the seed is in a piece that exists (SeedIn(x) -> Exists(x))", "abstraction",
+                      "fails in 64 of 438 template states: between the third and the fourth quarter lift the table "
+                      "keeps SeedIn(Avocado) and Whole(Avocado) though EC3b has divided the fruit into Q3 and Q4",
+                      "-", "-", "-", "false",
+                      "inert after the precondition fixes (no enabled action reads them; fault F3, the same kind of "
+                      "stale fluent, is inert); the fix moves the seed to Q4 at the third lift and touches the "
+                      "template's bond kinds and the run reconstruction - open"),
     "A-project": ("V-table", "damage fluents can be projected out of the theorem graph",
                   "abstraction", "syntactic: no precondition and no prohibition reads them", "-", "-", "all", "holds",
                   "re-check whenever a precondition or prohibition changes"),
@@ -138,12 +161,17 @@ TASKS = {
                                    "P(clean) is steep"),
     "Entities, lineage, mass (phase 1 step 2)": (["A-entity-component", "A-exist", "A-slice-by-half",
                                                   "A-frame-template"],
-                                                 "EC28-EC31 hold in 2649/2649 template transitions and 390/390 simulated "
+                                                 "EC28-EC31 hold in 2649/2649 template transitions and 399/399 simulated "
                                                  "divisions; designator lineage = material lineage, no cycles",
                                                  "after replacing the generic slice (A-generic-slice false)"),
     "Core calibration (phase 1 step 1)": (["A-channels-indep", "A-mixture", "A-skin-cut", "A-geom-known"],
                                           "coverage 0.93 with estimated geometry",
                                           "replaced the two false assertions by estimation"),
+    "Fault injection (phase 2 exit, tools/fault_injection.py)": (
+        ["A-ec7-named", "A-cavity-host", "A-effect-local", "A-seed-holder", "A-frame-template", "A-entity-component"],
+        "{FI}",
+        "detection is relative to the unfaulted template (the seed-holder invariant fails there in 64 states); "
+        "a wrong but well-formed law outcome (F10) is invisible to structural checks by construction"),
     "Route certification (krr/verdict)": (["A-bond-cap", "A-no-fracture", "C-clean-law", "C-tau-law"],
                                           "certified relative to the belief (Prop. 1)",
                                           "adequacy to real fruit unmeasured"),
@@ -158,6 +186,19 @@ def table():
     return "\n".join(rows)
 
 
+def _fault_summary():
+    """The fault-injection result, read from its data file (never typed here)."""
+    import json
+    f = Path(__file__).resolve().parents[1] / "data" / "lineage" / "fault_injection.json"
+    if not f.exists():
+        return "not run"
+    rows = [r for r in json.loads(f.read_text())["faults"] if r["fault"] != "F0 none"]
+    by = {}
+    for r in rows:
+        by.setdefault(r["verdict"], []).append(r["fault"].split()[0])
+    return "; ".join(f"{v} {len(x)}/{len(rows)} ({', '.join(x)})" for v, x in sorted(by.items()))
+
+
 def main():
     lines = ["# Abstraction ledger (generated by `python -m krr.abstraction_ledger`; edit `krr/abstraction_ledger.py`)",
              "", __doc__.split("\n\n")[1].strip(), "", "## Views", "",
@@ -168,7 +209,7 @@ def main():
     lines += [f"| {k} | {v} | {c} | {t} |" for k, (v, c, t) in CONFLICTS.items()]
     lines += ["", "## Tasks and the assertions they rest on", "", "| task | rests on | result | note |",
               "| --- | --- | --- | --- |"]
-    lines += [f"| {k} | {', '.join(a)} | {r} | {n} |" for k, (a, r, n) in TASKS.items()]
+    lines += [f"| {k} | {', '.join(a)} | {r.replace('{FI}', _fault_summary())} | {n} |" for k, (a, r, n) in TASKS.items()]
     out = Path(__file__).resolve().parents[1] / "docs" / "ABSTRACTION_LEDGER.md"
     out.write_text("\n".join(lines) + "\n")
     print(out)

@@ -47,6 +47,29 @@ RULES = {
 }
 CELLS = ("covered_deg", "covered2_deg", "torn_chunks", "testa_remnant")
 
+# EC7 (a piece is acted on only while it exists) needs every action's patient. Actions on a named piece carry it in
+# their arguments; the others act on a piece implied by the action: the fruit (squeeze, cuts, twist, and the first three
+# quarter lifts, which act on the remainder; the fourth acts on Q4) or the seed-holding half. Found missing 2026-12-07 by fault injection
+# (tools/fault_injection.py, F1): the chronicle evaluator checked EC7 only for steps with a piece argument.
+IMPLICIT_PATIENT = {"SqueezeTest": "Avocado", "Waiting": "Avocado", "CutRoundSeed": "Avocado",
+                    "QuarterRoundSeed": "Avocado", "TwistApart": "Avocado", "LiftQuarter": "Avocado",
+                    "RemoveSeed": "HalfA"}
+
+
+def patients(token, at, S=frozenset()):
+    """The pieces an action token acts on in state S (EC7). PeelSeedCoat acts on the cavity's host: TestaIn(Cavity)
+    names a place, not a piece; the cavity is in HalfA until HalfA is sliced, then in HalfA's slices (the template's
+    slice regions carry the seed coat; ledger A-cavity-host)."""
+    if token == "PeelSeedCoat":
+        return [f"HalfA_Slice{j}" for j in range(1, 5)] if "Sliced(HalfA)" in S else ["HalfA"]
+    if token == "PitQuarter":
+        return [f"Q{at['k']}"]
+    if token == "LiftQuarter" and at.get("k") == 4:       # the third lift divided the remainder into Q3 and Q4 (EC3b)
+        return ["Q4"]
+    if at.get("piece"):
+        return [at["piece"]]
+    return [IMPLICIT_PATIENT[token]] if token in IMPLICIT_PATIENT else []
+
 
 def frame_check(ts, new, token):
     """The TemplateState cells a step changed, and those outside the token's declared write set."""
