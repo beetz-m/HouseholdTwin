@@ -301,7 +301,7 @@ def slice_piece(avo, rng, stage, piece="half", n_slices=4, F_max=40.0, torn_chun
     x = x0 + W * np.arange(1, n) / n                          # interior strokes
     h = np.sqrt(np.clip(R ** 2 - x ** 2, 0, None)) - t_skin - np.sqrt(np.clip(b ** 2 - x ** 2, 0, None))
     h = np.clip(h, 0, None)
-    F_skin = p.get("skin_cut_resistance", 2.0) * p["skin_thickness"]
+    F_skin = p["skin_cut_resistance"] * p["skin_thickness"]           # register parameter, no default
     F = F_skin + flesh_toughness(stage) * h
     if plane is None:
         plane = CutPlane(0.0)

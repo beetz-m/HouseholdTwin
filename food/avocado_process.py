@@ -112,7 +112,7 @@ def cut_round_seed(avo, plane, rng, stage, F_max=40.0, depth_noise_mm=0.5):
     start = math.radians(90.0)                                # from the stem end round the fruit
     rel = (psi - start) % (2 * np.pi)
     cut = rel <= math.radians(plane.coverage_deg)
-    F_skin = p.get("skin_cut_resistance", 2.0) * p["skin_thickness"]
+    F_skin = p["skin_cut_resistance"] * p["skin_thickness"]           # register parameter, no default
     F = F_skin + flesh_toughness(stage) * depth
     F_punct = p.get("skin_puncture_force", 10.0)
     events = []

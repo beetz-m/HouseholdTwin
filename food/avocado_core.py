@@ -41,8 +41,8 @@ MECHANICS_TOKENS = {"Look", "Waiting", "SqueezeTest", "CutRoundSeed", "QuarterRo
                     "RemoveSeed", "PitQuarter", "PeelSeedCoat", "SlicePiece", "PeelSkin"}
 GEOM_KEYS = ("seed_length", "seed_width_ratio", "diameter_D", "skin_thickness", "length_L")
 # skin cut resistance (N/mm) is a random register parameter (ANALOGUE, lognormal median 0.45) that no geometry channel
-# observes; avocado_scm.geometry_of falls back to 2.25 when it is missing, which inflates the skin's share of the cut
-# force about 5x and biases ripeness from the cut. The core draws it per mixture component from its register prior.
+# observes; avocado_scm.geometry_of used to fall back to 2.25 when it was missing (5x the median; now it raises).
+# The core draws it per mixture component from its register prior.
 SKIN_CUT = PR.AVOCADO["skin_cut_resistance"][1]
 
 
@@ -115,7 +115,7 @@ class CoreBelief:
         """The posterior-mean geometry (for reports; the mechanics use the mixture below)."""
         a = self.geometry_belief()
         p = {k: float(np.sum(a.weights * a.particles[k])) for k in GEOM_KEYS}
-        return EM.geometry(p)
+        return EM.geometry({**p, "skin_cut_resistance": float(SKIN_CUT[1])})   # register median
 
     def mechanics(self):
         """The causal model as a mixture over K geometry draws from the geometry belief (v2): component k is the

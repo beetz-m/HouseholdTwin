@@ -117,10 +117,12 @@ Reading:
 - After the twist, 26 of 199 fruit contradict on P(clean) (15 by more than 0.2, 12 on opposite sides of 0.8; largest
   difference 0.58). **Correction (2026-12-07, ablations in the ledger):** the first reading — two different
   seed-interface laws — is wrong; A's and B's laws are numerically identical under the coded laws (ratio 1.000).
-  The disagreement comes from **measurement idealizations**: equalizing the squeeze noise, the torque noise and the
-  outcome misperception brings it from 26 to 20 (17 after pitting); geometry, the cut evidence and the per-fruit
-  interface factor change nothing. About 20 contradictions remain unexplained (candidates: A's resampling jitter,
-  particles vs grid, the torque of torn twists). P(clean) is a steep function of ripeness near stage 2.8, so ripeness
+  The disagreement comes from **measurement idealizations** and one **missing channel**: equalizing the squeeze
+  noise, the torque noise and the outcome misperception brings it from 26 to 20; also withholding the cut force from B
+  (A has no cut model) brings it to 14. Geometry, the per-fruit interface factor, A's resampling jitter, the particle
+  count and the stuck cap change nothing. 14 (7 %) remain, with B's posterior still narrower (candidates: the torque of
+  torn twists, the likelihood shape). The contradicting fruit lie at true ripeness 2.3–3.6: P(clean) is a steep function
+  of ripeness near stage 2.8, so ripeness
   differences of 0.2 become probability differences of 0.2 there.
 - Brier score of P(clean) before the twist: A 0.073, B 0.064; of P(coat stays in flesh) after pitting: A 0.031,
   B 0.032. Neither belief dominates.

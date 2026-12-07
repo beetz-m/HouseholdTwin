@@ -150,7 +150,12 @@ def geometry_of(p):
     area = 4 * math.pi * (((a * b) ** q + (a * b) ** q + (b * b) ** q) / 3) ** (1 / q)
     gap = (A_REG["seed_coat_thickness"][1] + A_REG["endocarp_thickness"][1]) * 1e-3
     d = p["diameter_D"] * 1e-3 / 2 - p["skin_thickness"] * 1e-3 - b - gap
-    return Geometry(area / 2, 0.6 * b, d, p.get("skin_cut_resistance", 2.25) * p["skin_thickness"])
+    if "skin_cut_resistance" not in p:
+        # no default: the register makes it a random parameter (ANALOGUE, lognormal median 0.45 N/mm); the former
+        # default 2.25 overstated the skin's share of the cut force about 5x and biased every belief built without it
+        # (docs/ABSTRACTION_LEDGER.md, A-skin-cut). Pass a register sample, a belief's draw, or the register median.
+        raise KeyError("geometry_of needs skin_cut_resistance (N/mm); see params.AVOCADO['skin_cut_resistance']")
+    return Geometry(area / 2, 0.6 * b, d, p["skin_cut_resistance"] * p["skin_thickness"])
 
 
 @dataclass

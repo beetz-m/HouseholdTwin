@@ -77,12 +77,17 @@ def compare(qa, qb):
                 d_coat=abs(qa["p_coat_flesh"] - qb["p_coat_flesh"]))
 
 
-ABL = dict(b_geom="truth", b_cut=True)
+ABL = dict(b_geom="truth", b_cut=True, a_geom_truth=False, no_torque=False)
 
 
 def run_fruit(i, th, pop, nA):
     world = EM.HiddenFruit.draw(th, i, register_seed=10000 + i)
     A = AB.AvocadoBelief.prior(n=nA, seed=1000 + i)
+    if ABL["a_geom_truth"]:                                  # ablation: A knows the true geometry, as B does
+        from food import params as PR
+        p = PR.sample("avocado", 10000 + i)
+        for k in ("seed_length", "seed_width_ratio", "diameter_D", "skin_thickness", "length_L", "neck"):
+            A.particles[k][:] = p[k]
     B = EM.FruitBelief(pop, world.geom if ABL["b_geom"] == "truth" else EM.geometry(PMEAN))
     rng = np.random.default_rng(i)
     rec = dict(fruit=i, truth=dict(s0=world.s0, coat=world.coat), steps=[])
@@ -106,12 +111,15 @@ def run_fruit(i, th, pop, nA):
         rec["stopped"] = f"cut {br}"
         return rec
     br, obs = world.step("TwistApart", dict(T_max_Nm=T_MAX))
+    if ABL["no_torque"] and obs.get("T_peak") is not None:   # ablation: neither belief uses the torque value
+        obs = dict(obs, T_peak=1.0)
     B.observe("TwistApart", dict(T_max_Nm=T_MAX), obs)
     if br == "stuck":
         rec["stopped"] = "twist stuck"
         return rec
     clean = obs["outcome"] == "clean"
-    A.observe(AB.Observation("twist", dict(clean=clean, T_Nm=obs.get("T_peak") if clean else None), 0.0, "sim"), rng)
+    T_A = None if ABL["no_torque"] else (obs.get("T_peak") if clean else None)
+    A.observe(AB.Observation("twist", dict(clean=clean, T_Nm=T_A), 0.0, "sim"), rng)
     snap("twist", dict(twist=br))
     br, obs = world.step("RemoveSeed", dict(method="spoon", F_max_N=25.0))
     B.observe("RemoveSeed", dict(method="spoon", F_max_N=25.0), obs)
@@ -166,6 +174,11 @@ def main(argv=None):
                     help="ablation: log-sd of the squeeze stiffness reading in world and B (B 0.10; A ~0.2 relative)")
     ap.add_argument("--perc", type=float, default=None,
                     help="ablation: outcome misperception rate in world and B (B 0.05; A assumes 0)")
+    ap.add_argument("--a-geom-truth", action="store_true", help="ablation: A's particles get the true geometry")
+    ap.add_argument("--no-torque", action="store_true",
+                    help="ablation: neither belief uses the twist-torque value (B's torque sd set to 50, A gets none)")
+    ap.add_argument("--no-jitter", action="store_true", help="ablation: A resamples without regularising jitter")
+    ap.add_argument("--tmax", type=float, default=None, help="ablation: twist torque cap (1.5; 50 = never stuck)")
     ap.add_argument("--sigU", type=float, default=None,
                     help="override the fruit's own seed-interface factor sd (world and B), e.g. 0.01 = A's idealization")
     a = ap.parse_args(argv)
@@ -176,6 +189,15 @@ def main(argv=None):
     PMEAN = {k: float(np.mean([PR.sample("avocado", 900000 + j)[k] for j in range(2000)]))
              for k in ("seed_length", "seed_width_ratio", "diameter_D", "skin_thickness", "length_L")}
     PMEAN["skin_cut_resistance"] = float(PR.AVOCADO["skin_cut_resistance"][1][1])
+    ABL.update(a_geom_truth=a.a_geom_truth, no_torque=a.no_torque)
+    if a.no_torque:
+        M.SIG["torque"] = 50.0
+    if a.no_jitter:
+        _rs = AB.AvocadoBelief.resample
+        AB.AvocadoBelief.resample = lambda self, rng, jitter=0.05: _rs(self, rng, jitter=0.0)
+    if a.tmax is not None:
+        global T_MAX
+        T_MAX = a.tmax
     if a.perc is not None:
         M.SIG["perc"] = a.perc
     if a.squeeze_sd is not None:
