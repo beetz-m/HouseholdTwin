@@ -1,0 +1,157 @@
+{
+ "handled": [
+  {
+   "stage": 3.99,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-07 23:47"
+  },
+  {
+   "stage": 3.23,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 00:01"
+  },
+  {
+   "stage": 3.72,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 00:07"
+  },
+  {
+   "stage": 3.93,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 00:12"
+  },
+  {
+   "stage": 3.19,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 00:19"
+  },
+  {
+   "stage": 2.82,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 00:27"
+  },
+  {
+   "stage": 2.9,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 00:45"
+  },
+  {
+   "stage": 3.67,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 00:58"
+  },
+  {
+   "stage": 3.0,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 01:04"
+  },
+  {
+   "stage": 3.63,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 01:09"
+  },
+  {
+   "stage": 3.21,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 01:14"
+  },
+  {
+   "stage": 3.63,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 01:20"
+  },
+  {
+   "stage": 2.89,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 01:27"
+  },
+  {
+   "stage": 3.76,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 01:32"
+  },
+  {
+   "stage": 3.81,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 01:47"
+  },
+  {
+   "stage": 2.8,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 02:02"
+  },
+  {
+   "stage": 3.32,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 02:08"
+  },
+  {
+   "stage": 3.81,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 02:13"
+  },
+  {
+   "stage": 3.63,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 02:18"
+  },
+  {
+   "stage": 3.79,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 02:23"
+  },
+  {
+   "stage": 3.97,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 02:35"
+  },
+  {
+   "stage": 3.27,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 02:41"
+  },
+  {
+   "stage": 3.99,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 02:47"
+  },
+  {
+   "stage": 2.78,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 02:54"
+  }
+ ],
+ "commitments": [
+  {
+   "lo": 3.23,
+   "hi": 4.03,
+   "action": "slice from the start",
+   "why": "halves tore at stage 3.6, which I had judged unlikely (P 0.04)",
+   "t": "2026-12-08 01:20"
+  }
+ ]
+}

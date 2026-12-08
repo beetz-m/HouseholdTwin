@@ -82,3 +82,34 @@ whose beliefs differ (e.g. with and without colour) therefore get different refe
 reference moved, not because the decision improved. Comparisons across arms are valid only where the limits agree
 (checked: krr3v / krr3vr / krrbool use identical limits per fruit). A belief-independent reference - the limits a robot
 with perfect knowledge of the fruit would set - is a proposed scoring change, not yet made.
+
+## Colour in the loop: krr3vd (colour) vs krr3vn (control), 2026-12-08
+
+Both arms: seeds 1000-1029, decision mode, the fixed S6 grip query, the rendered seed-coat look (one look), the
+belief-independent reference stored. krr3vd adds colour (`ref_depth`, S2 and after the wait). Scored with
+`tools/score_krr.py` (robot-limits reference) and `--oracle` (perfect-knowledge limits).
+
+| arm | robot-limits: S3 / unsafe / overcautious | oracle: S3 / unsafe / overcautious |
+|---|---|---|
+| hands, control | 0.267 / 0 / 8 | 0.167 / 0 / 24 |
+| hands, colour | 0.833 / 1 / 4 | 0.200 / 0 / 23 |
+| hybrid, control | 0.867 / 0 / 4 | 0.867 / 0 / 4 |
+| hybrid, colour | 0.733 / 0 / 8 | 0.733 / 0 / 8 |
+
+**The hybrid's apparent loss is a learned commitment, not colour.** In the colour arm one halving tore at stage 3.6
+that the robot had judged at P 0.04; by the surprise rule (author decision 2026-12-05: a commitment only if judged
+P < 0.2) it committed to "slice from the start" for stages 3.23-4.03, and quartered all 7 later fruit in that band
+although halving was certified. The control's wider belief never judged a tear that unlikely, so no surprise, no
+commitment. Sharper beliefs turn rare outcomes into surprises; one surprise then binds a whole stage band.
+
+**On the 23 hybrid fruit no commitment touched in either arm**, colour improves the decision: S3 17/21 -> 20/21,
+overcautious 4 -> 1, unsafe 0 -> 0 (both references agree: the 30 N minimum grip fixes the limits). Discordant fruit
+3 : 0 (exact two-sided p = 0.25) - a direction, not a significant effect at this n.
+
+**The hands' gain under the robot-limits reference is circular** (the reference moves with the robot's own grip
+limit). Against the oracle reference colour hardly changes anything (4/29 -> 5/28 correct, 24 -> 23 overcautious):
+the hands design is limited by the grip it can CERTIFY bruise-safe, far below what the fruit's true bruise force
+would allow - not by ripeness. Colour halves the hands' ripeness sd (1.02 -> 0.51) without moving that limit much.
+
+Open (author): the surprise rule - should one surprise create a commitment for a whole stage band, or should the
+commitment require repeated surprises / a revised law? With better perception the current rule fires more often.
