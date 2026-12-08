@@ -34,3 +34,7 @@ The same 120 certification cavities (same patches, same lights) rendered with th
 S8 now looks a second time, the half turned, whenever the first look is not TRUE (the turn is not executed as a
 motion: PARTLY). Verdict: TRUE if either look is TRUE, FALSE only if both are FALSE, else UNDETERMINED (treated as
 visible). The claims rest on 60 + 60 renders of the twin's meshes and colours (SIMULATION).
+
+Second renderer (2026-12-08, pre-registered): on Blender Cycles renders of the same 120 cavities the frozen thresholds
+give front 0/60 false alarms, 54/60 detections; two looks 0/60 (upper 0.049) and 60/60 (lower 0.951): certified on
+the second renderer too (docs/SDT_CORE_PLAN.md, phase 3 exit test).

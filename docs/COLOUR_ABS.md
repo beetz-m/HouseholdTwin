@@ -102,6 +102,13 @@ photo contributes shape, neck and stem button only (`cram/avocado_sdt.photo_obse
 `scripts/avocado_observe.py`; `AVOCADO_COLOUR_CHART=1` restores the chart). Colour enters the belief only through
 `skin_colour_ref`, i.e. with the board in view.
 
+## Second renderer (2026-12-08, pre-registered, failed)
+
+On Blender Cycles renders of the same 48 test scenes (docs/SDT_CORE_PLAN.md, phase 3 exit test) the frozen `ref_depth`
+model reaches coverage 0.833 (40/48, criterion 0.85) at mean sd 0.519 and error 0.474 (Mitsuba: 0.938 / 0.582 /
+0.474). Means agree across renderers (-0.01 ± 0.14 stage); Cycles' intervals are narrower, and the model's own bias
+near stage 3 (read as ~3.9) is then no longer covered. Not retuned on these renders.
+
 ## Next
 
 1. Colour in the loop: render each benchmark fruit at its true stage under a random light from the training

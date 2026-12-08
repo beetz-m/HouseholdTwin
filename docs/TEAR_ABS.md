@@ -39,3 +39,17 @@ the twin renders); thresholds from 20 clean training halves under the same N (`t
 Averaging frames changes nothing: the misses were NOT at the depth-noise floor (my earlier reading, refuted by this
 test) but out of the front view - chunks on the cavity walls the camera cannot see, as with the seed coat. The second
 look sees them. Not yet in the scenario (S6 still takes the tear from the twist outcome): next step.
+
+**Not reported above: the undetermined share (added 2026-12-08, from `tools/cross_renderer_eval.py` on the same
+renders, the frozen model).** With two looks, 11 of the 60 intact halves are *undetermined* (front look alone: 8 of
+60), none of the torn ones. False alarms count only TRUE verdicts, so the certificate holds - but an intact half
+undetermined one time in five is a cost the table hid: the scenario treats undetermined as torn (slices instead of
+halves), and until the 2026-12-08 fix it also created a commitment from it (hybrid p3on, fruit 1002). The band between
+t_reject (the clean training maximum) and t_accept (1.5 x) is wide relative to the clean test halves' scores; the
+thresholds stay frozen (they are certified), a narrower band would need its own fresh test.
+
+Second renderer (2026-12-08, pre-registered): on Blender Cycles position passes of the same 120 halves, with the
+Mitsuba expected surfaces, two looks give 0/60 false alarms and 60/60 detections (certified), undetermined intact 2/60
+(Mitsuba 11/60). The tear residual reads geometry only, so this is a weak test of renderer independence; the change in
+the undetermined share comes from silhouette pixel filtering, i.e. from the depth sensor's edge behaviour, which is not
+modelled from a source.

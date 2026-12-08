@@ -256,6 +256,30 @@ seed coat and tear (two-look rule) false alarms one-sided 95 % upper bound <= 0.
 Paired with the Mitsuba results on the same scenes. Whatever the outcome, it is reported; a failure is not followed by a
 retuned model judged on the same renders.
 
+**Result (2026-12-08, `tools/cross_renderer_eval.py` -> `data/phase3_exit/eval.json`): two of three atoms pass; colour
+fails.** Paired, the same code on both renderers' images of the same scenes:
+
+| atom | Mitsuba (calibration renderer) | Cycles (test renderer) | criterion met on Cycles |
+|---|---|---|---|
+| colour, test4 (48) | coverage 0.938, sd 0.582, error 0.474 | coverage **0.833** (40/48), sd 0.519, error 0.474 | **no** (coverage < 0.85; sd yes) |
+| seed coat, two looks (60 clean, 60 remnant > 0.05) | FA 0/60 (up 0.049), det 60/60 (lo 0.951) | FA 0/60 (up 0.049), det 60/60 (lo 0.951) | yes |
+| tear, two looks (60 intact, 60 torn) | FA 0/60, det 60/60, undetermined intact 11 | FA 0/60, det 60/60, undetermined intact 2 | yes |
+
+Reading, critically:
+- **Colour.** The posterior means hardly move between renderers (Cycles minus Mitsuba: -0.01 ± 0.14 stage; the same mean
+  error 0.474), but Cycles' posteriors are narrower (sd 0.52 vs 0.58), so the same model errors are no longer covered.
+  All eight misses are errors Mitsuba also makes (stage ~3 read as ~3.9 in five scenes, three of which Mitsuba covers only
+  through its wider interval). The failure is one image short of the line (41/48 = 0.854 would pass), but it is a
+  failure by the pre-registered rule, and what it exposes is not renderer-specific: around stage 3 the `ref_depth`
+  model is biased (+0.9 stage), and its interval width, not its mean, carried the Mitsuba coverage. No retuned model
+  is judged on these renders; a fix needs a new test set.
+- **Seed coat** is a real cross-renderer pass: the q statistic comes from the RGB image, with a different material model.
+- **Tear** is a weak test of renderer independence: the tear residual reads only the position pass (geometry), which
+  any correct renderer reproduces up to pixel filtering. The drop of undetermined intact halves (11 -> 2) comes from
+  that filtering (Cycles' position pass is crisp at silhouettes, Mitsuba's averages mixed pixels), so the tear
+  look's undetermined share depends on the depth sensor's edge behaviour, which the twin does not model from a source.
+- Scope: two renderers of one scene description, not real photos (SIMULATION). Phase 3 exit: **not met** (colour).
+
 ## Coherence baseline (phase 0, 2026-12-07)
 
 SIMULATION. 200 fruit drawn from the emulation world with the twin's coded laws; both beliefs get the same evidence
