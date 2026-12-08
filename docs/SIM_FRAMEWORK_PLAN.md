@@ -1,0 +1,86 @@
+# Simulation framework for avocado preparation: plan
+
+Agreed 2026-12-08 (author + Claude, P1 / SDT-adequacy session). Builds on `docs/LAW_INVENTORY.md` (what the twin's laws
+are) and `docs/SDT_CORE_PLAN.md` (one belief, core first, phases with exit tests). Phase A runs on the GPU PC.
+
+## Question and goal
+
+Can an avocado SDT simulate and render avocados realistically enough to support their preparation? "Realistic enough"
+is decision adequacy, in the spirit of PAC: a model M is (ε, δ)-adequate for a task over a fruit family F if, for fruit
+drawn from F, with probability ≥ 1 − δ, what the robot would observe and the outcomes of its actions are predicted
+within ε, and decisions made from M lose at most ε against decisions made with the true world.
+
+Emulation cannot show that the real fruit behaves like the model. It can show recoverability (the robot recovers the
+fruit's latents and the laws from what it observes), robustness over a set W of plausible worlds, and sensitivity
+(which parameters move decisions). The claim before bench data is conditional: *if the real avocado lies in W, the twin
+is adequate*, plus the measurements that would establish that.
+
+## Conclusion of the inventory
+
+- The architecture is right: anatomy, belief, process laws, renderer, physics template, emulation.
+- The laws that decide whether a step is *possible* (forces, torques, bruise limits) are mechanistic. The laws that
+  decide whether it goes *well* (clean or torn, peels or breaks, slices or mashes) are logistic curves in ripeness
+  with illustrative centres.
+- At the key decision the laws contradict each other: the coded seed–flesh interface is 6–14 times weaker than the
+  flesh at every stage, and relatively stronger when ripe, so a strength competition would predict clean release
+  always. The logistic P(clean) alone carries the right behaviour.
+- Remedy: a small mechanistic core whose parameters are physical quantities (bounded by literature, measurable on a
+  bench), not a bigger simulator. A fracture core also carries over to other stone fruit; logistic curves do not.
+
+## Layers
+
+| Layer | Content | Status |
+|---|---|---|
+| 1 Anatomy and geometry | parametric Hass fruit, layers, seed, seed coat | exists |
+| 2 Materials over ripeness | one module: E, G_flesh, σ_c, interface strength/toughness seed–flesh and skin–flesh, σ_skin, per-fruit factors; ripening and browning kinetics; later dry matter | to build (phase A) |
+| 3 Process laws | Hertz contact and bruising; cutting (Atkins + blade friction); crack path by interface-vs-flesh competition (twist, quarters, spoon); Kendall peel; mash by compressive strength | partly exists; seven logistic curves to replace (A, B) |
+| 4 Verification fidelity | FEM / cohesive-zone spot checks of layer 3 on decision-relevant outcomes | later, optional |
+| 5 Observation and rendering | renders of outcome states (cut face, tear, coat, peel patches, bruises, browning) | partly exists (D) |
+| 6 Plausible worlds W | literature ranges with provenance; per-fruit variation; the belief uses the same model | to build (C) |
+| 7 Adequacy harness | emulation over W, sensitivity, misspecified-twin scoring (`tools/p1_sim_tests.py`) | started |
+
+## Phases
+
+| Phase | Work | Exit test |
+|---|---|---|
+| A | Materials module; seed release as a crack-path competition replacing `p_clean_twist`; quarter and spoon follow | see below |
+| B | Peeling (Kendall + crack path at the skin interface) and slice-or-mash (σ_c) on the same core; the seven logistic curves of LAW_INVENTORY are deleted | unripe skin does not peel, ripe skin peels, overripe flesh comes away with the skin, very soft flesh mashes: all from the ordering of material values; per-length invariance of the peel kept |
+| C | W from literature (fruit-tissue fracture energies, peel tests, interface strengths of stone fruit), each range with its source; sensitivity of every decision point to every parameter | per process an adequacy verdict in emulation and a ranked measurement list |
+| D | Rendering of the new outcome states; perception atoms rerun | atoms' false-alarm and detection rates reported on the new renders |
+| E | Bench tests (lab): torsion on halves, 90° peel on skin strips, skin tensile, flesh compression, knife force; ~20 fruit across ripeness each | W shrinks to measured ranges; adequacy rerun |
+| F | Tracy (two UR10e): P1's "predict, then halve" | P1's pre-registered criteria |
+
+## Phase A in detail (GPU PC)
+
+1. **`food/avocado_materials.py`**: one place for the material functions of ripeness stage s (and per-fruit log
+   factors U): E(s) (existing, SOURCED), G_flesh(s), τ_f(s) (flesh shear strength), τ_si(s) and/or G_si(s) (seed–flesh
+   interface), with every constant read from the register and its status kept. The process laws
+   (`avocado_process.py`, `avocado_vignette.py`), the causal model (`avocado_scm.py`) and the core belief import from
+   it instead of keeping their own copies.
+2. **Interface softening by its own process.** Kitchen experience (unripe flesh clings, ripe flesh releases) requires
+   the interface to weaken *faster* than the flesh during ripening. Model it as the causal model's hypothesis B
+   already does: τ_si(s) = τ_lo + (τ_hi − τ_lo) / (1 + exp((s − s_τ)/w)), an enzymatic loss of the interface, with
+   τ_hi, τ_lo, s_τ, w ILLUSTRATIVE and stated as the assumption it is. Record the assumption in the abstraction ledger.
+3. **Crack path from the competition.** Replace the independent draw `rng.random() < p_clean_twist(stage)` in
+   `twist_apart`, `pull_quarter` and the spoon gouge rule by: the crack runs along the interface when
+   τ_si · U_si < κ · τ_f · U_f (strength form; κ ≈ 1 for the twist, the quarter's peel-front loading as a stated
+   factor), else into the flesh. p_clean then *follows* from the spread of the per-fruit factors. Keep
+   `p_clean_twist` as a derived quantity (the probability over U) for the belief, not as a law.
+4. **Squeeze noise.** Make the stiffness reading multiplicative (lognormal) in `end_effector.squeeze_rel_sd` users and
+   `cram/avocado_pr2_demo.TrueAvocado.squeeze`, so a reading can never be ≤ 0 (found 2026-12-08: a 1 N hand press can
+   read k ≤ 0).
+5. **Exit test, fixed before running.**
+   - Qualitative: P(clean twist) < 0.1 at stage 1.5 and > 0.9 at stage 4, emerging from the material functions (no
+     logistic in stage in the process laws); P(torn quarter) ≤ P(torn twist) at every stage.
+   - Consistency: `tests/` pass; the L3 action table and template checks (`tools/lineage_eval.py`) unchanged;
+     `krr.abstraction_ledger` has the new assumption row.
+   - Comparison: decision-mode benchmark (seeds 1000–1029, hybrid and hands, `AVOCADO_NO_MOTION=1`) rerun as arm
+     `matA`; S3 and route counts reported beside krr3vr / krr3vn, and every changed decision explained.
+   - Adequacy harness: `tools/p1_sim_tests.py misspec` rerun with a world on hypothesis A (the old logistic) as one of
+     the misspecified worlds.
+6. Update `docs/LAW_INVENTORY.md` (classes of the changed laws) and the research-desk stream.
+
+## Open (author)
+
+- Dry matter as the eating-quality variable: after the fracture core (default) or in phase A.
+- The surprise rule (KRR_AB_RESULTS): one surprise commits a whole stage band; with better laws it fires differently.
