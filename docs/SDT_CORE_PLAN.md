@@ -273,6 +273,9 @@ Reading, critically:
   failure by the pre-registered rule, and what it exposes is not renderer-specific: around stage 3 the `ref_depth`
   model is biased (+0.9 stage), and its interval width, not its mean, carried the Mitsuba coverage. No retuned model
   is judged on these renders; a fix needs a new test set.
+  A likely cause of the narrower intervals, visible in the paired images
+  (GithubStorage `images/household-twin/phase3_exit_mitsuba_vs_cycles_test4_003.png`): at the same 64 spp Cycles'
+  images carry far less pixel noise than Mitsuba's, so the colour features scatter less (not verified per feature).
 - **Seed coat** is a real cross-renderer pass: the q statistic comes from the RGB image, with a different material model.
 - **Tear** is a weak test of renderer independence: the tear residual reads only the position pass (geometry), which
   any correct renderer reproduces up to pixel filtering. The drop of undetermined intact halves (11 -> 2) comes from
