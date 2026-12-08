@@ -1,0 +1,904 @@
+{
+ "meta": {
+  "worlds": {
+   "nominal": {},
+   "late_release": {
+    "interface_softening_stage": 2.8,
+    "interface_strength_ripe": 6.0
+   },
+   "early_release": {
+    "interface_softening_stage": 1.6,
+    "interface_strength_ripe": 2.67
+   },
+   "logistic_A": {
+    "_release_law": "logistic_A"
+   }
+  },
+  "events": [
+   "halve_stuck",
+   "halve_torn",
+   "quarter_stuck",
+   "quarter_torn"
+  ],
+  "n_halve": 120,
+  "n_quarter": 80,
+  "n_truth": 240,
+  "train_seeds": [
+   2000,
+   2149
+  ],
+  "test_seeds": [
+   3000,
+   3199
+  ],
+  "seconds": 1330.0230550765991,
+  "label": "SIMULATED"
+ },
+ "scores": {
+  "_invalid_readings": 0,
+  "hands/nominal/halve_stuck": {
+   "n_test": 200,
+   "base_rate": 0.94,
+   "brier_ref": 0.056400000000000027,
+   "model": {
+    "brier": 0.05781597222222223,
+    "skill": -0.025105890464932612
+   },
+   "model+cal": {
+    "brier": 0.059780883653441474,
+    "brier_sd": 0.0031581143179534687,
+    "n_labelled": 50,
+    "skill": -0.05994474562839436
+   },
+   "learned_N": {
+    "brier": 0.06034012394640957,
+    "brier_sd": 0.005608098669209374,
+    "n_labelled": 50,
+    "skill": -0.06986035365974375
+   },
+   "learned_3N": {
+    "brier": 0.056797749931488964,
+    "brier_sd": 2.6349073433942487e-16,
+    "n_labelled": 150,
+    "skill": -0.007052303749803812
+   }
+  },
+  "hands/nominal/halve_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hands/nominal/quarter_stuck": {
+   "n_test": 200,
+   "base_rate": 0.64,
+   "brier_ref": 0.2304,
+   "model": {
+    "brier": 0.2122625,
+    "skill": 0.07872178819444442
+   },
+   "model+cal": {
+    "brier": 0.21841208255475558,
+    "brier_sd": 0.006055366650306372,
+    "n_labelled": 50,
+    "skill": 0.05203089168942887
+   },
+   "learned_N": {
+    "brier": 0.23072324021536827,
+    "brier_sd": 0.006504019540028441,
+    "n_labelled": 50,
+    "skill": -0.0014029523236469554
+   },
+   "learned_3N": {
+    "brier": 0.22497481152289991,
+    "brier_sd": 5.3388915681938225e-17,
+    "n_labelled": 150,
+    "skill": 0.02354682498741356
+   }
+  },
+  "hands/nominal/quarter_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hands/late_release/halve_stuck": {
+   "n_test": 200,
+   "base_rate": 1.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.008815972222222223,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379788e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379788e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588506e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hands/late_release/halve_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hands/late_release/quarter_stuck": {
+   "n_test": 200,
+   "base_rate": 0.83,
+   "brier_ref": 0.1411,
+   "model": {
+    "brier": 0.1773875,
+    "skill": -0.25717576187101354
+   },
+   "model+cal": {
+    "brier": 0.13830745906187292,
+    "brier_sd": 0.004995955730305635,
+    "n_labelled": 50,
+    "skill": 0.019791218555117562
+   },
+   "learned_N": {
+    "brier": 0.14447653390256493,
+    "brier_sd": 0.007277506002920292,
+    "n_labelled": 50,
+    "skill": -0.023930077268355276
+   },
+   "learned_3N": {
+    "brier": 0.1395171543792637,
+    "brier_sd": 1.3877787807814457e-17,
+    "n_labelled": 150,
+    "skill": 0.011217899509116225
+   }
+  },
+  "hands/late_release/quarter_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hands/early_release/halve_stuck": {
+   "n_test": 200,
+   "base_rate": 0.695,
+   "brier_ref": 0.21197499999999997,
+   "model": {
+    "brier": 0.25789930555555557,
+    "skill": -0.21664963111478053
+   },
+   "model+cal": {
+    "brier": 0.20939751712350185,
+    "brier_sd": 0.0032359819922053758,
+    "n_labelled": 50,
+    "skill": 0.012159371984895029
+   },
+   "learned_N": {
+    "brier": 0.21814660779407805,
+    "brier_sd": 0.007901313354084172,
+    "n_labelled": 50,
+    "skill": -0.0291147908672158
+   },
+   "learned_3N": {
+    "brier": 0.2127489690585783,
+    "brier_sd": 3.1031676915590914e-17,
+    "n_labelled": 150,
+    "skill": -0.0036512280154656906
+   }
+  },
+  "hands/early_release/halve_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hands/early_release/quarter_stuck": {
+   "n_test": 200,
+   "base_rate": 0.42,
+   "brier_ref": 0.24360000000000004,
+   "model": {
+    "brier": 0.2763875,
+    "skill": -0.1345956486042692
+   },
+   "model+cal": {
+    "brier": 0.24357476176572312,
+    "brier_sd": 0.015619573845091552,
+    "n_labelled": 50,
+    "skill": 0.0001036052310218194
+   },
+   "learned_N": {
+    "brier": 0.2524216622519444,
+    "brier_sd": 0.01101852102779823,
+    "n_labelled": 50,
+    "skill": -0.03621372024607705
+   },
+   "learned_3N": {
+    "brier": 0.2446467685329662,
+    "brier_sd": 1.1178502516218866e-14,
+    "n_labelled": 150,
+    "skill": -0.004297079363572154
+   }
+  },
+  "hands/early_release/quarter_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hands/logistic_A/halve_stuck": {
+   "n_test": 200,
+   "base_rate": 0.8105416666666667,
+   "brier_ref": 0.1535638732638889,
+   "model": {
+    "brier": 0.16753576388888888,
+    "skill": -0.09098422909006887
+   },
+   "model+cal": {
+    "brier": 0.1586200286456399,
+    "brier_sd": 0.006574739976948794,
+    "n_labelled": 50,
+    "skill": -0.03292542232939355
+   },
+   "learned_N": {
+    "brier": 0.15730926296338185,
+    "brier_sd": 0.0033228114078756106,
+    "n_labelled": 50,
+    "skill": -0.02438978400249625
+   },
+   "learned_3N": {
+    "brier": 0.1539697719285039,
+    "brier_sd": 0.0007241272049028304,
+    "n_labelled": 150,
+    "skill": -0.002643191109913401
+   }
+  },
+  "hands/logistic_A/halve_torn": {
+   "n_test": 200,
+   "base_rate": 0.012979166666666667,
+   "brier_ref": 0.012810707899305558,
+   "model": {
+    "brier": 0.012979166666666667,
+    "skill": -0.01314984063997282
+   },
+   "model+cal": {
+    "brier": 0.012948401418234593,
+    "brier_sd": 0.0002494530260748392,
+    "n_labelled": 50,
+    "skill": -0.01074831461394088
+   },
+   "learned_N": {
+    "brier": 0.012836695432829079,
+    "brier_sd": 0.0011450940797979048,
+    "n_labelled": 50,
+    "skill": -0.0020285790393308467
+   },
+   "learned_3N": {
+    "brier": 0.013272931782736733,
+    "brier_sd": 0.0011144482106684938,
+    "n_labelled": 150,
+    "skill": -0.03608105711755649
+   }
+  },
+  "hands/logistic_A/quarter_stuck": {
+   "n_test": 200,
+   "base_rate": 0.1938541666666667,
+   "brier_ref": 0.15627472873263884,
+   "model": {
+    "brier": 0.3844390625,
+    "skill": -1.460020667562405
+   },
+   "model+cal": {
+    "brier": 0.16304466363232523,
+    "brier_sd": 0.005908132734111643,
+    "n_labelled": 50,
+    "skill": -0.0433207272512286
+   },
+   "learned_N": {
+    "brier": 0.1596199979300559,
+    "brier_sd": 0.004396409522555954,
+    "n_labelled": 50,
+    "skill": -0.021406335013643085
+   },
+   "learned_3N": {
+    "brier": 0.15585762169641376,
+    "brier_sd": 0.00027036895622571433,
+    "n_labelled": 150,
+    "skill": 0.002669062615611284
+   }
+  },
+  "hands/logistic_A/quarter_torn": {
+   "n_test": 200,
+   "base_rate": 0.3000625,
+   "brier_ref": 0.21002499609375,
+   "model": {
+    "brier": 0.3000625,
+    "skill": -0.4286989909813377
+   },
+   "model+cal": {
+    "brier": 0.22183652121868316,
+    "brier_sd": 0.014213533048889903,
+    "n_labelled": 50,
+    "skill": -0.05623866370487063
+   },
+   "learned_N": {
+    "brier": 0.19545131129429877,
+    "brier_sd": 0.012262692244263289,
+    "n_labelled": 50,
+    "skill": 0.06939023959293822
+   },
+   "learned_3N": {
+    "brier": 0.1846714990077365,
+    "brier_sd": 0.0027887466315959864,
+    "n_labelled": 150,
+    "skill": 0.12071656973009215
+   }
+  },
+  "hybrid/nominal/halve_stuck": {
+   "n_test": 200,
+   "base_rate": 0.495,
+   "brier_ref": 0.24997500000000003,
+   "model": {
+    "brier": 0.05338611111111111,
+    "skill": 0.7864341989754531
+   },
+   "model+cal": {
+    "brier": 0.05231964565956197,
+    "brier_sd": 0.0011992254514760416,
+    "n_labelled": 50,
+    "skill": 0.7907004874104931
+   },
+   "learned_N": {
+    "brier": 0.056625476973213004,
+    "brier_sd": 0.0018434700847567368,
+    "n_labelled": 50,
+    "skill": 0.7734754396511131
+   },
+   "learned_3N": {
+    "brier": 0.0514136800641686,
+    "brier_sd": 1.2794688166302259e-17,
+    "n_labelled": 150,
+    "skill": 0.7943247122145471
+   }
+  },
+  "hybrid/nominal/halve_torn": {
+   "n_test": 200,
+   "base_rate": 0.035,
+   "brier_ref": 0.03377499999999999,
+   "model": {
+    "brier": 0.03185625,
+    "skill": 0.0568097705403402
+   },
+   "model+cal": {
+    "brier": 0.03322926450880824,
+    "brier_sd": 0.002422027386910352,
+    "n_labelled": 50,
+    "skill": 0.016157971611894917
+   },
+   "learned_N": {
+    "brier": 0.03459236221359799,
+    "brier_sd": 0.0009820612549138541,
+    "n_labelled": 50,
+    "skill": -0.024200213578031038
+   },
+   "learned_3N": {
+    "brier": 0.034155039077613455,
+    "brier_sd": 4.7948710838898087e-17,
+    "n_labelled": 150,
+    "skill": -0.011252082238740524
+   }
+  },
+  "hybrid/nominal/quarter_stuck": {
+   "n_test": 200,
+   "base_rate": 0.54,
+   "brier_ref": 0.24839999999999995,
+   "model": {
+    "brier": 0.03844609375,
+    "skill": 0.8452250654186795
+   },
+   "model+cal": {
+    "brier": 0.035840144673010284,
+    "brier_sd": 0.00474493128692713,
+    "n_labelled": 50,
+    "skill": 0.8557160037318426
+   },
+   "learned_N": {
+    "brier": 0.047457857164585185,
+    "brier_sd": 0.003271183307861708,
+    "n_labelled": 50,
+    "skill": 0.8089458246192223
+   },
+   "learned_3N": {
+    "brier": 0.03859269769194555,
+    "brier_sd": 1.457496255931821e-14,
+    "n_labelled": 150,
+    "skill": 0.8446348724156781
+   }
+  },
+  "hybrid/nominal/quarter_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hybrid/late_release/halve_stuck": {
+   "n_test": 200,
+   "base_rate": 0.605,
+   "brier_ref": 0.23897500000000002,
+   "model": {
+    "brier": 0.12246944444444445,
+    "skill": 0.4875219397658983
+   },
+   "model+cal": {
+    "brier": 0.09932527656229116,
+    "brier_sd": 0.008627741233686755,
+    "n_labelled": 50,
+    "skill": 0.584369592793007
+   },
+   "learned_N": {
+    "brier": 0.09509807172721566,
+    "brier_sd": 0.0032767221205139475,
+    "n_labelled": 50,
+    "skill": 0.6020584926154802
+   },
+   "learned_3N": {
+    "brier": 0.0932402459578761,
+    "brier_sd": 3.5652682413747996e-17,
+    "n_labelled": 150,
+    "skill": 0.6098326353891574
+   }
+  },
+  "hybrid/late_release/halve_torn": {
+   "n_test": 200,
+   "base_rate": 0.15,
+   "brier_ref": 0.12749999999999997,
+   "model": {
+    "brier": 0.13610624999999998,
+    "skill": -0.06750000000000012
+   },
+   "model+cal": {
+    "brier": 0.11660540378486403,
+    "brier_sd": 0.003416769508531313,
+    "n_labelled": 50,
+    "skill": 0.08544781345204666
+   },
+   "learned_N": {
+    "brier": 0.1338538911201846,
+    "brier_sd": 0.009631928741993001,
+    "n_labelled": 50,
+    "skill": -0.04983444015831062
+   },
+   "learned_3N": {
+    "brier": 0.13221693922013777,
+    "brier_sd": 6.206335383118182e-18,
+    "n_labelled": 150,
+    "skill": -0.036995601726570904
+   }
+  },
+  "hybrid/late_release/quarter_stuck": {
+   "n_test": 200,
+   "base_rate": 0.745,
+   "brier_ref": 0.18997499999999995,
+   "model": {
+    "brier": 0.14519609375,
+    "skill": 0.23570946835109863
+   },
+   "model+cal": {
+    "brier": 0.035933566147821464,
+    "brier_sd": 0.004411024222836635,
+    "n_labelled": 50,
+    "skill": 0.8108510796272064
+   },
+   "learned_N": {
+    "brier": 0.05032378319781076,
+    "brier_sd": 0.008737160076115524,
+    "n_labelled": 50,
+    "skill": 0.7351031283178799
+   },
+   "learned_3N": {
+    "brier": 0.032634660290500425,
+    "brier_sd": 2.6422520788909847e-17,
+    "n_labelled": 150,
+    "skill": 0.8282160268956419
+   }
+  },
+  "hybrid/late_release/quarter_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hybrid/early_release/halve_stuck": {
+   "n_test": 200,
+   "base_rate": 0.35,
+   "brier_ref": 0.2275,
+   "model": {
+    "brier": 0.09805277777777777,
+    "skill": 0.568998778998779
+   },
+   "model+cal": {
+    "brier": 0.04088214475097225,
+    "brier_sd": 0.003038557341107594,
+    "n_labelled": 50,
+    "skill": 0.8202982648308912
+   },
+   "learned_N": {
+    "brier": 0.04273730321792901,
+    "brier_sd": 0.0016376415196917172,
+    "n_labelled": 50,
+    "skill": 0.8121437221189933
+   },
+   "learned_3N": {
+    "brier": 0.037379230546943504,
+    "brier_sd": 2.2803532291830442e-17,
+    "n_labelled": 150,
+    "skill": 0.835695689903545
+   }
+  },
+  "hybrid/early_release/halve_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0021895833333333333,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hybrid/early_release/quarter_stuck": {
+   "n_test": 200,
+   "base_rate": 0.36,
+   "brier_ref": 0.2304,
+   "model": {
+    "brier": 0.12057109375000001,
+    "skill": 0.47668796115451384
+   },
+   "model+cal": {
+    "brier": 0.035546143342189244,
+    "brier_sd": 0.004657400938411283,
+    "n_labelled": 50,
+    "skill": 0.8457198639661925
+   },
+   "learned_N": {
+    "brier": 0.04136643281809154,
+    "brier_sd": 0.003700265088868952,
+    "n_labelled": 50,
+    "skill": 0.8204581908936999
+   },
+   "learned_3N": {
+    "brier": 0.03475984599835953,
+    "brier_sd": 7.526637120864693e-16,
+    "n_labelled": 150,
+    "skill": 0.8491326128543423
+   }
+  },
+  "hybrid/early_release/quarter_torn": {
+   "n_test": 200,
+   "base_rate": 0.0,
+   "brier_ref": 0.0,
+   "model": {
+    "brier": 0.0,
+    "skill": null
+   },
+   "model+cal": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_N": {
+    "brier": 9.611687812379856e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": null
+   },
+   "learned_3N": {
+    "brier": 1.0964431384588396e-05,
+    "brier_sd": 0.0,
+    "n_labelled": 150,
+    "skill": null
+   }
+  },
+  "hybrid/logistic_A/halve_stuck": {
+   "n_test": 200,
+   "base_rate": 0.004958333333333334,
+   "brier_ref": 0.00493374826388889,
+   "model": {
+    "brier": 0.4317597222222222,
+    "skill": -86.5115022349964
+   },
+   "model+cal": {
+    "brier": 0.004957227989234912,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": -0.00475900351825298
+   },
+   "learned_N": {
+    "brier": 0.004957227989234912,
+    "brier_sd": 0.0,
+    "n_labelled": 50,
+    "skill": -0.00475900351825298
+   },
+   "learned_3N": {
+    "brier": 0.0049364611201263104,
+    "brier_sd": 8.673617379884035e-19,
+    "n_labelled": 150,
+    "skill": -0.0005498570442428186
+   }
+  },
+  "hybrid/logistic_A/halve_torn": {
+   "n_test": 200,
+   "base_rate": 0.4728958333333334,
+   "brier_ref": 0.24926536414930556,
+   "model": {
+    "brier": 0.44880659722222227,
+    "skill": -0.8005172870844384
+   },
+   "model+cal": {
+    "brier": 0.2615637279937442,
+    "brier_sd": 0.01127188156193171,
+    "n_labelled": 50,
+    "skill": -0.04933843852077313
+   },
+   "learned_N": {
+    "brier": 0.08433731011218903,
+    "brier_sd": 0.0028148602727558667,
+    "n_labelled": 50,
+    "skill": 0.661656522557733
+   },
+   "learned_3N": {
+    "brier": 0.08148438451078541,
+    "brier_sd": 0.0005831696050859854,
+    "n_labelled": 150,
+    "skill": 0.6731018575770611
+   }
+  },
+  "hybrid/logistic_A/quarter_stuck": {
+   "n_test": 200,
+   "base_rate": 0.01,
+   "brier_ref": 0.009899999999999999,
+   "model": {
+    "brier": 0.46769609375000004,
+    "skill": -46.242029671717184
+   },
+   "model+cal": {
+    "brier": 0.009900038446751252,
+    "brier_sd": 1.734723475976807e-18,
+    "n_labelled": 50,
+    "skill": -3.883510227620235e-06
+   },
+   "learned_N": {
+    "brier": 0.009900038446751252,
+    "brier_sd": 1.734723475976807e-18,
+    "n_labelled": 50,
+    "skill": -3.883510227620235e-06
+   },
+   "learned_3N": {
+    "brier": 0.009944739265821675,
+    "brier_sd": 1.734723475976807e-18,
+    "n_labelled": 150,
+    "skill": -0.004519117759765212
+   }
+  },
+  "hybrid/logistic_A/quarter_torn": {
+   "n_test": 200,
+   "base_rate": 0.4851041666666667,
+   "brier_ref": 0.2497781141493056,
+   "model": {
+    "brier": 0.4851041666666667,
+    "skill": -0.9421404005664575
+   },
+   "model+cal": {
+    "brier": 0.2634083635954573,
+    "brier_sd": 0.011177493651092708,
+    "n_labelled": 50,
+    "skill": -0.0545694305226605
+   },
+   "learned_N": {
+    "brier": 0.07731739133172984,
+    "brier_sd": 0.004023537876867705,
+    "n_labelled": 50,
+    "skill": 0.690455700672345
+   },
+   "learned_3N": {
+    "brier": 0.073077220316518,
+    "brier_sd": 0.0012407741658722676,
+    "n_labelled": 150,
+    "skill": 0.7074314514488012
+   }
+  }
+ }
+}

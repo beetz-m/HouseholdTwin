@@ -1,0 +1,174 @@
+{
+ "about": "Phase A exit test, qualitative part (docs/SIM_FRAMEWORK_PLAN.md, criteria fixed before running):",
+ "n_fruit_per_stage": 300,
+ "label": "SIMULATION",
+ "rows": [
+  {
+   "stage": 1.0,
+   "p_clean_twist": 0.013333333333333334,
+   "p_torn_twist": 0.9866666666666667,
+   "p_torn_quarter": 0.58,
+   "p_gouge_spoon": 0.6433333333333333,
+   "p_clean_twist_derived": 0.01720283623132195,
+   "p_clean_quarter_derived": 0.4233628860357763
+  },
+  {
+   "stage": 1.5,
+   "p_clean_twist": 0.0033333333333333335,
+   "p_torn_twist": 0.9966666666666667,
+   "p_torn_quarter": 0.8833333333333333,
+   "p_gouge_spoon": 0.9,
+   "p_clean_twist_derived": 0.0013339951743016,
+   "p_clean_quarter_derived": 0.1397105640902136
+  },
+  {
+   "stage": 2.0,
+   "p_clean_twist": 0.0033333333333333335,
+   "p_torn_twist": 0.9966666666666667,
+   "p_torn_quarter": 0.9,
+   "p_gouge_spoon": 0.9133333333333333,
+   "p_clean_twist_derived": 0.0006587886308018621,
+   "p_clean_quarter_derived": 0.09850165880260059
+  },
+  {
+   "stage": 2.5,
+   "p_clean_twist": 0.013333333333333334,
+   "p_torn_twist": 0.9866666666666667,
+   "p_torn_quarter": 0.57,
+   "p_gouge_spoon": 0.6133333333333333,
+   "p_clean_twist_derived": 0.01931537254250589,
+   "p_clean_quarter_derived": 0.44191666606786556
+  },
+  {
+   "stage": 2.8,
+   "p_clean_twist": 0.24666666666666667,
+   "p_torn_twist": 0.7533333333333333,
+   "p_torn_quarter": 0.13,
+   "p_gouge_spoon": 0.21,
+   "p_clean_twist_derived": 0.24814271194680954,
+   "p_clean_quarter_derived": 0.892815506255437
+  },
+  {
+   "stage": 3.0,
+   "p_clean_twist": 0.62,
+   "p_torn_twist": 0.38,
+   "p_torn_quarter": 0.01,
+   "p_gouge_spoon": 0.14,
+   "p_clean_twist_derived": 0.6400412172444608,
+   "p_clean_quarter_derived": 0.9887126361881847
+  },
+  {
+   "stage": 3.5,
+   "p_clean_twist": 1.0,
+   "p_torn_twist": 0.0,
+   "p_torn_quarter": 0.0,
+   "p_gouge_spoon": 0.15333333333333332,
+   "p_clean_twist_derived": 0.9994267031909164,
+   "p_clean_quarter_derived": 0.9999998853282899
+  },
+  {
+   "stage": 4.0,
+   "p_clean_twist": 1.0,
+   "p_torn_twist": 0.0,
+   "p_torn_quarter": 0.0,
+   "p_gouge_spoon": 0.15333333333333332,
+   "p_clean_twist_derived": 0.9999984939202782,
+   "p_clean_quarter_derived": 0.9999999999782995
+  },
+  {
+   "stage": 4.5,
+   "p_clean_twist": 1.0,
+   "p_torn_twist": 0.0,
+   "p_torn_quarter": 0.0,
+   "p_gouge_spoon": 0.18,
+   "p_clean_twist_derived": 0.9999988850187611,
+   "p_clean_quarter_derived": 0.9999999999856771
+  },
+  {
+   "stage": 5.0,
+   "p_clean_twist": 1.0,
+   "p_torn_twist": 0.0,
+   "p_torn_quarter": 0.0,
+   "p_gouge_spoon": 0.12333333333333334,
+   "p_clean_twist_derived": 0.9999898038597319,
+   "p_clean_quarter_derived": 0.9999999996846063
+  }
+ ],
+ "Q1": {
+  "at_1_5": 0.0033333333333333335,
+  "at_4": 1.0,
+  "met": true
+ },
+ "Q2": {
+  "outcomes_compared": 180,
+  "identical": true,
+  "met": true
+ },
+ "Q3": {
+  "stages_violated": [],
+  "stages_violated_beyond_2se": [],
+  "met": true
+ },
+ "constants": [
+  {
+   "key": "flesh_E",
+   "value": "E = 2.29 (F_pen / 118 N)^0.837 -> 2.29 .. 0.16 MPa",
+   "status": "SOURCED"
+  },
+  {
+   "key": "flesh_cut_toughness_unripe",
+   "value": "120.0",
+   "status": "ANALOGUE"
+  },
+  {
+   "key": "flesh_shear_ratio",
+   "value": "0.12",
+   "status": "DERIVED"
+  },
+  {
+   "key": "interface_strength_unripe",
+   "value": "600.0",
+   "status": "ILLUSTRATIVE"
+  },
+  {
+   "key": "interface_strength_ripe",
+   "value": "4.0",
+   "status": "ILLUSTRATIVE"
+  },
+  {
+   "key": "interface_softening_stage",
+   "value": "2.2",
+   "status": "ILLUSTRATIVE"
+  },
+  {
+   "key": "interface_softening_width",
+   "value": "0.3",
+   "status": "ILLUSTRATIVE"
+  },
+  {
+   "key": "interface_strength_factor",
+   "value": "('lognormal', 1.0, 1.35)",
+   "status": "ILLUSTRATIVE"
+  },
+  {
+   "key": "flesh_strength_factor",
+   "value": "('lognormal', 1.0, 1.2214)",
+   "status": "ILLUSTRATIVE"
+  },
+  {
+   "key": "crack_kappa_twist",
+   "value": "1.0",
+   "status": "ILLUSTRATIVE"
+  },
+  {
+   "key": "crack_kappa_peel_front",
+   "value": "2.0",
+   "status": "ILLUSTRATIVE"
+  },
+  {
+   "key": "spoon_rim_gouge",
+   "value": "0.15",
+   "status": "ILLUSTRATIVE"
+  }
+ ]
+}
