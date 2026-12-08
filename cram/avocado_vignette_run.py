@@ -30,8 +30,18 @@ SURPRISE_P = 0.2   # a bad outcome becomes a commitment only if the robot had ju
 
 
 def _surprised(k, outcome):
+    """A bad outcome becomes a commitment only if the robot had judged it improbable AND observed it definitely: an
+    undetermined look is acted on cautiously for this fruit (undetermined tear -> slices) but is not learned from. Before
+    (2026-12-08) one undetermined tear look on an intact half made a commitment that rerouted 11 of the next 28 fruit
+    (hybrid p3on, fruit 1002)."""
+    if outcome == "torn" and (getattr(k, "tear_look", None) or {}).get("verdict") == "undetermined":
+        return False
     p = ((getattr(k, "route_probs", None) or {}).get("halve") or {}).get(outcome)
     return p is None or p < SURPRISE_P
+
+
+def _undetermined_tear(k):
+    return (getattr(k, "tear_look", None) or {}).get("verdict") == "undetermined"
 
 
 def self_model_path():
@@ -835,8 +845,10 @@ def finish(k, S, me, fruit, fmt, method):
         if method in ("recover_slices", "recover_quarters"):
             ph = (getattr(k, "route_probs", None) or {}).get("halve") or {}
             p_out = ph.get("torn" if method == "recover_slices" else "stuck")
-        surprise = p_out is None or p_out < SURPRISE_P
-        if method in ("recover_slices", "recover_quarters") and m is not None and not surprise:
+        surprise = (p_out is None or p_out < SURPRISE_P) and not (method == "recover_slices" and _undetermined_tear(k))
+        if method == "recover_slices" and m is not None and _undetermined_tear(k):
+            S.fact("tear look undetermined: sliced to be safe, nothing learned for the next fruit (no commitment)")
+        elif method in ("recover_slices", "recover_quarters") and m is not None and not surprise:
             S.say(f"I had expected that this might happen (P {p_out:.2f}, within the risk I accept), so I keep my plan "
                   "for the next one like this.")
             S.fact(f"outcome within the accepted risk (P {p_out:.2f} >= {SURPRISE_P}): recorded, no commitment")

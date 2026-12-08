@@ -193,7 +193,11 @@ class AvocadoBelief:
             lik = np.exp(ll - ll.max())
         elif k == "squeeze":                                  # gripper squeeze: stiffness at 4 N, model sd 20 %
             pred = Dv["squeeze_k_N_per_mm"]
-            sd = math.hypot(v.get("sd", 0.1 * v["k"]), 0.2 * v["k"])
+            if "instrument" in v:                             # the instrument's noise at each particle's own stiffness
+                from food.end_effector import squeeze_rel_sd_at
+                sd = pred * np.hypot(squeeze_rel_sd_at(v["instrument"], v.get("force_N", 4.0), pred), 0.2)
+            else:                                             # legacy reading with a stated sd (tests, old records)
+                sd = math.hypot(v.get("sd", 0.1 * v["k"]), 0.2 * v["k"])
             lik = np.exp(-0.5 * ((pred - v["k"]) / sd) ** 2)
             f = v.get("force_N", 4.0)                         # transition: a hard squeeze bruises soft fruit
             from food.end_effector import bruise_force     # pressure-based, per instrument (TW-05)

@@ -176,6 +176,10 @@ class AvocadoSDT:
         """Fold observations (food/avocado_belief.py Observation) into the belief."""
         for o in observations:
             self.belief.observe(o, self.rng)
+            if os.environ.get("AVOCADO_TRACE_BELIEF") == "1":     # diagnosis: which update collapses the belief
+                st = self.belief.summary()["ripeness_stage"]
+                print(f"[belief] {getattr(o, 'kind', o)} {str(getattr(o, 'value', ''))[:160]} -> stage {st['mean']:.2f} +- {st['sd']:.3f} "
+                      f"ESS {self.belief.ess():.1f}", file=sys.stderr, flush=True)
 
     @property
     def variables(self):

@@ -188,6 +188,18 @@ def squeeze_rel_sd(instrument, F_N, k_N_per_mm):
     return math.hypot(_p(inst["sigma_F"]) / F_N, _p(inst["sigma_d"]) / d_mm)
 
 
+def squeeze_rel_sd_at(instrument, F_N, k_pred):
+    """squeeze_rel_sd per particle, evaluated at each particle's PREDICTED stiffness (vectorised). The noise depends on
+    the true stiffness (a softer fruit gives a deeper, relatively more precise travel), so a likelihood must take it
+    from the hypothesis, not from the reading: evaluated at a low reading it claimed 13 % where the hand's error at the
+    true stiffness was 86 %, and one particle survived (hands benchmark p3on, fruit 1008, 2026-12-08)."""
+    inst = INSTRUMENTS[instrument]
+    k = np.asarray(k_pred, float)
+    if instrument == THUMB:
+        return np.full_like(k, 0.1 * 4.0 / F_N)
+    return np.hypot(_p(inst["sigma_F"]) / F_N, _p(inst["sigma_d"]) * k / F_N)
+
+
 def grip_force(instrument, safe_N):
     """The grip force per contact the robot applies to a fruit: the strongest its belief says will not bruise, within
     the device's range (a device that cannot grip that gently grips at its minimum, and may bruise)."""

@@ -121,3 +121,44 @@ arm comparisons stay valid (paired: the same draws in every arm), but outcomes a
 every fruit-level statistic (the p = 0.25 above included) overstates the evidence. Since the fix each fruit has its
 own streams, seeded by its fruit seed (arms stay paired); `AVOCADO_SHARED_STREAMS=1` reproduces the earlier arms.
 All arms before 2026-12-08 (krrbool, krr3v, krr3vr, krr3vc, krr3vd, krr3vn) ran with shared streams.
+
+## Phase 3, perception instead of truth reads: p3on vs p3off (exploratory, 2026-12-08)
+
+Seeds 1000-1029, independent per-fruit streams, decision mode. p3on: colour in the loop (`ref_depth`), the seed-coat
+look with two views and the tear look with two views (`AVOCADO_COLOUR_LOOP=1 AVOCADO_COAT_LOOK=render
+AVOCADO_TEAR_LOOK=render`); the robot's "did it tear / is the coat left" now comes from the rendered atoms, not the
+hidden truth. p3off: truth reads, no colour.
+
+| arm | robot-limits: S3 / unsafe / overcautious | oracle: S3 / unsafe / overcautious |
+|---|---|---|
+| hands, truth reads | 0.433 / 2 / 7 | 0.167 / 2 / 22 |
+| hands, perception | 0.733 / 5 / 3 | 0.167 / 4 / 20 |
+| hybrid, truth reads | 0.867 / 1 / 3 | 0.867 / 1 / 3 |
+| hybrid, perception | 0.600 / 0 / 12 | 0.600 / 0 / 12 |
+
+Looks against the truth (hybrid; the hands rarely twist): tear look 4/5 agree, the fifth undetermined on an intact
+half; seed-coat looks 5/5. Colour looks in the scenario are calibrated: 2/43 posteriors more than 2 sd from the true
+stage (Gaussian expectation about 2).
+
+**Both differences are explained by two defects, neither of them perception's error rate:**
+
+1. *Undetermined tear -> commitment (hybrid).* `tear_seen` treats an undetermined tear look as torn (cautious
+   recovery: slices). That also fed the surprise rule: fruit 1002's undetermined look on an intact half became a
+   commitment "slice from the start" for stages 2.8-3.6, applied to 11 of the next 28 fruit, all of which the
+   reference certified for halving (overcautious 3 -> 12). Fix: an undetermined observation is acted on cautiously
+   for this fruit but not learned from (`_surprised`, no commitment).
+2. *Squeeze likelihood with the noise at the reading (hands).* The hand's stiffness noise depends on the true
+   stiffness (a softer fruit gives a deeper, relatively more precise travel: ~50 % at 4 N/mm, 13 % at 0.38). The
+   likelihood took it at the *reading*: a low draw (0.38 N/mm, true about 4) was scored as 13 % precise and one
+   particle survived (fruit 1008: stage 3.25 +- 0.003, true 2.34). 6/30 hands beliefs collapsed in p3on, 2/30 in
+   p3off, every one more than 2 sd wrong. Fix: noise per particle at its predicted stiffness
+   (`end_effector.squeeze_rel_sd_at`; regression test `tests/test_squeeze_likelihood.py` fails without it). No arm
+   before 2026-12-08 has a collapsed-and-wrong belief: with shared streams every fruit drew the same sensor noise,
+   which happened not to be a low reading.
+
+The hands' gain under the robot-limits reference is again circular; against the oracle the hands are unchanged
+(0.167 both), with more unsafe routes under perception (2 -> 4), traced to collapsed beliefs.
+
+Both fixes were found by inspecting these seeds, so this run is **exploratory**. The confirmatory comparison is
+p3on2 vs p3off2 on fresh seeds 1030-1059 with both fixes, all four arms launched before any of their results were
+seen.
