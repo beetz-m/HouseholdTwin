@@ -1,0 +1,8 @@
+{
+ "t_reject": 0.015519459633322612,
+ "t_accept": 0.023279189449983917,
+ "detector": "residual, noise-free expected surfaces, two looks (front, turned)",
+ "n_frames": 1,
+ "expected_front": "data/tear_abs/expected_halfb_front.npy",
+ "expected_turned": "data/tear_abs/expected_halfb_turned.npy"
+}

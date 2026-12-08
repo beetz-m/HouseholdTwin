@@ -207,3 +207,38 @@ def tear_residual(height_path, expected=None, depth_m=0.001, sigma_px=1.5):
 def tear_verdict(t):
     m = json.loads(TEAR_MODEL.read_text())
     return "true" if t >= m["t_accept"] else "false" if t <= m["t_reject"] else "undetermined"
+
+
+def look_at_half_b(chunks, seed, out_dir):
+    """The tear look (docs/TEAR_ABS.md, v3): half B with this twist's chunks carved (scripts/tear_abs_mesh.py),
+    rendered from the front and, unless the front look is TRUE, with the half turned round; each look against the
+    intact half's expected surface; HalfTorn TRUE if either look is TRUE, FALSE only if both are FALSE."""
+    import sys as _s
+    _s.path.insert(0, str(ROOT / "scripts"))
+    import tear_abs_mesh as TM
+    from food import avocado_sgt as T
+    m = json.loads((ROOT / "data" / "tear_abs" / "model_v3.json").read_text())
+    inst, G = T.load_instance(), T.label_grid()
+    mask, removed = TM.carve(G, inst, chunks)
+    verts, faces, vc = TM.mesh_of(G, inst, mask)
+    out_dir = Path(out_dir)
+    ply = out_dir / f"halfb_{seed}.ply"
+    TM.write_ply(ply, verts, faces, vc)
+    looks = []
+    for az, exp in ((0.0, m["expected_front"]), (180.0, m["expected_turned"])):
+        png = out_dir / f"halfb_{seed}_{int(az)}.png"
+        cmd = [str(RENDER_PY), str(ROOT / "scripts" / "tear_abs_render.py"), "--one", str(ply), "--light-seed",
+               str(int(seed)), "--out", str(png), "--view-az", f"{az:g}"]
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        if r.returncode != 0:
+            raise RuntimeError(f"render failed: {r.stderr[-400:]}")
+        E = np.nan_to_num(np.load(ROOT / exp).astype(np.float32), nan=0.0)
+        t = tear_residual(str(png).replace(".png", "_height.npy"), expected=E)["t"]
+        v = "true" if t >= m["t_accept"] else "false" if t <= m["t_reject"] else "undetermined"
+        looks.append(dict(view=int(az), t=round(t, 4), verdict=v))
+        if v == "true":
+            break
+    vs = [x["verdict"] for x in looks]
+    verdict = "true" if "true" in vs else ("false" if all(x == "false" for x in vs) and len(vs) == 2 else "undetermined")
+    ply.unlink(missing_ok=True)
+    return dict(verdict=verdict, looks=looks, removed_voxels=removed)

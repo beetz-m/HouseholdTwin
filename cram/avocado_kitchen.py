@@ -504,6 +504,7 @@ class AvocadoKitchen:
         self.truth = TrueAvocado(INSTANCE)
         self.colour_looks, self._colour_looks = [], 0        # per fruit (colour in the loop)
         self.looks = []                                       # per fruit (cavity looks, S8)
+        self.tear_look = None                                 # per fruit (the tear look, S6)
         fseed = os.environ.get("AVOCADO_FRUIT_SEED")
         if fseed:                        # a fruit drawn from the register (vignette_bench.py): new hidden truth, same mesh
             from food.params import sample
@@ -513,6 +514,13 @@ class AvocadoKitchen:
             self.truth.stage = float(hp["ripeness_stage"])
             self.truth.truth = dict(stage=self.truth.stage, seed_length=hp["seed_length"],
                                     testa_adheres_to=hp["testa_adheres_to"])
+            # each fruit its own process and sensor streams (2026-12-08): every fruit used default_rng(2) / (11), so
+            # all fruit drew the same random numbers (a twist tore iff the same uniform draw fell above each fruit's
+            # P(clean); identical chunks). Seeding by the fruit keeps arms paired and makes fruit independent.
+            # AVOCADO_SHARED_STREAMS=1 reproduces the old benchmark.
+            if os.environ.get("AVOCADO_SHARED_STREAMS") != "1":
+                self.truth.rng = np.random.default_rng([int(fseed), 2])
+                self.truth.sensor = np.random.default_rng([int(fseed), 11])
         stage = __import__("avocado_vignette_run").FRUITS.get(os.environ.get("AVOCADO_FRUIT", "lab"))
         if stage is not None:            # the scenario's fruits: the instance at another ripeness (hidden truth only)
             self.truth.hp["ripeness_stage"] = stage

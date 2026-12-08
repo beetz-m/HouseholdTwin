@@ -191,6 +191,23 @@ def cavity_seen(k, S):
     return k.remnant > 0.05
 
 
+def tear_seen(k, S, truth_torn):
+    """Did the twist tear half B? Two rendered looks and the certified atom HalfTorn (docs/TEAR_ABS.md); undetermined
+    is treated as torn (the gentler recovery: slices instead of ragged halves). Only chunk tears are modelled in the
+    geometry: a torn uncut bridge has no chunks and is not visible here (recorded as a disagreement)."""
+    from pathlib import Path
+    from food import avocado_colour as COL
+    chunks = ((getattr(k, "last_twist", None) and k.last_twist.truth) or {}).get("torn_chunks", [])
+    fseed = int(os.environ.get("AVOCADO_FRUIT_SEED") or 0)
+    r = COL.look_at_half_b(chunks, fseed, Path(os.environ.get("CRAMERA_DATA", "/tmp")))
+    seen = r["verdict"] != "false"
+    S.fact("looked at half B after the twist: " + "; ".join(f"view {x['view']} t {x['t']} -> {x['verdict']}"
+                                                         for x in r["looks"]) + f" -> HalfTorn {r['verdict']}"
+           + (" (undetermined: treated as torn)" if r["verdict"] == "undetermined" else ""))
+    k.tear_look = dict(r, truth_torn=truth_torn, chunks=len(chunks), seen=seen, agrees=seen == truth_torn)
+    return seen
+
+
 def p_halving(node, wait_h=0.0, n=120):
     """Imagined outcome of halving now (cut round the seed, twist, spoon) over the belief."""
     r = node.imagine({"halve": "spoon"}, n=n, wait_h=wait_h)[0]
@@ -422,6 +439,8 @@ def run(k):
         if tw:
             S.fact(f"end-effector terms: {tw}")
         torn = k.integrity() == "halved_torn"
+        if os.environ.get("AVOCADO_TEAR_LOOK") == "render" and k.integrity() in ("halved", "halved_torn"):
+            torn = tear_seen(k, S, truth_torn=torn)          # phase 3: the robot looks instead of reading the truth
         stuck = k.integrity() in ("scored", "partly_scored")
         if stuck:
             S.say("They do not come apart with a grip that is safe for the flesh.")

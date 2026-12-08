@@ -113,3 +113,11 @@ would allow - not by ripeness. Colour halves the hands' ripeness sd (1.02 -> 0.5
 
 Open (author): the surprise rule - should one surprise create a commitment for a whole stage band, or should the
 commitment require repeated surprises / a revised law? With better perception the current rule fires more often.
+
+**Shared random streams (found 2026-12-08, fixed).** Every benchmark fruit's hidden truth was created with the same
+process stream (`default_rng(2)`) and sensor stream (`default_rng(11)`): all fruit drew the same random numbers, so a
+twist tore iff the same uniform draw fell above the fruit's P(clean), and torn fruit carried identical chunks. Arm-vs-
+arm comparisons stay valid (paired: the same draws in every arm), but outcomes across fruit were not independent, so
+every fruit-level statistic (the p = 0.25 above included) overstates the evidence. Since the fix each fruit has its
+own streams, seeded by its fruit seed (arms stay paired); `AVOCADO_SHARED_STREAMS=1` reproduces the earlier arms.
+All arms before 2026-12-08 (krrbool, krr3v, krr3vr, krr3vc, krr3vd, krr3vn) ran with shared streams.

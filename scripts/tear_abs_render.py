@@ -67,16 +67,18 @@ def main(argv=None):
     ap.add_argument("--one", default=None, help="render one PLY (with --light-seed, --out)")
     ap.add_argument("--light-seed", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--view-az", type=float, default=0.0)
     a = ap.parse_args(argv)
     W, H = map(int, a.res.split("x"))
     if a.one:
+        global VIEW_AZ
+        VIEW_AZ = a.view_az
         L = CR.random_lights(1, 300000 + a.light_seed)[0]
         img = np.array(mi.render(mi.load_dict(scene(a.one, L, a.spp, (W, H)))))
         CR.to_png(img[..., :3], a.out)
         np.save(str(a.out).replace(".png", "_height.npy"), CR.heights(img, a.light_seed).astype(np.float16))
         print(json.dumps(dict(out=a.out, light=L[0], kelvin=round(L[1]))))
         return
-    global VIEW_AZ
     src = "testbig3" if a.set == "testbig3_b" else a.set
     if a.set == "testbig3_b":                   # the same halves and lights, the half turned round
         VIEW_AZ = 180.0

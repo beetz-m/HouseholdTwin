@@ -140,7 +140,7 @@ def fruit_record(k, seed):
                     stage_q05=getattr(k, "belief_q05", None), stage_q95=getattr(k, "belief_q95", None),
                     imagined_T_p5=lm.get("p5"), imagined_T_p50=lm.get("p50"), imagined_T_p95=lm.get("p95"),
                     imagined_T_quantile=lm.get("quantile"), colour_looks=getattr(k, "colour_looks", None),
-                    cavity_looks=getattr(k, "looks", None)),
+                    cavity_looks=getattr(k, "looks", None), tear_look=getattr(k, "tear_look", None)),
         novel=dict(flagged="softer than any I have handled" in said, hi=getattr(k, "experience_hi", None),
                    hedged=bool(getattr(k, "novel_hedged", False))),
         grip_bruise=[dict(role=r, grip_N=t.get("grip_N"), true_bruise_N=t.get("true_bruise_N"),
