@@ -1,0 +1,241 @@
+{
+ "seed": 1045,
+ "robot": "hands",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "SHOWN",
+  "S4": "PARTLY",
+  "S5": "PARTLY",
+  "S6": "NOT REACHED",
+  "S7": "PARTLY",
+  "S8": "PARTLY",
+  "S9": "PARTLY",
+  "S10": "PARTLY"
+ },
+ "route": "quarter",
+ "route_verdicts": {
+  "halve": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_halve",
+    "bound": 0.05,
+    "estimate": 0.6333333333333333,
+    "lo": 0.5276154592102287,
+    "hi": 0.7305436037012931,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "false",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "c0b46b41dcda",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 76,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.5276154592102287,
+      "hi": 0.7305436037012931,
+      "verdict": "false"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_halve",
+    "bound": 0.6,
+    "estimate": 0.008333333333333333,
+    "lo": 0.00010481769129906432,
+    "hi": 0.05199767988202984,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "c0b46b41dcda",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 1,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.00010481769129906432,
+      "hi": 0.05199767988202984,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  },
+  "quarter": {
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_quarter",
+    "bound": 0.6,
+    "estimate": 0.2625,
+    "lo": 0.15947873646230876,
+    "hi": 0.3884541238583299,
+    "n": 80,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "c0b46b41dcda",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 21,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.15947873646230876,
+      "hi": 0.3884541238583299,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_quarter",
+    "bound": 0.05,
+    "estimate": 0.0125,
+    "lo": 0.0015323977019846991,
+    "hi": 0.043793680524641894,
+    "n": 240,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 2,
+    "belief_version": "c0b46b41dcda",
+    "note": "sequential pooled, 2 look(s), last level 0.0125",
+    "history": [
+     {
+      "look": 1,
+      "k": 1,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.00015722241684596483,
+      "hi": 0.07713118207747113,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 3,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 0.0015323977019846991,
+      "hi": 0.043793680524641894,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  }
+ },
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 3.2 of 5 (+-0.4); the pit is about 47 mm long. With a grip gentle enough not to bruise it, the halves could most likely not come apart (P 0.63; I accept at most 0.05). Quartering needs a quarter of the twist, so I will quarter it and serve slices instead of halves. I have handled fruit like this before. Quartering it round the pit, then lifting the quarters off one by one. Peeling the skin off at 120 degrees; I expect 76% of the quarters clean, which is below what I aim for: no peel parameters keep both skin and flesh loss in bounds. The skin strip broke in places; I pared 7 skin patches off with the knife. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because halves would not have come apart with a grip that keeps the flesh unbruised.",
+ "decision_limits": {
+  "cut": 15.0,
+  "twist": 0.11144873132866738,
+  "spoon": 15.0
+ },
+ "truth": {
+  "stage": 3.15078357946979,
+  "stage_at_decision": 3.15078357946979,
+  "stage_at_exam": 3.15078357946979,
+  "p_halve": {
+   "torn": 0.0,
+   "stuck": 1.0
+  },
+  "p_quarter": {
+   "torn": 0.20833333333333334,
+   "stuck": 0.0
+  },
+  "n_ref": 240,
+  "rule_route": "quarter",
+  "oracle_limits": {
+   "cut": 15.0,
+   "twist": 0.25855513353698717,
+   "spoon": 15.0
+  },
+  "p_halve_oracle": {
+   "torn": 0.16666666666666666,
+   "stuck": 0.0
+  },
+  "p_quarter_oracle": {
+   "torn": 0.16666666666666666,
+   "stuck": 0.0
+  },
+  "rule_route_oracle": "halve",
+  "bruised": false,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": 3,
+  "peel_n": 4,
+  "peel_skin_left": 0,
+  "peel_flesh_over": 1
+ },
+ "belief": {
+  "stage_mean": 3.1396180839848813,
+  "stage_sd": 0.3351189300446975,
+  "stage_sd_exam": 0.364141795392264,
+  "stage_q05": 2.648149579298495,
+  "stage_q95": 3.8175601715316407,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null,
+  "colour_looks": [
+   {
+    "truth": 3.151,
+    "out": "/home/mbeetz/Documents/HouseholdTwin/cram/cramera_data_bench_p3on2_hands/colour_1045_1.png",
+    "stage": 3.1508,
+    "light": "rand110451_00",
+    "kelvin": 5528,
+    "intensity": 1.19,
+    "features": {
+     "rL": 19.17,
+     "ra": 3.06,
+     "rb": 3.3
+    },
+    "mask_px": 18791,
+    "before": [
+     2.81,
+     1.04
+    ],
+    "after": [
+     3.84,
+     0.44
+    ]
+   }
+  ],
+  "cavity_looks": null,
+  "tear_look": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": 4.2,
+  "hedged": false
+ },
+ "grip_bruise": [],
+ "withheld": false,
+ "served": true,
+ "account": {
+  "bruise_named": false,
+  "bruise_hedged": false,
+  "skin_named": false,
+  "deviation_named": true
+ },
+ "seconds": 274.5
+}

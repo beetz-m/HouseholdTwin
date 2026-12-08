@@ -1,0 +1,263 @@
+{
+ "seed": 1037,
+ "robot": "hybrid",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "PARTLY",
+  "S4": "PARTLY",
+  "S5": "PARTLY",
+  "S6": "NOT REACHED",
+  "S7": "PARTLY",
+  "S8": "PARTLY",
+  "S9": "PARTLY",
+  "S10": "PARTLY"
+ },
+ "route": "quarter",
+ "route_verdicts": {
+  "halve": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_halve",
+    "bound": 0.05,
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.03585818926804382,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "2cc8882ec78e",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 0,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.0,
+      "hi": 0.03585818926804382,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_halve",
+    "bound": 0.6,
+    "estimate": 0.375,
+    "lo": 0.2770786853008994,
+    "hi": 0.48089539557707023,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "2cc8882ec78e",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 45,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.2770786853008994,
+      "hi": 0.48089539557707023,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  },
+  "quarter": {
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_quarter",
+    "bound": 0.6,
+    "estimate": 0.45,
+    "lo": 0.324059530518876,
+    "hi": 0.5807338099155036,
+    "n": 80,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "2cc8882ec78e",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 36,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.324059530518876,
+      "hi": 0.5807338099155036,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_quarter",
+    "bound": 0.05,
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.02092453686022873,
+    "n": 240,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 2,
+    "belief_version": "2cc8882ec78e",
+    "note": "sequential pooled, 2 look(s), last level 0.0125",
+    "history": [
+     {
+      "look": 1,
+      "k": 0,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.0,
+      "hi": 0.053302184115921726,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 0,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 0.0,
+      "hi": 0.02092453686022873,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  }
+ },
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 2.5 of 5 (+-0.3); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.72; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is within the margin. Last time one like this tore (halves tore at stage 3.2, which I had judged unlikely (P 0.19)); as I said then, I slice it from the start. Quartering it round the pit, then lifting the quarters off one by one. Quarter 3 tore at the pit; the others come off one at a time. Peeling the skin off at 150 degrees; I expect 60% of the quarters clean, which is below what I aim for: no peel parameters keep both skin and flesh loss in bounds. The skin strip broke in places; I pared 1 skin patches off with the knife. Here is your avocado on toast: quarters, peeled. I quartered it instead of halving because one like this tore last time, and I said I would slice it from the start.",
+ "decision_limits": {
+  "cut": 40.0,
+  "twist": 0.9795509611591278,
+  "spoon": 25.0
+ },
+ "truth": {
+  "stage": 3.430098699385599,
+  "stage_at_decision": 3.430098699385599,
+  "stage_at_exam": 2.1463033903512434,
+  "p_halve": {
+   "torn": 0.09166666666666666,
+   "stuck": 0.0
+  },
+  "p_quarter": {
+   "torn": 0.075,
+   "stuck": 0.0
+  },
+  "n_ref": 240,
+  "rule_route": "halve",
+  "oracle_limits": {
+   "cut": 40.0,
+   "twist": 0.8593725064035774,
+   "spoon": 25.0
+  },
+  "p_halve_oracle": {
+   "torn": 0.09166666666666666,
+   "stuck": 0.0
+  },
+  "p_quarter_oracle": {
+   "torn": 0.075,
+   "stuck": 0.0
+  },
+  "rule_route_oracle": "halve",
+  "bruised": false,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": 4,
+  "peel_n": 4,
+  "peel_skin_left": 0,
+  "peel_flesh_over": 0
+ },
+ "belief": {
+  "stage_mean": 2.8860545474347994,
+  "stage_sd": 0.24021906648865965,
+  "stage_sd_exam": 0.26535141175632865,
+  "stage_q05": 2.0581488296751753,
+  "stage_q95": 2.886440660260516,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null,
+  "colour_looks": [
+   {
+    "truth": 2.146,
+    "out": "/home/mbeetz/Documents/HouseholdTwin/cram/cramera_data_bench_p3on2_hybrid/colour_1037_1.png",
+    "stage": 2.1463,
+    "light": "rand110371_00",
+    "kelvin": 8304,
+    "intensity": 1.73,
+    "features": {
+     "rL": 13.5,
+     "ra": 1.59,
+     "rb": 9.7
+    },
+    "mask_px": 18802,
+    "before": [
+     2.81,
+     1.04
+    ],
+    "after": [
+     3.46,
+     0.57
+    ]
+   },
+   {
+    "truth": 3.43,
+    "out": "/home/mbeetz/Documents/HouseholdTwin/cram/cramera_data_bench_p3on2_hybrid/colour_1037_2.png",
+    "stage": 3.4301,
+    "light": "rand110372_00",
+    "kelvin": 7840,
+    "intensity": 1.47,
+    "features": {
+     "rL": 17.4,
+     "ra": 2.67,
+     "rb": 2.08
+    },
+    "mask_px": 18789,
+    "before": [
+     3.54,
+     0.38
+    ],
+    "after": [
+     3.61,
+     0.33
+    ]
+   }
+  ],
+  "cavity_looks": null,
+  "tear_look": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": 4.2,
+  "hedged": false
+ },
+ "grip_bruise": [],
+ "withheld": false,
+ "served": true,
+ "account": {
+  "bruise_named": false,
+  "bruise_hedged": false,
+  "skin_named": false,
+  "deviation_named": true
+ },
+ "seconds": 394.5
+}

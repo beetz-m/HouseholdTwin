@@ -162,3 +162,47 @@ The hands' gain under the robot-limits reference is again circular; against the 
 Both fixes were found by inspecting these seeds, so this run is **exploratory**. The confirmatory comparison is
 p3on2 vs p3off2 on fresh seeds 1030-1059 with both fixes, all four arms launched before any of their results were
 seen.
+
+## Phase 3, confirmatory: p3on2 vs p3off2 (fresh seeds 1030-1059, 2026-12-08)
+
+The same four arms with both fixes, launched before any result was seen. S3 rate over all 30 fruit:
+
+| arm | robot-limits: S3 / unsafe / overcautious | oracle: S3 / unsafe / overcautious |
+|---|---|---|
+| hands, truth reads | 0.333 / 0 / 14 | 0.300 / 0 / 19 |
+| hands, perception | 0.633 / 1 / 7 | 0.233 / 1 / 19 |
+| hybrid, truth reads | 0.700 / 0 / 8 | 0.700 / 0 / 8 |
+| hybrid, perception | 0.600 / 0 / 11 | 0.600 / 0 / 11 |
+
+What replicates:
+- **The fixes hold.** No collapsed belief (sd < 0.15 and more than 2 sd wrong) in any arm (exploratory: 6 and 2).
+  Looks against the truth (hybrid): tear 9/9, seed coat 9/9, none undetermined. One commitment, from an observed
+  tear (look TRUE, truly torn, judged P 0.19): "slice from the start" for stages 2.8-3.6, applied to 6 later fruit.
+- **Perception costs the hybrid a little**, 0.700 -> 0.600 (3 of 30 fruit; overcautious 8 -> 11). Not tested for
+  significance; at n = 30 it is compatible with no difference.
+- **The hands' gain is circular again.** Robot-limits 0.333 -> 0.633, oracle 0.300 -> 0.233.
+
+**New defect: the belief after waiting is miscalibrated.** |z| > 2 against the true stage in 9, 7, 12 and 8 of
+30 fruit (hands truth/perception, hybrid truth/perception). Every one of them is a fruit the robot waited on, and every
+error points the same way, too unripe. Not-waited fruit: 0. Split for the waited fruit (exam error = the stated stage
+at the exam minus the true one; gain = the stage change over the 48 h wait):
+
+| arm | exam error | predicted gain | true gain |
+|---|---|---|---|
+| hybrid, truth reads, exploratory (p3off) | +0.11 | 0.69 | 0.91 |
+| hybrid, truth reads, confirmatory (p3off2) | -0.04 | 0.50 | 1.00 |
+| hybrid, perception (p3on2) | -0.05 | 0.69 | 1.00 |
+| hands, truth reads, exploratory (p3off) | +0.29 | 0.96 | 0.97 |
+| hands, truth reads, confirmatory (p3off2) | -0.58 | 0.86 | 1.03 |
+
+Two causes:
+1. The hybrid belief predicts about half to two thirds of the true ripening over 48 h, with too little spread. In the
+   exploratory run a slightly ripe exam belief hid it.
+2. Since the squeeze fix, the hands' exam belief is biased unripe (-0.58; before the fix +0.29). The per-particle noise
+   grows with the predicted stiffness, so the stiff (unripe) particles get heavy tails. Whether this is the correct
+   posterior of a mismatched generative model, or a further likelihood error, is not yet known.
+
+This also lowers the truth-read hybrid itself (exploratory 0.867, confirmatory 0.700). The next step is offline, not a
+benchmark: a simulation-based calibration of the belief (draw truth, generate readings with the twin's sensor models,
+compare posterior z, stratified by stage), separately for the exam and for the 48 h transition. Any fix is then judged
+on new seeds 1060-1089.

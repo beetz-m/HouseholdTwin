@@ -1,0 +1,109 @@
+{
+ "handled": [
+  {
+   "stage": 3.27,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 13:04"
+  },
+  {
+   "stage": 3.19,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-08 13:09"
+  },
+  {
+   "stage": 3.76,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 13:14"
+  },
+  {
+   "stage": 4.11,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 13:26"
+  },
+  {
+   "stage": 2.91,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 13:33"
+  },
+  {
+   "stage": 3.34,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 13:47"
+  },
+  {
+   "stage": 3.7,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 13:52"
+  },
+  {
+   "stage": 3.61,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 14:19"
+  },
+  {
+   "stage": 2.72,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 14:48"
+  },
+  {
+   "stage": 3.51,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 14:56"
+  },
+  {
+   "stage": 3.96,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 15:03"
+  },
+  {
+   "stage": 2.84,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 15:10"
+  },
+  {
+   "stage": 3.96,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 15:34"
+  },
+  {
+   "stage": 2.87,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 16:34"
+  },
+  {
+   "stage": 3.88,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-08 16:49"
+  },
+  {
+   "stage": 2.77,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 17:03"
+  }
+ ],
+ "commitments": [
+  {
+   "lo": 2.79,
+   "hi": 3.59,
+   "action": "slice from the start",
+   "why": "halves tore at stage 3.2, which I had judged unlikely (P 0.19)",
+   "t": "2026-12-08 13:09"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "seed": 1030,
+ "robot": "hybrid",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "PARTLY",
+  "S4": "NOT REACHED",
+  "S5": "NOT REACHED",
+  "S6": "NOT REACHED",
+  "S7": "NOT REACHED",
+  "S8": "NOT REACHED",
+  "S9": "NOT REACHED",
+  "S10": "PARTLY"
+ },
+ "route": null,
+ "route_verdicts": {
+  "halve": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_halve",
+    "bound": 0.05,
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.03585818926804382,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "dcda564050d9",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 0,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.0,
+      "hi": 0.03585818926804382,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_halve",
+    "bound": 0.6,
+    "estimate": 0.925,
+    "lo": 0.85276777862519,
+    "hi": 0.9690789097921917,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "false",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "dcda564050d9",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 111,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.85276777862519,
+      "hi": 0.9690789097921917,
+      "verdict": "false"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  },
+  "quarter": {
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_quarter",
+    "bound": 0.6,
+    "estimate": 1.0,
+    "lo": 0.9466978158840783,
+    "hi": 1.0,
+    "n": 80,
+    "alpha": 0.05,
+    "verdict": "false",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "dcda564050d9",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 80,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.9466978158840783,
+      "hi": 1.0,
+      "verdict": "false"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_quarter",
+    "bound": 0.05,
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.02092453686022873,
+    "n": 240,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 2,
+    "belief_version": "dcda564050d9",
+    "note": "sequential pooled, 2 look(s), last level 0.0125",
+    "history": [
+     {
+      "look": 1,
+      "k": 0,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.0,
+      "hi": 0.053302184115921726,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 0,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 0.0,
+      "hi": 0.02092453686022873,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  }
+ },
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 1.5 of 5 (+-0.3); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.96; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
+ "decision_limits": {
+  "cut": 40.0,
+  "twist": 0.9817478626841704,
+  "spoon": 25.0
+ },
+ "truth": {
+  "stage": 2.388839220610556,
+  "stage_at_decision": null,
+  "stage_at_exam": 1.5158115600754716,
+  "p_halve": {
+   "torn": 0.825,
+   "stuck": 0.0
+  },
+  "p_quarter": {
+   "torn": 0.9291666666666667,
+   "stuck": 0.0
+  },
+  "n_ref": 240,
+  "rule_route": null,
+  "oracle_limits": {
+   "cut": 40.0,
+   "twist": 1.5,
+   "spoon": 25.0
+  },
+  "p_halve_oracle": {
+   "torn": 0.825,
+   "stuck": 0.0
+  },
+  "p_quarter_oracle": {
+   "torn": 0.9291666666666667,
+   "stuck": 0.0
+  },
+  "rule_route_oracle": null,
+  "bruised": false,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": null,
+  "peel_n": null,
+  "peel_skin_left": null,
+  "peel_flesh_over": null
+ },
+ "belief": {
+  "stage_mean": 2.094443237268488,
+  "stage_sd": 0.22874099015258822,
+  "stage_sd_exam": 0.3114697635568718,
+  "stage_q05": 1.0533069058697577,
+  "stage_q95": 2.048171125457269,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null,
+  "colour_looks": [],
+  "cavity_looks": null,
+  "tear_look": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": null,
+  "hedged": false
+ },
+ "grip_bruise": [],
+ "withheld": false,
+ "served": false,
+ "account": {
+  "bruise_named": false,
+  "bruise_hedged": false,
+  "skin_named": false,
+  "deviation_named": false
+ },
+ "seconds": 621.2
+}
