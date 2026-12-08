@@ -74,7 +74,7 @@ def main(argv=None):
         global VIEW_AZ
         VIEW_AZ = a.view_az
         L = CR.random_lights(1, 300000 + a.light_seed)[0]
-        img = np.array(mi.render(mi.load_dict(scene(a.one, L, a.spp, (W, H)))))
+        img = CR.render(scene(a.one, L, a.spp, (W, H)), a.light_seed)
         CR.to_png(img[..., :3], a.out)
         np.save(str(a.out).replace(".png", "_height.npy"), CR.heights(img, a.light_seed).astype(np.float16))
         print(json.dumps(dict(out=a.out, light=L[0], kelvin=round(L[1]))))
@@ -82,13 +82,13 @@ def main(argv=None):
     src = "testbig3" if a.set == "testbig3_b" else a.set
     if a.set == "testbig3_b":                   # the same halves and lights, the half turned round
         VIEW_AZ = 180.0
-        (OUT / a.set).mkdir(parents=True, exist_ok=True)
+    (OUT / CR.set_dir(a.set)).mkdir(parents=True, exist_ok=True)
     J = json.loads((OUT / src / "jobs.json").read_text())
     seed_l = {"train": 71, "test": 73, "testbig": 79, "testbig2": 97, "testbig3": 101}[src]
     L = CR.random_lights(len(J), seed_l)
     for j, light in zip(J, L):
-        out = OUT / a.set / f"{j['id']}.png"
-        img = np.array(mi.render(mi.load_dict(scene(j["mesh"], light, a.spp, (W, H)))))
+        out = OUT / CR.set_dir(a.set) / f"{j['id']}.png"
+        img = CR.render(scene(j["mesh"], light, a.spp, (W, H)), hash(j["id"]) % 100000)
         CR.to_png(img[..., :3], out)
         np.save(str(out).replace(".png", "_height.npy"), CR.heights(img, hash(j["id"]) % 100000).astype(np.float16))
         h0 = img[..., 6].astype(np.float64) - CR.BOARD_TOP          # the noise-free height (to simulate N frames)
@@ -96,7 +96,7 @@ def main(argv=None):
         np.save(str(out).replace(".png", "_height0.npy"), h0.astype(np.float32))
         j["light"], j["kelvin"] = light[0], round(light[1])
         print(j["id"], j["torn"], light[0], flush=True)
-    (OUT / a.set / "jobs.json").write_text(json.dumps(J, indent=1))
+    (OUT / CR.set_dir(a.set) / "jobs.json").write_text(json.dumps(J, indent=1))
 
 
 if __name__ == "__main__":

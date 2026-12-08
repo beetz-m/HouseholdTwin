@@ -244,6 +244,18 @@ sharpness missed). Colour in the loop: the robot looks in S2 and after waiting. 
 0.52–0.77). Four attempts, each judged on a test set rendered after it was defined. GPU driver missing on the running
 kernel (7.0.0-44): Isaac renders wait for it.
 
+**Phase 3 exit test with a second renderer (criteria fixed 2026-12-08, before any test render).** Isaac waits for the
+GPU driver; the second renderer is Blender Cycles 5.0.1 on the CPU (`scripts/cycles_backend.py`, its own environment
+`~/.virtualenvs/household-cycles`): the same scene description (geometry, camera, light draws, depth noise), but
+Cycles' own light transport and sampling and a different layered-material model (Principled BSDF for Mitsuba's
+roughplastic). Every model and threshold stays frozen as calibrated on Mitsuba; the tear look's expected surfaces stay
+Mitsuba renders (expectation from renderer A, observation from renderer B). Test sets, re-rendered in Cycles: colour
+`test4` (48), seed coat `testbig` + `testbig_b` (120 cavities, two looks), tear `testbig3` + `testbig3_b` (120 halves,
+two looks). Criteria, the same as on Mitsuba: colour coverage of the 90 % interval >= 0.85 and mean sd < 0.6 stage;
+seed coat and tear (two-look rule) false alarms one-sided 95 % upper bound <= 0.05 and detection lower bound >= 0.8.
+Paired with the Mitsuba results on the same scenes. Whatever the outcome, it is reported; a failure is not followed by a
+retuned model judged on the same renders.
+
 ## Coherence baseline (phase 0, 2026-12-07)
 
 SIMULATION. 200 fruit drawn from the emulation world with the twin's coded laws; both beliefs get the same evidence

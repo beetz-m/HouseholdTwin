@@ -134,11 +134,11 @@ def scene(files, rgb, light, spp, res):
 
 def render(r, light, seed, spp, res, out_png):
     files, rgb, true_r = prepare(r, seed)
-    sc = mi.load_dict(scene(files, rgb, light, spp, res))
-    img = np.array(mi.render(sc))
+    d = scene(files, rgb, light, spp, res)
+    img = CR.render(d, seed)
     CR.to_png(img[..., :3], out_png)
     np.save(str(out_png).replace(".png", "_height.npy"), CR.heights(img, seed).astype(np.float16))
-    names = [s.id() for s in sc.shapes()]
+    names = [s.id() for s in mi.load_dict(d).shapes()] if CR.RENDERER != "cycles" else []
     si = np.rint(img[..., 3]).astype(int)
     for f in files.values():
         f.unlink()
@@ -181,7 +181,7 @@ def main(argv=None):
         return
     if a.set == "testbig_b":
         VIEW_AZ = 180.0
-    out = OUT / a.set
+    out = OUT / CR.set_dir(a.set)
     out.mkdir(parents=True, exist_ok=True)
     index = []
     for i, j in enumerate(jobs(a.set)[: a.limit or None]):

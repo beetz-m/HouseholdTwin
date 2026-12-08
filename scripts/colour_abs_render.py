@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -140,6 +141,41 @@ def scene(stage, light, spp, res):
 
 MESH_OBJ = OUT / "_mesh" / "skin.obj"
 
+# %% the renderer: Mitsuba (calibration) or Blender Cycles (the second renderer of the phase-3 exit test)
+RENDERER = os.environ.get("AVOCADO_RENDERER", "mitsuba")
+CYCLES_PY = Path.home() / ".virtualenvs" / "household-cycles" / "bin" / "python"
+
+
+def set_dir(name):
+    """Output directory name of a render set: Cycles renders never overwrite the Mitsuba set they mirror."""
+    return f"{name}_cycles" if RENDERER == "cycles" else name
+
+
+def _plain(x):
+    if isinstance(x, dict):
+        return {k: _plain(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_plain(v) for v in x]
+    if hasattr(x, "matrix"):                              # mi.ScalarTransform4f -> 4x4 row-major
+        return np.array(x.matrix, float).tolist()
+    if isinstance(x, (np.floating, np.integer)):
+        return x.item()
+    return x
+
+
+def render(d, seed=0):
+    """(H, W, 7) float array: RGB, shape index, world position - from Mitsuba, or from Cycles with the same scene."""
+    if RENDERER != "cycles":
+        return np.array(mi.render(mi.load_dict(d)))
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="cycles_") as tmp:
+        js, out = Path(tmp) / "scene.json", Path(tmp) / "img.npy"
+        js.write_text(json.dumps(dict(_plain(d), _seed=int(seed))))
+        subprocess.run([str(CYCLES_PY), str(ROOT / "scripts" / "cycles_backend.py"), str(js), str(out)], check=True,
+                       stdout=subprocess.DEVNULL)
+        return np.load(out)
+
 
 def ensure_mesh():
     """Mitsuba reads OBJ/PLY: convert the STL once (smooth normals)."""
@@ -209,21 +245,20 @@ def main(argv=None):
         W, H = map(int, a.res.split("x"))
         ensure_mesh()
         L = random_lights(1, 100000 + a.light_seed)[0]
-        img = np.array(mi.render(mi.load_dict(scene(a.one, L, a.spp, (W, H)))))
+        img = render(scene(a.one, L, a.spp, (W, H)), a.light_seed)
         to_png(img[..., :3], a.out)
         np.save(str(a.out).replace(".png", "_height.npy"), heights(img, a.light_seed).astype(np.float16))
         print(json.dumps(dict(out=a.out, stage=a.one, light=L[0], kelvin=round(L[1]), intensity=round(L[2], 2))))
         return
     W, H = map(int, a.res.split("x"))
     ensure_mesh()
-    out = OUT / a.set
+    out = OUT / set_dir(a.set)
     out.mkdir(parents=True, exist_ok=True)
     J = jobs(a.set, a.seed + {"test2": 100, "test3": 300, "test4": 500}.get(a.set, 0))[: a.limit or None]
     index = []
     for i, j in enumerate(J):
         name = f"{a.set}_{i:03d}"
-        sc = mi.load_dict(scene(j["stage"], j["light"], a.spp, (W, H)))
-        img = np.array(mi.render(sc))
+        img = render(scene(j["stage"], j["light"], a.spp, (W, H)), a.seed + i)
         rgb, si = img[..., :3], img[..., 3]
         np.save(out / f"{name}_height.npy", heights(img, a.seed + i).astype(np.float16))
         si = np.rint(si).astype(int)
