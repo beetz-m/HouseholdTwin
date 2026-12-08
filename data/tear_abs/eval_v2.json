@@ -1,0 +1,285 @@
+{
+ "about": "Tear as a three-valued observational atom (tools/tear_abs_fit.py). SIMULATION: Mitsuba renders of half B with the twist law's chunks carved from the label grid; one fruit instance.",
+ "commit": "87ca2a4",
+ "model": {
+  "t_reject": 0.027907350812288886,
+  "t_accept": 0.04186102621843333,
+  "clean_max": 0.027907350812288886,
+  "detector": "residual"
+ },
+ "criteria": {
+  "false_alarm_max": 0.05,
+  "detection_min": 0.8
+ },
+ "train": {
+  "n_clean": 20,
+  "n_torn": 80,
+  "false_alarm": 0.0,
+  "detection": 0.8,
+  "undetermined": 0.13,
+  "false_alarm_upper95": 0.1391,
+  "detection_lower95": 0.7122,
+  "missed": [
+   {
+    "id": "train_003",
+    "chunks": 3,
+    "removed": 1606,
+    "t": 0.0396
+   },
+   {
+    "id": "train_010",
+    "chunks": 1,
+    "removed": 653,
+    "t": 0.0297
+   },
+   {
+    "id": "train_013",
+    "chunks": 1,
+    "removed": 607,
+    "t": 0.0272
+   },
+   {
+    "id": "train_022",
+    "chunks": 1,
+    "removed": 413,
+    "t": 0.037
+   },
+   {
+    "id": "train_026",
+    "chunks": 1,
+    "removed": 334,
+    "t": 0.0323
+   },
+   {
+    "id": "train_036",
+    "chunks": 1,
+    "removed": 225,
+    "t": 0.0339
+   },
+   {
+    "id": "train_044",
+    "chunks": 1,
+    "removed": 358,
+    "t": 0.0417
+   },
+   {
+    "id": "train_046",
+    "chunks": 1,
+    "removed": 358,
+    "t": 0.0317
+   },
+   {
+    "id": "train_048",
+    "chunks": 1,
+    "removed": 272,
+    "t": 0.041
+   },
+   {
+    "id": "train_054",
+    "chunks": 1,
+    "removed": 659,
+    "t": 0.0373
+   }
+  ]
+ },
+ "test": {
+  "n_clean": 20,
+  "n_torn": 28,
+  "false_alarm": 0.0,
+  "detection": 0.75,
+  "undetermined": 0.125,
+  "false_alarm_upper95": 0.1391,
+  "detection_lower95": 0.5813,
+  "missed": [
+   {
+    "id": "test_014",
+    "chunks": 3,
+    "removed": 975,
+    "t": 0.0372
+   },
+   {
+    "id": "test_016",
+    "chunks": 2,
+    "removed": 1632,
+    "t": 0.0392
+   },
+   {
+    "id": "test_027",
+    "chunks": 1,
+    "removed": 952,
+    "t": 0.0302
+   },
+   {
+    "id": "test_029",
+    "chunks": 2,
+    "removed": 970,
+    "t": 0.0414
+   },
+   {
+    "id": "test_031",
+    "chunks": 1,
+    "removed": 476,
+    "t": 0.0279
+   },
+   {
+    "id": "test_038",
+    "chunks": 1,
+    "removed": 417,
+    "t": 0.039
+   },
+   {
+    "id": "test_045",
+    "chunks": 2,
+    "removed": 1988,
+    "t": 0.0413
+   }
+  ]
+ },
+ "testbig": {
+  "n_clean": 60,
+  "n_torn": 60,
+  "false_alarm": 0.0,
+  "detection": 0.833,
+  "undetermined": 0.042,
+  "false_alarm_upper95": 0.0487,
+  "detection_lower95": 0.7337,
+  "missed": [
+   {
+    "id": "testbig_029",
+    "chunks": 1,
+    "removed": 1144,
+    "t": 0.0393
+   },
+   {
+    "id": "testbig_031",
+    "chunks": 1,
+    "removed": 615,
+    "t": 0.0268
+   },
+   {
+    "id": "testbig_039",
+    "chunks": 2,
+    "removed": 623,
+    "t": 0.0417
+   },
+   {
+    "id": "testbig_040",
+    "chunks": 2,
+    "removed": 566,
+    "t": 0.0264
+   },
+   {
+    "id": "testbig_045",
+    "chunks": 1,
+    "removed": 403,
+    "t": 0.0222
+   },
+   {
+    "id": "testbig_051",
+    "chunks": 1,
+    "removed": 611,
+    "t": 0.0251
+   },
+   {
+    "id": "testbig_054",
+    "chunks": 2,
+    "removed": 1187,
+    "t": 0.0278
+   },
+   {
+    "id": "testbig_060",
+    "chunks": 1,
+    "removed": 989,
+    "t": 0.0357
+   },
+   {
+    "id": "testbig_098",
+    "chunks": 1,
+    "removed": 711,
+    "t": 0.0282
+   },
+   {
+    "id": "testbig_103",
+    "chunks": 1,
+    "removed": 542,
+    "t": 0.0227
+   }
+  ]
+ },
+ "testbig2": {
+  "n_clean": 60,
+  "n_torn": 60,
+  "false_alarm": 0.0,
+  "detection": 0.75,
+  "undetermined": 0.067,
+  "false_alarm_upper95": 0.0487,
+  "detection_lower95": 0.6415,
+  "missed": [
+   {
+    "id": "testbig2_002",
+    "chunks": 1,
+    "removed": 560,
+    "t": 0.0293
+   },
+   {
+    "id": "testbig2_004",
+    "chunks": 2,
+    "removed": 1595,
+    "t": 0.0284
+   },
+   {
+    "id": "testbig2_014",
+    "chunks": 1,
+    "removed": 408,
+    "t": 0.0239
+   },
+   {
+    "id": "testbig2_015",
+    "chunks": 1,
+    "removed": 989,
+    "t": 0.0277
+   },
+   {
+    "id": "testbig2_032",
+    "chunks": 2,
+    "removed": 1103,
+    "t": 0.0235
+   },
+   {
+    "id": "testbig2_043",
+    "chunks": 1,
+    "removed": 419,
+    "t": 0.0253
+   },
+   {
+    "id": "testbig2_048",
+    "chunks": 1,
+    "removed": 390,
+    "t": 0.0265
+   },
+   {
+    "id": "testbig2_059",
+    "chunks": 3,
+    "removed": 1285,
+    "t": 0.0348
+   },
+   {
+    "id": "testbig2_073",
+    "chunks": 2,
+    "removed": 1694,
+    "t": 0.0259
+   },
+   {
+    "id": "testbig2_083",
+    "chunks": 1,
+    "removed": 346,
+    "t": 0.029
+   }
+  ]
+ },
+ "certified": {
+  "on": "testbig2",
+  "false_alarm": true,
+  "detection": false
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "model": {
+  "t_reject": 0.003117549972492206,
+  "t_accept": 0.004676324958738309,
+  "clean_max": 0.003117549972492206
+ },
+ "testbig": {
+  "n_clean": 60,
+  "n_torn": 60,
+  "false_alarm": 0.0,
+  "detection": 0.817,
+  "undetermined": 0.017,
+  "false_alarm_upper95": 0.0487,
+  "detection_lower95": 0.7148,
+  "missed": [
+   {
+    "id": "testbig_029",
+    "chunks": 1,
+    "removed": 1144,
+    "t": 0.0
+   },
+   {
+    "id": "testbig_031",
+    "chunks": 1,
+    "removed": 615,
+    "t": 0.0
+   },
+   {
+    "id": "testbig_040",
+    "chunks": 2,
+    "removed": 566,
+    "t": 0.0008
+   },
+   {
+    "id": "testbig_045",
+    "chunks": 1,
+    "removed": 403,
+    "t": 0.0
+   },
+   {
+    "id": "testbig_051",
+    "chunks": 1,
+    "removed": 611,
+    "t": 0.0
+   },
+   {
+    "id": "testbig_054",
+    "chunks": 2,
+    "removed": 1187,
+    "t": 0.0
+   },
+   {
+    "id": "testbig_057",
+    "chunks": 2,
+    "removed": 1352,
+    "t": 0.0037
+   },
+   {
+    "id": "testbig_060",
+    "chunks": 1,
+    "removed": 989,
+    "t": 0.0
+   },
+   {
+    "id": "testbig_092",
+    "chunks": 1,
+    "removed": 441,
+    "t": 0.0005
+   },
+   {
+    "id": "testbig_101",
+    "chunks": 1,
+    "removed": 646,
+    "t": 0.0043
+   }
+  ]
+ },
+ "testbig2": {
+  "n_clean": 60,
+  "n_torn": 60,
+  "false_alarm": 0.0,
+  "detection": 0.717,
+  "undetermined": 0.042,
+  "false_alarm_upper95": 0.0487,
+  "detection_lower95": 0.6058,
+  "missed": [
+   {
+    "id": "testbig2_002",
+    "chunks": 1,
+    "removed": 560,
+    "t": 0.0
+   },
+   {
+    "id": "testbig2_003",
+    "chunks": 1,
+    "removed": 522,
+    "t": 0.0043
+   },
+   {
+    "id": "testbig2_004",
+    "chunks": 2,
+    "removed": 1595,
+    "t": 0.0
+   },
+   {
+    "id": "testbig2_006",
+    "chunks": 1,
+    "removed": 289,
+    "t": 0.0041
+   },
+   {
+    "id": "testbig2_014",
+    "chunks": 1,
+    "removed": 408,
+    "t": 0.0
+   },
+   {
+    "id": "testbig2_015",
+    "chunks": 1,
+    "removed": 989,
+    "t": 0.0041
+   },
+   {
+    "id": "testbig2_032",
+    "chunks": 2,
+    "removed": 1103,
+    "t": 0.0003
+   },
+   {
+    "id": "testbig2_043",
+    "chunks": 1,
+    "removed": 419,
+    "t": 0.0
+   },
+   {
+    "id": "testbig2_048",
+    "chunks": 1,
+    "removed": 390,
+    "t": 0.0
+   },
+   {
+    "id": "testbig2_059",
+    "chunks": 3,
+    "removed": 1285,
+    "t": 0.0009
+   }
+  ]
+ }
+}

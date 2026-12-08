@@ -169,3 +169,40 @@ def render_cavity(remnant, seed, out, view_az=0.0):
     if r.returncode != 0:
         raise RuntimeError(f"render failed: {r.stderr[-400:]}")
     return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+TEAR_MODEL = ROOT / "data" / "tear_abs" / "model.json"
+TEAR_EXPECTED = ROOT / "data" / "tear_abs" / "expected_halfb.npy"   # the intact half's height map (analysis by synthesis)
+
+
+def tear_fraction(height_path, sigma_px=2.0, se_px=8, depth_m=0.0015):
+    """Pits in half B's cavity wall (flesh torn out with the seed) from the RGB-D height map (tools/tear_abs_fit.py):
+    the height map smoothed (sigma 2 px: the depth noise otherwise makes pits of its own), then a grey closing with a
+    disc of 8 px (~4 mm) fills holes narrower than it while leaving the broad cavity; pit pixels lie 1.5 mm below the
+    closed surface. The three settings were chosen on one clean/torn smoke pair before any calibration (2026-12-08).
+    Returns the pit share of the (eroded) half."""
+    h = np.nan_to_num(np.load(height_path).astype(np.float32), nan=0.0)
+    half = depth_mask(h, min_height=0.004)
+    hs = cv2.GaussianBlur(np.where(half, h, 0.0).astype(np.float32), (0, 0), sigma_px)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * se_px + 1, 2 * se_px + 1))
+    closed = cv2.morphologyEx(hs, cv2.MORPH_CLOSE, k)
+    inner = cv2.erode(half.astype(np.uint8), np.ones((15, 15), np.uint8)).astype(bool)
+    pits = inner & ((closed - hs) > depth_m)
+    return dict(t=float(pits.sum() / max(inner.sum(), 1)), pit_px=int(pits.sum()), half_px=int(inner.sum()))
+
+
+def tear_residual(height_path, expected=None, depth_m=0.001, sigma_px=1.5):
+    """Analysis by synthesis: where the observed surface (smoothed against depth noise) lies deeper than the EXPECTED
+    surface of the intact half (the twin's rendering at the same pose; here the mean height map of 20 clean training
+    halves) by more than 1 mm, inside the expected outline. Catches pits of any size, unlike a closing (the first
+    detector, tear_fraction, missed chunks wider than its disc). Returns the pit share."""
+    E = np.load(TEAR_EXPECTED).astype(np.float32) if expected is None else expected
+    h = np.nan_to_num(np.load(height_path).astype(np.float32), nan=0.0)
+    inner = cv2.erode(depth_mask(E, min_height=0.004).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
+    pits = inner & ((E - cv2.GaussianBlur(h, (0, 0), sigma_px)) > depth_m)
+    return dict(t=float(pits.sum() / max(inner.sum(), 1)), pit_px=int(pits.sum()), half_px=int(inner.sum()))
+
+
+def tear_verdict(t):
+    m = json.loads(TEAR_MODEL.read_text())
+    return "true" if t >= m["t_accept"] else "false" if t <= m["t_reject"] else "undetermined"
