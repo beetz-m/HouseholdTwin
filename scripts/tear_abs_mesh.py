@@ -128,8 +128,10 @@ def jobs(which):
         rng, n_clean, n_torn = np.random.default_rng(302), 20, 28
     elif which == "testbig":
         rng, n_clean, n_torn = np.random.default_rng(303), 60, 60
-    else:                                         # testbig2: the certification set of detector v2
+    elif which == "testbig2":                     # the certification set of detector v2
         rng, n_clean, n_torn = np.random.default_rng(304), 60, 60
+    else:                                         # testbig3: frame averaging and the second look (2026-12-08)
+        rng, n_clean, n_torn = np.random.default_rng(305), 60, 60
     out = [dict(torn=False, chunks=[]) for _ in range(n_clean)]
     out += [dict(torn=True, chunks=chunks_from_law(rng)) for _ in range(n_torn)]
     rng.shuffle(out)
@@ -139,7 +141,7 @@ def jobs(which):
 def main(argv=None):
     from food import avocado_sgt as T
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=("train", "test", "testbig", "testbig2"), required=True)
+    ap.add_argument("--set", choices=("train", "test", "testbig", "testbig2", "testbig3"), required=True)
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args(argv)
     inst, G = T.load_instance(), T.label_grid()

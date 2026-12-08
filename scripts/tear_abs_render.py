@@ -22,11 +22,16 @@ mi = CR.mi
 OUT = ROOT / "renders" / "tear_abs"
 
 
+VIEW_AZ = 0.0                                  # 180: the half turned round (the second look)
+
+
 def scene(ply, light, spp, res):
     name, T, I, pos, amb, Tamb = light
     W, H = res
     target = np.array([0.0, 0.0, CR.BOARD_TOP + 0.03])
-    cam = target + 0.55 * np.array([-math.cos(math.radians(45)), 0.0, math.sin(math.radians(45))])
+    az = math.radians(VIEW_AZ)
+    cam = target + 0.55 * np.array([-math.cos(math.radians(45)) * math.cos(az),
+                                    -math.cos(math.radians(45)) * math.sin(az), math.sin(math.radians(45))])
     to = mi.ScalarTransform4f
     return {"type": "scene",
             "integrator": {"type": "aov", "aovs": "si:shape_index,pos:position", "img": {"type": "path", "max_depth": 6}},
@@ -56,7 +61,7 @@ def scene(ply, light, spp, res):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=("train", "test", "testbig", "testbig2"))
+    ap.add_argument("--set", choices=("train", "test", "testbig", "testbig2", "testbig3", "testbig3_b"))
     ap.add_argument("--spp", type=int, default=64)
     ap.add_argument("--res", default="640x480")
     ap.add_argument("--one", default=None, help="render one PLY (with --light-seed, --out)")
@@ -71,14 +76,22 @@ def main(argv=None):
         np.save(str(a.out).replace(".png", "_height.npy"), CR.heights(img, a.light_seed).astype(np.float16))
         print(json.dumps(dict(out=a.out, light=L[0], kelvin=round(L[1]))))
         return
-    J = json.loads((OUT / a.set / "jobs.json").read_text())
-    seed_l = {"train": 71, "test": 73, "testbig": 79, "testbig2": 97}[a.set]
+    global VIEW_AZ
+    src = "testbig3" if a.set == "testbig3_b" else a.set
+    if a.set == "testbig3_b":                   # the same halves and lights, the half turned round
+        VIEW_AZ = 180.0
+        (OUT / a.set).mkdir(parents=True, exist_ok=True)
+    J = json.loads((OUT / src / "jobs.json").read_text())
+    seed_l = {"train": 71, "test": 73, "testbig": 79, "testbig2": 97, "testbig3": 101}[src]
     L = CR.random_lights(len(J), seed_l)
     for j, light in zip(J, L):
         out = OUT / a.set / f"{j['id']}.png"
         img = np.array(mi.render(mi.load_dict(scene(j["mesh"], light, a.spp, (W, H)))))
         CR.to_png(img[..., :3], out)
         np.save(str(out).replace(".png", "_height.npy"), CR.heights(img, hash(j["id"]) % 100000).astype(np.float16))
+        h0 = img[..., 6].astype(np.float64) - CR.BOARD_TOP          # the noise-free height (to simulate N frames)
+        h0[np.abs(img[..., 4:7]).sum(axis=2) == 0] = np.nan
+        np.save(str(out).replace(".png", "_height0.npy"), h0.astype(np.float32))
         j["light"], j["kelvin"] = light[0], round(light[1])
         print(j["id"], j["torn"], light[0], flush=True)
     (OUT / a.set / "jobs.json").write_text(json.dumps(J, indent=1))
@@ -86,3 +99,14 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+
+
+def expected_turned(clean_ply, out_npy):
+    """The intact half's noise-free height map seen with the half turned round (the second look's expectation)."""
+    global VIEW_AZ
+    VIEW_AZ = 180.0
+    L = CR.random_lights(1, 1)[0]
+    img = np.array(mi.render(mi.load_dict(scene(clean_ply, L, 16, (640, 480)))))
+    h0 = img[..., 6].astype(np.float64) - CR.BOARD_TOP
+    h0[np.abs(img[..., 4:7]).sum(axis=2) == 0] = np.nan
+    np.save(out_npy, h0.astype(np.float32))

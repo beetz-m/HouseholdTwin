@@ -22,6 +22,20 @@ v2); v2's out-of-sample noise floor is high (clean halves up to t = 0.028 agains
 noise), so small and mid-size chunks (350-1700 voxels) land just below the threshold. The settings of v1 were chosen
 on one clean/torn smoke pair; v2's expected surface is the mean of 20 clean training halves (the other 20 calibrate).
 
-Remedies (each a new variant, needing a fresh certification set): average several depth frames (4 halve the noise),
-look a second time (as for the seed coat, where it certified detection), or fuse the torque quantile the robot already
-uses. Model in use: v2 (`data/tear_abs/model.json`); v1 kept as `model_v1.json` / `eval_v1.json`.
+## v3: frames and a second look (certified)
+
+Defined before testbig3 was rendered (2026-12-08): v2's detector with N averaged depth frames and/or a second look
+with the half turned round; the expected surfaces are noise-free renders of the intact half (front and turned - what
+the twin renders); thresholds from 20 clean training halves under the same N (`tools/tear_abs_v3.py`,
+`data/tear_abs/eval_v3.json`).
+
+| variant (testbig3) | false alarms | detection (one-sided lower bound) |
+|---|---|---|
+| 1 frame, 1 look | 0/60 (upper 0.049) | 52/60 (0.772) |
+| 4 frames, 1 look | 0/60 | 52/60 (0.772) |
+| **1 frame, 2 looks** | **0/60 (upper 0.049) - certified** | **60/60 (0.951) - certified** |
+| 4 frames, 2 looks | 0/60 | 60/60 (0.951) |
+
+Averaging frames changes nothing: the misses were NOT at the depth-noise floor (my earlier reading, refuted by this
+test) but out of the front view - chunks on the cavity walls the camera cannot see, as with the seed coat. The second
+look sees them. Not yet in the scenario (S6 still takes the tear from the twist outcome): next step.

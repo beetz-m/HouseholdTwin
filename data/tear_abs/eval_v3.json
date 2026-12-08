@@ -1,0 +1,132 @@
+{
+ "1_frames_1_looks": {
+  "model": {
+   "t_reject": 0.015519459633322612,
+   "t_accept": 0.023279189449983917
+  },
+  "false_alarm": "0/60",
+  "false_alarm_upper95": 0.0487,
+  "detection": "52/60",
+  "detection_rate": 0.867,
+  "detection_lower95": 0.7723,
+  "certified": {
+   "false_alarm": true,
+   "detection": false
+  },
+  "missed": [
+   {
+    "chunks": 3,
+    "removed": 1509
+   },
+   {
+    "chunks": 2,
+    "removed": 1744
+   },
+   {
+    "chunks": 1,
+    "removed": 450
+   },
+   {
+    "chunks": 2,
+    "removed": 1459
+   },
+   {
+    "chunks": 1,
+    "removed": 581
+   },
+   {
+    "chunks": 2,
+    "removed": 1633
+   },
+   {
+    "chunks": 1,
+    "removed": 1253
+   },
+   {
+    "chunks": 2,
+    "removed": 837
+   }
+  ]
+ },
+ "1_frames_2_looks": {
+  "model": {
+   "t_reject": 0.015519459633322612,
+   "t_accept": 0.023279189449983917
+  },
+  "false_alarm": "0/60",
+  "false_alarm_upper95": 0.0487,
+  "detection": "60/60",
+  "detection_rate": 1.0,
+  "detection_lower95": 0.9513,
+  "certified": {
+   "false_alarm": true,
+   "detection": true
+  },
+  "missed": []
+ },
+ "4_frames_1_looks": {
+  "model": {
+   "t_reject": 0.014795754261820521,
+   "t_accept": 0.022193631392730784
+  },
+  "false_alarm": "0/60",
+  "false_alarm_upper95": 0.0487,
+  "detection": "52/60",
+  "detection_rate": 0.867,
+  "detection_lower95": 0.7723,
+  "certified": {
+   "false_alarm": true,
+   "detection": false
+  },
+  "missed": [
+   {
+    "chunks": 3,
+    "removed": 1509
+   },
+   {
+    "chunks": 2,
+    "removed": 1744
+   },
+   {
+    "chunks": 1,
+    "removed": 450
+   },
+   {
+    "chunks": 2,
+    "removed": 1459
+   },
+   {
+    "chunks": 1,
+    "removed": 581
+   },
+   {
+    "chunks": 2,
+    "removed": 1633
+   },
+   {
+    "chunks": 1,
+    "removed": 1253
+   },
+   {
+    "chunks": 2,
+    "removed": 837
+   }
+  ]
+ },
+ "4_frames_2_looks": {
+  "model": {
+   "t_reject": 0.014795754261820521,
+   "t_accept": 0.022193631392730784
+  },
+  "false_alarm": "0/60",
+  "false_alarm_upper95": 0.0487,
+  "detection": "60/60",
+  "detection_rate": 1.0,
+  "detection_lower95": 0.9513,
+  "certified": {
+   "false_alarm": true,
+   "detection": true
+  },
+  "missed": []
+ }
+}

@@ -197,7 +197,8 @@ def tear_residual(height_path, expected=None, depth_m=0.001, sigma_px=1.5):
     halves) by more than 1 mm, inside the expected outline. Catches pits of any size, unlike a closing (the first
     detector, tear_fraction, missed chunks wider than its disc). Returns the pit share."""
     E = np.load(TEAR_EXPECTED).astype(np.float32) if expected is None else expected
-    h = np.nan_to_num(np.load(height_path).astype(np.float32), nan=0.0)
+    h = np.nan_to_num((height_path if isinstance(height_path, np.ndarray) else np.load(height_path)).astype(np.float32),
+                      nan=0.0)
     inner = cv2.erode(depth_mask(E, min_height=0.004).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
     pits = inner & ((E - cv2.GaussianBlur(h, (0, 0), sigma_px)) > depth_m)
     return dict(t=float(pits.sum() / max(inner.sum(), 1)), pit_px=int(pits.sum()), half_px=int(inner.sum()))
