@@ -32,6 +32,10 @@ VIEWS = {
                    "rigid pieces joined by breakable bonds; no fracture physics"),
     "V-render": ("renderer (expected images)", "scripts/render_items.py",
                  "appearance of template states for a given camera"),
+    "V-laws": ("process laws over material functions (the twin's world)",
+               "food/avocado_materials.py, food/avocado_process.py, food/avocado_vignette.py",
+               "quasi-static; strengths instead of fracture energies; per-fruit lognormal factors on interface and flesh "
+               "strength; the crack takes one path"),
     "V-core": ("SDT core belief", "food/avocado_core.py",
                "geometry filter x causal model as a mixture over geometry draws"),
 }
@@ -116,8 +120,11 @@ ASSERTIONS = {
                        "ripeness interval widths A/B 1.41/1.25 (were 1.41/1.01)", "-", "-", "-", "false",
                        "A ignores an informative channel; its posterior is wider and its P(clean) less sharp"),
     "A-laws-same": ("V-register", "A's twist laws equal B's (seed adhesion, torque, clean twist) under the coded laws",
-                    "abstraction", "checked numerically: ratio 1.000 at every ripeness 1-5", "-", "-", "all", "holds",
-                    "the phase-0 disagreement is NOT a law conflict (corrected 2026-12-07)"),
+                    "abstraction", "checked numerically: ratio 1.000 at every ripeness 1-5; rechecked 2026-12-08 after the laws "
+                    "changed to hypothesis B (interface strength ratio 1.000; P(clean) of the register filter vs the causal "
+                    "model marginalised over U_tau agree to 1e-4 at stages 1.5-4)", "-", "-", "all", "holds",
+                    "the phase-0 disagreement is NOT a law conflict (corrected 2026-12-07); torque likelihoods still differ "
+                    "(A-torque-30)"),
     "A-bond-cap": ("V-template", "a bond breaks when the load reaches its capacity", "abstraction",
                    "MuJoCo: 198/198 configurations at rest (rebuilt 2026-12-07; was 76/76); twist 1.01, spoon 0.89, "
                    "pit 0.97 x capacity", "-", "-", "the 198 template configurations", "holds", ""),
@@ -161,9 +168,39 @@ ASSERTIONS = {
                   "teeth, so it does not flag answers (2026-12-07)"),
 }
 
+ASSERTIONS.update({
+    "A-interface-softening": ("V-laws", "the seed-flesh interface loses strength by a process of its own, faster than "
+                              "the flesh softens: tau_si(s) = tau_lo + (tau_hi - tau_lo) / (1 + exp((s - s_tau) / w)), "
+                              "tau_hi 600 kPa, tau_lo 4 kPa, s_tau 2.2, w 0.3 (register interface_*; hypothesis B)",
+                              "idealization",
+                              "no finer model and no measurement (GAP: no interface strength found, 2026-12-04); bench: "
+                              "torsion on halves held at the seed, seed pull-off (LAW_INVENTORY, mechanistic core)",
+                              "-", "the twist's outcome against P(clean) (tear look; surprise rule)", "Hass, stages 1-5",
+                              "unchecked",
+                              "ILLUSTRATIVE, stated as an assumption (2026-12-08): the constants were chosen so that "
+                              "the clean-release transition lies near the former clean_twist_stage; they encode kitchen "
+                              "experience (unripe flesh clings), they do not derive it. Replaces the power law "
+                              "tau0 (E/Eu)^0.7, which made the interface 6-14x weaker than the flesh at every stage"),
+    "A-strength-form": ("V-laws", "the crack path is decided by strengths, tau_si U_si < kappa tau_f U_f, with kappa 1 "
+                        "under torsion and x2 at a peel front (quarter, spoon)", "abstraction",
+                        "no finer model: an energy form (G_si / G_flesh against a deflection threshold, He-Hutchinson "
+                        "~1/4) or a cohesive-zone FEM would be finer (SIM_FRAMEWORK_PLAN layer 4)", "-", "-", "-",
+                        "unchecked", "kappa values ILLUSTRATIVE; the torque needed follows the path's strength, so a fruit "
+                        "near the transition needs the flesh's strength (~1.5 N m at stage 2.8) to twist"),
+    "A-squeeze-lognormal": ("V-register", "a stiffness reading is lognormal around the true stiffness (median), log sd "
+                            "sqrt(ln(1 + rel^2)) with the instrument's relative error at the true stiffness",
+                            "idealization", "replaces k (1 + N(0, rel)), which read k <= 0 for a 1 N hand press",
+                            "simulation-based calibration (tests/test_squeeze_likelihood.py): posterior mean error "
+                            "+0.014 +- 0.032 stage over 600 fruit (hand), |z| > 2 in 3 %; unnormalised likelihood -0.17, "
+                            "former Gaussian -0.39", "-", "the instruments' noise models", "holds",
+                            "the likelihood needs 1/sd per particle (the sd depends on the particle's stiffness)"),
+})
+
 CONFLICTS = {
     "C-clean-law": ("V-scm", "two hypotheses for clean release: ripeness threshold (H_clean A) vs interface mechanics "
-                    "(H_clean B)", "kept in the belief as law hypotheses; decided by evidence (real fruit)"),
+                    "(H_clean B)", "kept in the belief as law hypotheses; decided by evidence (real fruit). Since "
+                    "2026-12-08 the twin's world runs B (avocado_materials); A is a misspecified world of "
+                    "tools/p1_sim_tests.py misspec"),
     "C-tau-law": ("V-scm", "two hypotheses for the interface strength: power law in modulus (H_tau A) vs logistic in "
                   "ripeness (H_tau B)", "kept in the belief as law hypotheses; decided by evidence (real fruit)"),
 }
@@ -194,6 +231,9 @@ TASKS = {
         "{FI}",
         "detection is relative to the unfaulted template (the seed-holder invariant fails there in 64 states); "
         "a wrong but well-formed law outcome (F10) is invisible to structural checks by construction"),
+    "Phase A exit: release from materials (tools/matA_checks.py)": (
+        ["A-interface-softening", "A-strength-form", "A-squeeze-lognormal"], "{MATA}",
+        "the qualitative behaviour follows from the material ordering, whose constants are ILLUSTRATIVE"),
     "Route certification (krr/verdict)": (["A-bond-cap", "A-no-fracture", "C-clean-law", "C-tau-law"],
                                           "certified relative to the belief (Prop. 1)",
                                           "adequacy to real fruit unmeasured"),
@@ -221,6 +261,19 @@ def _fault_summary():
     return "; ".join(f"{v} {len(x)}/{len(rows)} ({', '.join(x)})" for v, x in sorted(by.items()))
 
 
+def _matA_summary():
+    """The phase A qualitative checks, read from their data file (never typed here)."""
+    import json
+    f = Path(__file__).resolve().parents[1] / "data" / "matA" / "qualitative.json"
+    if not f.exists():
+        return "not run"
+    r = json.loads(f.read_text())
+    q1, q3 = r["Q1"], r["Q3"]
+    return (f"P(clean twist) {q1['at_1_5']:.3f} at stage 1.5, {q1['at_4']:.3f} at 4 (Q1 {'met' if q1['met'] else 'NOT met'}); "
+            f"outcomes independent of the derived p_clean (Q2 {'met' if r['Q2']['met'] else 'NOT met'}); torn quarter <= "
+            f"torn twist at every stage (Q3 {'met' if q3['met'] else 'NOT met: ' + str(q3['stages_violated'])})")
+
+
 def main():
     lines = ["# Abstraction ledger (generated by `python -m krr.abstraction_ledger`; edit `krr/abstraction_ledger.py`)",
              "", __doc__.split("\n\n")[1].strip(), "", "## Views", "",
@@ -231,7 +284,7 @@ def main():
     lines += [f"| {k} | {v} | {c} | {t} |" for k, (v, c, t) in CONFLICTS.items()]
     lines += ["", "## Tasks and the assertions they rest on", "", "| task | rests on | result | note |",
               "| --- | --- | --- | --- |"]
-    lines += [f"| {k} | {', '.join(a)} | {r.replace('{FI}', _fault_summary())} | {n} |" for k, (a, r, n) in TASKS.items()]
+    lines += [f"| {k} | {', '.join(a)} | {r.replace('{FI}', _fault_summary()).replace('{MATA}', _matA_summary())} | {n} |" for k, (a, r, n) in TASKS.items()]
     out = Path(__file__).resolve().parents[1] / "docs" / "ABSTRACTION_LEDGER.md"
     out.write_text("\n".join(lines) + "\n")
     print(out)

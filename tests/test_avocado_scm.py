@@ -17,9 +17,11 @@ from food import params as PR  # noqa: E402
 
 
 @pytest.mark.parametrize("stage", [1.2, 2.0, 2.8, 3.6, 4.5])
-def test_code_laws_are_hypothesis_A_at_the_medians(stage):
+def test_code_laws_are_hypothesis_B_at_the_medians(stage):
+    """Since 2026-12-08 the twin's laws are hypothesis B (avocado_materials: interface softening, crack-path
+    competition); until then they were A."""
     c = M.code_law_consistency(None, stage)
-    for k in ("tau", "toughness", "shear", "p_clean"):
+    for k in ("tau", "toughness", "shear", "p_clean", "p_clean_quarter"):
         assert c[k][0] == pytest.approx(c[k][1], rel=1e-9)
     assert c["peel"][0] == pytest.approx(c["peel"][1], rel=1e-9)
 
@@ -30,7 +32,7 @@ def test_likelihood_prefers_the_world_that_made_the_episode():
     eps = [M.simulate(th, rng, M.geometry_of(PR.sample("avocado", i)), float(rng.uniform(1.5, 4.5)),
                       dict(T_max=0.3, F_spoon=10.0, F_cut=40.0)) for i in range(8)]
     code = M.Population(8, fixed=M.CODE_LAWS)
-    off = M.Population(8, fixed=dict(M.CODE_LAWS, lntau0=M.CODE_LAWS["lntau0"] + 1.5))
+    off = M.Population(8, fixed=dict(M.CODE_LAWS, s_tau=M.CODE_LAWS["s_tau"] + 1.0))   # releases a stage later
     l_code = sum(np.log(M.episode_likelihood(code.th, e)[0]) for e in eps)
     l_off = sum(np.log(M.episode_likelihood(off.th, e)[0]) for e in eps)
     assert l_code > l_off

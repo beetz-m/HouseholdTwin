@@ -16,11 +16,14 @@ interface twists hard AND pits hard (twist torque and spoon force share U_tau). 
 soft: P = Phi((ln load - ln limit) / sigma_th).
 
 Hypotheses (competing law forms; the posterior over them is part of the result):
-  H_tau   A: tau = tau0 (E/Eu)^a                     (food/avocado_process.seed_adhesion, a power law in E)
-          B: tau = tau_lo + (tau_hi - tau_lo) / (1 + exp((s - s_tau) / 0.4))   (the coat loosens on ripening)
-  H_clean A: P(clean) = logistic((s - s0) / 0.25)    (avocado_process.p_clean_twist, imposed)
-          B: clean iff tau < kappa · sh, P = Phi((ln(kappa sh) - ln tau) / 0.15)   (the weaker interface fails)
-H_tau = A, H_clean = A at the prior medians reproduces the twin's current process laws exactly (tested).
+  H_tau   A: tau = tau0 (E/Eu)^a                     (the twin's former law, avocado_materials.interface_strength_A)
+          B: tau = tau_lo + (tau_hi - tau_lo) / (1 + exp((s - s_tau) / w))   (the interface's own softening,
+             avocado_materials.interface_strength: the twin's law since 2026-12-08)
+  H_clean A: P(clean) = logistic((s - s0) / 0.25)    (the former imposed draw, avocado_materials.p_clean_A)
+          B: clean iff tau < kappa · sh · U_f, P = Phi((ln(kappa sh) - ln tau) / sigma_f)   (crack-path competition,
+             avocado_materials.crack; a quarter or the spoon multiplies kappa by crack_kappa_peel_front)
+H_tau = B, H_clean = B at the prior medians reproduces the twin's process laws (tested; until 2026-12-08 it was A).
+Material functions (E, toughness, shear, the B form) are read from food/avocado_materials.py.
 
 Inference.
   - per fruit (in the loop): a grid over s from photo + squeeze; quadrature over U_G, U_tau; for every population
@@ -39,23 +42,23 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy.special import ndtr
 
-from food import avocado_process as PRC
+from food import avocado_materials as MAT
 from food import avocado_vignette as V
 from food import params as PR
-from food.avocado import flesh_E_MPa
 
 A_REG = PR.AVOCADO
-EU = float(flesh_E_MPa(1.0))                               # MPa, unripe modulus (farinas2021 endpoint)
+EU = MAT.E_UNRIPE                                          # MPa, unripe modulus (farinas2021 endpoint)
 S_GRID = np.linspace(1.0, 5.0, 161)
 NU = 81                                                    # quadrature nodes per exogenous factor: a torque reading
 Z = np.linspace(-4.0, 4.0, NU)                             # pins U to ~0.05 / sigma_U, so nodes must be dense and
 WZ = np.exp(-0.5 * Z ** 2)                                 # reach the tails (24 equal-probability nodes reached only
 WZ = WZ / WZ.sum()                                         # +-2.04 sd and biased sigma_U upward; 2026-12-04)
 K_TABLE = ([1, 2, 3, 4, 4.5, 5], [7.0, 5.4, 3.3, 2.4, 2.1, 1.8])   # squeeze k at 4 N, N/mm (register, DERIVED)
-SIG = dict(photo_s=0.7, squeeze_k=0.10, force=0.08, torque=0.05, th=0.05, perc=0.05, clean_B=0.15)
+SIG = dict(photo_s=0.7, squeeze_k=0.10, force=0.08, torque=0.05, th=0.05, perc=0.05, clean_B=MAT.SIGMA_F)
 """observation noise: photo ripeness sd (avocado_vision chart), squeeze k (log), force and torque readings (log,
 as the process laws' own noise), soft threshold width (log), perception error of a seen outcome, width of the
-mechanistic clean-release threshold (log). All ILLUSTRATIVE."""
+mechanistic clean-release threshold (log: the flesh's per-fruit factor, register flesh_strength_factor). All
+ILLUSTRATIVE."""
 
 
 # ============================================================================================ population parameters
@@ -66,12 +69,12 @@ PRIORS = {
     "lnsigG": ("normal", math.log(0.2), 0.4, "noisifier"),
     "lntau0": ("normal", math.log(A_REG["seed_adhesion_unripe"][1] * 1e3), 0.7, "ILLUSTRATIVE"),
     "a": ("normal", 0.7, 0.25, "ILLUSTRATIVE"),
-    "lntau_hi": ("normal", math.log(20e3), 0.7, "hypothesis B"),
-    "lntau_lo": ("normal", math.log(1e3), 0.7, "hypothesis B"),
-    "s_tau": ("normal", 3.0, 0.6, "hypothesis B"),
+    "lntau_hi": ("normal", math.log(MAT.value("interface_strength_unripe") * 1e3), 0.7, "hypothesis B (ILLUSTRATIVE)"),
+    "lntau_lo": ("normal", math.log(MAT.value("interface_strength_ripe") * 1e3), 0.7, "hypothesis B (ILLUSTRATIVE)"),
+    "s_tau": ("normal", MAT.value("interface_softening_stage"), 0.6, "hypothesis B (ILLUSTRATIVE)"),
     "lnsigU": ("normal", math.log(0.3), 0.4, "noisifier"),
     "s0": ("normal", A_REG["clean_twist_stage"][1], 0.5, "ILLUSTRATIVE"),
-    "lnkappa": ("normal", math.log(0.3), 0.7, "hypothesis B"),
+    "lnkappa": ("normal", math.log(MAT.value("crack_kappa_twist")), 0.7, "hypothesis B (ILLUSTRATIVE)"),
     "lncsh": ("normal", math.log(A_REG["flesh_shear_ratio"][1]), 0.7, "DERIVED (no avocado strength held)"),
     "lnksp": ("normal", math.log(0.3), 0.4, "ILLUSTRATIVE"),
     "logit_coat": ("normal", math.log(0.15 / 0.85), 1.0, "SOURCED-VERIFY (pp139: the coat adheres to the seed)"),
@@ -79,7 +82,8 @@ PRIORS = {
     "s_fl": ("normal", V.P("peel_flesh_stage"), 0.5, "ILLUSTRATIVE"),
 }
 HYP = {"H_tau": ("A", "B"), "H_clean": ("A", "B")}
-CODE_LAWS = dict({k: v[1] for k, v in PRIORS.items()}, H_tau=0, H_clean=0)   # the twin's laws as they are coded
+CODE_LAWS = dict({k: v[1] for k, v in PRIORS.items()}, H_tau=1, H_clean=1)   # the twin's laws as they are coded
+FORMER_LAWS = dict({k: v[1] for k, v in PRIORS.items()}, H_tau=0, H_clean=0)  # the laws before 2026-12-08
 
 
 def sample_prior(rng, M):
@@ -91,7 +95,7 @@ def sample_prior(rng, M):
 
 # ============================================================================================ the mechanism (laws)
 def E_of(s):
-    return np.asarray(flesh_E_MPa(np.clip(s, 1, 5)), float)
+    return np.asarray(MAT.E(np.clip(s, 1, 5)), float)
 
 
 def tau_base(th, s):
@@ -99,7 +103,7 @@ def tau_base(th, s):
     E = E_of(s)
     A_ = np.exp(th["lntau0"]) * (E / EU) ** th["a"]
     lo, hi = np.exp(th["lntau_lo"]), np.exp(th["lntau_hi"])
-    B_ = lo + (hi - lo) / (1 + np.exp((s - th["s_tau"]) / 0.4))
+    B_ = MAT.interface_softening(s, hi, lo, th["s_tau"], MAT.value("interface_softening_width"))
     return np.where(th["H_tau"] == 0, A_, B_)
 
 
@@ -111,9 +115,36 @@ def toughness(th, s):
     return np.exp(th["lnG0"]) * (E_of(s) / EU) ** th["bG"]
 
 
-def p_clean(th, s, tau):
-    A_ = 1 / (1 + np.exp(-(s - th["s0"]) / 0.25))
-    B_ = ndtr((np.log(np.exp(th["lnkappa"]) * shear(th, s)) - np.log(tau)) / SIG["clean_B"])
+def _kappa(th, quarter):
+    return np.exp(th["lnkappa"]) * (MAT.value("crack_kappa_peel_front") if quarter else 1.0)
+
+
+def p_clean(th, s, tau, quarter=False):
+    """P(clean) given the fruit's interface strength tau. A: the former logistic (a quarter: shifted by
+    quarter_clean_shift); B: the crack-path competition over the flesh's per-fruit factor (a quarter: peel front)."""
+    A_ = 1 / (1 + np.exp(-(s + (V.P("quarter_clean_shift") if quarter else 0.0) - th["s0"]) / 0.25))
+    B_ = ndtr((np.log(_kappa(th, quarter) * shear(th, s)) - np.log(tau)) / SIG["clean_B"])
+    return np.where(th["H_clean"] == 0, A_, B_)
+
+
+def torn_strength(th, s, tau, quarter=False):
+    """Strength along a torn path. A: min(shear, 1.5 tau) (the former law); B: the flesh under the loading, kappa sh
+    (the median flesh factor)."""
+    return np.where(th["H_clean"] == 0, np.minimum(shear(th, s), 1.5 * tau), _kappa(th, quarter) * shear(th, s))
+
+
+def spoon_tau(th, s, tau):
+    """Strength the spoon's lever works against. A: the interface; B: the weaker of interface and flesh under a
+    peel front (avocado_materials.spoon_release)."""
+    return np.where(th["H_clean"] == 0, tau, np.minimum(tau, _kappa(th, True) * shear(th, s)))
+
+
+def p_gouge(th, s, tau, base, slope, quarter=False):
+    """The spoon takes flesh. A: base + slope (1 - p_clean) (the former rule); B: the crack runs into the flesh under
+    the peel front, or a rim accident (register spoon_rim_gouge)."""
+    A_ = base + slope * (1 - p_clean(dict(th, H_clean=np.zeros_like(th["H_clean"])), s, tau))
+    f = MAT.value("spoon_rim_gouge")
+    B_ = f + (1 - f) * (1 - p_clean(dict(th, H_clean=np.ones_like(th["H_clean"])), s, tau, quarter=True))
     return np.where(th["H_clean"] == 0, A_, B_)
 
 
@@ -188,7 +219,7 @@ def simulate(th, rng, geom, s, design):
         return ep
     tau = float(tau_base(th, s)) * math.exp(math.exp(th["lnsigU"]) * zU)
     clean = rng.random() < float(p_clean(th, s, tau))
-    t_eff = tau if clean else min(float(shear(th, s)), 1.5 * tau)
+    t_eff = tau if clean else float(torn_strength(th, s, tau))
     T = t_eff * geom.A * geom.r
     stuck = rng.random() < ndtr((math.log(T) - math.log(design["T_max"])) / SIG["th"])
     seen = ("clean" if clean else "torn") if rng.random() > SIG["perc"] else ("torn" if clean else "clean")
@@ -197,7 +228,7 @@ def simulate(th, rng, geom, s, design):
     ep.truth.update(tau=tau, clean=bool(clean), T_need=T)
     if stuck:
         return ep
-    Fs = math.exp(th["lnksp"]) * tau * geom.A
+    Fs = math.exp(th["lnksp"]) * float(spoon_tau(th, s, tau)) * geom.A
     sstuck = rng.random() < ndtr((math.log(Fs) - math.log(design["F_spoon"])) / SIG["th"])
     ep.spoon = dict(F_max=design["F_spoon"], stuck=bool(sstuck),
                     F_peak=None if sstuck else float(Fs * math.exp(rng.normal(0, SIG["force"]))))
@@ -249,7 +280,7 @@ def episode_likelihood(th, ep, upto=None):
         sh = shear(T, s)
         Lu = np.zeros_like(tau)
         for branch, pb in (("clean", pc), ("torn", 1 - pc)):
-            t_eff = tau if branch == "clean" else np.minimum(sh, 1.5 * tau)
+            t_eff = tau if branch == "clean" else torn_strength(T, s, tau)
             Tn = t_eff * g.A * g.r
             p_stuck = ndtr((np.log(Tn) - math.log(ep.twist["T_max"])) / SIG["th"])
             o = ep.twist["outcome"]
@@ -259,7 +290,7 @@ def episode_likelihood(th, ep, upto=None):
                 seen = (1 - SIG["perc"]) if o == branch else SIG["perc"]
                 term = (1 - p_stuck) * seen * lognorm_pdf(ep.twist["T_peak"], np.log(Tn), SIG["torque"])
             if ep.spoon is not None and "spoon" in use:
-                Fs = np.exp(T["lnksp"]) * tau * g.A
+                Fs = np.exp(T["lnksp"]) * spoon_tau(T, s, tau) * g.A
                 ps = ndtr((np.log(Fs) - math.log(ep.spoon["F_max"])) / SIG["th"])
                 term = term * (ps if ep.spoon["stuck"] else
                                (1 - ps) * lognorm_pdf(ep.spoon["F_peak"], np.log(Fs), SIG["force"]))
@@ -390,7 +421,7 @@ def predict_twist(pop, ep, T_max):
     tau = tau_base(T, s) * np.exp(np.exp(T["lnsigU"]) * Z[None, None, :])
     pc = p_clean(T, s, tau)
     Tc = tau * ep.geom.A * ep.geom.r
-    Tt = np.minimum(shear(T, s), 1.5 * tau) * ep.geom.A * ep.geom.r
+    Tt = torn_strength(T, s, tau) * ep.geom.A * ep.geom.r
     st_c = ndtr((np.log(Tc) - math.log(T_max)) / SIG["th"])
     st_t = ndtr((np.log(Tt) - math.log(T_max)) / SIG["th"])
     E = lambda x: (x * WZ).sum(2).mean(1)                 # noqa: E731 - over U (weighted nodes), then s
@@ -426,11 +457,14 @@ def dark_matter(pop, s_sd_after=0.35):
 
 
 def code_law_consistency(avo, stage):
-    """H_tau = A, H_clean = A at the prior medians against the twin's coded laws (avocado_process)."""
+    """H_tau = B, H_clean = B at the prior medians against the twin's laws (avocado_materials): interface strength,
+    toughness, shear, P(clean | the median interface factor) for the twist and the quarter's peel front."""
     th = {k: np.float64(v) for k, v in CODE_LAWS.items()}
+    t = tau_base(th, stage)
     return dict(
-        tau=(float(tau_base(th, stage)), PRC.seed_adhesion(stage)),
-        toughness=(float(toughness(th, stage)), PRC.flesh_toughness(stage)),
-        shear=(float(shear(th, stage)), PRC.flesh_shear_strength(stage)),
-        p_clean=(float(p_clean(th, stage, tau_base(th, stage))), PRC.p_clean_twist(stage)),
+        tau=(float(t), float(MAT.interface_strength(stage))),
+        toughness=(float(toughness(th, stage)), float(MAT.flesh_toughness(stage))),
+        shear=(float(shear(th, stage)), float(MAT.flesh_shear_strength(stage))),
+        p_clean=(float(p_clean(th, stage, t)), float(MAT.p_clean(stage, "twist", U_si=1.0))),
+        p_clean_quarter=(float(p_clean(th, stage, t, quarter=True)), float(MAT.p_clean(stage, "peel_front", U_si=1.0))),
         peel=(tuple(float(x) for x in p_peel(th, stage)), (V.p_strip_break(stage), V.p_flesh_away(stage))))

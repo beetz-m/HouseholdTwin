@@ -109,9 +109,9 @@ class TrueAvocado:
         P["bruised"] = np.array([False])
         P["testa_flesh"] = np.array([self.hp["testa_adheres_to"] == "flesh"])
         D = AB.derived(P)
-        from food.end_effector import squeeze_rel_sd
+        from food.end_effector import squeeze_reading
         k0 = float(D["squeeze_k_N_per_mm"][0])
-        k = k0 * (1 + self.sensor.normal(0, squeeze_rel_sd(instrument, force_N, k0)))
+        k = squeeze_reading(instrument, force_N, k0, self.sensor)   # multiplicative (lognormal), never <= 0
         return k, force_N > self.bruise_force(instrument)
 
     def cut_round_seed(self, F_max=40.0):

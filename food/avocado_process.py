@@ -9,8 +9,10 @@ F(psi) = skin resistance x skin thickness + G_flesh(stage) x depth(psi) (fractur
 stops on the seed: the stop depths are what a robot feels, and they measure the seed.
 
 Twist apart: the halves are held by the uncut flesh bridges (if the cut did not go fully round) and by the seed's
-adhesion on the half that releases it. Ripe fruit separates at the seed-flesh interface; unripe fruit tears in the
-flesh, which stays on the seed (p_clean(stage), transition at clean_twist_stage).
+adhesion on the half that releases it. Where the crack runs is a strength competition between the seed-flesh
+interface and the flesh, with the fruit's own factors (food/avocado_materials.py, since 2026-12-08): ripe fruit
+separates at the interface; unripe fruit tears in the flesh, which stays on the seed. p_clean_twist is the DERIVED
+probability over the factors, not a law.
 
 Remove the seed (from the half that holds it): spoon lever, knife strike and twist, or squeezing it out from the skin
 side. The seed coat (testa) stays in the cavity if it adheres to the flesh (register testa_adheres_to).
@@ -21,10 +23,11 @@ from dataclasses import asdict, dataclass, field
 
 import numpy as np
 
+from . import avocado_materials as MAT
 from . import params as PR
-from .avocado import flesh_E_MPa, penetrometer_force
+from .avocado import penetrometer_force
 
-E_UNRIPE = float(flesh_E_MPa(1.0))                         # MPa
+E_UNRIPE = MAT.E_UNRIPE                                    # MPa
 
 
 @dataclass
@@ -51,25 +54,31 @@ class ProcessOutcome:
         return asdict(self)
 
 
-# %% material laws over ripening (ILLUSTRATIVE scalings of the register's flesh modulus)
+# %% material laws over ripening: read from food/avocado_materials.py (one place; scalars here)
 def flesh_toughness(stage):
-    """Cutting fracture energy of the flesh, J/m2."""
-    return PR.AVOCADO["flesh_cut_toughness_unripe"][1] * math.sqrt(float(flesh_E_MPa(stage)) / E_UNRIPE)
+    """Cutting fracture energy of the flesh, J/m2 (avocado_materials)."""
+    return float(MAT.flesh_toughness(stage))
 
 
 def seed_adhesion(stage):
-    """Shear strength of the seed-flesh interface, Pa."""
-    return PR.AVOCADO["seed_adhesion_unripe"][1] * 1e3 * (float(flesh_E_MPa(stage)) / E_UNRIPE) ** 0.7
+    """Shear strength of the seed-flesh interface at the median fruit factor, Pa (avocado_materials, hypothesis B;
+    the RELEASE_LAW 'logistic_A' world reads the former power law)."""
+    if MAT.RELEASE_LAW == "logistic_A":
+        return float(MAT.interface_strength_A(stage))
+    return float(MAT.interface_strength(stage))
 
 
 def flesh_shear_strength(stage):
-    """Shear strength of the flesh, Pa (register flesh_shear_ratio x modulus)."""
-    return PR.AVOCADO["flesh_shear_ratio"][1] * float(flesh_E_MPa(stage)) * 1e6
+    """Shear strength of the flesh at the median fruit factor, Pa (avocado_materials)."""
+    return float(MAT.flesh_shear_strength(stage))
 
 
 def p_clean_twist(stage):
-    s0 = PR.AVOCADO["clean_twist_stage"][1]
-    return 1.0 / (1.0 + math.exp(-(stage - s0) / 0.25))
+    """DERIVED probability of a clean twist over the per-fruit factors (avocado_materials.p_clean); for beliefs that
+    do not track the factors. Not a law: a fruit's outcome follows from the crack-path competition."""
+    if MAT.RELEASE_LAW == "logistic_A":
+        return float(MAT.p_clean_A(stage))
+    return float(MAT.p_clean(stage, "twist"))
 
 
 # %% geometry of the cut plane
@@ -144,7 +153,8 @@ def bridge_torque_capacity(avo, plane, stage, covered_deg):
     uncut = rel > math.radians(covered_deg)
     dpsi = 2 * np.pi / len(psi)
     J = np.sum((rs[uncut] ** 3 - rd[uncut] ** 3) / 3.0) * dpsi
-    return flesh_shear_strength(stage) * J
+    U_f = 1.0 if MAT.RELEASE_LAW == "logistic_A" else MAT.factors(avo)[1]
+    return flesh_shear_strength(stage) * U_f * J
 
 
 def seed_interface(avo):
@@ -159,13 +169,12 @@ def twist_apart(avo, plane, rng, stage, covered_deg, T_max=1.5):
     """Twist the halves about the cut plane's normal until they separate (or the torque limit is reached)."""
     A, r = seed_interface(avo)
     T_bridge = bridge_torque_capacity(avo, plane, stage, covered_deg)
-    pc = p_clean_twist(stage)
-    clean = rng.random() < pc
-    tau = seed_adhesion(stage) if clean else min(flesh_shear_strength(stage), 1.5 * seed_adhesion(stage))
+    rel = MAT.release(avo, stage, rng, "twist")             # crack path: interface vs flesh (the fruit's factors)
+    clean, tau, pc = rel["clean"], rel["tau"], rel["p_clean"]
     T_need = T_bridge + tau * A * r
     measured = dict(T_max_applied_Nm=T_max)
     truth = dict(T_needed_Nm=T_need, T_bridge_Nm=T_bridge, p_clean=pc, interface="seed-flesh" if clean else "flesh",
-                 seed_adhesion_kPa=seed_adhesion(stage) / 1e3)
+                 seed_adhesion_kPa=rel["tau_si"] / 1e3, path_strength_kPa=tau / 1e3, release_law=rel["law"])
     if T_need > T_max:
         measured["T_peak_Nm"] = T_max
         return ProcessOutcome("twist_apart", False, "stuck", measured, truth,
@@ -192,8 +201,8 @@ def remove_seed(avo, rng, stage, method="spoon", F_max=25.0, T_max=1.0):
     """Remove the seed from the half that holds it."""
     p = avo.p
     A, r = seed_interface(avo)
-    tau = seed_adhesion(stage)
-    pc = p_clean_twist(stage)
+    sp = MAT.spoon_release(avo, stage, rng)                 # crack path under the lever (peel front) and gouge
+    tau = sp["tau"]
     testa_flesh = p.get("testa_adheres_to") == "flesh"
     remnant = float(rng.uniform(*PR.AVOCADO["testa_remnant_fraction"][1][1:])) if testa_flesh else 0.0
     truth = dict(method=method, seed_adhesion_kPa=tau / 1e3, testa_adheres_to=p.get("testa_adheres_to"),
@@ -206,14 +215,14 @@ def remove_seed(avo, rng, stage, method="spoon", F_max=25.0, T_max=1.0):
         if F_need > F_max:
             return ProcessOutcome("remove_seed", False, "stuck", measured, dict(truth, F_needed_N=F_need),
                                   ["seed does not lift within the force limit"])
-        if rng.random() < 0.15 + 0.6 * (1 - pc):              # the spoon takes flesh along (firm, clinging flesh)
+        if sp["gouge"]:                                       # the spoon takes flesh along (the crack runs into the flesh)
             gouges.append(dict(psi_deg=float(rng.uniform(0, 360)), lat_deg=float(rng.uniform(-30, 30)),
                                radii_mm=[float(rng.uniform(5, 10)), float(rng.uniform(4, 8)), float(rng.uniform(2, 4))]))
             events.append("spoon took flesh from the cavity rim")
         truth["F_needed_N"] = F_need
     elif method == "knife_twist":
         F_strike = 40.0                                       # embed the heel of the blade in the seed (ILLUSTRATIVE)
-        T_need = tau * A * r
+        T_need = MAT.release(avo, stage, rng, "twist")["tau"] * A * r   # the knife twists the seed: torsion
         measured.update(F_strike_N=F_strike, T_peak_Nm=float(min(T_need, T_max) * (1 + rng.normal(0, 0.08))))
         events.append("knife strike into the seed: hazardous for a hand-held half (farley2019); robot fixture only")
         if T_need > T_max:

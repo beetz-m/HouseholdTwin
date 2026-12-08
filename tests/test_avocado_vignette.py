@@ -69,8 +69,18 @@ def test_quarter_needs_less_torque_than_twist(fruit, stage):
 
 def test_quarter_tears_less_unripe_and_seed_stays_on_last(fruit):
     avo, plane, _ = fruit
-    torn = lambda st: np.mean([V.pull_quarter(avo, np.random.default_rng(s), st, 0).outcome == "torn"  # noqa: E731
-                               for s in SEEDS])
+    # since 2026-12-08 (phase A) the outcome is the fruit's crack path (its own strength factors), not a draw: vary the
+    # fruit, not the stream; limits lifted, since an unripe quarter now stalls at the default 1 N m (the flesh's
+    # strength sets the torque) instead of tearing
+    from food.params import sample
+
+    def torn(st):
+        out = []
+        for sd in range(40):
+            hp = {k: v for k, v in sample("avocado", 7000 + sd).items() if not k.startswith("_")}
+            a = AvocadoModel(7000 + sd, overrides=dict(hp, ripeness_stage=st))
+            out.append(V.pull_quarter(a, np.random.default_rng(sd), st, 0, T_max=1e9, F_max=1e9).outcome == "torn")
+        return np.mean(out)
     assert torn(1.5) > torn(4.0)
     last = V.pull_quarter(avo, np.random.default_rng(0), 3.0, 2, removed=(0, 1, 3))
     assert last.outcome == "seed_in_quarter"

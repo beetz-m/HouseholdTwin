@@ -709,13 +709,45 @@ AVOCADO = {
                           "(aa2024 classes, farinas2021 E); punch pressure overstates strength ~2-4x; no avocado "
                           "strength held (ortiz2017 sigma_max: abstract only)"),
     "seed_adhesion_unripe": ("kPa", 20.0, "ILLUSTRATIVE",
-                             "GAP: no seed-flesh adhesion, seed-removal force or twist torque found in papers or "
+                             "HYPOTHESIS A ONLY (former power-law interface; the twin uses interface_strength_* since "
+                             "2026-12-08). GAP: no seed-flesh adhesion, seed-removal force or twist torque found in papers or "
                              "patents (searched 2026-12-04); anatomy: the endocarp often adheres to the seed coat and "
                              "the tissue tears in the mesocarp, i.e. removal is bounded by min(interface, flesh "
                              "strength) (the causal model's hypothesis B)"),
     "clean_twist_stage": ("1..5", 2.8, "ILLUSTRATIVE",
-                          "centre of the clean-separation transition: unripe flesh clings to the seed (twin "
+                          "HYPOTHESIS A ONLY (since 2026-12-08 the twin derives clean/torn from the crack-path competition, food/avocado_materials.py; kept for the misspecified worlds and the causal model's H_clean A): centre of the clean-separation transition: unripe flesh clings to the seed (twin "
                           "AvocadoTruth.halve: clean from ~3; afm_howto: ripe fruit twists apart)"),
+    # ---- seed release by a crack-path competition (food/avocado_materials.py, 2026-12-08; docs/SIM_FRAMEWORK_PLAN.md A)
+    "interface_strength_unripe": ("kPa", 600.0, "ILLUSTRATIVE",
+                                  "tau_hi of the interface's own softening (hypothesis B): the unripe seed-flesh "
+                                  "interface is stronger than the unripe flesh (275 kPa at stage 1), so the crack runs "
+                                  "into the flesh (kitchen experience: unripe flesh clings); GAP: no interface strength "
+                                  "found (searched 2026-12-04)"),
+    "interface_strength_ripe": ("kPa", 4.0, "ILLUSTRATIVE",
+                                "tau_lo: the ripe interface, near the former power law's value at stage 4 (4.2 kPa), "
+                                "far below the ripe flesh (30 kPa): ripe fruit releases cleanly"),
+    "interface_softening_stage": ("1..5", 2.2, "ILLUSTRATIVE",
+                                  "s_tau, midpoint of the interface's loss of strength; with tau_hi, tau_lo and the "
+                                  "width it puts the clean-release transition (50 %) near stage 2.9, i.e. near the "
+                                  "former clean_twist_stage 2.8: chosen to encode kitchen experience, not derived"),
+    "interface_softening_width": ("stage", 0.3, "ILLUSTRATIVE", "w, logistic width of the interface's softening"),
+    "interface_strength_factor": ("1", ("lognormal", 1.0, 1.35), "ILLUSTRATIVE",
+                                  "per-fruit factor U_si on the interface strength (log sd 0.30, the causal model's "
+                                  "sigma_U prior median); shared by twist, quarters and spoon of one fruit"),
+    "flesh_strength_factor": ("1", ("lognormal", 1.0, 1.2214), "ILLUSTRATIVE",
+                              "per-fruit factor U_f on the flesh shear strength (log sd 0.20, as the causal model's "
+                              "toughness factor); with U_si it makes p_clean a smooth function of ripeness"),
+    "crack_kappa_twist": ("1", 1.0, "ILLUSTRATIVE",
+                          "kappa of the strength competition under torsion: the crack runs along the interface iff "
+                          "tau_si U_si < kappa tau_f U_f (strength form; torsion shears interface and adjacent flesh "
+                          "alike)"),
+    "crack_kappa_peel_front": ("1", 2.0, "ILLUSTRATIVE",
+                               "extra factor favouring the interface when a quarter is rolled off or the spoon levers "
+                               "the seed: peel-front loading, closer to mode I at the interface; >= 1 makes a quarter "
+                               "tear no more often than a twisted half"),
+    "spoon_rim_gouge": ("1", 0.15, "ILLUSTRATIVE",
+                        "chance that the spoon takes a little flesh at the cavity rim by handling, whatever the crack "
+                        "path (the former rule's floor)"),
     "testa_remnant_fraction": ("1", ("uniform", 0.4, 1.0), "ILLUSTRATIVE",
                                "share of the seed coat left in the cavity when the testa adheres to the flesh (cs42)"),
     "knife_blade_thickness": ("mm", 1.6, "TYPICAL", "chef's knife spine 2-2.5 mm, edge region ~1-2 mm"),
@@ -1316,7 +1348,8 @@ def draw(spec, rng):
 
 # entries added after instances were built: drawn from a second random stream per instance (sample), so the
 # earlier draws -- and the built assets -- stay the same
-EXT_DRAW = {"egg": ("lay_SG", "hu_fresh", "yi_fresh", "ph_fresh", "ageing_rate_factor")}
+EXT_DRAW = {"egg": ("lay_SG", "hu_fresh", "yi_fresh", "ph_fresh", "ageing_rate_factor"),
+            "avocado": ("interface_strength_factor", "flesh_strength_factor")}
 
 
 def sample(kind, seed):

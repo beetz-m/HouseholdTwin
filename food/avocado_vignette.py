@@ -13,8 +13,9 @@ Uses of these steps in the report's scenario:
 Every new constant is in VIGNETTE_PARAMS = {key: (value, unit, status, note)}. Statuses: DERIVED (follows from the
 register's laws or the twin's geometry) or ILLUSTRATIVE (an assumption chosen to give the qualitative behaviour; no
 measurement held). Nothing here is SOURCED. The register's laws used (food/avocado_process.py): flesh_toughness,
-seed_adhesion, flesh_shear_strength, p_clean_twist, seed_interface, plane_profile, cut_round_seed; they are
-themselves ILLUSTRATIVE scalings of the SOURCED flesh modulus (farinas2021) over the SOURCED stage chart.
+flesh_shear_strength, seed_interface, plane_profile, cut_round_seed; the material functions and the seed-release
+crack-path competition come from food/avocado_materials.py. They are ILLUSTRATIVE scalings of the SOURCED flesh
+modulus (farinas2021) over the SOURCED stage chart, and an ILLUSTRATIVE interface-softening process.
 
 Stage convention: the Avocados Australia 1..5 scale. "Overripe" here means the top of stage 5 and beyond
 (stage >= ~4.7; values above 5 are accepted as "past the ripe window" and only the logistic laws below keep
@@ -25,8 +26,9 @@ import math
 
 import numpy as np
 
+from . import avocado_materials as MAT
 from .avocado_process import (CutPlane, ProcessOutcome, cut_round_seed, flesh_shear_strength, flesh_toughness,
-                              p_clean_twist, plane_profile, seed_adhesion, seed_interface)
+                              plane_profile, seed_interface)
 
 VIGNETTE_PARAMS = {
     # ---- quartering / lifting quarters off the seed
@@ -39,7 +41,8 @@ VIGNETTE_PARAMS = {
                                   "the peak; with the area fraction the quarter needs ~1/4 of the twist's interface "
                                   "torque"),
     "quarter_clean_shift": (0.3, "stage", "ILLUSTRATIVE",
-                            "a quarter releases cleanly at a slightly lower stage than a twisted half: "
+                            "HYPOTHESIS A ONLY (the twin uses the crack-path competition with crack_kappa_peel_front "
+                            "since 2026-12-08): a quarter releases cleanly at a slightly lower stage than a twisted half: "
                             "p_clean_quarter(s) = p_clean_twist(s + shift); 0 = no difference (see pull_quarter)"),
     "quarter_chunks_max": (2, "1", "ILLUSTRATIVE",
                            "torn quarter: 1..2 flesh chunks stay on the seed (twist_apart: 1..3 over half the seed)"),
@@ -180,20 +183,22 @@ def quarter_bridge_torque(avo, plane, stage, covered_deg=(360.0, 360.0), k=0):
         uncut = (rel > math.radians(cov)) & border
         J = np.sum((rs[uncut] ** 3 - rd[uncut] ** 3) / 3.0) * (2 * np.pi / len(psi))
         T += flesh_shear_strength(stage) * J
-    return float(T)
+    return float(T) * (1.0 if MAT.RELEASE_LAW == "logistic_A" else MAT.factors(avo)[1])
 
 
 # %% b) lift a quarter off the seed
 def p_clean_quarter(stage):
-    return p_clean_twist(stage + P("quarter_clean_shift"))
+    """DERIVED probability of a clean quarter over the per-fruit factors (peel-front loading); not a law."""
+    if MAT.RELEASE_LAW == "logistic_A":
+        return float(MAT.p_clean_A(stage + P("quarter_clean_shift")))
+    return float(MAT.p_clean(stage, "peel_front"))
 
 
 def pull_quarter(avo, rng, stage, k, T_max=1.0, F_max=20.0, removed=(), plane=None, covered_deg=(360.0, 360.0)):
     """Lift quarter k (0..3) off the seed after quarter_cut.
 
     Mechanics. A twisted half releases half the seed surface A (seed_interface) at the mean arm r with
-    T_twist = T_bridge + tau A r, tau = seed_adhesion (clean) or min(flesh shear strength, 1.5 x seed adhesion)
-    (torn), exactly as twist_apart. A quarter's contact is half of that half-surface (DERIVED: the second cut is a
+    T_twist = T_bridge + tau A r, tau = the strength along the crack path (avocado_materials.crack), as twist_apart. A quarter's contact is half of that half-surface (DERIVED: the second cut is a
     perpendicular plane through the long axis), and it is rolled off the seed from its free cut edge, so the
     interface fails at a peel front: quarter_peel_front_factor (ILLUSTRATIVE, 0.5) of the contact carries the peak.
     T_needed = T_bridge_q + tau (A/2) r x 0.5 ~ T_twist_interface / 4; F_needed = T_needed / r (the lifting force at
@@ -206,8 +211,10 @@ def pull_quarter(avo, rng, stage, k, T_max=1.0, F_max=20.0, removed=(), plane=No
     on both edges of the quarter, so the crack starts at the interface instead of being initiated in the flesh by
     torsion; and the peel-front loading is closer to mode I at the interface than the twist's combined shear in the
     flesh beside the seed. Against it: a quarter's flesh is less supported at its edges (thin wedge), which matters
-    for very soft flesh, where p_clean is ~1 anyway. Net: a small shift of the transition, quarter_clean_shift
-    (ILLUSTRATIVE 0.3 stage; set 0 for the neutral assumption).
+    for very soft flesh, where p_clean is ~1 anyway. Since 2026-12-08 the outcome follows from the competition
+    (avocado_materials.release, loading 'peel_front': the interface is favoured by crack_kappa_peel_front, ILLUSTRATIVE
+    2), with the same per-fruit factors as the fruit's twist; quarter_clean_shift is used only by the hypothesis-A
+    world.
 
     The seed stays on the quarters not yet lifted: when k is the last quarter (removed holds the other three), it
     comes off with the seed in it (outcome 'seed_in_quarter'; remove the seed with remove_seed afterwards).
@@ -228,9 +235,8 @@ def pull_quarter(avo, rng, stage, k, T_max=1.0, F_max=20.0, removed=(), plane=No
                               dict(quarter=k, flesh_lost_ml=0.0, torn_chunks=[]),
                               [f"quarter {k} is the last: it holds the seed"])
     T_bridge = quarter_bridge_torque(avo, plane, stage, covered_deg, k) if plane is not None else 0.0
-    pc = p_clean_quarter(stage)
-    clean = rng.random() < pc
-    tau = seed_adhesion(stage) if clean else min(flesh_shear_strength(stage), 1.5 * seed_adhesion(stage))
+    rel = MAT.release(avo, stage, rng, "peel_front", quarter_shift=P("quarter_clean_shift"))
+    clean, tau, pc = rel["clean"], rel["tau"], rel["p_clean"]
     A_q = A * P("quarter_interface_fraction")
     T_if = tau * A_q * r * P("quarter_peel_front_factor")
     T_need = T_bridge + T_if
@@ -238,7 +244,7 @@ def pull_quarter(avo, rng, stage, k, T_max=1.0, F_max=20.0, removed=(), plane=No
     noise = rng.normal(0, 0.05)
     truth = dict(quarter=k, T_needed_Nm=T_need, F_needed_N=F_need, T_bridge_Nm=T_bridge,
                  T_twist_interface_Nm=tau * A * r, p_clean=pc, interface="seed-flesh" if clean else "flesh",
-                 seed_adhesion_kPa=seed_adhesion(stage) / 1e3)
+                 seed_adhesion_kPa=rel["tau_si"] / 1e3, path_strength_kPa=tau / 1e3, release_law=rel["law"])
     if T_need > T_max or F_need > F_max:
         measured.update(T_peak_Nm=float(min(T_need, T_max)), F_peak_N=float(min(F_need, F_max)),
                         flesh_on_seed_visible=False, seed_held_by=remaining + [k])
@@ -361,14 +367,14 @@ def pit_quarter(avo, rng, stage, F_max=25.0):
     'stuck'. Added 2026-12-04 with the L3 action PitQuarter (user decision: the quartering route must remove the
     seed before the quarters are served). Seed-coat sheets on the quarter's cavity wall are not modelled."""
     A, r = seed_interface(avo)
-    tau = seed_adhesion(stage)
-    pc = p_clean_twist(stage)
+    sp = MAT.spoon_release(avo, stage, rng)                 # crack path under the lever and gouge (remove_seed's law)
+    tau = sp["tau"]
     F_need = 0.3 * tau * A / 2
     measured = dict(F_peak_N=float(min(F_need, F_max) * (1 + rng.normal(0, 0.08))))
     truth = dict(F_needed_N=F_need, seed_adhesion_kPa=tau / 1e3)
     if F_need > F_max:
         return ProcessOutcome("pit_quarter", False, "stuck", measured, truth, ["seed does not lift within the force limit"])
-    gouge = rng.random() < 0.15 + 0.6 * (1 - pc)
+    gouge = sp["gouge"]
     truth["gouges"] = ([dict(radii_mm=[float(rng.uniform(4, 8)), float(rng.uniform(3, 6)), float(rng.uniform(2, 3))])]
                        if gouge else [])
     return ProcessOutcome("pit_quarter", True, "pitted_gouged" if gouge else "pitted", measured, truth,

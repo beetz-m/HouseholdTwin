@@ -200,6 +200,20 @@ def squeeze_rel_sd_at(instrument, F_N, k_pred):
     return np.hypot(_p(inst["sigma_F"]) / F_N, _p(inst["sigma_d"]) * k / F_N)
 
 
+def squeeze_log_sd(instrument, F_N, k_N_per_mm):
+    """Log sd of a stiffness reading (multiplicative noise): sqrt(ln(1 + rel^2)) with rel = squeeze_rel_sd at the
+    true stiffness, so the reading's coefficient of variation is the instrument's relative error (vectorised)."""
+    k = np.asarray(k_N_per_mm, float)
+    rel = squeeze_rel_sd_at(instrument, F_N, k)
+    return np.sqrt(np.log1p(rel ** 2))
+
+
+def squeeze_reading(instrument, F_N, k_true, rng):
+    """A stiffness reading k = F / d: lognormal around the true stiffness (median k_true), never <= 0. Replaced the
+    Gaussian relative error k (1 + N(0, rel)) on 2026-12-08, which read k <= 0 for a 1 N hand press (rel > ~0.3)."""
+    return float(k_true) * math.exp(rng.normal(0.0, float(squeeze_log_sd(instrument, F_N, k_true))))
+
+
 def grip_force(instrument, safe_N):
     """The grip force per contact the robot applies to a fruit: the strongest its belief says will not bruise, within
     the device's range (a device that cannot grip that gently grips at its minimum, and may bruise)."""

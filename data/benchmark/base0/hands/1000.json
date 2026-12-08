@@ -1,0 +1,7 @@
+{
+ "seed": 1000,
+ "robot": "hands",
+ "error": "RuntimeError: the KnowRob worker did not start (cram/knowrob_worker.py)",
+ "trace": "Traceback (most recent call last):\n  File \"/home/mbeetz/Documents/HouseholdTwin-base0/cram/vignette_bench.py\", line 171, in bench\n    VR.run(k)\n  File \"/home/mbeetz/Documents/HouseholdTwin-base0/cram/avocado_vignette_run.py\", line 253, in run\n    worth = {DES.local(r[1]) for r in DES.ask_worthy_query().resolve(kr, \"which request variables to ask about\")}\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mbeetz/Documents/HouseholdTwin-base0/cram/avocado_designators.py\", line 142, in resolve\n    return kr.ask(self.query(), why)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mbeetz/Documents/HouseholdTwin-base0/cram/avocado_designators.py\", line 117, in ask\n    p = self._worker()\n        ^^^^^^^^^^^^^^\n  File \"/home/mbeetz/Documents/HouseholdTwin-base0/cram/avocado_designators.py\", line 98, in _worker\n    raise RuntimeError(\"the KnowRob worker did not start (cram/knowrob_worker.py)\")\nRuntimeError: the KnowRob worker did not start (cram/knowrob_worker.py)\n",
+ "seconds": 2.2
+}

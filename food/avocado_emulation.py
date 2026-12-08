@@ -74,7 +74,7 @@ def bridge_torque(th, s, g, covered_deg):
 
 
 def twist_torque(th, s, tau, g, branch, covered_deg=360.0, quarter=False):
-    t_eff = tau if branch == "clean" else np.minimum(M.shear(th, s), 1.5 * tau)
+    t_eff = tau if branch == "clean" else M.torn_strength(th, s, tau, quarter)
     if quarter:
         return t_eff * (g.A / 2) * g.r * _E("quarter_peel_front")
     return t_eff * g.A * g.r + bridge_torque(th, s, g, covered_deg)
@@ -165,7 +165,7 @@ class HiddenFruit:
             q = token == "LiftQuarter"
             if q and a.get("k", 1) == 4:
                 return "seed in quarter", dict(seed_in_quarter=True)
-            pc = float(M.p_clean(th, s + (_E("quarter_clean_shift") if q else 0.0), tau))
+            pc = float(M.p_clean(th, s, tau, quarter=q))
             clean = r.random() < pc
             T = float(twist_torque(th, s, tau, g, "clean" if clean else "torn", a.get("covered_deg", 360.0), q))
             Tm = a.get("T_max_Nm", 1.0 if q else 1.5)
@@ -176,7 +176,7 @@ class HiddenFruit:
         if token == "RemoveSeed":
             method = a.get("method", "spoon")
             if method == "spoon":
-                Fs = float(np.exp(th["lnksp"]) * tau * g.A)
+                Fs = float(np.exp(th["lnksp"]) * M.spoon_tau(th, s, tau) * g.A)
                 if r.random() < float(soft_over(Fs, a.get("F_max_N", 25.0))):
                     return "stuck", dict(stuck=True)
                 obs = dict(stuck=False, F_peak=self._lognoise(Fs, M.SIG["force"]))
@@ -185,17 +185,17 @@ class HiddenFruit:
                 if r.random() < float(soft_over(Tn, a.get("T_max_Nm", 1.0))):
                     return "stuck", dict(stuck=True)
                 obs = dict(stuck=False, T_peak=self._lognoise(Tn, M.SIG["torque"]), strike=True)
-            pg = _E("gouge_base") + _E("gouge_slope") * (1 - float(M.p_clean(th, s, tau)))
+            pg = float(M.p_gouge(th, s, tau, _E("gouge_base"), _E("gouge_slope")))
             gouge = r.random() < pg
             testa = self.coat == "flesh"
             self.testa_left = testa
             obs.update(testa_visible=self._seen(testa), gouge_visible=self._seen(gouge))
             return "out" + ("+testa" if testa else "") + ("+gouge" if gouge else ""), obs
         if token == "PitQuarter":
-            Fs = float(np.exp(th["lnksp"]) * tau * g.A / 2)
+            Fs = float(np.exp(th["lnksp"]) * M.spoon_tau(th, s, tau) * g.A / 2)
             if r.random() < float(soft_over(Fs, a.get("F_max_N", 25.0))):
                 return "stuck", dict(stuck=True)
-            pg = _E("gouge_base") + _E("gouge_slope") * (1 - float(M.p_clean(th, s, tau)))
+            pg = float(M.p_gouge(th, s, tau, _E("gouge_base"), _E("gouge_slope")))
             gouge = r.random() < pg
             return ("out+gouge" if gouge else "out"), dict(stuck=False, F_peak=self._lognoise(Fs, M.SIG["force"]),
                                                            gouge_visible=self._seen(gouge))
@@ -292,7 +292,7 @@ class FruitBelief:
             q = token == "LiftQuarter"
             if not obs.get("seed_in_quarter"):
                 tau = tau_of(T, s, uz)
-                pc = M.p_clean(T, s + (_E("quarter_clean_shift") if q else 0.0), tau)
+                pc = M.p_clean(T, s, tau, quarter=q)
                 Tm = args.get("T_max_Nm", 1.0 if q else 1.5)
                 tot = 0.0
                 for br, pb in (("clean", pc), ("torn", 1 - pc)):
@@ -307,14 +307,14 @@ class FruitBelief:
         elif token == "RemoveSeed":
             tau = tau_of(T, s, uz)
             if args.get("method", "spoon") == "spoon":
-                load, lim, key, sd = np.exp(T["lnksp"]) * tau * g.A, args.get("F_max_N", 25.0), "F_peak", sig["force"]
+                load, lim, key, sd = np.exp(T["lnksp"]) * M.spoon_tau(T, s, tau) * g.A, args.get("F_max_N", 25.0), "F_peak", sig["force"]
             else:
                 load, lim, key, sd = tau * g.A * g.r, args.get("T_max_Nm", 1.0), "T_peak", sig["torque"]
             p = soft_over(load, lim)
             if obs["stuck"]:
                 self.hT *= p
             else:
-                pg = _E("gouge_base") + _E("gouge_slope") * (1 - M.p_clean(T, s, tau))
+                pg = M.p_gouge(T, s, tau, _E("gouge_base"), _E("gouge_slope"))
                 gv = obs["gouge_visible"]
                 pgs = pg * ((1 - sig["perc"]) if gv else sig["perc"]) + (1 - pg) * (sig["perc"] if gv else 1 - sig["perc"])
                 self.hT *= (1 - p) * M.lognorm_pdf(obs[key], np.log(load), sd) * pgs
@@ -322,12 +322,12 @@ class FruitBelief:
                 self.cf *= np.array([(1 - sig["perc"]) if tv else sig["perc"], sig["perc"] if tv else 1 - sig["perc"]])
         elif token == "PitQuarter":
             tau = tau_of(T, s, uz)
-            load = np.exp(T["lnksp"]) * tau * g.A / 2
+            load = np.exp(T["lnksp"]) * M.spoon_tau(T, s, tau) * g.A / 2
             p = soft_over(load, args.get("F_max_N", 25.0))
             if obs["stuck"]:
                 self.hT *= p
             else:
-                pg = _E("gouge_base") + _E("gouge_slope") * (1 - M.p_clean(T, s, tau))
+                pg = M.p_gouge(T, s, tau, _E("gouge_base"), _E("gouge_slope"))
                 gv = obs["gouge_visible"]
                 pgs = pg * ((1 - sig["perc"]) if gv else sig["perc"]) + (1 - pg) * (sig["perc"] if gv else 1 - sig["perc"])
                 self.hT *= (1 - p) * M.lognorm_pdf(obs["F_peak"], np.log(load), sig["force"]) * pgs
@@ -388,7 +388,7 @@ class FruitBelief:
                 P = {"seed in quarter": np.ones(len(w))}
             else:
                 tau = tau_of(T, s, uz)
-                pc = M.p_clean(T, s + (_E("quarter_clean_shift") if q else 0.0), tau)
+                pc = M.p_clean(T, s, tau, quarter=q)
                 Tm = a.get("T_max_Nm", 1.0 if q else 1.5)
                 stc = soft_over(twist_torque(T, s, tau, g, "clean", a.get("covered_deg", 360.0), q), Tm)
                 stt = soft_over(twist_torque(T, s, tau, g, "torn", a.get("covered_deg", 360.0), q), Tm)
@@ -396,17 +396,17 @@ class FruitBelief:
                      "stuck": Es(EuT(pc * stc + (1 - pc) * stt))}
         elif token == "RemoveSeed":
             tau = tau_of(T, s, uz)
-            load = np.exp(T["lnksp"]) * tau * g.A if a.get("method", "spoon") == "spoon" else tau * g.A * g.r
+            load = np.exp(T["lnksp"]) * M.spoon_tau(T, s, tau) * g.A if a.get("method", "spoon") == "spoon" else tau * g.A * g.r
             lim = a.get("F_max_N", 25.0) if a.get("method", "spoon") == "spoon" else a.get("T_max_Nm", 1.0)
             pst = soft_over(load, lim)
-            pg = _E("gouge_base") + _E("gouge_slope") * (1 - M.p_clean(T, s, tau))
+            pg = M.p_gouge(T, s, tau, _E("gouge_base"), _E("gouge_slope"))
             out_g, out_ng, stuck = Es(EuT((1 - pst) * pg)), Es(EuT((1 - pst) * (1 - pg))), Es(EuT(pst))
             P = {"out": out_ng * (1 - pfl), "out+gouge": out_g * (1 - pfl), "out+testa": out_ng * pfl,
                  "out+testa+gouge": out_g * pfl, "stuck": stuck}
         elif token == "PitQuarter":
             tau = tau_of(T, s, uz)
-            pst = soft_over(np.exp(T["lnksp"]) * tau * g.A / 2, a.get("F_max_N", 25.0))
-            pg = _E("gouge_base") + _E("gouge_slope") * (1 - M.p_clean(T, s, tau))
+            pst = soft_over(np.exp(T["lnksp"]) * M.spoon_tau(T, s, tau) * g.A / 2, a.get("F_max_N", 25.0))
+            pg = M.p_gouge(T, s, tau, _E("gouge_base"), _E("gouge_slope"))
             P = {"out": Es(EuT((1 - pst) * (1 - pg))), "out+gouge": Es(EuT((1 - pst) * pg)), "stuck": Es(EuT(pst))}
         elif token == "PeelSeedCoat":
             ps = _E("peel_coat_success")
@@ -485,7 +485,7 @@ class FruitBelief:
                             caps_Nm={"SeedFleshBond:b": float(twist_torque(th, s, tau, self.g, "clean" if clean else "torn")),
                                      "SeedFleshBond:a": float(tau * self.g.A * self.g.r * 1.5),
                                      "QuarterSeedBond": float(twist_torque(th, s, tau, self.g, "clean", quarter=True))},
-                            spoon_force_cap_N=float(np.exp(th["lnksp"]) * tau * self.g.A)))
+                            spoon_force_cap_N=float(np.exp(th["lnksp"]) * M.spoon_tau(th, s, tau) * self.g.A)))
         return out
 
 

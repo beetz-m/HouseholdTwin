@@ -5,9 +5,12 @@ statements are scored by the expected Brier score against the true probabilities
 so every route's outcome is observable, also for fruit the robot would decline), as a skill score against the base
 rate of the test fruit.
 
-Test M (misspecified twin). The robot's model (food/avocado_process laws, register values) is fixed. The world draws
-fruit from the same register but runs the halving and quartering laws with perturbed constants of the two ILLUSTRATIVE
-seed-interface entries (clean_twist_stage, seed_adhesion_unripe). Arms on the same 200 test fruit:
+Test M (misspecified twin). The robot's model (food/avocado_process laws over food/avocado_materials, register values)
+is fixed. The world draws fruit from the same register but runs the halving and quartering laws with perturbed
+constants of the ILLUSTRATIVE interface entries (late / early release: the interface softens 0.6 stage later / earlier
+and its ripe strength is x1.5 / /1.5), or with a different law: 'logistic_A' runs the twin's former laws (hypothesis A:
+power-law interface, an independent logistic draw of clean/torn at clean_twist_stage, torn strength min(tau_f,
+1.5 tau_i); phase A of docs/SIM_FRAMEWORK_PLAN.md, 2026-12-08). Arms on the same 200 test fruit:
     model       the robot's imagined probabilities over its belief (as cram/avocado_vignette_run p_halving /
                 p_quartering, same sample sizes)
     model+cal   the model's probabilities recalibrated (Platt: logistic regression on logit p) on N labelled fruit
@@ -50,8 +53,9 @@ OUT = ROOT / "data" / "p1"
 
 WORLDS = {
     "nominal": {},
-    "late_release": {"clean_twist_stage": 3.4, "seed_adhesion_unripe": 30.0},   # releases later, clings harder
-    "early_release": {"clean_twist_stage": 2.2, "seed_adhesion_unripe": 13.3},  # releases earlier, clings less
+    "late_release": {"interface_softening_stage": 2.8, "interface_strength_ripe": 6.0},    # releases later, clings harder
+    "early_release": {"interface_softening_stage": 1.6, "interface_strength_ripe": 2.67},  # earlier, clings less
+    "logistic_A": {"_release_law": "logistic_A"},     # the former laws (hypothesis A) at their register values
 }
 EVENTS = ["halve_stuck", "halve_torn", "quarter_stuck", "quarter_torn"]
 N_HALVE, N_QUARTER, N_TRUTH = 120, 80, 240
@@ -59,12 +63,16 @@ N_HALVE, N_QUARTER, N_TRUTH = 120, 80, 240
 
 @contextlib.contextmanager
 def world_laws(patch):
+    from food import avocado_materials as MAT
     from food import params as PR
+    patch = dict(patch)
+    law = patch.pop("_release_law", "competition")
     old = {k: PR.AVOCADO[k] for k in patch}
     try:
         for k, v in patch.items():
             PR.AVOCADO[k] = (old[k][0], v) + tuple(old[k][2:])
-        yield
+        with MAT.release_law(law):
+            yield
     finally:
         PR.AVOCADO.update(old)
 
@@ -124,14 +132,14 @@ def outcomes(avo, stage, limits, rng, n_h, n_q):
 def true_squeeze(hp, force, inst, rng):
     """The fruit's response to a press (as cram/avocado_pr2_demo.TrueAvocado.squeeze)."""
     from food import avocado_belief as AB
-    from food.end_effector import bruise_force, squeeze_rel_sd
+    from food.end_effector import bruise_force, squeeze_reading
     P = {k: np.array([float(hp[k])]) for k in AB.RANDOM}
     P["bruised"] = np.array([False])
     P["testa_flesh"] = np.array([hp["testa_adheres_to"] == "flesh"])
     D = AB.derived(P)
     k0 = float(D["squeeze_k_N_per_mm"][0])
     bf = float(bruise_force(D["penetrometer_N"], D["flesh_E_MPa"], P["diameter_D"], inst)[0])
-    return k0 * (1 + rng.normal(0, squeeze_rel_sd(inst, force, k0))), force > bf
+    return squeeze_reading(inst, force, k0, rng), force > bf
 
 
 def limits_of(node, design):

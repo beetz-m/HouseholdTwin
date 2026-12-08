@@ -61,8 +61,9 @@ LAWS = [
     ("law_ripening", "the ripeness stage advances at each fruit's own rate (x Q10 per 10 C); flesh modulus and "
      "penetrometer force fall with it (avocado_lifetime, avo_au_stages)", ["ripeness_stage"],
      ["spoiled", "torn", "gouge"], ["mesocarp"]),
-    ("law_adhesion", "seed-flesh adhesion = 20 kPa x (E / E_unripe)^0.7; the halves separate cleanly with P = "
-     "logistic(stage - 2.8) (avocado_process; ILLUSTRATIVE)", ["ripeness_stage", "seed_adhesion"], ["torn"], ["endocarp", "flesh_inner"]),
+    ("law_adhesion", "the seed-flesh interface softens by its own process (600 -> 4 kPa, midpoint stage 2.2); the "
+     "crack runs along the interface when it is weaker than the flesh (strength competition with the fruit's own "
+     "factors), else into the flesh, which stays on the seed (avocado_materials; ILLUSTRATIVE)", ["ripeness_stage", "seed_adhesion"], ["torn"], ["endocarp", "flesh_inner"]),
     ("law_bruise", "a squeeze bruises when its force exceeds 0.6 x the penetrometer force of the stage (hia2018)",
      ["ripeness_stage"], ["bruise"], ["mesocarp"]),
     ("law_cut", "cutting force = skin resistance x skin thickness + flesh toughness(stage) x depth; the blade stops on "

@@ -46,7 +46,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from food import avocado_process as PRC  # noqa: E402
+from food import avocado_process as PRC
+from food import avocado_materials as MAT  # noqa: E402
 from food import avocado_vignette as V  # noqa: E402
 from food import end_effector as EE  # noqa: E402
 from food import params as PR  # noqa: E402
@@ -446,15 +447,17 @@ def bond_capacity(inst, kind, covered_deg=360.0, branch="clean"):
     """Torque and force capacity of a bond from the process laws (ILLUSTRATIVE scalings of SOURCED moduli)."""
     avo, st = inst.avo, inst.stage
     Aint, r = PRC.seed_interface(avo)
-    adh = PRC.seed_adhesion(st)
-    tau = adh if branch == "clean" else min(PRC.flesh_shear_strength(st), 1.5 * adh)
+    U_si, U_f = MAT.factors(avo)
+    tw = MAT.crack(st, U_si, U_f, "twist")                 # the fruit's crack path under torsion (avocado_materials)
+    tau = tw["tau"]
     if kind == "SeedFleshBond:b":                          # the interface a twist breaks (half_b releases)
         T = tau * Aint * r
-        law = "avocado_process.twist_apart: tau A r, tau = seed_adhesion (clean) | min(shear, 1.5 adhesion) (torn)"
+        law = ("avocado_process.twist_apart: tau A r, tau = min(tau_si U_si, kappa tau_f U_f) along the crack path "
+               "(avocado_materials.crack)")
     elif kind == "SeedFleshBond:a":                        # half_a keeps the seed; lever capacity of the spoon
-        T = adh * Aint * r * (1 + SGT_PARAMS["seed_side_asymmetry"][0])
-        F = 0.3 * adh * Aint                               # avocado_process.remove_seed, spoon: F_need = 0.3 tau A
-        return T, F, "avocado_process.remove_seed (spoon F = 0.3 tau A; knife twist T = tau A r) x side asymmetry"
+        T = tau * Aint * r * (1 + SGT_PARAMS["seed_side_asymmetry"][0])
+        F = 0.3 * MAT.crack(st, U_si, U_f, "peel_front")["tau"] * Aint   # remove_seed, spoon: F = 0.3 tau A
+        return T, F, "avocado_process.remove_seed (spoon F = 0.3 tau A, peel front; knife twist T = tau A r) x side asymmetry"
     elif kind == "BridgeBond":
         T = PRC.bridge_torque_capacity(avo, inst.plane, st, covered_deg)
         law = "avocado_process.bridge_torque_capacity (flesh shear strength x polar moment of the uncut arc)"
@@ -772,7 +775,7 @@ def build_state(inst, S, ts: TemplateState | None = None, with_compound=True):
             key = "SeedFleshBond:b" if b1 == "HalfB" else "SeedFleshBond:a"
         branch = "clean"
         if key == "SeedFleshBond:b":                       # hidden truth: does the flesh release at the seed?
-            branch = "clean" if np.random.default_rng(inst.avo.seed).random() < PRC.p_clean_twist(inst.stage) else "torn"
+            branch = "clean" if MAT.crack(inst.stage, *MAT.factors(inst.avo), "twist")["path"] == "interface" else "torn"
         T, F, law = bond_capacity(inst, key, ts.covered_deg, branch)
         if key == "SeedFleshBond:b":
             T_b = T

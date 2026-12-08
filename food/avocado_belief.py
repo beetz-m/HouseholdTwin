@@ -193,12 +193,15 @@ class AvocadoBelief:
             lik = np.exp(ll - ll.max())
         elif k == "squeeze":                                  # gripper squeeze: stiffness at 4 N, model sd 20 %
             pred = Dv["squeeze_k_N_per_mm"]
-            if "instrument" in v:                             # the instrument's noise at each particle's own stiffness
-                from food.end_effector import squeeze_rel_sd_at
-                sd = pred * np.hypot(squeeze_rel_sd_at(v["instrument"], v.get("force_N", 4.0), pred), 0.2)
+            if "instrument" in v:                             # the instrument's noise at each particle's own stiffness:
+                from food.end_effector import squeeze_log_sd  # ln k ~ N(ln pred, sd(pred) (+) 0.2 model), lognormal as
+                sd = np.hypot(squeeze_log_sd(v["instrument"], v.get("force_N", 4.0), pred), 0.2)   # the reading
+                # normalised: the sd differs per particle, so 1/sd belongs to the likelihood (without it, stiff
+                # particles with a wide sd were favoured: the hands' unripe exam bias, KRR_AB_RESULTS 2026-12-08)
+                lik = np.exp(-0.5 * ((np.log(max(v["k"], 1e-9)) - np.log(pred)) / sd) ** 2) / sd
             else:                                             # legacy reading with a stated sd (tests, old records)
                 sd = math.hypot(v.get("sd", 0.1 * v["k"]), 0.2 * v["k"])
-            lik = np.exp(-0.5 * ((pred - v["k"]) / sd) ** 2)
+                lik = np.exp(-0.5 * ((pred - v["k"]) / sd) ** 2)
             f = v.get("force_N", 4.0)                         # transition: a hard squeeze bruises soft fruit
             from food.end_effector import bruise_force     # pressure-based, per instrument (TW-05)
             thr = bruise_force(Dv["penetrometer_N"], Dv["flesh_E_MPa"], P["diameter_D"], v.get("instrument", "thumb"))
@@ -216,23 +219,27 @@ class AvocadoBelief:
                 if v.get(kk) is not None:
                     lik *= np.exp(-0.5 * ((pr[kk] - v[kk]) / sd) ** 2)
         elif k == "twist":                                    # twist apart: clean / torn and the torque at separation
-            from . import avocado_process as PRC
-            st_ = P["ripeness_stage"]
-            pc = np.array([PRC.p_clean_twist(x) for x in st_])
+            from . import avocado_materials as MAT            # the material functions (one place); the belief does not
+            st_ = P["ripeness_stage"]                         # track the fruit's factors: P(clean) is the probability
+            pc = np.clip(MAT.p_clean(st_, "twist"), 1e-6, 1 - 1e-6)   # over them (DERIVED)
             lik = pc if v["clean"] else 1 - pc
             if v.get("T_Nm") is not None and v.get("full_cut", True) and v["clean"]:
                 A, r = seed_half_interface(P)
-                Tp = np.array([PRC.seed_adhesion(x) for x in st_]) * A * r
+                Tp = MAT.interface_strength(st_) * A * r     # median interface; the 30 % error absorbs the factor
                 lik = lik * np.exp(-0.5 * ((Tp - v["T_Nm"]) / (0.3 * v["T_Nm"])) ** 2)
         elif k == "seed_lift_force":                          # spoon lever force, model error 30 %
-            from . import avocado_process as PRC
+            from . import avocado_materials as MAT
             A, _ = seed_half_interface(P)
-            Fp = 0.3 * np.array([PRC.seed_adhesion(x) for x in P["ripeness_stage"]]) * A
+            st_ = P["ripeness_stage"]                         # the strength along the lever's crack path (median fruit)
+            tau = np.minimum(MAT.interface_strength(st_), MAT.kappa("peel_front") * MAT.flesh_shear_strength(st_))
+            Fp = 0.3 * tau * A
             lik = np.exp(-0.5 * ((Fp - v["F_N"]) / (0.3 * v["F_N"])) ** 2)
         elif k == "seed_twist_torque":                        # knife-twist torque releasing the seed, 30 % error
-            from . import avocado_process as PRC
+            from . import avocado_materials as MAT
             A, r = seed_half_interface(P)
-            Tp = np.array([PRC.seed_adhesion(x) for x in P["ripeness_stage"]]) * A * r
+            st_ = P["ripeness_stage"]
+            tau = np.minimum(MAT.interface_strength(st_), MAT.kappa("twist") * MAT.flesh_shear_strength(st_))
+            Tp = tau * A * r
             lik = np.exp(-0.5 * ((Tp - v["T_Nm"]) / (0.3 * v["T_Nm"])) ** 2)
         elif k == "testa_seen":                               # seed coat left in the cavity after pitting
             lik = np.where(P["testa_flesh"], 0.95 if v["seen"] else 0.05, 0.03 if v["seen"] else 0.97)
