@@ -105,6 +105,32 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
    - "Save this run" writes a recording; replay it at `http://127.0.0.1:8714/?scene=<name>`.
    - To stop the lab, kill the `avocado_lab.py` process and the viewer started on 8714 by PID.
 
+## SDT tab (since 2026-12-09)
+
+The lab page has a tab **SDT** (`http://127.0.0.1:<AVOCADO_PANEL_PORT>/#sdt`, default 8773): the avocado's SDT node
+and its layers, belief vs truth, the material laws over ripeness, the crack-path release of this fruit and its torque
+against the robot's twist limit, what the robot can expect, the run's route atoms, and what-if sliders
+(`cram/avocado_sdt_view.py`; laws from `food/avocado_materials.py`). It fills after "Detect the avocado"; the route
+atoms after the breakfast scenario. A what-if can be opened as a link: `#sdt?flesh_shear_ratio=0.04&stage=3`.
+
+Nothing extra to install. Check after starting the lab:
+```bash
+P=${AVOCADO_PANEL_PORT:-8773}
+curl -s -X POST localhost:$P/api/do -d '{"name":"detect"}'; sleep 20
+curl -s localhost:$P/api/sdt | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['layers'][0]['status'], d['fruit']['twist']['outcome'])"
+# -> detected clean   (the lab's instance avocado_4)
+```
+
+Without the robot lab (no ROS, no CRAMERA viewer; only `~/.virtualenvs/cramera-assist`): a preview of the tab with a
+stand-in kitchen (a real SDT node with squeezes, a register fruit as the truth):
+```bash
+cd ~/Documents/HouseholdTwin/cram
+PYTHONPATH=.. ~/.virtualenvs/cramera-assist/bin/python sdt_view_preview.py --seed 1006 --port 8790
+# open http://127.0.0.1:8790/#sdt   (the 3D view on the left stays empty)
+```
+Tests: `PYTHONPATH=.:cram ~/.virtualenvs/cramera-assist/bin/python -m pytest -q -p no:launch_testing -p no:launch_ros
+tests/test_sdt_view.py tests/test_avocado_materials.py` (10 pass).
+
 ## Avocado explorer (anatomy and KnowRob queries)
 
 `avocado_explorer/` explains what the avocado is made of and how its preparation works. Every fact is the answer to
