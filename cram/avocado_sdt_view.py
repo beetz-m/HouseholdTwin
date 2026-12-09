@@ -176,6 +176,22 @@ def _variables(k):
     return rows
 
 
+def felt_block(k):
+    """Predicted vs felt: each contact step's expectation (from the belief before it) and the measurement, with the
+    belief before and after (the node's monitoring records); and the robot's population belief about the release form."""
+    node = getattr(k, "node", None)
+    rows = [dict(step=m.step, expected=m.expected, measured=m.measured, verdict=m.verdict, before=m.belief_before,
+                 after=m.belief_after) for m in (node.monitoring if node else [])]
+    try:
+        import avocado_vignette_run as VR
+        p_pop = VR.population_energy_prior()
+        rf = VR.load_self_model().get("release_form") or {}
+    except Exception:                                  # noqa: BLE001 - the view works without the scenario module
+        p_pop, rf = None, {}
+    return dict(steps=rows, p_energy_population=p_pop, form_fruits=rf.get("fruits", 0),
+                form_history=rf.get("history", [])[-12:], p_energy_this_fruit=node.p_energy() if node else None)
+
+
 def run_block(k):
     node = getattr(k, "node", None)
     rv = getattr(k, "route_verdicts", None) or {}
@@ -207,7 +223,7 @@ def layers(k):
 
 def snapshot(k):
     return dict(layers=layers(k), constants=constants(), curves=curves(), fruit=fruit_block(k),
-                robot=robot_block(k), variables=_variables(k), run=run_block(k), label="SIMULATION")
+                robot=robot_block(k), variables=_variables(k), run=run_block(k), felt=felt_block(k), label="SIMULATION")
 
 
 def whatif(k, body):

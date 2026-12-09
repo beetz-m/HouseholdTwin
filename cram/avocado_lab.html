@@ -306,6 +306,14 @@ function sdtRender(host) {
       h("div", "cap", "Over the belief's stages and seed sizes and the fruit factors it does not know, at its twist limit; full cut, no bridge, no cut stall — an analytic slice of the route atoms below."));
     if (d.run && d.run.route_atoms && d.run.route_atoms.length) R.append(h("h3", "", "Route atoms of the run"), h("div", "cap", "Judged at decision time with the full simulation (cut, bridge, all routes); the slice above uses the current belief."), table(d.run.route_atoms, [["route", "Route"], ["atom", "Atom"], ["estimate", "Estimate", 1], ["bound", "Bound", 1], ["verdict", "Verdict"]]));
     box.append(R); }
+  if (d.felt) { const F = h("div", "card"), fe = d.felt;
+    F.append(h("h3", "", "Predicted vs felt (contact as measurement)"),
+      h("div", "cap", "Each contact step: what the robot expected from its belief before the step, what it measured, and the belief before → after."));
+    if (fe.steps.length) F.append(table(fe.steps, [["step", "Step"], ["expected", "Expected"], ["measured", "Felt / measured"], ["verdict", "Verdict"], ["after", "Belief after"]]));
+    else F.append(h("div", "empty", "No contact yet: squeeze, cut or twist the avocado."));
+    F.append(kv([["release form, this fruit", fe.p_energy_this_fruit == null ? "—" : `P(energy view) ${fe.p_energy_this_fruit.toFixed(2)}`],
+                 ["release form, all fruit so far", fe.p_energy_population == null ? "—" : `P(energy view) ${fe.p_energy_population.toFixed(2)} after ${fe.form_fruits} fruit`]]));
+    box.append(F); }
   const Wf = h("div", "card"); Wf.append(h("h3", "", "What if…"), h("div", "cap", "Moves constants of the laws, this fruit, or the robot's limit; recomputed with the same law functions. The running kitchen is not changed."));
   const set = (key) => (v) => { what.consts[key] = v; whatif(); };
   for (const c of d.constants) { const lo = c.value > 0 ? c.register / 4 : 0, hi = c.register * 4 || 1;
