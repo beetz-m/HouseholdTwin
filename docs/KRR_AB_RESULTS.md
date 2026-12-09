@@ -206,3 +206,68 @@ This also lowers the truth-read hybrid itself (exploratory 0.867, confirmatory 0
 benchmark: a simulation-based calibration of the belief (draw truth, generate readings with the twin's sensor models,
 compare posterior z, stratified by stage), separately for the exam and for the 48 h transition. Any fix is then judged
 on new seeds 1060-1089.
+
+## Phase A: materials and crack-path release, matA vs base0 (seeds 1000-1029, 2026-12-09)
+
+Exit-test comparison of docs/SIM_FRAMEWORK_PLAN.md phase A (criteria fixed before running). Decision mode, colour off,
+the rendered seed-coat look (the krr3vn configuration). **base0** = main at c8e7bf5 just before phase A, run on the same
+seeds (a first base0 run errored on every fruit: the worktree lacked the generated explorer KB; removed and rerun);
+**matA** = da5af90 (materials module, interface softening, crack-path competition, lognormal squeeze). Each arm is
+scored against the reference computed in its own world, so a change in S3 mixes changed decisions and a changed
+reference. krr3vr / krr3vn predate the per-fruit random streams and the squeeze fix (listed as the plan asks; base0 is
+the like-for-like baseline).
+
+| arm | robot-limits: S3 / unsafe / overcautious | oracle: S3 / unsafe / overcautious | routes halve / quarter / decline |
+|---|---|---|---|
+| hybrid krr3vr | 0.867 / 0 / 4 | - | 21 / 0 / 9 |
+| hybrid krr3vn | 0.867 / 0 / 4 | 0.867 / 0 / 4 | 21 / 0 / 9 |
+| hybrid base0 | 0.767 / 0 / 7 | 0.767 / 0 / 7 | 18 / 0 / 12 |
+| **hybrid matA** | **0.633 / 0 / 11** | **0.667 / 0 / 9** | 10 / 4 / 16 |
+| hands krr3vr | 0.267 / 0 / 10 | - | - |
+| hands krr3vn | 0.267 / 0 / 8 | 0.167 / 0 / 24 | 0 / 0 / 30 |
+| hands base0 | 0.167 / 0 / 13 | 0.167 / 0 / 24 | 0 / 4 / 26 |
+| **hands matA** | **0.433 / 0 / 4** | **0.333 / 0 / 17** | 0 / 0 / 30 |
+
+Belief at decision (all arms, |z| against the true stage):
+
+| arm | exam error | exam sd | final sd | abs(z) > 2 | waited fruit: error |
+|---|---|---|---|---|---|
+| hands base0 | -0.76 | 0.68 | 0.66 | 6/30 | -0.78 (30) |
+| hands matA | -0.09 | 0.91 | 0.87 | 0/30 | -0.07 (30) |
+| hybrid base0 | -0.08 | 0.40 | 0.28 | 8/30 | -0.55 (14) |
+| hybrid matA | -0.00 | 0.38 | 0.28 | 8/30 | -0.36 (25) |
+
+**Every changed decision, explained** (`tools/compare_arms.py`, `data/matA/compare_{hybrid,hands}.json`):
+
+Hybrid, 11 fruit:
+- *Declined after the wait, belief too unripe* (1006): the post-wait belief 3.34 for a fruit at 4.18; under the new laws
+  an unripe belief means P(stuck) 0.24 > 0.05 (base0 halved: the old laws had no torque cliff there). The same mechanism
+  declines 1002, 1005, 1015, 1026, which base0 also declined (for P(torn) there).
+- *Declined, belief spread over the transition* (1011, 1019, 1020): the belief is accurate (3.66, 3.53, 3.0) but its sd
+  0.36-0.40 reaches the steep torque rise near stage 3: P(stuck) 0.05-0.11 against the 0.05 bound. 1011 is undetermined
+  (estimate 0.053). 1020's reference also changed to decline.
+- *Quartered instead of halved, novelty hedge* (1003, 1016, 1022, 1023): "this one may be softer than any I have
+  handled" -> quarter. matA handles fewer fruit (more declines), so its softest handled stage stays lower and the hedge
+  fires more often. A knock-on effect of the declines, not a law.
+- *Reference changed, robot unchanged* (1008, 1009, 1028, stages 2.8-2.95): base0's reference halved (the old law tore
+  within the 0.6 bound), the new world's reference declines (stuck); the robot declined in both arms, now correctly.
+- No commitment was made in matA (no torn outcome left to surprise: torn halvings 4 % hybrid, 0 % hands in the nominal
+  world of `tools/p1_sim_tests.py misspec`).
+
+Hands, 18 fruit: matA declines every fruit (base0 quartered 4). The hands' twist limit (~0.07 N m) is below the
+torque of any crack path under the new laws, so every route is stuck; the reference agrees for 13 fruit (it declines
+too), hence S3 0.433. That is "decline everything" matching a stricter world, not a better robot. The belief changed
+for the better: with the lognormal, normalised squeeze likelihood the exam bias went -0.76 -> -0.09 and no belief is
+more than 2 sd off (6 before); the price is a wider belief (sd 0.68 -> 0.91), the honest information of a 50 % noisy
+hand squeeze.
+
+Reading against the exit test:
+- comparison done, S3 and routes reported beside krr3vr / krr3vn and base0, every changed decision explained: **met**
+  (the criterion asks for the report and the explanation, not for a better S3);
+- the hybrid loses 4 fruit against base0 (0.767 -> 0.633), all overcautious, none unsafe. Two causes are not phase A's
+  laws alone: the post-wait belief miscalibration (already in base0: 8/30 beyond 2 sd) now decides more routes because
+  the new stuck cliff is steep, and the novelty hedge follows from the declines. The recalibration (seeds 1060-1089)
+  addresses the first.
+- The decisive physical quantity is the flesh's strength (tau_f = 0.12 E, DERIVED, no avocado measurement): it sets the
+  torque of every flesh-path release and so the stuck cliff. A bench torsion test on halves (LAW_INVENTORY) would move
+  these results more than any other single measurement.

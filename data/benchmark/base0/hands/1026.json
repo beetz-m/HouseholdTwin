@@ -1,0 +1,227 @@
+{
+ "seed": 1026,
+ "robot": "hands",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "PARTLY",
+  "S4": "NOT REACHED",
+  "S5": "NOT REACHED",
+  "S6": "NOT REACHED",
+  "S7": "NOT REACHED",
+  "S8": "NOT REACHED",
+  "S9": "NOT REACHED",
+  "S10": "PARTLY"
+ },
+ "route": null,
+ "route_verdicts": {
+  "halve": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_halve",
+    "bound": 0.05,
+    "estimate": 0.625,
+    "lo": 0.5191046044229298,
+    "hi": 0.7229213146991007,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "false",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "8562673984dd",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 75,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.5191046044229298,
+      "hi": 0.7229213146991007,
+      "verdict": "false"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_halve",
+    "bound": 0.6,
+    "estimate": 0.08333333333333333,
+    "lo": 0.03637799090794546,
+    "hi": 0.15779112247760327,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "8562673984dd",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 10,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.03637799090794546,
+      "hi": 0.15779112247760327,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  },
+  "quarter": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_quarter",
+    "bound": 0.05,
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.02092453686022873,
+    "n": 240,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 2,
+    "belief_version": "8562673984dd",
+    "note": "sequential pooled, 2 look(s), last level 0.0125",
+    "history": [
+     {
+      "look": 1,
+      "k": 0,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.0,
+      "hi": 0.053302184115921726,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 0,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 0.0,
+      "hi": 0.02092453686022873,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_quarter",
+    "bound": 0.6,
+    "estimate": 0.7125,
+    "lo": 0.633878333526579,
+    "hi": 0.7829362942289398,
+    "n": 240,
+    "alpha": 0.05,
+    "verdict": "false",
+    "kind": "sampling",
+    "looks": 2,
+    "belief_version": "8562673984dd",
+    "note": "sequential pooled, 2 look(s), last level 0.0125",
+    "history": [
+     {
+      "look": 1,
+      "k": 57,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.584738096089059,
+      "hi": 0.8197781753887774,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 171,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 0.633878333526579,
+      "hi": 0.7829362942289398,
+      "verdict": "false"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  }
+ },
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 1.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.59; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
+ "decision_limits": {
+  "cut": 15.0,
+  "twist": 0.2215205588003038,
+  "spoon": 15.0
+ },
+ "truth": {
+  "stage": 3.5072769092130476,
+  "stage_at_decision": null,
+  "stage_at_exam": 2.489657990604358,
+  "p_halve": {
+   "torn": 0.04583333333333333,
+   "stuck": 0.0
+  },
+  "p_quarter": {
+   "torn": 0.07083333333333333,
+   "stuck": 0.0
+  },
+  "n_ref": 240,
+  "rule_route": "halve",
+  "oracle_limits": {
+   "cut": 15.0,
+   "twist": 0.4720122601928938,
+   "spoon": 15.0
+  },
+  "p_halve_oracle": {
+   "torn": 0.04583333333333333,
+   "stuck": 0.0
+  },
+  "p_quarter_oracle": {
+   "torn": 0.07083333333333333,
+   "stuck": 0.0
+  },
+  "rule_route_oracle": "halve",
+  "bruised": false,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": null,
+  "peel_n": null,
+  "peel_skin_left": null,
+  "peel_flesh_over": null
+ },
+ "belief": {
+  "stage_mean": 2.5265410801653037,
+  "stage_sd": 0.42897694259101954,
+  "stage_sd_exam": 0.4127127958150996,
+  "stage_q05": 1.0586776763292864,
+  "stage_q95": 2.343011362883616,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null,
+  "colour_looks": [],
+  "cavity_looks": null,
+  "tear_look": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": null,
+  "hedged": false
+ },
+ "grip_bruise": [],
+ "withheld": false,
+ "served": false,
+ "account": {
+  "bruise_named": false,
+  "bruise_hedged": false,
+  "skin_named": false,
+  "deviation_named": false
+ },
+ "seconds": 386.4
+}

@@ -1,0 +1,295 @@
+{
+ "seed": 1021,
+ "robot": "hybrid",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "SHOWN",
+  "S4": "PARTLY",
+  "S5": "PARTLY",
+  "S6": "PARTLY",
+  "S7": "PARTLY",
+  "S8": "SHOWN",
+  "S9": "PARTLY",
+  "S10": "PARTLY"
+ },
+ "route": "halve",
+ "route_verdicts": {
+  "halve": {
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_halve",
+    "bound": 0.6,
+    "estimate": 0.016666666666666666,
+    "lo": 0.0013974100163807331,
+    "hi": 0.0659816129942011,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "b04b4ceba15a",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 2,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.0013974100163807331,
+      "hi": 0.0659816129942011,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_halve",
+    "bound": 0.05,
+    "estimate": 0.03467741935483871,
+    "lo": 0.025932522965116656,
+    "hi": 0.04520624720011187,
+    "n": 3720,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 5,
+    "belief_version": "b04b4ceba15a",
+    "note": "sequential pooled, 5 look(s), last level 0.0015625",
+    "history": [
+     {
+      "look": 1,
+      "k": 7,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.020614247229635094,
+      "hi": 0.12557751829857397,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 11,
+      "n": 360,
+      "alpha": 0.0125,
+      "lo": 0.012482157532346137,
+      "hi": 0.061161854931083115,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 3,
+      "k": 28,
+      "n": 840,
+      "alpha": 0.00625,
+      "lo": 0.018785957019075875,
+      "hi": 0.054040382758525865,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 4,
+      "k": 68,
+      "n": 1800,
+      "alpha": 0.003125,
+      "lo": 0.025809365183192264,
+      "hi": 0.052990646440990136,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 5,
+      "k": 129,
+      "n": 3720,
+      "alpha": 0.0015625,
+      "lo": 0.025932522965116656,
+      "hi": 0.04520624720011187,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  },
+  "quarter": {
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_quarter",
+    "bound": 0.6,
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.053302184115921726,
+    "n": 80,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "b04b4ceba15a",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 0,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.0,
+      "hi": 0.053302184115921726,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_quarter",
+    "bound": 0.05,
+    "estimate": 0.045,
+    "lo": 0.029253081863627597,
+    "hi": 0.06554904587835275,
+    "n": 1200,
+    "alpha": 0.05,
+    "verdict": "undetermined",
+    "kind": "sampling",
+    "looks": 4,
+    "belief_version": "b04b4ceba15a",
+    "note": "sequential pooled, 4 look(s), last level 0.003125",
+    "history": [
+     {
+      "look": 1,
+      "k": 5,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.01720765338397774,
+      "hi": 0.15195825216557696,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 12,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 0.0214814758688444,
+      "hi": 0.0964508026643358,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 3,
+      "k": 22,
+      "n": 560,
+      "alpha": 0.00625,
+      "lo": 0.020379208054468086,
+      "hi": 0.06734712323782978,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 4,
+      "k": 54,
+      "n": 1200,
+      "alpha": 0.003125,
+      "lo": 0.029253081863627597,
+      "hi": 0.06554904587835275,
+      "verdict": "undetermined"
+     }
+    ],
+    "reason": "belief",
+    "n_needed": 0
+   }
+  }
+ },
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 3.8 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. One more thing: my Fin Ray fingers (30 N minimum) and parallel gripper (30 N minimum grasp force) cannot grip as gently as this fruit needs, so the flesh may show bruises in a day.",
+ "decision_limits": {
+  "cut": 40.0,
+  "twist": 0.9888596744195807,
+  "spoon": 25.0
+ },
+ "truth": {
+  "stage": 3.820324647764216,
+  "stage_at_decision": 3.820324647764216,
+  "stage_at_exam": 3.820324647764216,
+  "p_halve": {
+   "torn": 0.0,
+   "stuck": 0.0
+  },
+  "p_quarter": {
+   "torn": 0.0,
+   "stuck": 0.0
+  },
+  "n_ref": 240,
+  "rule_route": "halve",
+  "oracle_limits": {
+   "cut": 40.0,
+   "twist": 1.1428636068759417,
+   "spoon": 25.0
+  },
+  "p_halve_oracle": {
+   "torn": 0.0,
+   "stuck": 0.0
+  },
+  "p_quarter_oracle": {
+   "torn": 0.0,
+   "stuck": 0.0
+  },
+  "rule_route_oracle": "halve",
+  "bruised": true,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": 0.10913069632097219,
+  "twist_outcome": "halved",
+  "peel_ok": null,
+  "peel_n": null,
+  "peel_skin_left": null,
+  "peel_flesh_over": null
+ },
+ "belief": {
+  "stage_mean": 3.8876928331617853,
+  "stage_sd": 0.1793392748435906,
+  "stage_sd_exam": 0.4045553028466426,
+  "stage_q05": 3.1094085143397994,
+  "stage_q95": 4.463817258148333,
+  "imagined_T_p5": 0.052512798281390355,
+  "imagined_T_p50": 0.13791470256501198,
+  "imagined_T_p95": 0.6398432500059779,
+  "imagined_T_quantile": 0.373,
+  "colour_looks": [],
+  "cavity_looks": [
+   {
+    "seen": false,
+    "verdict": "false",
+    "q": 0.0,
+    "truth": false,
+    "remnant": 0.0
+   }
+  ],
+  "tear_look": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": 4.23,
+  "hedged": false
+ },
+ "grip_bruise": [
+  {
+   "role": "hold",
+   "grip_N": 30.0,
+   "true_bruise_N": 4.81,
+   "p_bruise": 1.0,
+   "atom": "false"
+  },
+  {
+   "role": "twist",
+   "grip_N": 30.0,
+   "true_bruise_N": 3.44,
+   "p_bruise": 1.0,
+   "atom": "false"
+  }
+ ],
+ "withheld": false,
+ "served": true,
+ "account": {
+  "bruise_named": true,
+  "bruise_hedged": false,
+  "skin_named": false,
+  "deviation_named": false
+ },
+ "seconds": 757.2
+}

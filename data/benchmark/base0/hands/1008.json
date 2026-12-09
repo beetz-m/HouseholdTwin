@@ -1,0 +1,263 @@
+{
+ "seed": 1008,
+ "robot": "hands",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "PARTLY",
+  "S4": "NOT REACHED",
+  "S5": "NOT REACHED",
+  "S6": "NOT REACHED",
+  "S7": "NOT REACHED",
+  "S8": "NOT REACHED",
+  "S9": "NOT REACHED",
+  "S10": "PARTLY"
+ },
+ "route": null,
+ "route_verdicts": {
+  "halve": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_halve",
+    "bound": 0.05,
+    "estimate": 0.7583333333333333,
+    "lo": 0.659293457872882,
+    "hi": 0.8407891855431231,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "false",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "bae83637d3f2",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 91,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.659293457872882,
+      "hi": 0.8407891855431231,
+      "verdict": "false"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_halve",
+    "bound": 0.6,
+    "estimate": 0.025,
+    "lo": 0.003976202285629891,
+    "hi": 0.0789107793837598,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "bae83637d3f2",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 3,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.003976202285629891,
+      "hi": 0.0789107793837598,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  },
+  "quarter": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_quarter",
+    "bound": 0.05,
+    "estimate": 0.010714285714285714,
+    "lo": 0.0024956357500660097,
+    "hi": 0.028975303529339247,
+    "n": 560,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 3,
+    "belief_version": "bae83637d3f2",
+    "note": "sequential pooled, 3 look(s), last level 0.00625",
+    "history": [
+     {
+      "look": 1,
+      "k": 1,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.00015722241684596483,
+      "hi": 0.07713118207747113,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 4,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 0.0030018625090595147,
+      "hi": 0.05028617621928372,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 3,
+      "k": 6,
+      "n": 560,
+      "alpha": 0.00625,
+      "lo": 0.0024956357500660097,
+      "hi": 0.028975303529339247,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_quarter",
+    "bound": 0.6,
+    "estimate": 0.6564516129032258,
+    "lo": 0.625676061896818,
+    "hi": 0.6863365343963644,
+    "n": 2480,
+    "alpha": 0.05,
+    "verdict": "false",
+    "kind": "sampling",
+    "looks": 5,
+    "belief_version": "bae83637d3f2",
+    "note": "sequential pooled, 5 look(s), last level 0.0015625",
+    "history": [
+     {
+      "look": 1,
+      "k": 48,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.46869693749127517,
+      "hi": 0.7217080807267965,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 143,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 0.5134109337608396,
+      "hi": 0.6745742222851914,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 3,
+      "k": 344,
+      "n": 560,
+      "alpha": 0.00625,
+      "lo": 0.5562590670711649,
+      "hi": 0.6701044269347216,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 4,
+      "k": 769,
+      "n": 1200,
+      "alpha": 0.003125,
+      "lo": 0.5988400715235385,
+      "hi": 0.6813648236513924,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 5,
+      "k": 1628,
+      "n": 2480,
+      "alpha": 0.0015625,
+      "lo": 0.625676061896818,
+      "hi": 0.6863365343963644,
+      "verdict": "false"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  }
+ },
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 1.7 of 5 (+-0.5); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.70; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
+ "decision_limits": {
+  "cut": 15.0,
+  "twist": 0.14777316134142132,
+  "spoon": 15.0
+ },
+ "truth": {
+  "stage": 2.917723978137977,
+  "stage_at_decision": null,
+  "stage_at_exam": 2.3416088829595427,
+  "p_halve": {
+   "torn": 0.0,
+   "stuck": 1.0
+  },
+  "p_quarter": {
+   "torn": 0.45,
+   "stuck": 0.0
+  },
+  "n_ref": 240,
+  "rule_route": "quarter",
+  "oracle_limits": {
+   "cut": 15.0,
+   "twist": 0.39914168176634873,
+   "spoon": 15.0
+  },
+  "p_halve_oracle": {
+   "torn": 0.3333333333333333,
+   "stuck": 0.0
+  },
+  "p_quarter_oracle": {
+   "torn": 0.36666666666666664,
+   "stuck": 0.0
+  },
+  "rule_route_oracle": "halve",
+  "bruised": false,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": null,
+  "peel_n": null,
+  "peel_skin_left": null,
+  "peel_flesh_over": null
+ },
+ "belief": {
+  "stage_mean": 2.6399427178994435,
+  "stage_sd": 0.4964434299908308,
+  "stage_sd_exam": 0.48865898538095176,
+  "stage_q05": 1.0659706182608322,
+  "stage_q95": 2.628578868478149,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null,
+  "colour_looks": [],
+  "cavity_looks": null,
+  "tear_look": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": null,
+  "hedged": false
+ },
+ "grip_bruise": [],
+ "withheld": false,
+ "served": false,
+ "account": {
+  "bruise_named": false,
+  "bruise_hedged": false,
+  "skin_named": false,
+  "deviation_named": false
+ },
+ "seconds": 1088.7
+}

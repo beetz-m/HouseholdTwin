@@ -1,0 +1,1108 @@
+{
+ "arms": [
+  "data/benchmark/base0/hybrid",
+  "data/benchmark/matA/hybrid"
+ ],
+ "changed": [
+  {
+   "seed": 1003,
+   "stage": 4.673267024281905,
+   "belief": [
+    4.25,
+    0.27
+   ],
+   "route": [
+    "halve",
+    "quarter"
+   ],
+   "reference": [
+    "halve",
+    "halve"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.208,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.237,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.003,
+      "true"
+     ],
+     "halve.torn": [
+      0.008,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0125,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.07083333333333333,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.9901044953014072,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.988766856197726,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 3.4 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. On",
+    "Halves or slices? It is about stage 3.5 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could not come apart (P 0.15; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. This one may be softer than any I have handled (P 0"
+   ]
+  },
+  {
+   "seed": 1006,
+   "stage": 4.178101616896539,
+   "belief": [
+    3.34,
+    0.38
+   ],
+   "route": [
+    "halve",
+    null
+   ],
+   "reference": [
+    "halve",
+    "halve"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.267,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.338,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.242,
+      "false"
+     ],
+     "halve.torn": [
+      0.058,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.188,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.008333333333333333,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.9852090003402348,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.982547833453286,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.63; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. T",
+    "Halves or slices? It is about stage 2.7 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.84; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1008,
+   "stage": 2.917723978137977,
+   "belief": [
+    2.76,
+    0.38
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.694,
+      "false"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.812,
+      "false"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.833,
+      "false"
+     ],
+     "halve.torn": [
+      0.117,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.775,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.3333333333333333,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.36666666666666664,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.98599361596947,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.9848553691246362,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.2 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.84; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again t",
+    "Halves or slices? It is about stage 2.3 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.97; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1009,
+   "stage": 2.8316128989548215,
+   "belief": [
+    2.16,
+    0.27
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.967,
+      "false"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      1.0,
+      "false"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.992,
+      "false"
+     ],
+     "halve.torn": [
+      0.025,
+      "true"
+     ],
+     "quarter.stuck": [
+      1.0,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.48333333333333334,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.5083333333333333,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.9815151740476105,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.9811482574453563,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 1.5 of 5 (+-0.3); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.95; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again t",
+    "Halves or slices? It is about stage 1.5 of 5 (+-0.3); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 1.00; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1011,
+   "stage": 3.6728809882562277,
+   "belief": [
+    3.66,
+    0.36
+   ],
+   "route": [
+    "halve",
+    null
+   ],
+   "reference": [
+    "halve",
+    "halve"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.503,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.537,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.053,
+      "undetermined"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.052,
+      "undetermined"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.45,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.5333333333333333,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.9870051583255146,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.9845202298331144,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.8 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. It tore. I stopped twisting. It held to the pit more firmly than I estimated. Halves w",
+    "Halves or slices? It is about stage 2.9 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.75; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1016,
+   "stage": 4.173886111057202,
+   "belief": [
+    4.21,
+    0.31
+   ],
+   "route": [
+    "halve",
+    "quarter"
+   ],
+   "reference": [
+    "halve",
+    "halve"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.142,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.163,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.03333333333333333,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.041666666666666664,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.9903153439061437,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.9910398477371184,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 3.5 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. On",
+    "Halves or slices? It is about stage 3.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could not come apart (P 0.10; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. This one may be softer than any I have handled (P 0"
+   ]
+  },
+  {
+   "seed": 1019,
+   "stage": 3.6615944709531454,
+   "belief": [
+    3.53,
+    0.36
+   ],
+   "route": [
+    "halve",
+    null
+   ],
+   "reference": [
+    "halve",
+    "halve"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.557,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.615,
+      "undetermined"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.114,
+      "false"
+     ],
+     "halve.torn": [
+      0.017,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.108,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.4791666666666667,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.49166666666666664,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.987508658027498,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.9852022121308922,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.7 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. It tore. I stopped twisting. It held to the pit more firmly than I estimated. Halves w",
+    "Halves or slices? It is about stage 2.8 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.72; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1020,
+   "stage": 3.1720051708793244,
+   "belief": [
+    3.0,
+    0.4
+   ],
+   "route": [
+    "halve",
+    null
+   ],
+   "reference": [
+    "halve",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.536,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.616,
+      "undetermined"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.508,
+      "false"
+     ],
+     "halve.torn": [
+      0.067,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.537,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.17916666666666667,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.17083333333333334,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.9849301090556285,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.9836885297116003,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.4 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.76; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. T",
+    "Halves or slices? It is about stage 2.5 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.91; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1022,
+   "stage": 4.658268888496341,
+   "belief": [
+    4.39,
+    0.27
+   ],
+   "route": [
+    "halve",
+    "quarter"
+   ],
+   "reference": [
+    "halve",
+    "halve"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.1,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.05,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.016666666666666666,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.025,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.9899503884495114,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.9886242436114213,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 3.6 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. On",
+    "Halves or slices? It is about stage 3.7 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could not come apart (P 0.08; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. This one is probably softer than any I have handled"
+   ]
+  },
+  {
+   "seed": 1023,
+   "stage": 5.0,
+   "belief": [
+    4.26,
+    0.31
+   ],
+   "route": [
+    "halve",
+    "quarter"
+   ],
+   "reference": [
+    "halve",
+    "halve"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.1,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.113,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.008333333333333333,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.025,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.9881433713792434,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.9883417932414371,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 3.8 of 5 (+-0.4); the pit is about 47 mm long. It is ripe enough to halve. I have handled fruit like this before. The blade is at the pit; turning the fruit and twisting gently. The halves came apart cleanly. Here is your avocado on toast: halves. as you asked. On",
+    "Halves or slices? It is about stage 3.8 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could perhaps not come apart: I cannot tell whether the chance stays within my limit of 0.05 (between 0.03 and 0.07 after 1200 imagined fruit - the fruit sits at my limit, only a measurement or your wor"
+   ]
+  },
+  {
+   "seed": 1028,
+   "stage": 2.9532038039365434,
+   "belief": [
+    2.29,
+    0.29
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.0,
+      "true"
+     ],
+     "halve.torn": [
+      0.892,
+      "false"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.963,
+      "false"
+     ]
+    },
+    {
+     "halve.stuck": [
+      1.0,
+      "false"
+     ],
+     "halve.torn": [
+      0.058,
+      "true"
+     ],
+     "quarter.stuck": [
+      1.0,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.35833333333333334,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.3875,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 40.0,
+     "twist": 0.9821176843850792,
+     "spoon": 25.0
+    },
+    {
+     "cut": 40.0,
+     "twist": 0.982436301312567,
+     "spoon": 25.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 1.6 of 5 (+-0.3); the pit is about 47 mm long. Cutting it now could most likely tear the flesh (P 0.96; I accept at most 0.6). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again t",
+    "Halves or slices? It is about stage 1.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 1.00; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  }
+ ]
+}

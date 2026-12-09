@@ -1,0 +1,29 @@
+{
+ "handled": [
+  {
+   "stage": 3.22,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-08 23:45"
+  },
+  {
+   "stage": 3.24,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-09 00:29"
+  },
+  {
+   "stage": 3.15,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-09 01:40"
+  },
+  {
+   "stage": 3.15,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-09 02:34"
+  }
+ ],
+ "commitments": []
+}

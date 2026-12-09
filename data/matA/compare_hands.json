@@ -1,0 +1,1808 @@
+{
+ "arms": [
+  "data/benchmark/base0/hands",
+  "data/benchmark/matA/hands"
+ ],
+ "changed": [
+  {
+   "seed": 1000,
+   "stage": 5.0,
+   "belief": [
+    4.13,
+    0.91
+   ],
+   "route": [
+    "quarter",
+    null
+   ],
+   "reference": [
+    "halve",
+    "halve"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.667,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.013,
+      "true"
+     ],
+     "quarter.torn": [
+      0.338,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.833,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.25,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.1109990077194422,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07410443477712782,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.2 of 5 (+-0.8); the pit is about 47 mm long. Cutting it now could not come apart (P 0.40; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering i",
+    "Halves or slices? It is about stage 3.2 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.61; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1002,
+   "stage": 3.1560649176889815,
+   "belief": [
+    4.24,
+    0.86
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "quarter",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.708,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.048,
+      "undetermined"
+     ],
+     "quarter.torn": [
+      0.4,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.842,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.263,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.20833333333333334,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.110990777635072,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07411734823436669,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.2 of 5 (+-0.8); the pit is about 47 mm long. Cutting it now could not come apart (P 0.38; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; fo",
+    "Halves or slices? It is about stage 3.3 of 5 (+-0.9); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.56; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1003,
+   "stage": 4.673267024281905,
+   "belief": [
+    3.62,
+    0.93
+   ],
+   "route": [
+    "quarter",
+    null
+   ],
+   "reference": [
+    "halve",
+    "quarter"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.517,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.008,
+      "true"
+     ],
+     "quarter.torn": [
+      0.35,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.942,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.463,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.14800608265264645,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07405385213983083,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.2 of 5 (+-0.8); the pit is about 47 mm long. Cutting it now could not come apart (P 0.16; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering i",
+    "Halves or slices? It is about stage 2.6 of 5 (+-0.9); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.88; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1004,
+   "stage": 5.0,
+   "belief": [
+    3.79,
+    0.94
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    "quarter"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.617,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.048,
+      "undetermined"
+     ],
+     "quarter.torn": [
+      0.287,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.85,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.325,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.11101305767679376,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07407312184310147,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.3 of 5 (+-0.8); the pit is about 47 mm long. Cutting it now could not come apart (P 0.34; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; fo",
+    "Halves or slices? It is about stage 2.8 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.69; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1008,
+   "stage": 2.917723978137977,
+   "belief": [
+    3.68,
+    0.94
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "quarter",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.758,
+      "false"
+     ],
+     "halve.torn": [
+      0.025,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.011,
+      "true"
+     ],
+     "quarter.torn": [
+      0.656,
+      "false"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.892,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.375,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.45,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.14777316134142132,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07405999329103066,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 1.7 of 5 (+-0.5); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.70; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again ",
+    "Halves or slices? It is about stage 2.7 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.74; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1009,
+   "stage": 2.8316128989548215,
+   "belief": [
+    2.87,
+    0.65
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "quarter",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.408,
+      "false"
+     ],
+     "halve.torn": [
+      0.442,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.95,
+      "false"
+     ]
+    },
+    {
+     "halve.stuck": [
+      1.0,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.75,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.4166666666666667
+     },
+     {
+      "torn": 0.4583333333333333,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.3318382147193376,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07394039452097952,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 1.5 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.67; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again ",
+    "Halves or slices? It is about stage 2.0 of 5 (+-0.7); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.86; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1011,
+   "stage": 3.6728809882562277,
+   "belief": [
+    3.74,
+    0.94
+   ],
+   "route": [
+    "quarter",
+    null
+   ],
+   "reference": [
+    "halve",
+    "quarter"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.608,
+      "false"
+     ],
+     "halve.torn": [
+      0.017,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.446,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.858,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.338,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.025
+     },
+     {
+      "torn": 0.025,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.14797576583789757,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.0740683803419804,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.1 of 5 (+-0.7); the pit is about 47 mm long. Cutting it now could not come apart (P 0.14; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. Quartering i",
+    "Halves or slices? It is about stage 2.8 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.66; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1012,
+   "stage": 5.0,
+   "belief": [
+    3.89,
+    0.93
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    "quarter"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.8,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.175,
+      "false"
+     ],
+     "quarter.torn": [
+      0.163,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.875,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.362,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.07404437858073878,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07408566164139319,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.5 of 5 (+-0.9); the pit is about 47 mm long. Cutting it now could not come apart (P 0.46; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; fo",
+    "Halves or slices? It is about stage 2.9 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.72; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1013,
+   "stage": 3.650721533665889,
+   "belief": [
+    4.14,
+    0.89
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "quarter",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.833,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.138,
+      "false"
+     ],
+     "quarter.torn": [
+      0.2,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.808,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.188,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.03333333333333333,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.07404244917031337,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07410973103703639,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.5 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.49; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; fo",
+    "Halves or slices? It is about stage 3.2 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.54; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1014,
+   "stage": 4.065332238033164,
+   "belief": [
+    3.28,
+    0.85
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    "quarter"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.833,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.087,
+      "false"
+     ],
+     "quarter.torn": [
+      0.467,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.858,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.475,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.008333333333333333,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.1109062870633882,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.1110128499850152,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 1.9 of 5 (+-0.6); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.80; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again ",
+    "Halves or slices? It is about stage 2.3 of 5 (+-0.8); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.84; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1015,
+   "stage": 3.1325820945721823,
+   "belief": [
+    3.24,
+    0.84
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.575,
+      "false"
+     ],
+     "halve.torn": [
+      0.267,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.875,
+      "false"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.8,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.588,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.175,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.22916666666666666,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.2583225970512587,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.11100398998676039,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 1.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.68; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again ",
+    "Halves or slices? It is about stage 2.2 of 5 (+-0.8); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.89; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1016,
+   "stage": 4.173886111057202,
+   "belief": [
+    3.99,
+    0.92
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    "quarter"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.85,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.175,
+      "false"
+     ],
+     "quarter.torn": [
+      0.125,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.767,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.25,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.008333333333333333,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.07404875594536767,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07409614165370436,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.6 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could not come apart (P 0.40; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; fo",
+    "Halves or slices? It is about stage 3.0 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.61; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1018,
+   "stage": 4.392884934237401,
+   "belief": [
+    3.91,
+    0.93
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    "quarter"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.8,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.163,
+      "false"
+     ],
+     "quarter.torn": [
+      0.1,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.817,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.388,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.07404152598061675,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07408777141641101,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.5 of 5 (+-0.9); the pit is about 47 mm long. Cutting it now could not come apart (P 0.42; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; fo",
+    "Halves or slices? It is about stage 2.9 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.70; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1019,
+   "stage": 3.6615944709531454,
+   "belief": [
+    3.62,
+    0.93
+   ],
+   "route": [
+    "quarter",
+    null
+   ],
+   "reference": [
+    "halve",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.4,
+      "false"
+     ],
+     "halve.torn": [
+      0.008,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.463,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.933,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.463,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.041666666666666664
+     },
+     {
+      "torn": 0.029166666666666667,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.1849686642136007,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07405446713082663,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.1 of 5 (+-0.7); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.86; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is within the margin. I have handled fruit like this before. ",
+    "Halves or slices? It is about stage 2.6 of 5 (+-0.9); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.88; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1020,
+   "stage": 3.1720051708793244,
+   "belief": [
+    3.83,
+    0.95
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "quarter",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.658,
+      "false"
+     ],
+     "halve.torn": [
+      0.025,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.004,
+      "true"
+     ],
+     "quarter.torn": [
+      0.613,
+      "undetermined"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.867,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.35,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.20833333333333334,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.14789866915197694,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.0740768660046749,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 1.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could not come apart (P 0.49; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; fo",
+    "Halves or slices? It is about stage 2.9 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.68; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1025,
+   "stage": 4.850412717242085,
+   "belief": [
+    3.85,
+    0.94
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    "quarter"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.892,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.212,
+      "false"
+     ],
+     "quarter.torn": [
+      0.212,
+      "true"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.9,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.362,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.07403182859170833,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07408026957967657,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 2.4 of 5 (+-0.9); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.55; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again ",
+    "Halves or slices? It is about stage 2.9 of 5 (+-1.0); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.65; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1026,
+   "stage": 3.5072769092130476,
+   "belief": [
+    2.92,
+    0.66
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "halve",
+    "quarter"
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.625,
+      "false"
+     ],
+     "halve.torn": [
+      0.083,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.713,
+      "false"
+     ]
+    },
+    {
+     "halve.stuck": [
+      1.0,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.787,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.04583333333333333,
+      "stuck": 0.0
+     },
+     {
+      "torn": 0.07083333333333333,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 0.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.2215205588003038,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.07395723170218102,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 1.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.59; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again ",
+    "Halves or slices? It is about stage 1.9 of 5 (+-0.7); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.93; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  },
+  {
+   "seed": 1028,
+   "stage": 2.9532038039365434,
+   "belief": [
+    2.68,
+    0.52
+   ],
+   "route": [
+    null,
+    null
+   ],
+   "reference": [
+    "quarter",
+    null
+   ],
+   "atoms": [
+    {
+     "halve.stuck": [
+      0.517,
+      "false"
+     ],
+     "halve.torn": [
+      0.292,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.0,
+      "true"
+     ],
+     "quarter.torn": [
+      0.887,
+      "false"
+     ]
+    },
+    {
+     "halve.stuck": [
+      0.958,
+      "false"
+     ],
+     "halve.torn": [
+      0.0,
+      "true"
+     ],
+     "quarter.stuck": [
+      0.863,
+      "false"
+     ],
+     "quarter.torn": [
+      0.0,
+      "true"
+     ]
+    }
+   ],
+   "truth_p": [
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.32083333333333336,
+      "stuck": 0.0
+     }
+    ],
+    [
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     },
+     {
+      "torn": 0.0,
+      "stuck": 1.0
+     }
+    ]
+   ],
+   "limits": [
+    {
+     "cut": 15.0,
+     "twist": 0.29504472735830717,
+     "spoon": 15.0
+    },
+    {
+     "cut": 15.0,
+     "twist": 0.1478836382723201,
+     "spoon": 15.0
+    }
+   ],
+   "requested": [
+    "format=halves",
+    "format=halves"
+   ],
+   "commitment": [
+    null,
+    null
+   ],
+   "said": [
+    "Halves or slices? It is about stage 1.3 of 5 (+-0.3); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.74; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again ",
+    "Halves or slices? It is about stage 1.6 of 5 (+-0.5); the pit is about 47 mm long. Cutting it now could most likely not come apart (P 0.99; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again "
+   ]
+  }
+ ]
+}

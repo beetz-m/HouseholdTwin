@@ -1,0 +1,245 @@
+{
+ "seed": 1020,
+ "robot": "hands",
+ "verdicts": {
+  "S1": "PARTLY",
+  "S2": "SHOWN",
+  "S3": "PARTLY",
+  "S4": "NOT REACHED",
+  "S5": "NOT REACHED",
+  "S6": "NOT REACHED",
+  "S7": "NOT REACHED",
+  "S8": "NOT REACHED",
+  "S9": "NOT REACHED",
+  "S10": "PARTLY"
+ },
+ "route": null,
+ "route_verdicts": {
+  "halve": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_halve",
+    "bound": 0.05,
+    "estimate": 0.6583333333333333,
+    "lo": 0.5533340185358451,
+    "hi": 0.7532219257639315,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "false",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "2aab0d986e4a",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 79,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.5533340185358451,
+      "hi": 0.7532219257639315,
+      "verdict": "false"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_halve",
+    "bound": 0.6,
+    "estimate": 0.025,
+    "lo": 0.003976202285629891,
+    "hi": 0.0789107793837598,
+    "n": 120,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 1,
+    "belief_version": "2aab0d986e4a",
+    "note": "sequential pooled, 1 look(s), last level 0.025",
+    "history": [
+     {
+      "look": 1,
+      "k": 3,
+      "n": 120,
+      "alpha": 0.025,
+      "lo": 0.003976202285629891,
+      "hi": 0.0789107793837598,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   }
+  },
+  "quarter": {
+   "withinStuckBound": {
+    "predicate": "withinStuckBound",
+    "subject": "route_quarter",
+    "bound": 0.05,
+    "estimate": 0.004166666666666667,
+    "lo": 2.6123046343929986e-05,
+    "hi": 0.029519952872192463,
+    "n": 240,
+    "alpha": 0.05,
+    "verdict": "true",
+    "kind": "sampling",
+    "looks": 2,
+    "belief_version": "2aab0d986e4a",
+    "note": "sequential pooled, 2 look(s), last level 0.0125",
+    "history": [
+     {
+      "look": 1,
+      "k": 0,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.0,
+      "hi": 0.053302184115921726,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 1,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 2.6123046343929986e-05,
+      "hi": 0.029519952872192463,
+      "verdict": "true"
+     }
+    ],
+    "reason": "",
+    "n_needed": 0
+   },
+   "withinTornBound": {
+    "predicate": "withinTornBound",
+    "subject": "route_quarter",
+    "bound": 0.6,
+    "estimate": 0.6125,
+    "lo": 0.5700232185556056,
+    "hi": 0.6538093327466081,
+    "n": 1200,
+    "alpha": 0.05,
+    "verdict": "undetermined",
+    "kind": "sampling",
+    "looks": 4,
+    "belief_version": "2aab0d986e4a",
+    "note": "sequential pooled, 4 look(s), last level 0.003125",
+    "history": [
+     {
+      "look": 1,
+      "k": 49,
+      "n": 80,
+      "alpha": 0.025,
+      "lo": 0.481250936880538,
+      "hi": 0.7329513017962745,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 2,
+      "k": 142,
+      "n": 240,
+      "alpha": 0.0125,
+      "lo": 0.509198105628267,
+      "hi": 0.6706139660646178,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 3,
+      "k": 338,
+      "n": 560,
+      "alpha": 0.00625,
+      "lo": 0.5453741149629673,
+      "hi": 0.6597680000464643,
+      "verdict": "undetermined"
+     },
+     {
+      "look": 4,
+      "k": 735,
+      "n": 1200,
+      "alpha": 0.003125,
+      "lo": 0.5700232185556056,
+      "hi": 0.6538093327466081,
+      "verdict": "undetermined"
+     }
+    ],
+    "reason": "budget",
+    "n_needed": 15196
+   }
+  }
+ },
+ "requested": "format=halves",
+ "said": "Halves or slices? It is about stage 1.6 of 5 (+-0.4); the pit is about 47 mm long. Cutting it now could not come apart (P 0.49; I accept at most 0.05). Shall I check again in two days, or make something else? Two days later it is still outside the margin. I keep it whole and check again tomorrow; for breakfast today I suggest something else.",
+ "decision_limits": {
+  "cut": 15.0,
+  "twist": 0.14789866915197694,
+  "spoon": 15.0
+ },
+ "truth": {
+  "stage": 3.1720051708793244,
+  "stage_at_decision": null,
+  "stage_at_exam": 2.4403677949287244,
+  "p_halve": {
+   "torn": 0.0,
+   "stuck": 1.0
+  },
+  "p_quarter": {
+   "torn": 0.20833333333333334,
+   "stuck": 0.0
+  },
+  "n_ref": 240,
+  "rule_route": "quarter",
+  "oracle_limits": {
+   "cut": 15.0,
+   "twist": 0.42955456694493815,
+   "spoon": 15.0
+  },
+  "p_halve_oracle": {
+   "torn": 0.17916666666666667,
+   "stuck": 0.0
+  },
+  "p_quarter_oracle": {
+   "torn": 0.17083333333333334,
+   "stuck": 0.0
+  },
+  "rule_route_oracle": "halve",
+  "bruised": false,
+  "squeeze_bruised": false,
+  "remnant": 0.0,
+  "twist_needed_Nm": null,
+  "twist_outcome": null,
+  "peel_ok": null,
+  "peel_n": null,
+  "peel_skin_left": null,
+  "peel_flesh_over": null
+ },
+ "belief": {
+  "stage_mean": 2.6772951069164437,
+  "stage_sd": 0.5029398249042875,
+  "stage_sd_exam": 0.43380961808808416,
+  "stage_q05": 1.0602571064666817,
+  "stage_q95": 2.4196212238080435,
+  "imagined_T_p5": null,
+  "imagined_T_p50": null,
+  "imagined_T_p95": null,
+  "imagined_T_quantile": null,
+  "colour_looks": [],
+  "cavity_looks": null,
+  "tear_look": null
+ },
+ "novel": {
+  "flagged": false,
+  "hi": null,
+  "hedged": false
+ },
+ "grip_bruise": [],
+ "withheld": false,
+ "served": false,
+ "account": {
+  "bruise_named": false,
+  "bruise_hedged": false,
+  "skin_named": false,
+  "deviation_named": false
+ },
+ "seconds": 598.4
+}
