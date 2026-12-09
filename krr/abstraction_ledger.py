@@ -186,7 +186,7 @@ ASSERTIONS.update({
                         "competing: the fracture-energy form (avocado_materials RELEASE_FORM 'energy': interface iff "
                         "G_si < 0.25 G_flesh, effective strength sqrt(2 mu G / h)), same transition by construction; at a "
                         "1 N m limit and stage 2.8 the strength form gets 74 % stuck / 19 % torn, the energy form 21 % / 61 % "
-                        "(tools/release_forms.py); kitchen experience (near-ripe fruit twists apart torn) favours the "
+                        "(tools/release_forms.py); kitchen experience (near-ripe fruit twists apart torn) and the length scales (l = E G / sigma^2 ~0.2-0.6 mm vs a 50 mm interface with a starting crack; docs/FLESH_MECHANICS_SOURCES.md) favour the "
                         "energy form; a cohesive-zone FEM or bench torsion would decide", "-", "-", "-",
                         "conflict", "kappa values ILLUSTRATIVE; the torque needed follows the path's strength, so a fruit "
                         "near the transition needs the flesh's strength (~1.5 N m at stage 2.8) to twist"),

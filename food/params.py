@@ -703,11 +703,14 @@ AVOCADO = {
     "flesh_cut_toughness_unripe": ("J/m2", 120.0, "ANALOGUE",
                                    "interior fracture toughness 75-150 J/m2 (potato, apple, tomato, eggplant, "
                                    "cucumber; jamdagni2019, FEM-fitted); scaled with sqrt(E / E_unripe) over ripening "
-                                   "(ILLUSTRATIVE)"),
+                                   "(ILLUSTRATIVE); crisp produce 40-400, apple ~200 J/m2 (analogues, abstracts); ripe "
+                                   "avocado flesh unknown, possibly 5-20 J/m2 (cell separation): docs/FLESH_MECHANICS_SOURCES.md"),
     "flesh_shear_ratio": ("1", 0.12, "DERIVED",
                           "flesh shear strength / modulus: the penetrometer's punch pressure over E is 0.25-0.45 "
                           "(aa2024 classes, farinas2021 E); punch pressure overstates strength ~2-4x; no avocado "
-                          "strength held (ortiz2017 sigma_max: abstract only)"),
+                          "strength held (ortiz2017 sigma_max: abstract only); analogue compressive sigma_f/E 0.18-0.34 "
+                          "(kiwifruit, strawberry) gives 0.09-0.17 E in shear: 0.12 inside, carried with a factor 2 "
+                          "(docs/FLESH_MECHANICS_SOURCES.md)"),
     "seed_adhesion_unripe": ("kPa", 20.0, "ILLUSTRATIVE",
                              "HYPOTHESIS A ONLY (former power-law interface; the twin uses interface_strength_* since "
                              "2026-12-08). GAP: no seed-flesh adhesion, seed-removal force or twist torque found in papers or "
