@@ -208,6 +208,13 @@ ASSERTIONS.update({
                       "(beyond 0.95) in ~60 %, 40 fruit in ~90 %, never wrongly", "-", "-", "-", "partly",
                       "physically the form is a population property: the per-fruit latent must be carried across fruit "
                       "(population learning) to accumulate; the strength view stays the manipulation-level prior"),
+    "A-one-flesh-factor": ("V-laws", "one per-fruit flesh factor U_f scales the flesh's shear strength, its fracture "
+                           "energy and its cutting toughness alike (perfectly correlated)", "idealization",
+                           "no finer model; cell-scale properties of one tissue are correlated, but not perfectly; a "
+                           "bench set with cut force and twist torque on the same fruit would measure the correlation",
+                           "-", "the cut's slope against the prediction", "-", "unchecked",
+                           "it is what lets the cut inform the twist at all; even so the cut did not improve the twist "
+                           "prediction (tools/cut_informs_twist.py)"),
     "A-layer-length": ("V-laws", "the energy view's length is the flesh layer between seed and skin, "
                        "tau_eff = sqrt(2 mu G / h)", "idealization",
                        "lap-joint form; a thin layer (h ~6 mm: small fruit, large seed) makes the energy view stiffer than "
