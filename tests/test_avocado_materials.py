@@ -116,3 +116,16 @@ def test_population_form_update_accumulates_and_keeps_the_minority():
     assert lo == 5.0
     b = AB.AvocadoBelief.prior(n=4000, seed=1, p_energy=1 / (1 + np.exp(5.0)))
     assert 0 < b.particles["energy_form"].sum() < 100          # the minority view keeps a few particles
+
+
+def test_form_evidence_counts_only_informative_contacts():
+    """A squeeze says nothing about the release form: no evidence, however the particles are resampled; a torn twist
+    near the transition favours the energy view."""
+    from food import avocado_belief as AB
+    b = AB.AvocadoBelief.prior(n=3000, seed=4)
+    rng = np.random.default_rng(0)
+    for _ in range(4):
+        b.observe(AB.Observation("squeeze", dict(k=3.3, force_N=4.0, instrument="probe"), 0.0, "s"), rng)
+    assert b.form_llr == 0.0
+    b.observe(AB.Observation("twist", dict(clean=False, T_Nm=0.6, full_cut=True), 0.0, "t"), rng)
+    assert b.form_llr > 0

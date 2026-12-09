@@ -138,6 +138,7 @@ class AvocadoBelief:
     time_h: float = 0.0
     history: list = field(default_factory=list)
     log_evidence: float = 0.0
+    form_llr: float = 0.0          # evidence for the energy view over the strength view from form-informative contacts
 
     @classmethod
     def prior(cls, n=4000, seed=0, p_energy=None):
@@ -184,8 +185,23 @@ class AvocadoBelief:
             self.particles["energy_form"] = self.particles["energy_form"][idx]
         self.weights = np.full(self.n, 1.0 / self.n)
 
+    def _form_evidence(self, lik):
+        """log of how much better the energy view explains this observation than the strength view (marginal over the
+        rest of the belief): accumulated only for form-informative contacts, so resampling noise never counts."""
+        P = self.particles
+        if "energy_form" not in P:
+            return 0.0
+        w, en = self.weights, P["energy_form"]
+        if not en.any() or en.all():
+            return 0.0
+        le = (w * lik * en).sum() / (w * en).sum()
+        ls = (w * lik * ~en).sum() / (w * ~en).sum()
+        return float(math.log(max(le, 1e-300)) - math.log(max(ls, 1e-300)))
+
     def _apply(self, lik, obs, rng):
         lik = np.clip(lik, 1e-300, None)
+        if obs.kind in ("twist", "seed_lift_force", "seed_twist_torque"):
+            self.form_llr += self._form_evidence(lik)
         w = self.weights * lik
         z = w.sum()
         self.log_evidence += math.log(max(z, 1e-300))

@@ -48,7 +48,7 @@ def one(seed, world, limit, rng, p_energy=None):
     prior_en = float((w0 * b.particles["energy_form"]).sum())
     b.observe(AB.Observation("twist", obs, 0.0, "twist"), rng)
     w = b.weights / b.weights.sum()
-    return dict(seed=seed, world=world, stage=hp["ripeness_stage"], outcome=outcome, T_Nm=T,
+    return dict(seed=seed, world=world, stage=hp["ripeness_stage"], outcome=outcome, T_Nm=T, form_llr=b.form_llr,
                 p_energy_before=prior_en, p_energy_after=float((w * b.particles["energy_form"]).sum()))
 
 
@@ -59,7 +59,7 @@ def sequential(world, limit, n_fruit, rep, clip=5.0):
     for i in range(n_fruit):
         p_prior = 1 / (1 + math.exp(-lo))
         x = one(20000 + 100 * rep + i, world, limit, rng, p_energy=p_prior)
-        lo, _ = AB.form_logodds_update(lo, x["p_energy_before"], x["p_energy_after"], clip)
+        lo = float(np.clip(lo + x["form_llr"], -clip, clip))   # the contacts' evidence only
         path.append(1 / (1 + math.exp(-lo)))
     return path
 

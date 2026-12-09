@@ -108,15 +108,16 @@ def population_energy_prior(me=None):
 
 
 def update_population_form(me, node, fruit=""):
-    """Add this fruit's evidence about the release form (its posterior log-odds minus the prior log-odds it started
-    from) to the population belief. Evidence comes from the fruit's contacts (twist outcome, torque, stuck); a fruit
-    without them adds ~0."""
-    p_post, p_prior = node.p_energy(), getattr(node, "p_energy_prior", None)
-    if p_post is None or p_prior is None:
+    """Add this fruit's evidence about the release form to the population belief: the log-likelihood ratio of the
+    energy over the strength view accumulated by the belief at its form-informative contacts (twist outcome, torque,
+    stuck, spoon force; avocado_belief.form_llr). A fruit without such contacts adds exactly 0 (until 2026-12-09 the
+    posterior-minus-prior log-odds was used, which also accumulated resampling noise)."""
+    if node is None or "energy_form" not in node.belief.particles:
         return None
     from food import avocado_belief as AB
+    llr = float(node.belief.form_llr)                # only form-informative contacts (twist, spoon); 0 if none
     rf = me.setdefault("release_form", dict(logodds=AB.logit(population_energy_prior({})), fruits=0, history=[]))
-    rf["logodds"], llr = AB.form_logodds_update(rf["logodds"], p_prior, p_post, FORM_LOGODDS_CLIP)
+    rf["logodds"] = float(np.clip(rf["logodds"] + llr, -FORM_LOGODDS_CLIP, FORM_LOGODDS_CLIP))
     rf["fruits"] += 1
     rf["history"].append(dict(fruit=fruit, llr=round(llr, 4), p_energy=round(1 / (1 + math.exp(-rf["logodds"])), 4)))
     return llr
