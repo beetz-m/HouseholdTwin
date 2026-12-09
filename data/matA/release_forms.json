@@ -1,0 +1,111 @@
+{
+ "about": "Strength vs fracture-energy form of the seed release (docs/SIM_FRAMEWORK_PLAN.md; ledger A-strength-form): for register\nfruit (their seed geometry, flesh layer and own strength factors) the torque to twist the halves apart and the outcome\nat a twist limit, per ripeness stage, under both forms. The interface constants of the energy form were chosen so\nthat the clean-release transition lies where the strength form has it, so the forms differ in torque, not in where\nthe transition is.",
+ "twist_limit_Nm": 1.0,
+ "n_fruit": 1000,
+ "label": "SIMULATION",
+ "layer_mm_median": 14.568285812199427,
+ "forms": {
+  "strength": [
+   {
+    "stage": 2.0,
+    "T_median_Nm": 2.774053240360553,
+    "p_stuck": 1.0,
+    "p_clean": 0.0,
+    "p_torn": 0.0
+   },
+   {
+    "stage": 2.5,
+    "T_median_Nm": 1.723412436354442,
+    "p_stuck": 0.943,
+    "p_clean": 0.002,
+    "p_torn": 0.055
+   },
+   {
+    "stage": 2.8,
+    "T_median_Nm": 1.2397389921253106,
+    "p_stuck": 0.741,
+    "p_clean": 0.069,
+    "p_torn": 0.19
+   },
+   {
+    "stage": 3.0,
+    "T_median_Nm": 0.8883550069660935,
+    "p_stuck": 0.356,
+    "p_clean": 0.464,
+    "p_torn": 0.18
+   },
+   {
+    "stage": 3.2,
+    "T_median_Nm": 0.5403918320416844,
+    "p_stuck": 0.047,
+    "p_clean": 0.92,
+    "p_torn": 0.033
+   },
+   {
+    "stage": 3.5,
+    "T_median_Nm": 0.25938489203170434,
+    "p_stuck": 0.0,
+    "p_clean": 1.0,
+    "p_torn": 0.0
+   },
+   {
+    "stage": 4.0,
+    "T_median_Nm": 0.12113820010290535,
+    "p_stuck": 0.0,
+    "p_clean": 1.0,
+    "p_torn": 0.0
+   }
+  ],
+  "energy": [
+   {
+    "stage": 2.0,
+    "T_median_Nm": 1.415181440621124,
+    "p_stuck": 0.828,
+    "p_clean": 0.0,
+    "p_torn": 0.172
+   },
+   {
+    "stage": 2.5,
+    "T_median_Nm": 0.9934541995578623,
+    "p_stuck": 0.496,
+    "p_clean": 0.001,
+    "p_torn": 0.503
+   },
+   {
+    "stage": 2.8,
+    "T_median_Nm": 0.7325317485014402,
+    "p_stuck": 0.21,
+    "p_clean": 0.181,
+    "p_torn": 0.609
+   },
+   {
+    "stage": 3.0,
+    "T_median_Nm": 0.3932774850467283,
+    "p_stuck": 0.035,
+    "p_clean": 0.657,
+    "p_torn": 0.308
+   },
+   {
+    "stage": 3.2,
+    "T_median_Nm": 0.24377172467162067,
+    "p_stuck": 0.001,
+    "p_clean": 0.96,
+    "p_torn": 0.039
+   },
+   {
+    "stage": 3.5,
+    "T_median_Nm": 0.1619231103489742,
+    "p_stuck": 0.0,
+    "p_clean": 1.0,
+    "p_torn": 0.0
+   },
+   {
+    "stage": 4.0,
+    "T_median_Nm": 0.10553231419650197,
+    "p_stuck": 0.0,
+    "p_clean": 1.0,
+    "p_torn": 0.0
+   }
+  ]
+ }
+}

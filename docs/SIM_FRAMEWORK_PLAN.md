@@ -85,6 +85,39 @@ is adequate*, plus the measurements that would establish that.
 - Dry matter as the eating-quality variable comes after the fracture core (phases A-B), not in phase A
   (author, 2026-12-09).
 
+## Contact as measurement (agreed 2026-12-09, after phase A)
+
+Inspiration (author): learned stiffness estimation from grasping (e.g. StiffNet: stiffness from grasp force and
+estimated deformation). Transferred: every contact the robot makes is a measurement of the fruit's material state,
+read against the twin's prediction. Before each step the robot predicts what it will feel, with a band; afterwards the
+difference between predicted and felt updates the fruit's latents and, across fruit, the laws.
+
+| contact | force signal | deformation signal | informs |
+|---|---|---|---|
+| squeeze / hold | grip force | finger travel, visible dent | E (ripeness) |
+| knife entry | force before the skin gives | blade travel | skin stiffness, puncture strength, E by indentation |
+| cut round the seed | force along the cut | depth to the seed, stop depths | G_flesh, skin resistance, seed size |
+| twist | torque | twist angle to separation | interface vs flesh (strength or toughness), crack path |
+| spoon lever | force | travel | interface at a peel front |
+| slice / peel (phase B) | force per stroke / strip | thickness, strip angle | sigma_c, G_skin-flesh |
+
+Two inversions, complementary:
+- **Bayesian through the twin's laws** (first): the core belief gets the per-fruit factors (U_si, U_f, skin) as particle
+  dimensions and likelihoods for the cut-force profile, the twist torque on both paths and "stuck" as a censored reading
+  (the torque exceeded the limit); across fruit the causal model learns the population constants from the residuals.
+  Decision value: the cut precedes the twist, so a tough-flesh reading predicts a harder twist for this fruit.
+- **Learned inverse model** (later, StiffNet's move): a network trained on simulated contacts maps rich signals (force
+  curves, depth images of the dent) to a posterior over the material state. Only when signals exceed what written
+  likelihoods use, and only judged on misspecified worlds and bench fruit: trained on the twin alone it inherits the
+  twin's errors.
+
+Tests: calibration over the whole episode (squeeze, cut, twist); recovery of the right law in misspecified worlds
+(energy form, tau_f x3 / /3, the former logistic); whether cut-informed twist prediction reduces stuck twists (criteria
+fixed before the run). In the twin alone the loop is self-consistent by construction: wiring, not validation.
+
+Order: (1) fracture-energy form as a competing law + literature bound on flesh strength and toughness; (2) the loop in
+the core belief + a "predicted vs felt" card per step in the SDT tab; (3) the tests; (4) population learning.
+
 ## Open (author)
 
 - The surprise rule (KRR_AB_RESULTS): one surprise commits a whole stage band; with better laws it fires differently.

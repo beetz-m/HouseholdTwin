@@ -72,6 +72,7 @@ E_UNRIPE = float(flesh_E_MPa(1.0))                          # MPa
 SIGMA_SI = _log_sd("interface_strength_factor")             # per-fruit log sd of the interface strength
 SIGMA_F = _log_sd("flesh_strength_factor")                  # per-fruit log sd of the flesh strength
 RELEASE_LAW = "competition"                                 # or "logistic_A" (hypothesis A, misspecified worlds only)
+RELEASE_FORM = "strength"                                   # or "energy": the fracture-energy form (competing hypothesis)
 
 
 @contextlib.contextmanager
@@ -101,6 +102,19 @@ def flesh_shear_strength(stage, U_f=1.0, consts=None):
     return value("flesh_shear_ratio", consts) * np.asarray(E(stage), float) * 1e6 * U_f
 
 
+@contextlib.contextmanager
+def release_form(name):
+    """Run the competition in the 'strength' form (the twin's default) or the 'energy' form (a competing hypothesis,
+    docs/SIM_FRAMEWORK_PLAN.md: strength vs fracture energy, ledger A-strength-form)."""
+    global RELEASE_FORM
+    old = RELEASE_FORM
+    RELEASE_FORM = name
+    try:
+        yield
+    finally:
+        RELEASE_FORM = old
+
+
 def interface_softening(stage, hi_Pa, lo_Pa, s_tau, width):
     """The hypothesis-B form: a logistic loss of interface strength with ripening (also the causal model's H_tau B)."""
     return lo_Pa + (hi_Pa - lo_Pa) / (1.0 + np.exp((np.asarray(stage, float) - s_tau) / width))
@@ -123,6 +137,32 @@ def kappa(loading, consts=None):
     raise ValueError(loading)
 
 
+# %% the energy form (competing hypothesis)
+def interface_toughness(stage, U_si=1.0, consts=None):
+    """Fracture energy of the seed-flesh interface, J/m2: the same softening process (stage, width) as its strength."""
+    return interface_softening(stage, value("interface_toughness_unripe", consts), value("interface_toughness_ripe", consts),
+                               value("interface_softening_stage", consts),
+                               value("interface_softening_width", consts)) * U_si
+
+
+def shear_modulus(stage):
+    """Flesh shear modulus, Pa: E / (2 (1 + nu))."""
+    return np.asarray(E(stage), float) * 1e6 / (2.0 * (1.0 + value("flesh_poisson")))
+
+
+def layer_thickness(avo):
+    """The flesh layer between seed and skin across which a twist shears, m (equator: (D - seed width) / 2 - skin)."""
+    p = avo.p if hasattr(avo, "p") else avo
+    W = p["seed_length"] * p["seed_width_ratio"]
+    return max((p["diameter_D"] - W) / 2.0 - p["skin_thickness"], 2.0) * 1e-3
+
+
+def energy_strength(stage, G, h_m):
+    """Effective strength of a crack driven through an elastic layer, Pa: sqrt(2 mu G / h) (the critical load of a
+    bonded layer in shear per unit area, Griffith energy balance with the layer's compliance; lap-joint form)."""
+    return np.sqrt(2.0 * shear_modulus(stage) * np.asarray(G, float) / h_m)
+
+
 def compete(t_si, t_fl):
     """The crack-path rule: along the interface iff it is the weaker path; the strength along the path (arrays)."""
     t_si, t_fl = np.asarray(t_si, float), np.asarray(t_fl, float)
@@ -135,8 +175,19 @@ def factors(avo):
     return float(p.get("interface_strength_factor", 1.0)), float(p.get("flesh_strength_factor", 1.0))
 
 
-def crack(stage, U_si=1.0, U_f=1.0, loading="twist", consts=None):
-    """Where the crack runs and the strength along it (Pa): 'interface' or 'flesh'."""
+def crack(stage, U_si=1.0, U_f=1.0, loading="twist", consts=None, h_m=0.015):
+    """Where the crack runs and the strength along it (Pa): 'interface' or 'flesh'. Strength form (default): the weaker
+    strength. Energy form: along the interface iff G_si < ratio kappa_load G_flesh, and the effective strength of the
+    path's fracture energy, sqrt(2 mu G / h) (h: the flesh layer, ``h_m``)."""
+    if RELEASE_FORM == "energy":
+        k_load = kappa(loading, consts) / value("crack_kappa_twist", consts)   # the peel front's extra factor only
+        g_si = float(interface_toughness(stage, U_si, consts))
+        g_fl = float(flesh_toughness(stage, U_f))
+        along = g_si < value("crack_deflection_ratio", consts) * k_load * g_fl
+        g = g_si if along else g_fl
+        tau = float(energy_strength(stage, g, h_m))
+        return dict(path="interface" if along else "flesh", tau=tau, tau_si=float(energy_strength(stage, g_si, h_m)),
+                    tau_f_eff=float(energy_strength(stage, g_fl, h_m)), G_si=g_si, G_flesh=g_fl, form="energy")
     t_si = float(interface_strength(stage, U_si, consts))
     t_fl = float(kappa(loading, consts) * flesh_shear_strength(stage, U_f, consts))
     along, tau = compete(t_si, t_fl)
@@ -147,6 +198,12 @@ def p_clean(stage, loading="twist", U_si=None):
     """DERIVED probability of a clean release (crack along the interface) over the per-fruit factors: over both
     (U_si None) or given the interface factor. Not a law: the outcome of a fruit follows from crack()."""
     s = np.asarray(stage, float)
+    if RELEASE_FORM == "energy":
+        k_load = kappa(loading) / value("crack_kappa_twist")
+        ln_ratio = np.log(value("crack_deflection_ratio") * k_load * flesh_toughness(s)) - np.log(interface_toughness(s))
+        if U_si is None:
+            return ndtr(ln_ratio / math.hypot(SIGMA_SI, SIGMA_F))
+        return ndtr((ln_ratio - np.log(U_si)) / SIGMA_F)
     ln_ratio = np.log(kappa(loading) * flesh_shear_strength(s)) - np.log(interface_strength(s))
     if U_si is None:
         return ndtr(ln_ratio / math.hypot(SIGMA_SI, SIGMA_F))
@@ -174,9 +231,9 @@ def release(avo, stage, rng, loading="twist", quarter_shift=0.0):
         return dict(clean=bool(clean), tau=tau, tau_si=t_i, p_clean=float(p_clean_A(stage + quarter_shift)),
                     law="logistic_A")
     U_si, U_f = factors(avo)
-    c = crack(stage, U_si, U_f, loading)
+    c = crack(stage, U_si, U_f, loading, h_m=layer_thickness(avo))
     return dict(clean=c["path"] == "interface", tau=c["tau"], tau_si=c["tau_si"],
-                p_clean=float(p_clean(stage, loading)), law="competition")
+                p_clean=float(p_clean(stage, loading)), law="competition" + ("/energy" if RELEASE_FORM == "energy" else ""))
 
 
 def spoon_release(avo, stage, rng):
@@ -189,7 +246,7 @@ def spoon_release(avo, stage, rng):
         return dict(tau=float(interface_strength_A(stage)),
                     gouge=bool(rng.random() < floor + 0.6 * (1 - float(p_clean_A(stage)))))
     U_si, U_f = factors(avo)
-    c = crack(stage, U_si, U_f, "peel_front")
+    c = crack(stage, U_si, U_f, "peel_front", h_m=layer_thickness(avo))
     accident = rng.random() < floor
     return dict(tau=c["tau"], gouge=bool(c["path"] == "flesh" or accident), path=c["path"])
 

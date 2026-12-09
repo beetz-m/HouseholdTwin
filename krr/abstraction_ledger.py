@@ -183,9 +183,12 @@ ASSERTIONS.update({
                               "tau0 (E/Eu)^0.7, which made the interface 6-14x weaker than the flesh at every stage"),
     "A-strength-form": ("V-laws", "the crack path is decided by strengths, tau_si U_si < kappa tau_f U_f, with kappa 1 "
                         "under torsion and x2 at a peel front (quarter, spoon)", "abstraction",
-                        "no finer model: an energy form (G_si / G_flesh against a deflection threshold, He-Hutchinson "
-                        "~1/4) or a cohesive-zone FEM would be finer (SIM_FRAMEWORK_PLAN layer 4)", "-", "-", "-",
-                        "unchecked", "kappa values ILLUSTRATIVE; the torque needed follows the path's strength, so a fruit "
+                        "competing: the fracture-energy form (avocado_materials RELEASE_FORM 'energy': interface iff "
+                        "G_si < 0.25 G_flesh, effective strength sqrt(2 mu G / h)), same transition by construction; at a "
+                        "1 N m limit and stage 2.8 the strength form gets 73 % stuck / 19 % torn, the energy form 22 % / 59 % "
+                        "(tools/release_forms.py); kitchen experience (near-ripe fruit twists apart torn) favours the "
+                        "energy form; a cohesive-zone FEM or bench torsion would decide", "-", "-", "-",
+                        "conflict", "kappa values ILLUSTRATIVE; the torque needed follows the path's strength, so a fruit "
                         "near the transition needs the flesh's strength (~1.5 N m at stage 2.8) to twist"),
     "A-squeeze-lognormal": ("V-register", "a stiffness reading is lognormal around the true stiffness (median), log sd "
                             "sqrt(ln(1 + rel^2)) with the instrument's relative error at the true stiffness",

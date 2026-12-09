@@ -86,3 +86,19 @@ def test_factors_are_fixed_per_fruit_and_earlier_draws_unchanged():
     # the factors come from the register's extension stream (EXT_DRAW): the older entries keep their draws
     assert (p1["ripeness_stage"], p1["seed_length"], p1["_rng_state"]) == \
         (4.109399472550198, 41.96893821040927, 1838212326)          # recorded before the entries were added
+
+
+def test_energy_form_keeps_the_transition_and_lowers_the_torque():
+    """The fracture-energy form (competing hypothesis): same clean-release transition by construction, lower torque
+    near it (sqrt(2 mu G / h) against the flesh's strength)."""
+    s = np.array([1.5, 2.8, 3.0, 4.0])
+    strength = MAT.p_clean(s)
+    with MAT.release_form("energy"):
+        energy = MAT.p_clean(s)
+        a = _fruit(5003, 2.8)
+        e = PRC.twist_apart(a, PRC.CutPlane(0, 360), np.random.default_rng(0), 2.8, 360.0, T_max=1e9)
+    assert energy[0] < 0.1 and energy[-1] > 0.9
+    assert np.allclose(energy[1:3], strength[1:3], atol=0.12)
+    st = PRC.twist_apart(a, PRC.CutPlane(0, 360), np.random.default_rng(0), 2.8, 360.0, T_max=1e9)
+    assert e.truth["T_needed_Nm"] < st.truth["T_needed_Nm"]
+    assert MAT.RELEASE_FORM == "strength"

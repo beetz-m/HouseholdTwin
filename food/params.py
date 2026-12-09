@@ -745,6 +745,16 @@ AVOCADO = {
                                "extra factor favouring the interface when a quarter is rolled off or the spoon levers "
                                "the seed: peel-front loading, closer to mode I at the interface; >= 1 makes a quarter "
                                "tear no more often than a twisted half"),
+    "interface_toughness_unripe": ("J/m2", 150.0, "ILLUSTRATIVE",
+                                   "energy form only (avocado_materials RELEASE_FORM 'energy', a competing hypothesis): "
+                                   "fracture energy of the unripe seed-flesh interface; with the same softening process "
+                                   "(stage, width) as the strength, chosen so that the clean-release transition lies where "
+                                   "the strength form has it; GAP: no interface toughness found"),
+    "interface_toughness_ripe": ("J/m2", 1.5, "ILLUSTRATIVE", "energy form only: the ripe interface's fracture energy"),
+    "crack_deflection_ratio": ("1", 0.25, "STANDARD",
+                               "energy form: the crack stays along an interface when G_interface / G_flesh is below "
+                               "about 1/4 (He and Hutchinson 1989, crack deflection at an interface between similar "
+                               "materials; mode mixity ignored)"),
     "spoon_rim_gouge": ("1", 0.15, "ILLUSTRATIVE",
                         "chance that the spoon takes a little flesh at the cavity rim by handling, whatever the crack "
                         "path (the former rule's floor)"),
