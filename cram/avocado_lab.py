@@ -299,6 +299,12 @@ class ControlPage:
                         self.reply(200, json.dumps(avocado_aicor.account(page.k), default=str))
                     except Exception as e:  # noqa: BLE001 - reported to the pane
                         self.reply(500, json.dumps({"error": f"{type(e).__name__}: {e}"}))
+                elif self.path == "/api/sdt":             # the SDT view: node, belief, truth, laws, release (avocado_sdt_view.py)
+                    import avocado_sdt_view
+                    try:
+                        self.reply(200, json.dumps(avocado_sdt_view.snapshot(page.k), default=str))
+                    except Exception as e:  # noqa: BLE001 - reported to the pane
+                        self.reply(500, json.dumps({"error": f"{type(e).__name__}: {e}"}))
                 elif self.path == "/api/theory":          # the axioms and their live audit (avocado_theory_live.py)
                     try:
                         self.reply(200, json.dumps(page.k.theory.theory(), default=str))
@@ -317,6 +323,9 @@ class ControlPage:
                         page.k._last.pop(name, None)
                         page.k.request(page.k.commands[name])
                         return self.reply(200, json.dumps({"ok": True, "name": name}))
+                    if self.path == "/api/sdt/whatif":      # recompute the laws with moved constants (kitchen untouched)
+                        import avocado_sdt_view
+                        return self.reply(200, json.dumps(avocado_sdt_view.whatif(page.k, body), default=str))
                     if self.path == "/api/save":
                         return self.reply(200, json.dumps({"ok": True, "message": page.save()}))
                 except Exception as e:                  # an interactive page reports and goes on

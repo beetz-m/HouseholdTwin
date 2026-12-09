@@ -50,7 +50,10 @@ from .avocado import flesh_E_MPa
 REG = PR.AVOCADO
 
 
-def value(key):
+def value(key, consts=None):
+    """A register constant, or its override from ``consts`` (what-if views; the twin itself never passes one)."""
+    if consts and key in consts:
+        return consts[key]
     return REG[key][1]
 
 
@@ -93,9 +96,9 @@ def flesh_toughness(stage, U_f=1.0):
     return value("flesh_cut_toughness_unripe") * np.sqrt(np.asarray(E(stage), float) / E_UNRIPE) * U_f
 
 
-def flesh_shear_strength(stage, U_f=1.0):
+def flesh_shear_strength(stage, U_f=1.0, consts=None):
     """Shear strength of the flesh, Pa (register flesh_shear_ratio x modulus)."""
-    return value("flesh_shear_ratio") * np.asarray(E(stage), float) * 1e6 * U_f
+    return value("flesh_shear_ratio", consts) * np.asarray(E(stage), float) * 1e6 * U_f
 
 
 def interface_softening(stage, hi_Pa, lo_Pa, s_tau, width):
@@ -103,19 +106,27 @@ def interface_softening(stage, hi_Pa, lo_Pa, s_tau, width):
     return lo_Pa + (hi_Pa - lo_Pa) / (1.0 + np.exp((np.asarray(stage, float) - s_tau) / width))
 
 
-def interface_strength(stage, U_si=1.0):
+def interface_strength(stage, U_si=1.0, consts=None):
     """Seed-flesh interface shear strength, Pa (hypothesis B with the register's ILLUSTRATIVE constants)."""
-    return interface_softening(stage, value("interface_strength_unripe") * 1e3, value("interface_strength_ripe") * 1e3,
-                               value("interface_softening_stage"), value("interface_softening_width")) * U_si
+    return interface_softening(stage, value("interface_strength_unripe", consts) * 1e3,
+                               value("interface_strength_ripe", consts) * 1e3,
+                               value("interface_softening_stage", consts),
+                               value("interface_softening_width", consts)) * U_si
 
 
-def kappa(loading):
-    k = value("crack_kappa_twist")
+def kappa(loading, consts=None):
+    k = value("crack_kappa_twist", consts)
     if loading == "twist":
         return k
     if loading == "peel_front":
-        return k * value("crack_kappa_peel_front")
+        return k * value("crack_kappa_peel_front", consts)
     raise ValueError(loading)
+
+
+def compete(t_si, t_fl):
+    """The crack-path rule: along the interface iff it is the weaker path; the strength along the path (arrays)."""
+    t_si, t_fl = np.asarray(t_si, float), np.asarray(t_fl, float)
+    return t_si < t_fl, np.minimum(t_si, t_fl)
 
 
 def factors(avo):
@@ -124,11 +135,12 @@ def factors(avo):
     return float(p.get("interface_strength_factor", 1.0)), float(p.get("flesh_strength_factor", 1.0))
 
 
-def crack(stage, U_si=1.0, U_f=1.0, loading="twist"):
+def crack(stage, U_si=1.0, U_f=1.0, loading="twist", consts=None):
     """Where the crack runs and the strength along it (Pa): 'interface' or 'flesh'."""
-    t_si = float(interface_strength(stage, U_si))
-    t_fl = float(kappa(loading) * flesh_shear_strength(stage, U_f))
-    return dict(path="interface" if t_si < t_fl else "flesh", tau=min(t_si, t_fl), tau_si=t_si, tau_f_eff=t_fl)
+    t_si = float(interface_strength(stage, U_si, consts))
+    t_fl = float(kappa(loading, consts) * flesh_shear_strength(stage, U_f, consts))
+    along, tau = compete(t_si, t_fl)
+    return dict(path="interface" if bool(along) else "flesh", tau=float(tau), tau_si=t_si, tau_f_eff=t_fl)
 
 
 def p_clean(stage, loading="twist", U_si=None):
