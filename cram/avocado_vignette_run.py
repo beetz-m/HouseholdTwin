@@ -723,6 +723,7 @@ def slice_route(k, S, recut=False):
         o = V.pull_quarter(t.avo, t.rng, t.stage, q, T_max=L.get("twist", 1.0), plane=t.plane,
                            removed=tuple(range(q)))
         k.quarters.append(o)
+        k.node.perceive(__import__("food.avocado_tasks", fromlist=["x"]).observations(o))   # contact as measurement
         lines.append(f"quarter {q + 1}: {o.outcome} (T {o.measured.get('T_peak_Nm', 0):.3f} Nm)")
         if o.outcome == "torn":
             S.say(f"Quarter {q + 1} tore at the pit; the others come off one at a time.")
@@ -731,6 +732,8 @@ def slice_route(k, S, recut=False):
     # set "out" here without any action, so the recorded quartering episodes served the seed (pi_seed, EC-T7)
     pq = V.pit_quarter(t.avo, t.rng, t.stage, L.get("spoon", 25.0))
     k.pit_quarter = pq
+    pq.action = "pit_quarter"
+    k.node.perceive(__import__("food.avocado_tasks", fromlist=["x"]).observations(pq))
     lines.append(f"pit quarter 4: {pq.outcome} (F {pq.measured.get('F_peak_N', 0):.2f} N)")
     k.node.seed = "out" if pq.ok else "in_quarter"
     if not pq.ok:

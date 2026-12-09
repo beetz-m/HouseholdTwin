@@ -83,6 +83,16 @@ def observations(outcome):
     if outcome.action == "twist_apart" and outcome.ok:
         obs.append(Observation("twist", dict(clean=not m.get("flesh_on_seed_visible", False), T_Nm=m.get("T_peak_Nm"),
                                              full_cut=m.get("full_cut", True)), t, "twist torque + cavity inspection"))
+    if outcome.action == "pull_quarter" and outcome.outcome in ("clean", "torn", "stuck"):
+        if outcome.outcome == "stuck":
+            obs.append(Observation("quarter_lift", dict(stuck=True, T_max=m.get("T_max_applied_Nm", 1.0)), t,
+                                   "the quarter did not come off within the limits"))
+        else:
+            obs.append(Observation("quarter_lift", dict(clean=not m.get("flesh_on_seed_visible", False),
+                                                        T_Nm=m.get("T_peak_Nm")), t, "quarter lift torque + look"))
+    if outcome.action == "pit_quarter" and outcome.ok and m.get("F_peak_N") is not None:
+        obs.append(Observation("seed_lift_force", dict(F_N=m["F_peak_N"], area_fraction=0.5), t,
+                               "spoon lever force (last quarter)"))
     if outcome.action == "remove_seed" and outcome.ok:
         if m.get("F_peak_N") is not None:
             obs.append(Observation("seed_lift_force", dict(F_N=m["F_peak_N"]), t, "spoon lever force"))

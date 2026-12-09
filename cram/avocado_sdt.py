@@ -195,7 +195,8 @@ class AvocadoSDT:
             if os.environ.get("AVOCADO_TRACE_BELIEF") == "1":     # diagnosis: which update collapses the belief
                 st = self.belief.summary()["ripeness_stage"]
                 print(f"[belief] {getattr(o, 'kind', o)} {str(getattr(o, 'value', ''))[:160]} -> stage {st['mean']:.2f} +- {st['sd']:.3f} "
-                      f"ESS {self.belief.ess():.1f}", file=sys.stderr, flush=True)
+                      f"ESS {self.belief.ess():.1f} P(energy) {self.p_energy()} form_llr {getattr(self.belief, 'form_llr', None)}",
+                      file=sys.stderr, flush=True)
 
     @property
     def variables(self):

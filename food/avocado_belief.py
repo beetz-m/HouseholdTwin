@@ -200,7 +200,7 @@ class AvocadoBelief:
 
     def _apply(self, lik, obs, rng):
         lik = np.clip(lik, 1e-300, None)
-        if obs.kind in ("twist", "seed_lift_force", "seed_twist_torque"):
+        if obs.kind in ("twist", "quarter_lift", "seed_lift_force", "seed_twist_torque"):
             self.form_llr += self._form_evidence(lik)
         w = self.weights * lik
         z = w.sum()
@@ -292,6 +292,23 @@ class AvocadoBelief:
                 lik = np.where(along, 1 - pe, pe) if v["clean"] else np.where(along, pe, 1 - pe)
                 if v.get("T_Nm") is not None and v.get("full_cut", True):   # torque reading, model + sensor 15 % (log)
                     lik = lik * np.exp(-0.5 * ((np.log(v["T_Nm"]) - np.log(T_p)) / 0.15) ** 2)
+        elif k == "quarter_lift" and "energy_form" in P:    # a quarter rolled off the seed: peel-front loading
+            from . import avocado_materials as MAT
+            from .avocado_vignette import P as VP
+            A, r = seed_half_interface(P)
+            along, tau = MAT.crack_vec(P["ripeness_stage"], P["interface_strength_factor"], P["flesh_strength_factor"],
+                                       P["energy_form"], "peel_front", layer_thickness(P))
+            T_p = tau * A * VP("quarter_interface_fraction") * r * VP("quarter_peel_front_factor")
+            if v.get("stuck"):
+                from scipy.special import ndtr
+                lik = ndtr((np.log(T_p) - math.log(v["T_max"])) / 0.10)
+            else:
+                pe = 0.05
+                lik = np.where(along, 1 - pe, pe) if v["clean"] else np.where(along, pe, 1 - pe)
+                if v.get("T_Nm"):
+                    lik = lik * np.exp(-0.5 * ((np.log(v["T_Nm"]) - np.log(T_p)) / 0.15) ** 2)
+        elif k == "quarter_lift":
+            lik = np.ones(self.n)
         elif k == "twist":                                    # legacy beliefs without the factors: P(clean) DERIVED
             from . import avocado_materials as MAT
             st_ = P["ripeness_stage"]
@@ -320,7 +337,7 @@ class AvocadoBelief:
                                        P["energy_form"], "peel_front", layer_thickness(P))
             else:
                 tau = np.minimum(MAT.interface_strength(st_), MAT.kappa("peel_front") * MAT.flesh_shear_strength(st_))
-            Fp = 0.3 * tau * A
+            Fp = 0.3 * tau * A * v.get("area_fraction", 1.0)
             lik = np.exp(-0.5 * ((Fp - v["F_N"]) / (0.3 * v["F_N"])) ** 2)
         elif k == "seed_twist_torque":                        # knife-twist torque releasing the seed, 30 % error
             from . import avocado_materials as MAT

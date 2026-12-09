@@ -339,3 +339,43 @@ Criteria:
 - beliefs at decision more than 2 sd off the true stage in at most 10 % of the fruit per arm.
 Reported descriptively: S3 and routes, the number of twisted fruit (the only ones that inform the form), P(energy) after
 each fruit. The hands are expected to decline nearly every fruit and so to learn nothing about the form.
+
+**Result (hyb_S / hyb_E, 2026-12-09): the learning criterion is INVALID; two defects found.**
+
+| arm | P(energy) after 30 fruit | beliefs > 2 sd | unsafe | S3 (robot limits / oracle) | routes h / q / d |
+|---|---|---|---|---|---|
+| hybrid, strength world | 0.993 | 4/30 | 1 | 0.833 / 0.833 | 16 / 4 / 10 |
+| hybrid, energy world | 0.993 | 0/30 | 0 | 0.833 / 0.833 | 16 / 4 / 10 |
+| hands, strength world | 0.824 | 2/30 | 0 | 0.367 / 0.333 | 0 / 0 / 30 |
+| hands, energy world | 0.824 | 2/30 | 0 | 0.333 / 0.267 | 0 / 0 / 30 |
+
+Against the criteria: "moved toward the world's form" is met in the energy world and failed in the strength world, but
+neither verdict means anything. Both hybrid arms went to 0.99 within four fruit, with single-fruit log-likelihood
+ratios of 9-10 (offline, a fruit gives about 0.2); the hands, which never twist, drifted to 0.82. Diagnosis (fruit
+1093/1094 traced):
+1. **The bookkeeping counted particle noise as evidence.** The run used posterior-minus-prior log-odds per fruit. The
+   squeeze and cut-force likelihoods are sharp, few particles carry the weight, and the share of energy-view particles
+   jumps by chance (0.46 -> 0.61 across one cut observation, which is form-independent). Fixed on branch form-evidence
+   (e516bff, merged after the run): evidence = log marginal likelihood ratio at form-informative contacts only; with it,
+   squeezes and cuts add exactly 0.
+2. **Quarter lifts reached no observation.** The scenario's quartering route (k.quarters) computed the outcomes but
+   never handed them to the belief, and pull_quarter / pit_quarter had no observation kind. A fresh robot quarters soft
+   fruit (novelty hedge), so early fruit carried no form evidence at all. Fixed after the run: quarter_lift (clean / torn
+   / stuck, torque, peel-front loading) and the pit's spoon force are now observations.
+Other criteria: "no unsafe route" NOT met (1 unsafe route in the strength-world hybrid arm); "beliefs beyond 2 sd in at
+most 10 % per arm" met in three arms and NOT met in the strength-world hybrid arm (4/30 = 13 %). The unsafe route
+(fruit 1105, true stage 2.95, belief 3.45 +- 0.35) shows the defect's cost: the robot then believed the energy view with
+P 0.99 (wrongly, in a strength world), whose torques are lower, so it expected the quarters to come off (P(stuck) 0.025);
+in the strength world they were certain to stick. A wrongly learned mechanism turns into unsafe decisions. The arms' decisions are
+identical across the worlds because the robot's beliefs were the same until the first twist and the outcomes it
+met did not change its route choices.
+
+**Rerun with both fixes (criteria fixed 2026-12-09, before the run).** Arms `hyb2_S` / `hyb2_E`, hybrid only (the hands
+decline every fruit and cannot learn the form), fresh seeds 1120-1149, otherwise as above, code with the evidence fix
+and the quarter observations. Trace check before the run (fruit 1092 halved: clean twist at 0.26 N m, log-LR -0.80
+toward strength in a strength world; 1093 quartered: +0.25 from three lifts and the pit; squeezes and cuts 0).
+Criteria:
+- the population P(energy) after 30 fruit < 0.5 in hyb2_S and > 0.5 in hyb2_E;
+- no unsafe route;
+- beliefs at decision beyond 2 sd in at most 10 % of the fruit per arm.
+Reported: the per-fruit evidence path, routes, S3.

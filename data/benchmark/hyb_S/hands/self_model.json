@@ -1,0 +1,160 @@
+{
+ "handled": [],
+ "commitments": [],
+ "release_form": {
+  "logodds": 1.5436865348713154,
+  "fruits": 30,
+  "history": [
+   {
+    "fruit": "lab",
+    "llr": 0.0498,
+    "p_energy": 0.5124
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0186,
+    "p_energy": 0.5171
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0158,
+    "p_energy": 0.521
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0205,
+    "p_energy": 0.5261
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0424,
+    "p_energy": 0.5367
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0318,
+    "p_energy": 0.5446
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0507,
+    "p_energy": 0.5571
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.047,
+    "p_energy": 0.5687
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0468,
+    "p_energy": 0.5801
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0492,
+    "p_energy": 0.5921
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0411,
+    "p_energy": 0.602
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.078,
+    "p_energy": 0.6205
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0683,
+    "p_energy": 0.6364
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.1028,
+    "p_energy": 0.6599
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0461,
+    "p_energy": 0.6701
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0573,
+    "p_energy": 0.6827
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0681,
+    "p_energy": 0.6972
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0862,
+    "p_energy": 0.7151
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.048,
+    "p_energy": 0.7248
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0506,
+    "p_energy": 0.7348
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0485,
+    "p_energy": 0.7441
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0398,
+    "p_energy": 0.7516
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0546,
+    "p_energy": 0.7616
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0786,
+    "p_energy": 0.7756
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.027,
+    "p_energy": 0.7803
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0202,
+    "p_energy": 0.7837
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0231,
+    "p_energy": 0.7876
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0116,
+    "p_energy": 0.7896
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0775,
+    "p_energy": 0.8022
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.1438,
+    "p_energy": 0.824
+   }
+  ]
+ }
+}
