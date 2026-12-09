@@ -271,3 +271,33 @@ Reading against the exit test:
 - The decisive physical quantity is the flesh's strength (tau_f = 0.12 E, DERIVED, no avocado measurement): it sets the
   torque of every flesh-path release and so the stuck cliff. A bench torsion test on halves (LAW_INVENTORY) would move
   these results more than any other single measurement.
+
+## Belief across the wait: a stale truth, not a miscalibrated belief (2026-12-09)
+
+Diagnosis (after phase A, before any new benchmark): the waited fruit's belief lag (hybrid -0.36 .. -0.55 stage, 8/30
+beyond 2 sd in every arm) is a defect of the simulated truth. After `advance_time` the true fruit's stage advanced
+(`truth.stage`, `truth.avo.p`), but its squeeze and bruise force read the parameter draw `truth.hp`, whose stage stayed
+at the exam: fruit 1005 read 4.87 / 4.94 N/mm at the exam (stage 2.22) and 4.98 after 48 h (true stage 3.47). The belief
+predicted the ripening correctly (prediction alone: +0.97 stage over 48 h) and was then pulled back by the stale reading.
+Fix: `food/avocado_belief.truth_particle(hp, stage)` with the current stage in `TrueAvocado.squeeze / bruise_force`,
+`advance_time` also updates `truth.hp`. Offline check across the wait (`tests/test_squeeze_likelihood.py`, 300 fruit
+from the prior, exam squeeze, 48 h, squeeze again):
+
+| truth's second reading | instrument | mean error (se) | abs(z) > 2 | sd(z) |
+|---|---|---|---|---|
+| current stage (fixed) | probe | -0.025 (0.011) | 0.030 | 0.71 |
+| current stage (fixed) | hand | -0.032 (0.033) | 0.023 | 1.01 |
+| exam stage (the bug) | probe | -0.398 (0.018) | 0.127 | 0.88 |
+| exam stage (the bug) | hand | -0.270 (0.038) | 0.087 | 1.14 |
+
+Every benchmark arm with a wait is affected (krr*, p3*, base0, matA): their waited fruit were decided on a belief pulled
+toward the exam stage. Under phase A's laws, where unripe means stuck, this was the main cause of the hybrid's
+overcautious declines.
+
+**Confirmatory run, criteria fixed before it ran.** Arm `recal`, fresh seeds 1060-1089, hybrid and hands, decision
+mode, the matA configuration (colour off, rendered seed-coat look), code with phase A and the fix. Criteria on the belief
+at decision time, against the true stage at that time, over both designs (60 fruit):
+- abs(z) > 2 in at most 10 % of the fruit (calibrated: about 5 %);
+- per design, the mean error of the waited fruit within +-0.15 stage;
+- no collapsed belief (sd < 0.15 and abs(z) > 2).
+S3, routes and declines are reported descriptively (no claim; no control arm on these seeds).

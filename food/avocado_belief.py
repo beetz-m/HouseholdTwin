@@ -93,6 +93,19 @@ def seed_half_interface(P):
     return area / 2, 0.6 * b
 
 
+def truth_particle(hp, stage=None):
+    """One fruit's parameters as a one-particle set (for its derived quantities: squeeze stiffness, penetrometer force,
+    modulus, mass). ``stage`` is the fruit's CURRENT ripeness: the parameter draw ``hp`` holds the stage at drawing
+    time, and a fruit that has ripened since must not answer with it (2026-12-09: after the 48 h wait the true
+    fruit's squeeze read the stiffness of the exam, pulling every waited belief back to the exam stage)."""
+    P = {k: np.array([float(hp[k])]) for k in RANDOM}
+    if stage is not None:
+        P["ripeness_stage"] = np.array([float(stage)])
+    P["bruised"] = np.array([False])
+    P["testa_flesh"] = np.array([hp.get("testa_adheres_to") == "flesh"])
+    return P
+
+
 # %% the filter
 @dataclass
 class AvocadoBelief:

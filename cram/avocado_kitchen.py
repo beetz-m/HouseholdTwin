@@ -824,6 +824,7 @@ class AvocadoKitchen:
             self.truth_clock = self.truth_clock.advance(hours, storage)
             self.truth.stage = self.truth_clock.stage
             self.truth.avo.p["ripeness_stage"] = self.truth.stage
+            self.truth.hp["ripeness_stage"] = self.truth.stage   # every reader of the truth sees the ripened fruit
             if self.node is not None:
                 self.node.belief.predict(hours * temperature_factor(STORAGE_T[storage]), self.node.rng)
         for tag, (c, tr) in list(self.half_clocks.items()):

@@ -58,3 +58,40 @@ def test_squeeze_posterior_is_calibrated_and_unbiased():
     assert abs(errs.mean()) < 0.12, errs.mean()          # ~3 standard errors at n = 400 (unnormalised: -0.17,
     #                                                       the former Gaussian: -0.39, both over 600 fruit)
     assert np.mean(np.abs(zs) > 2) < 0.12, np.mean(np.abs(zs) > 2)
+
+
+def _wait_sbc(stale, n=300, instrument="probe"):
+    """Exam squeeze, 48 h on the counter (truth at its own rate, belief by prediction), squeeze again; returns the
+    posterior errors and z-scores against the true stage after the wait. ``stale``: the second reading uses the
+    fruit's stage at the exam (the bug found 2026-12-09)."""
+    from food.end_effector import squeeze_reading
+    rng = np.random.default_rng(21)
+    errs, zs = [], []
+    for i in range(n):
+        b = AB.AvocadoBelief.prior(n=2000, seed=500 + i)
+        j = int(rng.integers(b.n))
+        hp = {k: float(v[j]) for k, v in b.particles.items() if k in AB.RANDOM}
+        hp["testa_adheres_to"] = "seed"
+        s0 = hp["ripeness_stage"]
+        k0 = float(AB.derived(AB.truth_particle(hp, s0))["squeeze_k_N_per_mm"][0])
+        b.observe(AB.Observation("squeeze", dict(k=squeeze_reading(instrument, 4.0, k0, rng), force_N=4.0,
+                                                 instrument=instrument), 0.0, "exam"), rng)
+        b.predict(48.0, rng)
+        s1 = min(5.0, s0 + hp["ripening_rate"] * 2.0)
+        k1 = float(AB.derived(AB.truth_particle(hp, s0 if stale else s1))["squeeze_k_N_per_mm"][0])
+        b.observe(AB.Observation("squeeze", dict(k=squeeze_reading(instrument, 4.0, k1, rng), force_N=4.0,
+                                                 instrument=instrument), 48.0, "after the wait"), rng)
+        st = b.summary()["ripeness_stage"]
+        errs.append(st["mean"] - s1)
+        zs.append((st["mean"] - s1) / st["sd"])
+    return np.array(errs), np.array(zs)
+
+
+def test_the_belief_follows_the_fruit_through_the_wait():
+    """Calibration across the 48 h wait (the hybrid's waited fruit were 0.36-0.55 stage too unripe in the benchmark):
+    with the fruit's current stage the posterior is unbiased; with the stale exam stage it lags."""
+    errs, zs = _wait_sbc(stale=False)
+    assert abs(errs.mean()) < 0.08, errs.mean()
+    assert np.mean(np.abs(zs) > 2) < 0.10, np.mean(np.abs(zs) > 2)
+    errs_stale, _ = _wait_sbc(stale=True, n=120)
+    assert errs_stale.mean() < -0.25, errs_stale.mean()          # the bug's signature, kept as a contrast

@@ -98,16 +98,12 @@ class TrueAvocado:
 
     def bruise_force(self, instrument="thumb"):
         from food.end_effector import bruise_force
-        P = {k: np.array([float(self.hp[k])]) for k in AB.RANDOM}
-        P["bruised"] = np.array([False])
-        P["testa_flesh"] = np.array([self.hp["testa_adheres_to"] == "flesh"])
+        P = AB.truth_particle(self.hp, self.stage)       # the CURRENT stage (the fruit ripens while it waits)
         D = AB.derived(P)
         return float(bruise_force(D["penetrometer_N"], D["flesh_E_MPa"], P["diameter_D"], instrument)[0])
 
     def squeeze(self, force_N, instrument="thumb"):
-        P = {k: np.array([float(self.hp[k])]) for k in AB.RANDOM}
-        P["bruised"] = np.array([False])
-        P["testa_flesh"] = np.array([self.hp["testa_adheres_to"] == "flesh"])
+        P = AB.truth_particle(self.hp, self.stage)       # the CURRENT stage (the fruit ripens while it waits)
         D = AB.derived(P)
         from food.end_effector import squeeze_reading
         k0 = float(D["squeeze_k_N_per_mm"][0])

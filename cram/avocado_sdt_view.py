@@ -142,10 +142,8 @@ def _variables(k):
     if node is None:
         return []
     hp = dict(k.truth.hp)
-    P = {kk: np.array([float(hp[kk])]) for kk in AB.RANDOM if kk in hp}
-    if len(P) == len(AB.RANDOM):                     # the truth's derived quantities (mass, penetrometer, modulus, ...)
-        P["bruised"] = np.array([False])
-        P["testa_flesh"] = np.array([hp.get("testa_adheres_to") == "flesh"])
+    if all(kk in hp for kk in AB.RANDOM):            # the truth's derived quantities at its CURRENT stage
+        P = AB.truth_particle(hp, k.truth.stage)
         hp.update({kk: float(np.asarray(v).ravel()[0]) for kk, v in AB.derived(P).items()})
     rows = []
     for v in node.variables:

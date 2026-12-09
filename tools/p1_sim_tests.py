@@ -133,9 +133,7 @@ def true_squeeze(hp, force, inst, rng):
     """The fruit's response to a press (as cram/avocado_pr2_demo.TrueAvocado.squeeze)."""
     from food import avocado_belief as AB
     from food.end_effector import bruise_force, squeeze_reading
-    P = {k: np.array([float(hp[k])]) for k in AB.RANDOM}
-    P["bruised"] = np.array([False])
-    P["testa_flesh"] = np.array([hp["testa_adheres_to"] == "flesh"])
+    P = AB.truth_particle(hp)
     D = AB.derived(P)
     k0 = float(D["squeeze_k_N_per_mm"][0])
     bf = float(bruise_force(D["penetrometer_N"], D["flesh_E_MPa"], P["diameter_D"], inst)[0])
