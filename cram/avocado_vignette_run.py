@@ -16,6 +16,7 @@ and the commitments it announced ("with one like this I will slice from the star
 from __future__ import annotations
 
 import json
+import math
 import os
 import time
 from pathlib import Path
@@ -89,6 +90,36 @@ def person_answers():
             k, v = kv.split("=", 1)
             out[k.strip()] = v.strip()
     return out
+
+
+FORM_LOGODDS_CLIP = 5.0   # |log-odds| cap of the population belief about the release form (P 0.007): keeps ~0.7 % of
+#                           the particles on the minority view so that the robot can still revise (ILLUSTRATIVE)
+
+
+def population_energy_prior(me=None):
+    """The robot's population belief that the energy view governs the seed release (hybrid mechanism, carried across
+    fruit in the self model; the register's prior before the first fruit)."""
+    me = load_self_model() if me is None else me
+    rf = me.get("release_form")
+    if not rf:
+        import food.params as PR
+        return float(PR.AVOCADO["release_form_prior_energy"][1])
+    return float(1.0 / (1.0 + math.exp(-rf["logodds"])))
+
+
+def update_population_form(me, node, fruit=""):
+    """Add this fruit's evidence about the release form (its posterior log-odds minus the prior log-odds it started
+    from) to the population belief. Evidence comes from the fruit's contacts (twist outcome, torque, stuck); a fruit
+    without them adds ~0."""
+    p_post, p_prior = node.p_energy(), getattr(node, "p_energy_prior", None)
+    if p_post is None or p_prior is None:
+        return None
+    from food import avocado_belief as AB
+    rf = me.setdefault("release_form", dict(logodds=AB.logit(population_energy_prior({})), fruits=0, history=[]))
+    rf["logodds"], llr = AB.form_logodds_update(rf["logodds"], p_prior, p_post, FORM_LOGODDS_CLIP)
+    rf["fruits"] += 1
+    rf["history"].append(dict(fruit=fruit, llr=round(llr, 4), p_energy=round(1 / (1 + math.exp(-rf["logodds"])), 4)))
+    return llr
 
 
 def load_self_model():
@@ -859,6 +890,10 @@ def finish(k, S, me, fruit, fmt, method):
                      t=time.strftime("%Y-%m-%d %H:%M"))
             me.setdefault("commitments", []).append(c)
             S.fact(f"commitment stored for the next fruit: {c}")
+    llr = update_population_form(me, k.node, fruit)       # the hybrid mechanism, learned across fruit
+    if llr is not None:
+        S.fact(f"release form: this fruit's evidence {llr:+.2f} (log-odds); the robot now believes the energy view "
+               f"governs with P {population_energy_prior(me):.2f} ({me['release_form']['fruits']} fruit)")
     if m is not None and method != "declined":
         me.setdefault("handled", []).append(dict(stage=round(m, 2), fruit=fruit, outcome=method,
                                                 t=time.strftime("%Y-%m-%d %H:%M")))

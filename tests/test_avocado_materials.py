@@ -102,3 +102,17 @@ def test_energy_form_keeps_the_transition_and_lowers_the_torque():
     st = PRC.twist_apart(a, PRC.CutPlane(0, 360), np.random.default_rng(0), 2.8, 360.0, T_max=1e9)
     assert e.truth["T_needed_Nm"] < st.truth["T_needed_Nm"]
     assert MAT.RELEASE_FORM == "strength"
+
+
+def test_population_form_update_accumulates_and_keeps_the_minority():
+    """Hybrid mechanism across fruit: each fruit adds its log-likelihood ratio; the cap keeps both views revisable."""
+    from food import avocado_belief as AB
+    lo = 0.0
+    for _ in range(3):
+        lo, llr = AB.form_logodds_update(lo, 0.5 if lo == 0 else 1 / (1 + np.exp(-lo)),
+                                         0.7 if lo == 0 else 1 / (1 + np.exp(-lo - 0.85)))
+    assert lo == pytest.approx(3 * AB.logit(0.7), rel=0.02)
+    lo, _ = AB.form_logodds_update(4.9, 0.5, 0.99, clip=5.0)
+    assert lo == 5.0
+    b = AB.AvocadoBelief.prior(n=4000, seed=1, p_energy=1 / (1 + np.exp(5.0)))
+    assert 0 < b.particles["energy_form"].sum() < 100          # the minority view keeps a few particles

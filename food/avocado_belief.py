@@ -97,6 +97,19 @@ def seed_half_interface(P):
     return area / 2, 0.6 * b
 
 
+def logit(p):
+    p = min(max(float(p), 1e-6), 1 - 1e-6)
+    return math.log(p / (1 - p))
+
+
+def form_logodds_update(logodds, p_prior, p_post, clip=5.0):
+    """Population belief about the release form (hybrid mechanism) after one fruit: add the fruit's evidence (its
+    posterior log-odds minus the prior log-odds it started from); |log-odds| capped at ``clip`` so the minority view
+    keeps particles. Returns (new log-odds, the fruit's log-likelihood ratio)."""
+    llr = logit(p_post) - logit(p_prior)
+    return float(np.clip(logodds + llr, -clip, clip)), llr
+
+
 def layer_thickness(P):
     """The flesh layer between seed and skin per particle, m (avocado_materials.layer_thickness)."""
     W = P["seed_length"] * P["seed_width_ratio"]
@@ -127,15 +140,17 @@ class AvocadoBelief:
     log_evidence: float = 0.0
 
     @classmethod
-    def prior(cls, n=4000, seed=0):
-        """Particles drawn from the register's distributions (the population of Hass fruit)."""
+    def prior(cls, n=4000, seed=0, p_energy=None):
+        """Particles drawn from the register's distributions (the population of Hass fruit). ``p_energy``: the prior
+        probability that the energy view governs the seed release (default: the register's; the robot's population
+        belief carried across fruit, cram/avocado_vignette_run.population_energy_prior)."""
         draws = [PR.sample("avocado", seed * 100000 + i) for i in range(n)]
         P = {k: np.array([d[k] for d in draws], float) for k in RANDOM}
         P["bruised"] = np.zeros(n, bool)
         P["testa_flesh"] = np.array([d["testa_adheres_to"] == "flesh" for d in draws])   # register choice_str
         for k in MECH:                            # the hybrid mechanism: the fruit's own factors and which form governs
             P[k] = np.array([d[k] for d in draws], float)
-        p_en = PR.AVOCADO["release_form_prior_energy"][1]
+        p_en = PR.AVOCADO["release_form_prior_energy"][1] if p_energy is None else float(p_energy)
         P["energy_form"] = np.random.default_rng([seed, 77]).random(n) < p_en
         return cls(n, P, np.full(n, 1.0 / n))
 

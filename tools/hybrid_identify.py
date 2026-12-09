@@ -23,8 +23,8 @@ from food import avocado_materials as MAT  # noqa: E402
 from food.end_effector import squeeze_reading  # noqa: E402
 
 
-def one(seed, world, limit, rng):
-    b = AB.AvocadoBelief.prior(n=2000, seed=seed)
+def one(seed, world, limit, rng, p_energy=None):
+    b = AB.AvocadoBelief.prior(n=2000, seed=seed, p_energy=p_energy)
     j = int(rng.integers(b.n))
     hp = {k: float(v[j]) for k, v in b.particles.items() if k in AB.RANDOM + AB.MECH}
     hp["testa_adheres_to"] = "seed"
@@ -52,11 +52,39 @@ def one(seed, world, limit, rng):
                 p_energy_before=prior_en, p_energy_after=float((w * b.particles["energy_form"]).sum()))
 
 
+def sequential(world, limit, n_fruit, rep, clip=5.0):
+    """The robot's population belief carried from fruit to fruit (as cram/avocado_vignette_run does)."""
+    rng = np.random.default_rng([rep, 11])
+    lo, path = AB.logit(AB.PR.AVOCADO["release_form_prior_energy"][1]), []
+    for i in range(n_fruit):
+        p_prior = 1 / (1 + math.exp(-lo))
+        x = one(20000 + 100 * rep + i, world, limit, rng, p_energy=p_prior)
+        lo, _ = AB.form_logodds_update(lo, x["p_energy_before"], x["p_energy_after"], clip)
+        path.append(1 / (1 + math.exp(-lo)))
+    return path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--limit", type=float, default=1.0)
+    ap.add_argument("--sequential", type=int, default=0, help="replications of a 40-fruit sequence per world")
     a = ap.parse_args()
+    if a.sequential:
+        seq = {w: [sequential(w, a.limit, 40, r) for r in range(a.sequential)] for w in ("strength", "energy")}
+        res = {}
+        for w, paths in seq.items():
+            P = np.array(paths)
+            res[w] = {f"after_{n}": dict(median=float(np.median(P[:, n - 1])),
+                                         decided_right=float(np.mean(P[:, n - 1] < 0.05 if w == "strength" else P[:, n - 1] > 0.95)),
+                                         decided_wrong=float(np.mean(P[:, n - 1] > 0.95 if w == "strength" else P[:, n - 1] < 0.05)))
+                      for n in (10, 20, 40)}
+            print(w, {k: {kk: round(vv, 3) for kk, vv in v.items()} for k, v in res[w].items()})
+        (ROOT / "data" / "matA" / "hybrid_sequential.json").write_text(json.dumps(
+            dict(about="tools/hybrid_identify.py --sequential: population belief about the release form carried across "
+                       "40 fruit per replication", replications=a.sequential, limit_Nm=a.limit, label="SIMULATION",
+                 result=res, paths=seq), indent=1))
+        return
     rows = []
     for world in ("strength", "energy"):
         rng = np.random.default_rng(5)

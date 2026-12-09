@@ -172,9 +172,20 @@ class AvocadoSDT:
     clock_s: float = 0.0
 
     @classmethod
-    def on_detection(cls, name, n=4000, seed=0):
-        """A new node for a detected avocado: the register prior (the population of Hass fruit)."""
-        return cls(name, AB.AvocadoBelief.prior(n, seed=seed), rng=np.random.default_rng(seed))
+    def on_detection(cls, name, n=4000, seed=0, p_energy=None):
+        """A new node for a detected avocado: the register prior (the population of Hass fruit); ``p_energy``: the
+        robot's population belief that the energy view governs the seed release (hybrid mechanism)."""
+        node = cls(name, AB.AvocadoBelief.prior(n, seed=seed, p_energy=p_energy), rng=np.random.default_rng(seed))
+        node.p_energy_prior = float(AB.PR.AVOCADO["release_form_prior_energy"][1] if p_energy is None else p_energy)
+        return node
+
+    def p_energy(self):
+        """The belief's current probability that the energy view governs this fruit's seed release."""
+        P = self.belief.particles
+        if "energy_form" not in P:
+            return None
+        w = self.belief.weights / self.belief.weights.sum()
+        return float((w * P["energy_form"]).sum())
 
     # %% perception
     def perceive(self, observations):

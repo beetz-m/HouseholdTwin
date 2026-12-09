@@ -746,7 +746,8 @@ class AvocadoKitchen:
             self.go("standard")
         self.pin_lift()
         self.at_counter = True
-        self.node = SDT.AvocadoSDT.on_detection("avocado_1")
+        p_en = __import__("avocado_vignette_run").population_energy_prior()   # the hybrid mechanism, across fruit
+        self.node = SDT.AvocadoSDT.on_detection("avocado_1", p_energy=p_en)
         self.node.squeeze_instrument = EE.DESIGNS[ROBOT]["squeeze"]
         self.ee_limits()
         for a in self.world.get_semantic_annotations_by_type(Avocado):
