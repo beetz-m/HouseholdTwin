@@ -80,7 +80,11 @@ is adequate*, plus the measurements that would establish that.
      the misspecified worlds.
 6. Update `docs/LAW_INVENTORY.md` (classes of the changed laws) and the research-desk stream.
 
+## Decisions
+
+- Dry matter as the eating-quality variable comes after the fracture core (phases A-B), not in phase A
+  (author, 2026-12-09).
+
 ## Open (author)
 
-- Dry matter as the eating-quality variable: after the fracture core (default) or in phase A.
 - The surprise rule (KRR_AB_RESULTS): one surprise commits a whole stage band; with better laws it fires differently.
