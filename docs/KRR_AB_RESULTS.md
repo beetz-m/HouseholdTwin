@@ -301,3 +301,26 @@ at decision time, against the true stage at that time, over both designs (60 fru
 - per design, the mean error of the waited fruit within +-0.15 stage;
 - no collapsed belief (sd < 0.15 and abs(z) > 2).
 S3, routes and declines are reported descriptively (no claim; no control arm on these seeds).
+
+**Result of the confirmatory run (recal, seeds 1060-1089, 2026-12-09).** Against the criteria fixed above:
+
+| criterion | hybrid | hands | verdict |
+|---|---|---|---|
+| abs(z) > 2 at most 10 % (60 fruit) | 1/30 | 0/30 | **met** (1/60 = 1.7 %; the matA arms: 8/30 and 0/30) |
+| waited fruit's mean error within +-0.15 stage | -0.056 (se 0.045, 20 fruit) | -0.178 (se 0.145, 30 fruit) | **met for the hybrid, NOT met for the hands** |
+| no collapsed belief (sd < 0.15 and abs(z) > 2) | 1 (fruit 1068) | 0 | **NOT met** |
+
+Reading:
+- The lag is gone where the squeeze is informative: the hybrid's waited fruit -0.06 (matA -0.36, p3off2 -0.55), and
+  1 of 60 beliefs is more than 2 sd off (matA 8/30 for the hybrid).
+- Hands: the point estimate misses the band, but not significantly (se 0.145). The hand's squeeze is weak evidence (belief
+  sd 0.88, none of the 30 beyond 2 sd), so the belief stays near its prior while the waited fruit are riper than the
+  prior's centre: shrinkage, as a calibrated but uninformative belief should show it (median error -0.45, spread
+  -1.35 .. +1.28). Not the stale-truth signature (offline: hand -0.03 with the fix, -0.27 without).
+- Fruit 1068 (true 4.94, belief 4.54 +- 0.150, z -2.7): at the ripe end, where the squeeze stiffness barely changes
+  (2.1 -> 1.8 N/mm from stage 4.5 to 5) and both truth and belief are capped at stage 5; the sd sits on the criterion's
+  0.15 line. Not a collapse of the kind the squeeze bug made (3.25 +- 0.003), but the criterion is failed as written.
+- Decisions (descriptive): hybrid S3 0.533 (halve 10 / quarter 7 / decline 13, unsafe 0, overcautious 14), hands 0.300
+  (decline 30). With the waited fruit no longer biased unripe, the hybrid's declines come from the stuck cliff itself
+  (P(stuck) estimates near the 0.05 bound) and the novelty hedge; the flesh strength (tau_f = 0.12 E) stays the
+  decisive open quantity.
