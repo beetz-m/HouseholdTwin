@@ -122,7 +122,8 @@ def cut_round_seed(avo, plane, rng, stage, F_max=40.0, depth_noise_mm=0.5):
     rel = (psi - start) % (2 * np.pi)
     cut = rel <= math.radians(plane.coverage_deg)
     F_skin = p["skin_cut_resistance"] * p["skin_thickness"]           # register parameter, no default
-    F = F_skin + flesh_toughness(stage) * depth
+    U_f = 1.0 if MAT.RELEASE_LAW == "logistic_A" else MAT.factors(avo)[1]   # one flesh factor: strength, toughness
+    F = F_skin + flesh_toughness(stage) * U_f * depth                       # and cutting (ledger A-one-flesh-factor)
     F_punct = p.get("skin_puncture_force", 10.0)
     events = []
     if F_punct > F_max:
@@ -134,13 +135,14 @@ def cut_round_seed(avo, plane, rng, stage, F_max=40.0, depth_noise_mm=0.5):
         events.append(f"blade stalled on {np.degrees(np.ptp(psi[over])):.0f} deg of the perimeter (force limit)")
     order = np.argsort(rel)
     stop_mm = (depth * 1e3 + rng.normal(0, depth_noise_mm, len(depth)))
-    measured = dict(F_puncture_N=float(F_punct), F_cut_N=F[order][cut[order]].round(2).tolist(),
+    F_read = F * np.exp(rng.normal(0, 0.05, len(F)))           # force sensor, 5 % per sample (log; ILLUSTRATIVE)
+    measured = dict(F_puncture_N=float(F_punct), F_cut_N=F_read[order][cut[order]].round(2).tolist(),
                     psi_deg=np.degrees(psi[order][cut[order]]).round(1).tolist(),
                     stop_depth_mm=stop_mm[order][cut[order]].round(2).tolist(),
                     seed_contact=bool(cut.any()), work_J=float(np.sum(F[cut] * rs[cut]) * 2 * np.pi / len(psi)))
     covered = float(np.degrees(cut.sum() * 2 * np.pi / len(psi)))
     truth = dict(coverage_deg=covered, uncut_deg=360.0 - covered, depth_mm=(depth * 1e3).round(2).tolist(),
-                 psi_deg=np.degrees(psi).round(1).tolist(), flesh_toughness_J_m2=flesh_toughness(stage),
+                 psi_deg=np.degrees(psi).round(1).tolist(), flesh_toughness_J_m2=flesh_toughness(stage) * U_f,
                  seed=seed_features(avo))
     ok = covered >= 355.0
     return ProcessOutcome("cut_round_seed", ok, "scored" if ok else "partly_scored", measured, truth, events)

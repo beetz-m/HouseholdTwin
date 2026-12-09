@@ -288,6 +288,13 @@ class AvocadoBelief:
                     A, r = seed_half_interface(P)
                     Tp = MAT.interface_strength(st_) * A * r
                     lik = lik * np.exp(-0.5 * ((Tp - v["T_Nm"]) / (0.3 * v["T_Nm"])) ** 2)
+        elif k == "cut_force":                                # the cut's slope: flesh cutting toughness x this fruit's
+            from . import avocado_materials as MAT            # flesh factor (contact as measurement); 10 % model error
+            U_f = P["flesh_strength_factor"] if "flesh_strength_factor" in P else 1.0
+            pred = MAT.flesh_toughness(P["ripeness_stage"]) * U_f
+            b = max(v["slope_N_per_m"], 1e-6)
+            sd = math.hypot(v["se"] / b, 0.10)
+            lik = np.exp(-0.5 * ((np.log(b) - np.log(pred)) / sd) ** 2)
         elif k == "seed_lift_force":                          # spoon lever force, model error 30 %
             from . import avocado_materials as MAT
             A, _ = seed_half_interface(P)

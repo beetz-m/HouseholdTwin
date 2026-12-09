@@ -124,6 +124,21 @@ the energy view (sqrt(2 mu G / h)) the mechanistic refinement. Which governs is 
 Order: (1) fracture-energy form as a competing law + literature bound on flesh strength and toughness; (2) the loop in
 the core belief + a "predicted vs felt" card per step in the SDT tab; (3) the tests; (4) population learning.
 
+### First results (2026-12-09, SIMULATION, self-consistent worlds)
+
+- Hybrid mechanism across fruit (tools/hybrid_identify.py --sequential, 10 sequences x 40 fruit per world): the robot's
+  own twists decide the release form by 40 fruit in 10/10 (strength world) and 9/10 (energy world), never wrongly.
+- The cut as a measurement (food/avocado_tasks: the force-depth slope = cutting toughness x the fruit's flesh factor):
+  it halves the flesh-factor error (0.20 -> 0.11 log) but does **not** improve the twist prediction. Brier of P(stuck)
+  at 1 N m, form known, 400 fruit: +0.007 with the cut (95 % CI -0.001 .. +0.015; tools/cut_informs_twist.py,
+  data/matA/cut_informs_twist*.json). The twist near the transition turns on the stage and the interface factor; the
+  cut confounds stage and flesh factor (toughness rises as the fruit is less ripe), and that ambiguity lies where the
+  prediction is steepest. The cut's information is about the flesh: it should pay for slicing and mashing (phase B)
+  and for the flesh path's torque, not for which path the crack takes.
+- What would inform the twist: the stage near the transition (colour with the board, more squeezes) and the interface,
+  which only the twist or the spoon reveal. Candidate: a probe twist (torque ramped to a fraction of the limit, the
+  rotation-torque curve read, abort before separation) as a contact measurement of the interface - to be modelled.
+
 ## Open (author)
 
 - The surprise rule (KRR_AB_RESULTS): one surprise commits a whole stage band; with better laws it fires differently.

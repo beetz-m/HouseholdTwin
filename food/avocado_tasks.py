@@ -64,6 +64,19 @@ def observations(outcome):
         side = [x for x in (near(0.0), near(180.0)) if x is not None]
         obs.append(Observation("seed_depths", dict(side=float(np.mean(side)) if side else None, top=near(90.0),
                                                    bottom=near(270.0)), t, "blade stop depths (cut round the seed)"))
+    if outcome.action == "cut_round_seed" and len(m.get("F_cut_N") or []) >= 10 and m.get("stop_depth_mm"):
+        # contact as measurement: the cut force against the flesh depth the blade crosses is a line, skin as its
+        # intercept, the flesh's cutting toughness (this fruit's) as its slope
+        dd = np.asarray(m["stop_depth_mm"], float) * 1e-3
+        F = np.asarray(m["F_cut_N"], float)
+        if np.ptp(dd) > 2e-3:
+            X = np.column_stack([np.ones_like(dd), dd])
+            coef, res, *_ = np.linalg.lstsq(X, F, rcond=None)
+            dof = max(len(F) - 2, 1)
+            s2 = float(res[0]) / dof if len(res) else float(np.var(F - X @ coef))
+            se = float(np.sqrt(s2 * np.linalg.inv(X.T @ X)[1, 1]))
+            obs.append(Observation("cut_force", dict(slope_N_per_m=float(coef[1]), se=se, intercept_N=float(coef[0]),
+                                                     n=len(F)), t, "cut force against flesh depth (cut round the seed)"))
     if outcome.action == "twist_apart" and not outcome.ok and outcome.outcome == "stuck":
         obs.append(Observation("twist", dict(stuck=True, T_max=m.get("T_max_applied_Nm", 1.5)), t,
                                "the halves did not part within the torque limit"))
