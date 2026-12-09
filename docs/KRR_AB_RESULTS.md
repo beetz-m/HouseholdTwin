@@ -324,3 +324,18 @@ Reading:
   (decline 30). With the waited fruit no longer biased unripe, the hybrid's declines come from the stuck cliff itself
   (P(stuck) estimates near the 0.05 bound) and the novelty hedge; the flesh strength (tau_f = 0.12 E) stays the
   decisive open quantity.
+
+## Hybrid release mechanism in two worlds (criteria fixed 2026-12-09, before the run)
+
+Arms `hyb_S` (world: strength form) and `hyb_E` (world: energy form, `AVOCADO_RELEASE_FORM=energy`), fresh seeds
+1090-1119, hybrid and hands, decision mode, the matA configuration (colour off, rendered seed-coat look), code at
+ad0618e+ (phase A, stale-truth fix, hybrid mechanism with population learning across fruit, the cut as an observation).
+The robot's form prior starts at 0.5 in each arm (its own self model).
+
+Criteria:
+- the population belief about the form (self model, after the 30 fruit) has moved toward the world's form in both
+  hybrid arms: P(energy) < 0.5 in hyb_S, > 0.5 in hyb_E;
+- no unsafe route in any arm (reference with the robot's limits);
+- beliefs at decision more than 2 sd off the true stage in at most 10 % of the fruit per arm.
+Reported descriptively: S3 and routes, the number of twisted fruit (the only ones that inform the form), P(energy) after
+each fruit. The hands are expected to decline nearly every fruit and so to learn nothing about the form.
