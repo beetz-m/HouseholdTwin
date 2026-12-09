@@ -185,7 +185,7 @@ ASSERTIONS.update({
                         "under torsion and x2 at a peel front (quarter, spoon)", "abstraction",
                         "competing: the fracture-energy form (avocado_materials RELEASE_FORM 'energy': interface iff "
                         "G_si < 0.25 G_flesh, effective strength sqrt(2 mu G / h)), same transition by construction; at a "
-                        "1 N m limit and stage 2.8 the strength form gets 73 % stuck / 19 % torn, the energy form 22 % / 59 % "
+                        "1 N m limit and stage 2.8 the strength form gets 74 % stuck / 19 % torn, the energy form 21 % / 61 % "
                         "(tools/release_forms.py); kitchen experience (near-ripe fruit twists apart torn) favours the "
                         "energy form; a cohesive-zone FEM or bench torsion would decide", "-", "-", "-",
                         "conflict", "kappa values ILLUSTRATIVE; the torque needed follows the path's strength, so a fruit "
