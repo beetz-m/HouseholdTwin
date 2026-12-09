@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import contextlib
 import math
+import os
 
 import numpy as np
 from scipy.special import ndtr
@@ -72,7 +73,12 @@ E_UNRIPE = float(flesh_E_MPa(1.0))                          # MPa
 SIGMA_SI = _log_sd("interface_strength_factor")             # per-fruit log sd of the interface strength
 SIGMA_F = _log_sd("flesh_strength_factor")                  # per-fruit log sd of the flesh strength
 RELEASE_LAW = "competition"                                 # or "logistic_A" (hypothesis A, misspecified worlds only)
-RELEASE_FORM = "strength"                                   # or "energy": the fracture-energy form (competing hypothesis)
+RELEASE_FORM = os.environ.get("AVOCADO_RELEASE_FORM", "strength")   # the WORLD's form: "strength" or "energy"
+# The hybrid mechanism (author decision 2026-12-09): both forms predict the same quantity, the effective strength along
+# the crack path. The strength view (intuitive, size-independent) is the manipulation-level prior; the energy view
+# (sqrt(2 mu G / h), size-dependent) the mechanistic refinement. Which governs is a latent of each fruit hypothesis: a
+# fruit's parameters may carry "release_form" (the robot's imagined fruit carry their particle's form); otherwise the
+# world's RELEASE_FORM applies.
 
 
 @contextlib.contextmanager
@@ -175,11 +181,16 @@ def factors(avo):
     return float(p.get("interface_strength_factor", 1.0)), float(p.get("flesh_strength_factor", 1.0))
 
 
-def crack(stage, U_si=1.0, U_f=1.0, loading="twist", consts=None, h_m=0.015):
+def form_of(avo):
+    p = avo.p if hasattr(avo, "p") else avo
+    return p.get("release_form") or RELEASE_FORM
+
+
+def crack(stage, U_si=1.0, U_f=1.0, loading="twist", consts=None, h_m=0.015, form=None):
     """Where the crack runs and the strength along it (Pa): 'interface' or 'flesh'. Strength form (default): the weaker
     strength. Energy form: along the interface iff G_si < ratio kappa_load G_flesh, and the effective strength of the
     path's fracture energy, sqrt(2 mu G / h) (h: the flesh layer, ``h_m``)."""
-    if RELEASE_FORM == "energy":
+    if (form or RELEASE_FORM) == "energy":
         k_load = kappa(loading, consts) / value("crack_kappa_twist", consts)   # the peel front's extra factor only
         g_si = float(interface_toughness(stage, U_si, consts))
         g_fl = float(flesh_toughness(stage, U_f))
@@ -231,9 +242,12 @@ def release(avo, stage, rng, loading="twist", quarter_shift=0.0):
         return dict(clean=bool(clean), tau=tau, tau_si=t_i, p_clean=float(p_clean_A(stage + quarter_shift)),
                     law="logistic_A")
     U_si, U_f = factors(avo)
-    c = crack(stage, U_si, U_f, loading, h_m=layer_thickness(avo))
-    return dict(clean=c["path"] == "interface", tau=c["tau"], tau_si=c["tau_si"],
-                p_clean=float(p_clean(stage, loading)), law="competition" + ("/energy" if RELEASE_FORM == "energy" else ""))
+    form = form_of(avo)
+    c = crack(stage, U_si, U_f, loading, h_m=layer_thickness(avo), form=form)
+    with release_form(form):
+        pc = float(p_clean(stage, loading))
+    return dict(clean=c["path"] == "interface", tau=c["tau"], tau_si=c["tau_si"], p_clean=pc,
+                law="competition/" + form)
 
 
 def spoon_release(avo, stage, rng):
@@ -246,9 +260,22 @@ def spoon_release(avo, stage, rng):
         return dict(tau=float(interface_strength_A(stage)),
                     gouge=bool(rng.random() < floor + 0.6 * (1 - float(p_clean_A(stage)))))
     U_si, U_f = factors(avo)
-    c = crack(stage, U_si, U_f, "peel_front", h_m=layer_thickness(avo))
+    c = crack(stage, U_si, U_f, "peel_front", h_m=layer_thickness(avo), form=form_of(avo))
     accident = rng.random() < floor
     return dict(tau=c["tau"], gouge=bool(c["path"] == "flesh" or accident), path=c["path"])
+
+
+def crack_vec(stage, U_si, U_f, energy, loading="twist", h_m=0.015, consts=None):
+    """crack() over arrays (belief particles): each element its own stage, factors, form (``energy``: bool array) and
+    flesh layer. Returns (along the interface: bool array, strength along the path: Pa array)."""
+    s = np.asarray(stage, float)
+    U_si, U_f, energy = np.asarray(U_si, float), np.asarray(U_f, float), np.asarray(energy, bool)
+    a_st, t_st = compete(interface_strength(s, U_si, consts), kappa(loading, consts) * flesh_shear_strength(s, U_f, consts))
+    k_load = kappa(loading, consts) / value("crack_kappa_twist", consts)
+    g_si, g_fl = interface_toughness(s, U_si, consts), flesh_toughness(s, U_f)
+    a_en = g_si < value("crack_deflection_ratio", consts) * k_load * g_fl
+    t_en = energy_strength(s, np.where(a_en, g_si, g_fl), h_m)
+    return np.where(energy, a_en, a_st), np.where(energy, t_en, t_st)
 
 
 def register_rows():

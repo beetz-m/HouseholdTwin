@@ -754,6 +754,10 @@ AVOCADO = {
                                    "(stage, width) as the strength, chosen so that the clean-release transition lies where "
                                    "the strength form has it; GAP: no interface toughness found"),
     "interface_toughness_ripe": ("J/m2", 1.5, "ILLUSTRATIVE", "energy form only: the ripe interface's fracture energy"),
+    "release_form_prior_energy": ("P", 0.5, "ILLUSTRATIVE",
+                                  "hybrid mechanism: the robot's prior probability that the energy form governs a "
+                                  "fruit's seed release (the strength form otherwise); neutral, moved by the fruit's "
+                                  "contacts (twist outcome and torque, stuck twists)"),
     "crack_deflection_ratio": ("1", 0.25, "STANDARD",
                                "energy form: the crack stays along an interface when G_interface / G_flesh is below "
                                "about 1/4 (He and Hutchinson 1989, crack deflection at an interface between similar "

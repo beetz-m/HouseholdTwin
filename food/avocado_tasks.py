@@ -64,6 +64,9 @@ def observations(outcome):
         side = [x for x in (near(0.0), near(180.0)) if x is not None]
         obs.append(Observation("seed_depths", dict(side=float(np.mean(side)) if side else None, top=near(90.0),
                                                    bottom=near(270.0)), t, "blade stop depths (cut round the seed)"))
+    if outcome.action == "twist_apart" and not outcome.ok and outcome.outcome == "stuck":
+        obs.append(Observation("twist", dict(stuck=True, T_max=m.get("T_max_applied_Nm", 1.5)), t,
+                               "the halves did not part within the torque limit"))
     if outcome.action == "twist_apart" and outcome.ok:
         obs.append(Observation("twist", dict(clean=not m.get("flesh_on_seed_visible", False), T_Nm=m.get("T_peak_Nm"),
                                              full_cut=m.get("full_cut", True)), t, "twist torque + cavity inspection"))

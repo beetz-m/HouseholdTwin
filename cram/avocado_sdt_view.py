@@ -95,9 +95,18 @@ def fruit_block(k, consts=None, stage=None, U_si=None, U_f=None, twist_limit=Non
     Tlim = _limits(k, twist_limit)["twist"]
     out = dict(stage=s, stage_true=float(t.stage), U_si=u_si, U_f=u_f, U_si_true=float(MAT.factors(t.avo)[0]),
                U_f_true=float(MAT.factors(t.avo)[1]), A_m2=A, r_m=r, twist_limit_Nm=Tlim)
+    h = MAT.layer_thickness(t.avo)
+    out["layer_mm"] = h * 1e3
+    out["world_form"] = MAT.form_of(t.avo)
+    out["by_form"] = {}
+    for form in ("strength", "energy"):
+        c = MAT.crack(s, u_si, u_f, "twist", consts, h_m=h, form=form)
+        T = c["tau"] * A * r
+        out["by_form"][form] = dict(path=c["path"], tau_kPa=c["tau"] / 1e3, T_needed_Nm=T,
+                                    outcome="stuck" if T > Tlim else ("clean" if c["path"] == "interface" else "torn"))
     for loading, area in (("twist", A), ("peel_front", A * V.P("quarter_interface_fraction") *
                                          V.P("quarter_peel_front_factor"))):
-        c = MAT.crack(s, u_si, u_f, loading, consts)
+        c = MAT.crack(s, u_si, u_f, loading, consts, h_m=h, form=out["world_form"])
         T = c["tau"] * area * r
         stuck = T > Tlim
         out[loading] = dict(path=c["path"], tau_kPa=c["tau"] / 1e3, tau_si_kPa=c["tau_si"] / 1e3,
@@ -120,18 +129,28 @@ def robot_block(k, consts=None, twist_limit=None, seed=0):
     s = P["ripeness_stage"]
     A, r = AB.seed_half_interface(P)
     Tlim = _limits(k, twist_limit)["twist"]
-    rng = np.random.default_rng(seed)
-    zs, zf = rng.normal(size=(2, N_U))
-    U_si = np.exp(_sig(consts, "si") * zs)[None, :]
-    U_f = np.exp(_sig(consts, "f") * zf)[None, :]
-    t_si = MAT.interface_strength(s[:, None], U_si, consts)
-    t_fl = MAT.kappa("twist", consts) * MAT.flesh_shear_strength(s[:, None], U_f, consts)
-    along, tau = MAT.compete(t_si, t_fl)
+    p_energy = None
+    if "energy_form" in P and not consts:          # the hybrid belief: each particle its own factors and form
+        along, tau = MAT.crack_vec(s, P["interface_strength_factor"], P["flesh_strength_factor"], P["energy_form"],
+                                   "twist", AB.layer_thickness(P))
+        along, tau, ww = along[:, None], tau[:, None], 1
+        p_energy = float((w * P["energy_form"]).sum())
+    else:                                          # what-if or a legacy belief: factors drawn, the world's form
+        rng = np.random.default_rng(seed)
+        zs, zf = rng.normal(size=(2, N_U))
+        U_si = np.exp(_sig(consts, "si") * zs)[None, :]
+        U_f = np.exp(_sig(consts, "f") * zf)[None, :]
+        en = np.full((len(s), N_U), MAT.RELEASE_FORM == "energy")
+        along, tau = MAT.crack_vec(np.repeat(s[:, None], N_U, 1), np.broadcast_to(U_si, en.shape),
+                                   np.broadcast_to(U_f, en.shape), en, "twist",
+                                   np.repeat(AB.layer_thickness(P)[:, None], N_U, 1), consts)
+        ww = N_U
     stuck = tau * (A * r)[:, None] > Tlim
-    p = lambda m: float((w[:, None] * m).sum() / N_U)        # noqa: E731
+    p = lambda m: float((w[:, None] * m).sum() / ww)         # noqa: E731
     edges = np.linspace(1.0, 5.0, 41)
     hist, _ = np.histogram(np.clip(s, 1, 5), edges, weights=w)
     return dict(p_clean=p(~stuck & along), p_torn=p(~stuck & ~along), p_stuck=p(stuck), twist_limit_Nm=Tlim,
+                p_energy_form=p_energy, world_form=MAT.RELEASE_FORM,
                 stage_mean=float((w * s).sum()), stage_sd=float(np.sqrt((w * (s - (w * s).sum()) ** 2).sum())),
                 hist_edges=edges.tolist(), hist=hist.tolist(), ess=float(node.belief.ess()), n=int(node.belief.n),
                 time_h=float(node.belief.time_h))

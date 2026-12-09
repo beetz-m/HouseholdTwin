@@ -115,6 +115,12 @@ Tests: calibration over the whole episode (squeeze, cut, twist); recovery of the
 (energy form, tau_f x3 / /3, the former logistic); whether cut-informed twist prediction reduces stuck twists (criteria
 fixed before the run). In the twin alone the loop is self-consistent by construction: wiring, not validation.
 
+Hybrid mechanism (author decision 2026-12-09): strength and energy are two views of one quantity, the effective strength
+along the crack path. The strength view (size-independent, from firmness) is the intuitive manipulation-level prior;
+the energy view (sqrt(2 mu G / h)) the mechanistic refinement. Which governs is a latent of each fruit hypothesis
+(particles carry the form and their own factors), moved by the fruit's contacts and, across fruit, accumulated
+(tools/hybrid_identify.py: ~20-40 fruit decide). The world runs one form (AVOCADO_RELEASE_FORM).
+
 Order: (1) fracture-energy form as a competing law + literature bound on flesh strength and toughness; (2) the loop in
 the core belief + a "predicted vs felt" card per step in the SDT tab; (3) the tests; (4) population learning.
 

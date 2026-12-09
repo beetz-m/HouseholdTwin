@@ -25,11 +25,13 @@ from .avocado import flesh_E_MPa, penetrometer_force, skin_colour  # noqa: F401 
 
 RANDOM = ["length_L", "diameter_D", "neck", "skin_thickness", "pebble_scale", "seed_length", "seed_width_ratio",
           "seed_offset", "ripeness_stage", "ripening_rate", "friction_skin_rubber", "stem_button_length"]
+MECH = ["interface_strength_factor", "flesh_strength_factor"]   # the fruit's own strength factors (hybrid mechanism)
 UNITS = {"length_L": "mm", "diameter_D": "mm", "neck": "1", "skin_thickness": "mm", "pebble_scale": "mm",
          "seed_length": "mm", "seed_width_ratio": "1", "seed_offset": "mm", "ripeness_stage": "1..5",
          "ripening_rate": "stage/d", "friction_skin_rubber": "1", "stem_button_length": "mm", "mass_g": "g",
          "aspect_L_over_D": "1", "penetrometer_N": "N", "flesh_E_MPa": "MPa", "squeeze_k_N_per_mm": "N/mm",
-         "seed_mass_g": "g", "flesh_mass_g": "g", "bruised": "P", "testa_adheres_to_flesh": "P"}
+         "seed_mass_g": "g", "flesh_mass_g": "g", "bruised": "P", "testa_adheres_to_flesh": "P", "release_energy_form": "P",
+         "interface_strength_factor": "1", "flesh_strength_factor": "1"}
 SQUEEZE_STAGE = np.array([1.0, 2.0, 3.0, 4.0, 4.5, 5.0])
 SQUEEZE_K = np.array([7.0, 5.4, 3.3, 2.4, 2.1, 1.8])       # register squeeze_stiffness_model (DERIVED, FEM table)
 
@@ -71,7 +73,9 @@ def derived(P):
             "penetrometer_N": penetrometer_force(stage), "flesh_E_MPa": flesh_E_MPa(stage),
             "squeeze_k_N_per_mm": np.interp(stage, SQUEEZE_STAGE, SQUEEZE_K), "seed_mass_g": Vs * rho_s * 1e3,
             "flesh_mass_g": (V - Vs) * rho_f * 1e3, "bruised": P["bruised"].astype(float),
-            "testa_adheres_to_flesh": P["testa_flesh"].astype(float) if "testa_flesh" in P else np.zeros(len(L))}
+            "testa_adheres_to_flesh": P["testa_flesh"].astype(float) if "testa_flesh" in P else np.zeros(len(L)),
+            **({"release_energy_form": P["energy_form"].astype(float)} if "energy_form" in P else {}),
+            **{k: P[k] for k in MECH if k in P}}
 
 
 def seed_depths_mm(P):
@@ -91,6 +95,12 @@ def seed_half_interface(P):
     a, b = P["seed_length"] / 2e3, P["seed_width_ratio"] * P["seed_length"] / 2e3
     area = 4 * np.pi * ((2 * (a * b) ** 1.6075 + (b * b) ** 1.6075) / 3) ** (1 / 1.6075)
     return area / 2, 0.6 * b
+
+
+def layer_thickness(P):
+    """The flesh layer between seed and skin per particle, m (avocado_materials.layer_thickness)."""
+    W = P["seed_length"] * P["seed_width_ratio"]
+    return np.maximum((P["diameter_D"] - W) / 2.0 - P["skin_thickness"], 2.0) * 1e-3
 
 
 def truth_particle(hp, stage=None):
@@ -123,6 +133,10 @@ class AvocadoBelief:
         P = {k: np.array([d[k] for d in draws], float) for k in RANDOM}
         P["bruised"] = np.zeros(n, bool)
         P["testa_flesh"] = np.array([d["testa_adheres_to"] == "flesh" for d in draws])   # register choice_str
+        for k in MECH:                            # the hybrid mechanism: the fruit's own factors and which form governs
+            P[k] = np.array([d[k] for d in draws], float)
+        p_en = PR.AVOCADO["release_form_prior_energy"][1]
+        P["energy_form"] = np.random.default_rng([seed, 77]).random(n) < p_en
         return cls(n, P, np.full(n, 1.0 / n))
 
     # ---------------------------------------------------------------- bookkeeping
@@ -144,13 +158,15 @@ class AvocadoBelief:
         register bounds, so the particle set does not collapse onto a few values."""
         u = (rng.random() + np.arange(self.n)) / self.n
         idx = np.minimum(np.searchsorted(np.cumsum(self.weights), u), self.n - 1)
-        for k in RANDOM:
+        for k in RANDOM + [m for m in MECH if m in self.particles]:
             v = self.particles[k][idx]
             sd = math.sqrt(np.cov(self.particles[k], aweights=self.weights)) if self.n > 1 else 0.0
             lo, hi = self.bounds(k)
             self.particles[k] = np.clip(v + rng.normal(0, jitter * sd, self.n), lo, hi)
         self.particles["bruised"] = self.particles["bruised"][idx]
         self.particles["testa_flesh"] = self.particles["testa_flesh"][idx]
+        if "energy_form" in self.particles:
+            self.particles["energy_form"] = self.particles["energy_form"][idx]
         self.weights = np.full(self.n, 1.0 / self.n)
 
     def _apply(self, lik, obs, rng):
@@ -231,20 +247,41 @@ class AvocadoBelief:
             for kk in ("side", "top", "bottom"):
                 if v.get(kk) is not None:
                     lik *= np.exp(-0.5 * ((pr[kk] - v[kk]) / sd) ** 2)
-        elif k == "twist":                                    # twist apart: clean / torn and the torque at separation
-            from . import avocado_materials as MAT            # the material functions (one place); the belief does not
-            st_ = P["ripeness_stage"]                         # track the fruit's factors: P(clean) is the probability
-            pc = np.clip(MAT.p_clean(st_, "twist"), 1e-6, 1 - 1e-6)   # over them (DERIVED)
-            lik = pc if v["clean"] else 1 - pc
-            if v.get("T_Nm") is not None and v.get("full_cut", True) and v["clean"]:
-                A, r = seed_half_interface(P)
-                Tp = MAT.interface_strength(st_) * A * r     # median interface; the 30 % error absorbs the factor
-                lik = lik * np.exp(-0.5 * ((Tp - v["T_Nm"]) / (0.3 * v["T_Nm"])) ** 2)
+        elif k == "twist" and "energy_form" in P:           # the hybrid mechanism: each particle its factors and form
+            from . import avocado_materials as MAT
+            A, r = seed_half_interface(P)
+            along, tau = MAT.crack_vec(P["ripeness_stage"], P["interface_strength_factor"], P["flesh_strength_factor"],
+                                       P["energy_form"], "twist", layer_thickness(P))
+            T_p = tau * A * r
+            if v.get("stuck"):                                # halves did not part: the torque exceeded the limit
+                from scipy.special import ndtr
+                lik = ndtr((np.log(T_p) - math.log(v["T_max"])) / 0.10)
+            else:
+                pe = 0.05                                     # misperception of clean / torn (cavity look)
+                lik = np.where(along, 1 - pe, pe) if v["clean"] else np.where(along, pe, 1 - pe)
+                if v.get("T_Nm") is not None and v.get("full_cut", True):   # torque reading, model + sensor 15 % (log)
+                    lik = lik * np.exp(-0.5 * ((np.log(v["T_Nm"]) - np.log(T_p)) / 0.15) ** 2)
+        elif k == "twist":                                    # legacy beliefs without the factors: P(clean) DERIVED
+            from . import avocado_materials as MAT
+            st_ = P["ripeness_stage"]
+            if v.get("stuck"):
+                lik = np.ones(self.n)
+            else:
+                pc = np.clip(MAT.p_clean(st_, "twist"), 1e-6, 1 - 1e-6)
+                lik = pc if v["clean"] else 1 - pc
+                if v.get("T_Nm") is not None and v.get("full_cut", True) and v["clean"]:
+                    A, r = seed_half_interface(P)
+                    Tp = MAT.interface_strength(st_) * A * r
+                    lik = lik * np.exp(-0.5 * ((Tp - v["T_Nm"]) / (0.3 * v["T_Nm"])) ** 2)
         elif k == "seed_lift_force":                          # spoon lever force, model error 30 %
             from . import avocado_materials as MAT
             A, _ = seed_half_interface(P)
-            st_ = P["ripeness_stage"]                         # the strength along the lever's crack path (median fruit)
-            tau = np.minimum(MAT.interface_strength(st_), MAT.kappa("peel_front") * MAT.flesh_shear_strength(st_))
+            st_ = P["ripeness_stage"]                         # the strength along the lever's crack path
+            if "energy_form" in P:
+                _, tau = MAT.crack_vec(st_, P["interface_strength_factor"], P["flesh_strength_factor"],
+                                       P["energy_form"], "peel_front", layer_thickness(P))
+            else:
+                tau = np.minimum(MAT.interface_strength(st_), MAT.kappa("peel_front") * MAT.flesh_shear_strength(st_))
             Fp = 0.3 * tau * A
             lik = np.exp(-0.5 * ((Fp - v["F_N"]) / (0.3 * v["F_N"])) ** 2)
         elif k == "seed_twist_torque":                        # knife-twist torque releasing the seed, 30 % error
@@ -295,6 +332,8 @@ class AvocadoBelief:
         P["bruised"] = P["bruised"].astype(bool)
         if "testa_flesh" in P:
             P["testa_flesh"] = P["testa_flesh"].astype(bool)
+        if "energy_form" in P:
+            P["energy_form"] = P["energy_form"].astype(bool)
         b = cls(len(d["weights"]), P, d["weights"], float(d["time_h"]), json.loads(str(d["history"])),
                 float(d["log_evidence"]))
         return b

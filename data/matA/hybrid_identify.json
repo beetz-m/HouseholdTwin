@@ -1,0 +1,3649 @@
+{
+ "about": "Hybrid mechanism (strength and energy views of the seed release, docs/SIM_FRAMEWORK_PLAN.md): can the robot tell from\none fruit's contacts which form governs? For fruit drawn from the register, in a world running the strength form and\nin one running the energy form: the robot squeezes (probe), twists at its limit; the world decides the outcome (clean /\ntorn / stuck) and the torque reading; the robot's belief (hybrid: each particle its factors and form, prior 0.5) is\nupdated. Reports the mean posterior P(energy form) per world and per outcome, and how often it moves the right way.",
+ "limit_Nm": 1.0,
+ "label": "SIMULATION",
+ "summary": {
+  "strength": {
+   "n": 200,
+   "p_energy_after_mean": 0.4571743794552555,
+   "moved_right": 0.68,
+   "moved_wrong": 0.27,
+   "by_outcome": {
+    "clean": {
+     "n": 87,
+     "p_energy_after": 0.48263218390804563
+    },
+    "torn": {
+     "n": 5,
+     "p_energy_after": 0.7064999999999995
+    },
+    "stuck": {
+     "n": 108,
+     "p_energy_after": 0.4251238508430661
+    }
+   }
+  },
+  "energy": {
+   "n": 200,
+   "p_energy_after_mean": 0.5366638142407613,
+   "moved_right": 0.49,
+   "moved_wrong": 0.505,
+   "by_outcome": {
+    "clean": {
+     "n": 87,
+     "p_energy_after": 0.5607356321839077
+    },
+    "torn": {
+     "n": 27,
+     "p_energy_after": 0.7669259259259255
+    },
+    "stuck": {
+     "n": 86,
+     "p_energy_after": 0.44002049823432904
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 7000,
+   "world": "strength",
+   "stage": 3.307067534447708,
+   "outcome": "clean",
+   "T_Nm": 0.35040669697259674,
+   "p_energy_before": 0.4926694922121175,
+   "p_energy_after": 0.40249999999999975
+  },
+  {
+   "seed": 7001,
+   "world": "strength",
+   "stage": 4.561599561523666,
+   "outcome": "clean",
+   "T_Nm": 0.09284840874808546,
+   "p_energy_before": 0.4904999999999997,
+   "p_energy_after": 0.5079999999999998
+  },
+  {
+   "seed": 7002,
+   "world": "strength",
+   "stage": 2.645074957714809,
+   "outcome": "stuck",
+   "T_Nm": 1.459793242856751,
+   "p_energy_before": 0.49525576227962087,
+   "p_energy_after": 0.4009999999999998
+  },
+  {
+   "seed": 7003,
+   "world": "strength",
+   "stage": 1.8061964151849077,
+   "outcome": "stuck",
+   "T_Nm": 4.886773922871138,
+   "p_energy_before": 0.49599999999999966,
+   "p_energy_after": 0.4467760473151696
+  },
+  {
+   "seed": 7004,
+   "world": "strength",
+   "stage": 2.727955188844086,
+   "outcome": "stuck",
+   "T_Nm": 1.1400947873409266,
+   "p_energy_before": 0.5464861086444803,
+   "p_energy_after": 0.37149999999999983
+  },
+  {
+   "seed": 7005,
+   "world": "strength",
+   "stage": 2.3518675568394194,
+   "outcome": "stuck",
+   "T_Nm": 1.809998116301242,
+   "p_energy_before": 0.4813191904376509,
+   "p_energy_after": 0.40549999999999975
+  },
+  {
+   "seed": 7006,
+   "world": "strength",
+   "stage": 1.9642991874790894,
+   "outcome": "stuck",
+   "T_Nm": 3.1421020826183366,
+   "p_energy_before": 0.4769999999999997,
+   "p_energy_after": 0.4429364433396107
+  },
+  {
+   "seed": 7007,
+   "world": "strength",
+   "stage": 1.171122116814655,
+   "outcome": "stuck",
+   "T_Nm": 3.5004061236314934,
+   "p_energy_before": 0.5114999999999996,
+   "p_energy_after": 0.48637339884734254
+  },
+  {
+   "seed": 7008,
+   "world": "strength",
+   "stage": 3.64210610502348,
+   "outcome": "clean",
+   "T_Nm": 0.2797721051269242,
+   "p_energy_before": 0.48499999999999965,
+   "p_energy_after": 0.39899999999999974
+  },
+  {
+   "seed": 7009,
+   "world": "strength",
+   "stage": 1.6378724067669255,
+   "outcome": "stuck",
+   "T_Nm": 2.6172503393619904,
+   "p_energy_before": 0.5044999999999996,
+   "p_energy_after": 0.4639882899853382
+  },
+  {
+   "seed": 7010,
+   "world": "strength",
+   "stage": 2.197470095367724,
+   "outcome": "stuck",
+   "T_Nm": 2.8734668825448804,
+   "p_energy_before": 0.5039999999999996,
+   "p_energy_after": 0.4293028364113247
+  },
+  {
+   "seed": 7011,
+   "world": "strength",
+   "stage": 3.39009079257419,
+   "outcome": "clean",
+   "T_Nm": 0.2786199075721114,
+   "p_energy_before": 0.49862721134920585,
+   "p_energy_after": 0.5514999999999997
+  },
+  {
+   "seed": 7012,
+   "world": "strength",
+   "stage": 3.394655232708394,
+   "outcome": "clean",
+   "T_Nm": 0.24416271010290255,
+   "p_energy_before": 0.484757549864936,
+   "p_energy_after": 0.5344999999999998
+  },
+  {
+   "seed": 7013,
+   "world": "strength",
+   "stage": 2.524152751708273,
+   "outcome": "stuck",
+   "T_Nm": 1.1433901792060215,
+   "p_energy_before": 0.49857338674558604,
+   "p_energy_after": 0.3699999999999998
+  },
+  {
+   "seed": 7014,
+   "world": "strength",
+   "stage": 2.130604150428826,
+   "outcome": "stuck",
+   "T_Nm": 1.5754252515381806,
+   "p_energy_before": 0.5016132050980491,
+   "p_energy_after": 0.41249999999999976
+  },
+  {
+   "seed": 7015,
+   "world": "strength",
+   "stage": 1.0158286803049634,
+   "outcome": "stuck",
+   "T_Nm": 8.226788783464755,
+   "p_energy_before": 0.4784999999999997,
+   "p_energy_after": 0.4450588730463857
+  },
+  {
+   "seed": 7016,
+   "world": "strength",
+   "stage": 4.35100598774296,
+   "outcome": "clean",
+   "T_Nm": 0.05481584587722482,
+   "p_energy_before": 0.5019999999999996,
+   "p_energy_after": 0.5989999999999995
+  },
+  {
+   "seed": 7017,
+   "world": "strength",
+   "stage": 2.386598787857438,
+   "outcome": "stuck",
+   "T_Nm": 2.631081534247825,
+   "p_energy_before": 0.49856671440990086,
+   "p_energy_after": 0.41749999999999976
+  },
+  {
+   "seed": 7018,
+   "world": "strength",
+   "stage": 3.3824861347488717,
+   "outcome": "clean",
+   "T_Nm": 0.4668022757857598,
+   "p_energy_before": 0.508287522394866,
+   "p_energy_after": 0.7344999999999995
+  },
+  {
+   "seed": 7019,
+   "world": "strength",
+   "stage": 3.1721554248848274,
+   "outcome": "clean",
+   "T_Nm": 0.42149657857920253,
+   "p_energy_before": 0.5091436874353976,
+   "p_energy_after": 0.4309999999999997
+  },
+  {
+   "seed": 7020,
+   "world": "strength",
+   "stage": 2.629767104592931,
+   "outcome": "stuck",
+   "T_Nm": 1.8609819735863775,
+   "p_energy_before": 0.48266094179121466,
+   "p_energy_after": 0.31649999999999984
+  },
+  {
+   "seed": 7021,
+   "world": "strength",
+   "stage": 2.6918741449024335,
+   "outcome": "stuck",
+   "T_Nm": 1.5762777065307734,
+   "p_energy_before": 0.48452861191250374,
+   "p_energy_after": 0.3354999999999998
+  },
+  {
+   "seed": 7022,
+   "world": "strength",
+   "stage": 1.9547180026367874,
+   "outcome": "stuck",
+   "T_Nm": 3.7620970075114495,
+   "p_energy_before": 0.5119999999999997,
+   "p_energy_after": 0.4605300837267059
+  },
+  {
+   "seed": 7023,
+   "world": "strength",
+   "stage": 3.1441160572313507,
+   "outcome": "stuck",
+   "T_Nm": 1.0694765169581308,
+   "p_energy_before": 0.4820275208422721,
+   "p_energy_after": 0.26749999999999985
+  },
+  {
+   "seed": 7024,
+   "world": "strength",
+   "stage": 2.1162371629707035,
+   "outcome": "stuck",
+   "T_Nm": 2.2562737750339155,
+   "p_energy_before": 0.487105999138239,
+   "p_energy_after": 0.4229999999999997
+  },
+  {
+   "seed": 7025,
+   "world": "strength",
+   "stage": 3.9085566878623124,
+   "outcome": "clean",
+   "T_Nm": 0.10700596905542303,
+   "p_energy_before": 0.49649999999999966,
+   "p_energy_after": 0.5879999999999996
+  },
+  {
+   "seed": 7026,
+   "world": "strength",
+   "stage": 1.6442825039035407,
+   "outcome": "stuck",
+   "T_Nm": 3.4715409987389667,
+   "p_energy_before": 0.5104999999999997,
+   "p_energy_after": 0.488409434748764
+  },
+  {
+   "seed": 7027,
+   "world": "strength",
+   "stage": 4.394388190520834,
+   "outcome": "clean",
+   "T_Nm": 0.07923674489608394,
+   "p_energy_before": 0.5089999999999997,
+   "p_energy_after": 0.5984999999999996
+  },
+  {
+   "seed": 7028,
+   "world": "strength",
+   "stage": 4.353283625037498,
+   "outcome": "clean",
+   "T_Nm": 0.1014294088273937,
+   "p_energy_before": 0.5134999999999996,
+   "p_energy_after": 0.5884999999999996
+  },
+  {
+   "seed": 7029,
+   "world": "strength",
+   "stage": 2.1168288938972926,
+   "outcome": "stuck",
+   "T_Nm": 1.7548349300787622,
+   "p_energy_before": 0.4819999999999997,
+   "p_energy_after": 0.41800557284534906
+  },
+  {
+   "seed": 7030,
+   "world": "strength",
+   "stage": 1.9024749680414883,
+   "outcome": "stuck",
+   "T_Nm": 4.5738295974661,
+   "p_energy_before": 0.49349999999999966,
+   "p_energy_after": 0.4460886373082575
+  },
+  {
+   "seed": 7031,
+   "world": "strength",
+   "stage": 2.5755615143397526,
+   "outcome": "stuck",
+   "T_Nm": 1.7263942172280482,
+   "p_energy_before": 0.5017773001176644,
+   "p_energy_after": 0.3729999999999998
+  },
+  {
+   "seed": 7032,
+   "world": "strength",
+   "stage": 4.319948019000607,
+   "outcome": "clean",
+   "T_Nm": 0.0688969838348525,
+   "p_energy_before": 0.5074999999999996,
+   "p_energy_after": 0.6004999999999996
+  },
+  {
+   "seed": 7033,
+   "world": "strength",
+   "stage": 1.3469897032402247,
+   "outcome": "stuck",
+   "T_Nm": 3.9871649760372234,
+   "p_energy_before": 0.5019999999999997,
+   "p_energy_after": 0.47914107826182906
+  },
+  {
+   "seed": 7034,
+   "world": "strength",
+   "stage": 3.7905659747931124,
+   "outcome": "clean",
+   "T_Nm": 0.15902504853088142,
+   "p_energy_before": 0.4949999999999997,
+   "p_energy_after": 0.5559999999999996
+  },
+  {
+   "seed": 7035,
+   "world": "strength",
+   "stage": 3.983834997537758,
+   "outcome": "clean",
+   "T_Nm": 0.10578576392674284,
+   "p_energy_before": 0.5159999999999997,
+   "p_energy_after": 0.5714999999999997
+  },
+  {
+   "seed": 7036,
+   "world": "strength",
+   "stage": 1.3039805110367415,
+   "outcome": "stuck",
+   "T_Nm": 6.663133592418991,
+   "p_energy_before": 0.5344999999999996,
+   "p_energy_after": 0.5134811015075684
+  },
+  {
+   "seed": 7037,
+   "world": "strength",
+   "stage": 1.6484454171717773,
+   "outcome": "stuck",
+   "T_Nm": 3.1704284868289974,
+   "p_energy_before": 0.4874232073345105,
+   "p_energy_after": 0.4339999999999997
+  },
+  {
+   "seed": 7038,
+   "world": "strength",
+   "stage": 3.268987896002577,
+   "outcome": "clean",
+   "T_Nm": 0.5939330349533434,
+   "p_energy_before": 0.5395494378594574,
+   "p_energy_after": 0.17049999999999993
+  },
+  {
+   "seed": 7039,
+   "world": "strength",
+   "stage": 2.307282403165086,
+   "outcome": "stuck",
+   "T_Nm": 1.7926792682345911,
+   "p_energy_before": 0.4883600895900645,
+   "p_energy_after": 0.3979999999999998
+  },
+  {
+   "seed": 7040,
+   "world": "strength",
+   "stage": 2.0098143417007854,
+   "outcome": "stuck",
+   "T_Nm": 3.5125640829890648,
+   "p_energy_before": 0.48312031722024423,
+   "p_energy_after": 0.40799999999999975
+  },
+  {
+   "seed": 7041,
+   "world": "strength",
+   "stage": 3.2303156259398125,
+   "outcome": "clean",
+   "T_Nm": 0.30877494780741466,
+   "p_energy_before": 0.5160302906339667,
+   "p_energy_after": 0.4464999999999997
+  },
+  {
+   "seed": 7042,
+   "world": "strength",
+   "stage": 2.6673600743099817,
+   "outcome": "stuck",
+   "T_Nm": 2.978092153401346,
+   "p_energy_before": 0.4748188802519659,
+   "p_energy_after": 0.3434999999999998
+  },
+  {
+   "seed": 7043,
+   "world": "strength",
+   "stage": 2.4052508838674034,
+   "outcome": "stuck",
+   "T_Nm": 1.972483013156264,
+   "p_energy_before": 0.4853385234473729,
+   "p_energy_after": 0.3929999999999998
+  },
+  {
+   "seed": 7044,
+   "world": "strength",
+   "stage": 2.795855883682048,
+   "outcome": "stuck",
+   "T_Nm": 1.8013071125903077,
+   "p_energy_before": 0.5017168364140588,
+   "p_energy_after": 0.36749999999999977
+  },
+  {
+   "seed": 7045,
+   "world": "strength",
+   "stage": 3.975150468401679,
+   "outcome": "clean",
+   "T_Nm": 0.12595086430224686,
+   "p_energy_before": 0.5024999999999997,
+   "p_energy_after": 0.5084999999999997
+  },
+  {
+   "seed": 7046,
+   "world": "strength",
+   "stage": 2.5160679105581623,
+   "outcome": "stuck",
+   "T_Nm": 1.64027470619142,
+   "p_energy_before": 0.5003855054936841,
+   "p_energy_after": 0.3869999999999998
+  },
+  {
+   "seed": 7047,
+   "world": "strength",
+   "stage": 2.901083420402098,
+   "outcome": "torn",
+   "T_Nm": 0.8791432897919831,
+   "p_energy_before": 0.5186394834288335,
+   "p_energy_after": 0.6339999999999996
+  },
+  {
+   "seed": 7048,
+   "world": "strength",
+   "stage": 3.921725143232595,
+   "outcome": "clean",
+   "T_Nm": 0.12170601863672455,
+   "p_energy_before": 0.4859348217744801,
+   "p_energy_after": 0.5539999999999996
+  },
+  {
+   "seed": 7049,
+   "world": "strength",
+   "stage": 3.6389763061166214,
+   "outcome": "clean",
+   "T_Nm": 0.14128235380245746,
+   "p_energy_before": 0.49454806208422986,
+   "p_energy_after": 0.5514999999999997
+  },
+  {
+   "seed": 7050,
+   "world": "strength",
+   "stage": 1.8767457107492385,
+   "outcome": "stuck",
+   "T_Nm": 1.5995068607324483,
+   "p_energy_before": 0.5484999999999995,
+   "p_energy_after": 0.5177371111326179
+  },
+  {
+   "seed": 7051,
+   "world": "strength",
+   "stage": 2.5304953033466298,
+   "outcome": "stuck",
+   "T_Nm": 2.0034331001619017,
+   "p_energy_before": 0.47138789472832887,
+   "p_energy_after": 0.3909999999999998
+  },
+  {
+   "seed": 7052,
+   "world": "strength",
+   "stage": 1.1008811718550529,
+   "outcome": "stuck",
+   "T_Nm": 6.268833055930686,
+   "p_energy_before": 0.48599999999999965,
+   "p_energy_after": 0.4670161175696138
+  },
+  {
+   "seed": 7053,
+   "world": "strength",
+   "stage": 1.8888083250875423,
+   "outcome": "stuck",
+   "T_Nm": 4.255068577609615,
+   "p_energy_before": 0.4744999999999997,
+   "p_energy_after": 0.42388084224967787
+  },
+  {
+   "seed": 7054,
+   "world": "strength",
+   "stage": 2.96395500774016,
+   "outcome": "stuck",
+   "T_Nm": 1.3116220130465162,
+   "p_energy_before": 0.5048668990557963,
+   "p_energy_after": 0.3009999999999998
+  },
+  {
+   "seed": 7055,
+   "world": "strength",
+   "stage": 1.5176587007040812,
+   "outcome": "stuck",
+   "T_Nm": 4.047047868595289,
+   "p_energy_before": 0.4924999999999997,
+   "p_energy_after": 0.46631032521975607
+  },
+  {
+   "seed": 7056,
+   "world": "strength",
+   "stage": 2.979916626081046,
+   "outcome": "clean",
+   "T_Nm": 0.680662068534084,
+   "p_energy_before": 0.5020243438391008,
+   "p_energy_after": 0.09249999999999996
+  },
+  {
+   "seed": 7057,
+   "world": "strength",
+   "stage": 1.911603105692564,
+   "outcome": "stuck",
+   "T_Nm": 2.7282122267026745,
+   "p_energy_before": 0.5195868532022159,
+   "p_energy_after": 0.4544999999999997
+  },
+  {
+   "seed": 7058,
+   "world": "strength",
+   "stage": 3.7426278028828865,
+   "outcome": "clean",
+   "T_Nm": 0.15426424653422258,
+   "p_energy_before": 0.4989999999999996,
+   "p_energy_after": 0.5289999999999997
+  },
+  {
+   "seed": 7059,
+   "world": "strength",
+   "stage": 3.750721933143479,
+   "outcome": "clean",
+   "T_Nm": 0.24523966035173164,
+   "p_energy_before": 0.48699999999999966,
+   "p_energy_after": 0.4824999999999997
+  },
+  {
+   "seed": 7060,
+   "world": "strength",
+   "stage": 2.849176894152281,
+   "outcome": "stuck",
+   "T_Nm": 1.1071903978405564,
+   "p_energy_before": 0.48792078068190925,
+   "p_energy_after": 0.32149999999999984
+  },
+  {
+   "seed": 7061,
+   "world": "strength",
+   "stage": 2.4080184472831236,
+   "outcome": "stuck",
+   "T_Nm": 1.4298695672763693,
+   "p_energy_before": 0.45777905553871123,
+   "p_energy_after": 0.3719999999999998
+  },
+  {
+   "seed": 7062,
+   "world": "strength",
+   "stage": 4.373602500010183,
+   "outcome": "clean",
+   "T_Nm": 0.10217758536439772,
+   "p_energy_before": 0.49249999999999966,
+   "p_energy_after": 0.5439999999999996
+  },
+  {
+   "seed": 7063,
+   "world": "strength",
+   "stage": 3.1701355849902257,
+   "outcome": "clean",
+   "T_Nm": 0.6970866345005057,
+   "p_energy_before": 0.48772699706446393,
+   "p_energy_after": 0.13099999999999995
+  },
+  {
+   "seed": 7064,
+   "world": "strength",
+   "stage": 1.0200009990962389,
+   "outcome": "stuck",
+   "T_Nm": 5.512052707776479,
+   "p_energy_before": 0.48649999999999965,
+   "p_energy_after": 0.46378985134869266
+  },
+  {
+   "seed": 7065,
+   "world": "strength",
+   "stage": 2.5421377074809817,
+   "outcome": "stuck",
+   "T_Nm": 1.5326104470762123,
+   "p_energy_before": 0.5252536884193908,
+   "p_energy_after": 0.40449999999999975
+  },
+  {
+   "seed": 7066,
+   "world": "strength",
+   "stage": 4.177336009096459,
+   "outcome": "clean",
+   "T_Nm": 0.07751574949898761,
+   "p_energy_before": 0.5279999999999996,
+   "p_energy_after": 0.6009999999999995
+  },
+  {
+   "seed": 7067,
+   "world": "strength",
+   "stage": 1.2587762274431669,
+   "outcome": "stuck",
+   "T_Nm": 3.822400374570164,
+   "p_energy_before": 0.5264999999999995,
+   "p_energy_after": 0.4997560698840723
+  },
+  {
+   "seed": 7068,
+   "world": "strength",
+   "stage": 1.6992170216819882,
+   "outcome": "stuck",
+   "T_Nm": 2.618923386591124,
+   "p_energy_before": 0.4634999999999997,
+   "p_energy_after": 0.4088110936226453
+  },
+  {
+   "seed": 7069,
+   "world": "strength",
+   "stage": 1.6351102177944572,
+   "outcome": "stuck",
+   "T_Nm": 3.089610343339697,
+   "p_energy_before": 0.48499999999999965,
+   "p_energy_after": 0.43717570779262793
+  },
+  {
+   "seed": 7070,
+   "world": "strength",
+   "stage": 1.5217370312713034,
+   "outcome": "stuck",
+   "T_Nm": 6.064913074242756,
+   "p_energy_before": 0.5009999999999997,
+   "p_energy_after": 0.46073188907256846
+  },
+  {
+   "seed": 7071,
+   "world": "strength",
+   "stage": 2.8085874714138006,
+   "outcome": "stuck",
+   "T_Nm": 1.023343848787813,
+   "p_energy_before": 0.4915201567846327,
+   "p_energy_after": 0.2994999999999998
+  },
+  {
+   "seed": 7072,
+   "world": "strength",
+   "stage": 1.6119626448533215,
+   "outcome": "stuck",
+   "T_Nm": 5.02938889424105,
+   "p_energy_before": 0.5119999999999997,
+   "p_energy_after": 0.4721728362564939
+  },
+  {
+   "seed": 7073,
+   "world": "strength",
+   "stage": 2.5557385239178716,
+   "outcome": "stuck",
+   "T_Nm": 2.1658758918594794,
+   "p_energy_before": 0.5275195270521709,
+   "p_energy_after": 0.42799999999999977
+  },
+  {
+   "seed": 7074,
+   "world": "strength",
+   "stage": 2.285824064455544,
+   "outcome": "stuck",
+   "T_Nm": 1.3834180829590512,
+   "p_energy_before": 0.527555693231163,
+   "p_energy_after": 0.40099999999999975
+  },
+  {
+   "seed": 7075,
+   "world": "strength",
+   "stage": 1.4632468920189943,
+   "outcome": "stuck",
+   "T_Nm": 4.086429334920127,
+   "p_energy_before": 0.48999999999999966,
+   "p_energy_after": 0.4512840823443841
+  },
+  {
+   "seed": 7076,
+   "world": "strength",
+   "stage": 2.6202488930305794,
+   "outcome": "stuck",
+   "T_Nm": 2.2284620743570396,
+   "p_energy_before": 0.5221629532064587,
+   "p_energy_after": 0.39599999999999974
+  },
+  {
+   "seed": 7077,
+   "world": "strength",
+   "stage": 2.5033224002045658,
+   "outcome": "stuck",
+   "T_Nm": 1.6645233697838961,
+   "p_energy_before": 0.5147244772322326,
+   "p_energy_after": 0.3814999999999998
+  },
+  {
+   "seed": 7078,
+   "world": "strength",
+   "stage": 4.555519453300174,
+   "outcome": "clean",
+   "T_Nm": 0.10228647403060522,
+   "p_energy_before": 0.5379999999999996,
+   "p_energy_after": 0.6009999999999996
+  },
+  {
+   "seed": 7079,
+   "world": "strength",
+   "stage": 3.713289451408926,
+   "outcome": "clean",
+   "T_Nm": 0.1847792108740817,
+   "p_energy_before": 0.4964999999999997,
+   "p_energy_after": 0.5609999999999997
+  },
+  {
+   "seed": 7080,
+   "world": "strength",
+   "stage": 3.1261653907594593,
+   "outcome": "clean",
+   "T_Nm": 0.858551359843947,
+   "p_energy_before": 0.49547485072332376,
+   "p_energy_after": 0.10049999999999995
+  },
+  {
+   "seed": 7081,
+   "world": "strength",
+   "stage": 3.7449849125109904,
+   "outcome": "clean",
+   "T_Nm": 0.19302874775781492,
+   "p_energy_before": 0.5229999999999997,
+   "p_energy_after": 0.5364999999999996
+  },
+  {
+   "seed": 7082,
+   "world": "strength",
+   "stage": 2.701138389084647,
+   "outcome": "stuck",
+   "T_Nm": 1.3287314915449764,
+   "p_energy_before": 0.5015378713787919,
+   "p_energy_after": 0.3749999999999998
+  },
+  {
+   "seed": 7083,
+   "world": "strength",
+   "stage": 2.454377609774006,
+   "outcome": "stuck",
+   "T_Nm": 2.1913290467842854,
+   "p_energy_before": 0.5147180546249974,
+   "p_energy_after": 0.41499999999999976
+  },
+  {
+   "seed": 7084,
+   "world": "strength",
+   "stage": 3.997428254023471,
+   "outcome": "clean",
+   "T_Nm": 0.0971233268440074,
+   "p_energy_before": 0.5104999999999997,
+   "p_energy_after": 0.5629999999999996
+  },
+  {
+   "seed": 7085,
+   "world": "strength",
+   "stage": 1.8537923483577887,
+   "outcome": "stuck",
+   "T_Nm": 4.1554403397909105,
+   "p_energy_before": 0.5079999999999996,
+   "p_energy_after": 0.4600744071757894
+  },
+  {
+   "seed": 7086,
+   "world": "strength",
+   "stage": 2.7105238338555813,
+   "outcome": "stuck",
+   "T_Nm": 1.24252685724784,
+   "p_energy_before": 0.49070076522877776,
+   "p_energy_after": 0.3804999999999998
+  },
+  {
+   "seed": 7087,
+   "world": "strength",
+   "stage": 4.395053303640191,
+   "outcome": "clean",
+   "T_Nm": 0.09970194762069556,
+   "p_energy_before": 0.4954999999999997,
+   "p_energy_after": 0.5284999999999997
+  },
+  {
+   "seed": 7088,
+   "world": "strength",
+   "stage": 1.3151113031632453,
+   "outcome": "stuck",
+   "T_Nm": 3.2500480110520757,
+   "p_energy_before": 0.4864999999999997,
+   "p_energy_after": 0.4434110316087654
+  },
+  {
+   "seed": 7089,
+   "world": "strength",
+   "stage": 4.2755397164731335,
+   "outcome": "clean",
+   "T_Nm": 0.11901954877804434,
+   "p_energy_before": 0.5154999999999996,
+   "p_energy_after": 0.5259999999999997
+  },
+  {
+   "seed": 7090,
+   "world": "strength",
+   "stage": 2.9972891883394013,
+   "outcome": "torn",
+   "T_Nm": 0.6305376340719381,
+   "p_energy_before": 0.5050814642398838,
+   "p_energy_after": 0.7299999999999994
+  },
+  {
+   "seed": 7091,
+   "world": "strength",
+   "stage": 1.5008058531462738,
+   "outcome": "stuck",
+   "T_Nm": 4.5678163269781615,
+   "p_energy_before": 0.5139999999999996,
+   "p_energy_after": 0.47800626650753314
+  },
+  {
+   "seed": 7092,
+   "world": "strength",
+   "stage": 4.028964421956648,
+   "outcome": "clean",
+   "T_Nm": 0.17315683836699178,
+   "p_energy_before": 0.5089999999999997,
+   "p_energy_after": 0.5589999999999996
+  },
+  {
+   "seed": 7093,
+   "world": "strength",
+   "stage": 1.5714518834239546,
+   "outcome": "stuck",
+   "T_Nm": 2.7042409925908757,
+   "p_energy_before": 0.5089999999999997,
+   "p_energy_after": 0.47434676641508844
+  },
+  {
+   "seed": 7094,
+   "world": "strength",
+   "stage": 3.4107472575102413,
+   "outcome": "clean",
+   "T_Nm": 0.18489814634710436,
+   "p_energy_before": 0.5230650639407574,
+   "p_energy_after": 0.6099999999999997
+  },
+  {
+   "seed": 7095,
+   "world": "strength",
+   "stage": 1.2358778189254227,
+   "outcome": "stuck",
+   "T_Nm": 3.729982954146991,
+   "p_energy_before": 0.4584999999999997,
+   "p_energy_after": 0.42395998123095346
+  },
+  {
+   "seed": 7096,
+   "world": "strength",
+   "stage": 4.0980761593597705,
+   "outcome": "clean",
+   "T_Nm": 0.09779693410133962,
+   "p_energy_before": 0.4874999999999997,
+   "p_energy_after": 0.5704999999999996
+  },
+  {
+   "seed": 7097,
+   "world": "strength",
+   "stage": 4.5895353563844115,
+   "outcome": "clean",
+   "T_Nm": 0.13539292256820532,
+   "p_energy_before": 0.5029999999999997,
+   "p_energy_after": 0.46499999999999975
+  },
+  {
+   "seed": 7098,
+   "world": "strength",
+   "stage": 3.099956472197153,
+   "outcome": "clean",
+   "T_Nm": 0.7021182439926785,
+   "p_energy_before": 0.4996696266681896,
+   "p_energy_after": 0.14949999999999994
+  },
+  {
+   "seed": 7099,
+   "world": "strength",
+   "stage": 1.00031114283931,
+   "outcome": "stuck",
+   "T_Nm": 5.712537473400263,
+   "p_energy_before": 0.48499999999999965,
+   "p_energy_after": 0.4539677469671992
+  },
+  {
+   "seed": 7100,
+   "world": "strength",
+   "stage": 3.1331191749963545,
+   "outcome": "clean",
+   "T_Nm": 0.6872226599191747,
+   "p_energy_before": 0.47922097238578654,
+   "p_energy_after": 0.6834999999999996
+  },
+  {
+   "seed": 7101,
+   "world": "strength",
+   "stage": 1.514841477726274,
+   "outcome": "stuck",
+   "T_Nm": 4.403414529913867,
+   "p_energy_before": 0.5049999999999997,
+   "p_energy_after": 0.475114091380315
+  },
+  {
+   "seed": 7102,
+   "world": "strength",
+   "stage": 3.774877653612742,
+   "outcome": "clean",
+   "T_Nm": 0.12622678023090364,
+   "p_energy_before": 0.4882996850260851,
+   "p_energy_after": 0.5229999999999997
+  },
+  {
+   "seed": 7103,
+   "world": "strength",
+   "stage": 1.8858386887087542,
+   "outcome": "stuck",
+   "T_Nm": 4.523164539988971,
+   "p_energy_before": 0.4874999999999997,
+   "p_energy_after": 0.4443530489313002
+  },
+  {
+   "seed": 7104,
+   "world": "strength",
+   "stage": 3.110496648294068,
+   "outcome": "clean",
+   "T_Nm": 0.42512591485575013,
+   "p_energy_before": 0.5164780845324956,
+   "p_energy_after": 0.39849999999999974
+  },
+  {
+   "seed": 7105,
+   "world": "strength",
+   "stage": 4.109715744860686,
+   "outcome": "clean",
+   "T_Nm": 0.0577917315449342,
+   "p_energy_before": 0.5079999999999996,
+   "p_energy_after": 0.6389999999999996
+  },
+  {
+   "seed": 7106,
+   "world": "strength",
+   "stage": 1.2478532178477937,
+   "outcome": "stuck",
+   "T_Nm": 5.28508844825081,
+   "p_energy_before": 0.5364999999999995,
+   "p_energy_after": 0.5100427055086083
+  },
+  {
+   "seed": 7107,
+   "world": "strength",
+   "stage": 4.527362958363423,
+   "outcome": "clean",
+   "T_Nm": 0.18751379252187855,
+   "p_energy_before": 0.4974999999999996,
+   "p_energy_after": 0.4984999999999996
+  },
+  {
+   "seed": 7108,
+   "world": "strength",
+   "stage": 4.503740516665276,
+   "outcome": "clean",
+   "T_Nm": 0.07100088868752157,
+   "p_energy_before": 0.5204999999999997,
+   "p_energy_after": 0.6809999999999995
+  },
+  {
+   "seed": 7109,
+   "world": "strength",
+   "stage": 2.835905751921547,
+   "outcome": "stuck",
+   "T_Nm": 1.8255009779797553,
+   "p_energy_before": 0.4918521257510319,
+   "p_energy_after": 0.3514999999999998
+  },
+  {
+   "seed": 7110,
+   "world": "strength",
+   "stage": 3.5417929203042777,
+   "outcome": "clean",
+   "T_Nm": 0.3778338112815197,
+   "p_energy_before": 0.5074999999999996,
+   "p_energy_after": 0.3309999999999998
+  },
+  {
+   "seed": 7111,
+   "world": "strength",
+   "stage": 1.9834719401462775,
+   "outcome": "stuck",
+   "T_Nm": 2.6733663095087015,
+   "p_energy_before": 0.5299999999999996,
+   "p_energy_after": 0.47656215939864277
+  },
+  {
+   "seed": 7112,
+   "world": "strength",
+   "stage": 3.030075888460886,
+   "outcome": "stuck",
+   "T_Nm": 1.584209365754606,
+   "p_energy_before": 0.47306553398734863,
+   "p_energy_after": 0.24199999999999988
+  },
+  {
+   "seed": 7113,
+   "world": "strength",
+   "stage": 1.5417116189086215,
+   "outcome": "stuck",
+   "T_Nm": 3.517179201229221,
+   "p_energy_before": 0.4914999999999997,
+   "p_energy_after": 0.44846500029904246
+  },
+  {
+   "seed": 7114,
+   "world": "strength",
+   "stage": 2.279932172124572,
+   "outcome": "stuck",
+   "T_Nm": 1.3987898580148763,
+   "p_energy_before": 0.5074999999999996,
+   "p_energy_after": 0.44166721285190996
+  },
+  {
+   "seed": 7115,
+   "world": "strength",
+   "stage": 3.610797922805913,
+   "outcome": "clean",
+   "T_Nm": 0.24715665507071408,
+   "p_energy_before": 0.5212609772094432,
+   "p_energy_after": 0.5739999999999996
+  },
+  {
+   "seed": 7116,
+   "world": "strength",
+   "stage": 1.4392624334084552,
+   "outcome": "stuck",
+   "T_Nm": 3.2970352665263043,
+   "p_energy_before": 0.5054999999999996,
+   "p_energy_after": 0.44827750712978454
+  },
+  {
+   "seed": 7117,
+   "world": "strength",
+   "stage": 1.964392537735597,
+   "outcome": "stuck",
+   "T_Nm": 3.0041669421128594,
+   "p_energy_before": 0.4839999999999997,
+   "p_energy_after": 0.44633094511454013
+  },
+  {
+   "seed": 7118,
+   "world": "strength",
+   "stage": 3.608817959915809,
+   "outcome": "clean",
+   "T_Nm": 0.24162869349662544,
+   "p_energy_before": 0.4818206500421435,
+   "p_energy_after": 0.48349999999999965
+  },
+  {
+   "seed": 7119,
+   "world": "strength",
+   "stage": 3.8382776148104334,
+   "outcome": "clean",
+   "T_Nm": 0.14096662395508902,
+   "p_energy_before": 0.5099999999999997,
+   "p_energy_after": 0.5254999999999996
+  },
+  {
+   "seed": 7120,
+   "world": "strength",
+   "stage": 4.590307669265426,
+   "outcome": "clean",
+   "T_Nm": 0.044406803821829266,
+   "p_energy_before": 0.49249999999999966,
+   "p_energy_after": 0.5969999999999996
+  },
+  {
+   "seed": 7121,
+   "world": "strength",
+   "stage": 1.3673931693650487,
+   "outcome": "stuck",
+   "T_Nm": 6.270860786633845,
+   "p_energy_before": 0.4744999999999997,
+   "p_energy_after": 0.4429718209961021
+  },
+  {
+   "seed": 7122,
+   "world": "strength",
+   "stage": 2.3196515540037055,
+   "outcome": "stuck",
+   "T_Nm": 1.5040165436711956,
+   "p_energy_before": 0.482536570422024,
+   "p_energy_after": 0.3989999999999998
+  },
+  {
+   "seed": 7123,
+   "world": "strength",
+   "stage": 3.0883126256358,
+   "outcome": "clean",
+   "T_Nm": 0.78942995803545,
+   "p_energy_before": 0.5295476480667902,
+   "p_energy_after": 0.12149999999999996
+  },
+  {
+   "seed": 7124,
+   "world": "strength",
+   "stage": 4.311837351337456,
+   "outcome": "clean",
+   "T_Nm": 0.20548428845293581,
+   "p_energy_before": 0.49199999999999966,
+   "p_energy_after": 0.49799999999999967
+  },
+  {
+   "seed": 7125,
+   "world": "strength",
+   "stage": 3.7877649419323682,
+   "outcome": "clean",
+   "T_Nm": 0.17934199644951304,
+   "p_energy_before": 0.4864999999999997,
+   "p_energy_after": 0.5129999999999997
+  },
+  {
+   "seed": 7126,
+   "world": "strength",
+   "stage": 1.9279095701420323,
+   "outcome": "stuck",
+   "T_Nm": 5.765090384111689,
+   "p_energy_before": 0.5204999999999995,
+   "p_energy_after": 0.48997175921299896
+  },
+  {
+   "seed": 7127,
+   "world": "strength",
+   "stage": 3.0859392021085417,
+   "outcome": "clean",
+   "T_Nm": 0.42068888295938933,
+   "p_energy_before": 0.49431061701596457,
+   "p_energy_after": 0.40649999999999975
+  },
+  {
+   "seed": 7128,
+   "world": "strength",
+   "stage": 3.948181648810798,
+   "outcome": "clean",
+   "T_Nm": 0.16172457090012027,
+   "p_energy_before": 0.5019999999999997,
+   "p_energy_after": 0.49599999999999966
+  },
+  {
+   "seed": 7129,
+   "world": "strength",
+   "stage": 4.066987063043635,
+   "outcome": "clean",
+   "T_Nm": 0.13672136615943523,
+   "p_energy_before": 0.5159999999999997,
+   "p_energy_after": 0.5019999999999996
+  },
+  {
+   "seed": 7130,
+   "world": "strength",
+   "stage": 2.0609177222848576,
+   "outcome": "stuck",
+   "T_Nm": 2.647206891079862,
+   "p_energy_before": 0.49799999999999967,
+   "p_energy_after": 0.45361738888758957
+  },
+  {
+   "seed": 7131,
+   "world": "strength",
+   "stage": 2.335788822127557,
+   "outcome": "stuck",
+   "T_Nm": 3.7016574357630927,
+   "p_energy_before": 0.5092037022157332,
+   "p_energy_after": 0.4314999999999998
+  },
+  {
+   "seed": 7132,
+   "world": "strength",
+   "stage": 3.1110652327301596,
+   "outcome": "clean",
+   "T_Nm": 0.8029730692548852,
+   "p_energy_before": 0.48171883817717054,
+   "p_energy_after": 0.10099999999999995
+  },
+  {
+   "seed": 7133,
+   "world": "strength",
+   "stage": 2.392238852391924,
+   "outcome": "stuck",
+   "T_Nm": 1.5677321834610485,
+   "p_energy_before": 0.4925681820716493,
+   "p_energy_after": 0.42799999999999977
+  },
+  {
+   "seed": 7134,
+   "world": "strength",
+   "stage": 2.5028671240759595,
+   "outcome": "stuck",
+   "T_Nm": 1.491393906514822,
+   "p_energy_before": 0.5108768090112296,
+   "p_energy_after": 0.3789999999999998
+  },
+  {
+   "seed": 7135,
+   "world": "strength",
+   "stage": 4.097875530747756,
+   "outcome": "clean",
+   "T_Nm": 0.06901125676208883,
+   "p_energy_before": 0.5054999999999996,
+   "p_energy_after": 0.6134999999999995
+  },
+  {
+   "seed": 7136,
+   "world": "strength",
+   "stage": 1.4228454157943697,
+   "outcome": "stuck",
+   "T_Nm": 5.699790789080208,
+   "p_energy_before": 0.5109999999999997,
+   "p_energy_after": 0.48337890804209427
+  },
+  {
+   "seed": 7137,
+   "world": "strength",
+   "stage": 2.4734236488955945,
+   "outcome": "torn",
+   "T_Nm": 0.877117959023911,
+   "p_energy_before": 0.5157530053877005,
+   "p_energy_after": 0.8089999999999994
+  },
+  {
+   "seed": 7138,
+   "world": "strength",
+   "stage": 3.5775354469847125,
+   "outcome": "clean",
+   "T_Nm": 0.2351695769334994,
+   "p_energy_before": 0.476369607930195,
+   "p_energy_after": 0.46199999999999974
+  },
+  {
+   "seed": 7139,
+   "world": "strength",
+   "stage": 4.142938404079838,
+   "outcome": "clean",
+   "T_Nm": 0.08269409520254765,
+   "p_energy_before": 0.5184999999999996,
+   "p_energy_after": 0.5544999999999995
+  },
+  {
+   "seed": 7140,
+   "world": "strength",
+   "stage": 2.074940677258965,
+   "outcome": "stuck",
+   "T_Nm": 4.048902077122617,
+   "p_energy_before": 0.4993400361647986,
+   "p_energy_after": 0.4179999999999997
+  },
+  {
+   "seed": 7141,
+   "world": "strength",
+   "stage": 1.3795541397951907,
+   "outcome": "stuck",
+   "T_Nm": 6.718569766148517,
+   "p_energy_before": 0.5024999999999997,
+   "p_energy_after": 0.47489936197485705
+  },
+  {
+   "seed": 7142,
+   "world": "strength",
+   "stage": 3.435914101101445,
+   "outcome": "clean",
+   "T_Nm": 0.3715991566220408,
+   "p_energy_before": 0.5234269699064806,
+   "p_energy_after": 0.3684999999999998
+  },
+  {
+   "seed": 7143,
+   "world": "strength",
+   "stage": 1.901001107174716,
+   "outcome": "stuck",
+   "T_Nm": 3.6110720867990636,
+   "p_energy_before": 0.4886456814714284,
+   "p_energy_after": 0.4294999999999997
+  },
+  {
+   "seed": 7144,
+   "world": "strength",
+   "stage": 2.0536702142453755,
+   "outcome": "stuck",
+   "T_Nm": 2.426161696385079,
+   "p_energy_before": 0.5179999999999996,
+   "p_energy_after": 0.4517405753745301
+  },
+  {
+   "seed": 7145,
+   "world": "strength",
+   "stage": 2.668591876549937,
+   "outcome": "stuck",
+   "T_Nm": 1.0747071595369182,
+   "p_energy_before": 0.49492993297234383,
+   "p_energy_after": 0.3549999999999998
+  },
+  {
+   "seed": 7146,
+   "world": "strength",
+   "stage": 1.5176317624163342,
+   "outcome": "stuck",
+   "T_Nm": 2.6814152626420045,
+   "p_energy_before": 0.48899999999999966,
+   "p_energy_after": 0.4628121184035451
+  },
+  {
+   "seed": 7147,
+   "world": "strength",
+   "stage": 1.3156461978111613,
+   "outcome": "stuck",
+   "T_Nm": 3.3271128875639917,
+   "p_energy_before": 0.5139999999999996,
+   "p_energy_after": 0.4657447649217592
+  },
+  {
+   "seed": 7148,
+   "world": "strength",
+   "stage": 3.8681286810713735,
+   "outcome": "clean",
+   "T_Nm": 0.06735491594893417,
+   "p_energy_before": 0.4714999999999997,
+   "p_energy_after": 0.5589999999999996
+  },
+  {
+   "seed": 7149,
+   "world": "strength",
+   "stage": 3.6127077994919445,
+   "outcome": "clean",
+   "T_Nm": 0.23346751721196313,
+   "p_energy_before": 0.5020518800045203,
+   "p_energy_after": 0.45999999999999974
+  },
+  {
+   "seed": 7150,
+   "world": "strength",
+   "stage": 2.85437264433498,
+   "outcome": "stuck",
+   "T_Nm": 1.1066047369122582,
+   "p_energy_before": 0.500105725249602,
+   "p_energy_after": 0.36049999999999977
+  },
+  {
+   "seed": 7151,
+   "world": "strength",
+   "stage": 4.554147587076464,
+   "outcome": "clean",
+   "T_Nm": 0.14015713022347023,
+   "p_energy_before": 0.4924999999999996,
+   "p_energy_after": 0.4814999999999997
+  },
+  {
+   "seed": 7152,
+   "world": "strength",
+   "stage": 4.512955021362501,
+   "outcome": "clean",
+   "T_Nm": 0.14111315641631175,
+   "p_energy_before": 0.4594999999999997,
+   "p_energy_after": 0.45599999999999974
+  },
+  {
+   "seed": 7153,
+   "world": "strength",
+   "stage": 1.4229513728682652,
+   "outcome": "stuck",
+   "T_Nm": 7.112886476340391,
+   "p_energy_before": 0.49749999999999966,
+   "p_energy_after": 0.46178619660169223
+  },
+  {
+   "seed": 7154,
+   "world": "strength",
+   "stage": 1.5594576804342761,
+   "outcome": "stuck",
+   "T_Nm": 2.8885244905347642,
+   "p_energy_before": 0.5239999999999997,
+   "p_energy_after": 0.49257232344207413
+  },
+  {
+   "seed": 7155,
+   "world": "strength",
+   "stage": 3.710583184297403,
+   "outcome": "clean",
+   "T_Nm": 0.14637018710784314,
+   "p_energy_before": 0.4774999999999997,
+   "p_energy_after": 0.5279999999999997
+  },
+  {
+   "seed": 7156,
+   "world": "strength",
+   "stage": 1.6240571948572518,
+   "outcome": "stuck",
+   "T_Nm": 3.2318417881155272,
+   "p_energy_before": 0.5174999999999996,
+   "p_energy_after": 0.4843676104844076
+  },
+  {
+   "seed": 7157,
+   "world": "strength",
+   "stage": 2.4641734200907557,
+   "outcome": "stuck",
+   "T_Nm": 1.7192398739534098,
+   "p_energy_before": 0.4968866997725155,
+   "p_energy_after": 0.41749999999999976
+  },
+  {
+   "seed": 7158,
+   "world": "strength",
+   "stage": 3.2000243445722627,
+   "outcome": "clean",
+   "T_Nm": 0.4716950744783561,
+   "p_energy_before": 0.5245870224675722,
+   "p_energy_after": 0.3814999999999998
+  },
+  {
+   "seed": 7159,
+   "world": "strength",
+   "stage": 3.61279360160586,
+   "outcome": "clean",
+   "T_Nm": 0.17900045926754876,
+   "p_energy_before": 0.49074064475827317,
+   "p_energy_after": 0.5659999999999996
+  },
+  {
+   "seed": 7160,
+   "world": "strength",
+   "stage": 3.190251013246242,
+   "outcome": "clean",
+   "T_Nm": 0.9362987243230604,
+   "p_energy_before": 0.48259448754266343,
+   "p_energy_after": 0.06499999999999997
+  },
+  {
+   "seed": 7161,
+   "world": "strength",
+   "stage": 2.723846499300108,
+   "outcome": "stuck",
+   "T_Nm": 1.1910572776259378,
+   "p_energy_before": 0.5169694225800199,
+   "p_energy_after": 0.3554999999999998
+  },
+  {
+   "seed": 7162,
+   "world": "strength",
+   "stage": 3.569082438854677,
+   "outcome": "clean",
+   "T_Nm": 0.14006995583471715,
+   "p_energy_before": 0.49031200231274463,
+   "p_energy_after": 0.5494999999999997
+  },
+  {
+   "seed": 7163,
+   "world": "strength",
+   "stage": 4.085193612149661,
+   "outcome": "clean",
+   "T_Nm": 0.11603009617876643,
+   "p_energy_before": 0.48299999999999965,
+   "p_energy_after": 0.5014999999999997
+  },
+  {
+   "seed": 7164,
+   "world": "strength",
+   "stage": 1.4242605567870257,
+   "outcome": "stuck",
+   "T_Nm": 6.0678378750640345,
+   "p_energy_before": 0.49199999999999966,
+   "p_energy_after": 0.45646049794177923
+  },
+  {
+   "seed": 7165,
+   "world": "strength",
+   "stage": 4.030411298478951,
+   "outcome": "clean",
+   "T_Nm": 0.1332937396428429,
+   "p_energy_before": 0.5119999999999996,
+   "p_energy_after": 0.4834999999999997
+  },
+  {
+   "seed": 7166,
+   "world": "strength",
+   "stage": 4.197631271302482,
+   "outcome": "clean",
+   "T_Nm": 0.052132107200147534,
+   "p_energy_before": 0.5039999999999996,
+   "p_energy_after": 0.6774999999999995
+  },
+  {
+   "seed": 7167,
+   "world": "strength",
+   "stage": 1.3807417282484717,
+   "outcome": "stuck",
+   "T_Nm": 2.4493292001814657,
+   "p_energy_before": 0.48449999999999965,
+   "p_energy_after": 0.46062001681414655
+  },
+  {
+   "seed": 7168,
+   "world": "strength",
+   "stage": 3.4834493833334883,
+   "outcome": "clean",
+   "T_Nm": 0.5229008673507612,
+   "p_energy_before": 0.4974292151211249,
+   "p_energy_after": 0.15949999999999992
+  },
+  {
+   "seed": 7169,
+   "world": "strength",
+   "stage": 1.7008025131210331,
+   "outcome": "stuck",
+   "T_Nm": 5.889679616872614,
+   "p_energy_before": 0.47399999999999975,
+   "p_energy_after": 0.44303879297988064
+  },
+  {
+   "seed": 7170,
+   "world": "strength",
+   "stage": 4.499390923462059,
+   "outcome": "clean",
+   "T_Nm": 0.08887942888905874,
+   "p_energy_before": 0.5394999999999996,
+   "p_energy_after": 0.6019999999999996
+  },
+  {
+   "seed": 7171,
+   "world": "strength",
+   "stage": 4.404082412146163,
+   "outcome": "clean",
+   "T_Nm": 0.1036689777057601,
+   "p_energy_before": 0.5104999999999996,
+   "p_energy_after": 0.5559999999999996
+  },
+  {
+   "seed": 7172,
+   "world": "strength",
+   "stage": 1.7672338742155893,
+   "outcome": "stuck",
+   "T_Nm": 2.3587373078811025,
+   "p_energy_before": 0.49899999999999967,
+   "p_energy_after": 0.44941163081211455
+  },
+  {
+   "seed": 7173,
+   "world": "strength",
+   "stage": 1.4448364165106529,
+   "outcome": "stuck",
+   "T_Nm": 3.1190004618806917,
+   "p_energy_before": 0.5189999999999997,
+   "p_energy_after": 0.48809988855335174
+  },
+  {
+   "seed": 7174,
+   "world": "strength",
+   "stage": 1.2672990361379664,
+   "outcome": "stuck",
+   "T_Nm": 2.32312803573728,
+   "p_energy_before": 0.49299999999999966,
+   "p_energy_after": 0.4659576235148013
+  },
+  {
+   "seed": 7175,
+   "world": "strength",
+   "stage": 2.3426925948533164,
+   "outcome": "stuck",
+   "T_Nm": 1.126844101439945,
+   "p_energy_before": 0.4890120504105602,
+   "p_energy_after": 0.39399999999999974
+  },
+  {
+   "seed": 7176,
+   "world": "strength",
+   "stage": 3.173935826476257,
+   "outcome": "clean",
+   "T_Nm": 0.21227657828764926,
+   "p_energy_before": 0.5243547287489103,
+   "p_energy_after": 0.6069999999999995
+  },
+  {
+   "seed": 7177,
+   "world": "strength",
+   "stage": 2.859546454248546,
+   "outcome": "torn",
+   "T_Nm": 0.9350799591022467,
+   "p_energy_before": 0.4604468920595567,
+   "p_energy_after": 0.5299999999999996
+  },
+  {
+   "seed": 7178,
+   "world": "strength",
+   "stage": 4.399029409357431,
+   "outcome": "clean",
+   "T_Nm": 0.12003391015536473,
+   "p_energy_before": 0.5104999999999996,
+   "p_energy_after": 0.5154999999999996
+  },
+  {
+   "seed": 7179,
+   "world": "strength",
+   "stage": 1.6545542860072495,
+   "outcome": "stuck",
+   "T_Nm": 5.335992723332998,
+   "p_energy_before": 0.5159999999999996,
+   "p_energy_after": 0.4775180050485821
+  },
+  {
+   "seed": 7180,
+   "world": "strength",
+   "stage": 1.793063407358528,
+   "outcome": "stuck",
+   "T_Nm": 1.4230695254369714,
+   "p_energy_before": 0.5214999999999996,
+   "p_energy_after": 0.46738068023855106
+  },
+  {
+   "seed": 7181,
+   "world": "strength",
+   "stage": 1.9972391506210243,
+   "outcome": "stuck",
+   "T_Nm": 2.6939405211133187,
+   "p_energy_before": 0.49949999999999967,
+   "p_energy_after": 0.45641855138051834
+  },
+  {
+   "seed": 7182,
+   "world": "strength",
+   "stage": 2.4861819652730435,
+   "outcome": "stuck",
+   "T_Nm": 2.671729213013546,
+   "p_energy_before": 0.5044492225343793,
+   "p_energy_after": 0.3714999999999998
+  },
+  {
+   "seed": 7183,
+   "world": "strength",
+   "stage": 2.0500709983191188,
+   "outcome": "stuck",
+   "T_Nm": 3.1699242156195186,
+   "p_energy_before": 0.48399999999999976,
+   "p_energy_after": 0.4291919134748531
+  },
+  {
+   "seed": 7184,
+   "world": "strength",
+   "stage": 2.9491823101164742,
+   "outcome": "stuck",
+   "T_Nm": 1.4413945161101982,
+   "p_energy_before": 0.511306192779108,
+   "p_energy_after": 0.27299999999999985
+  },
+  {
+   "seed": 7185,
+   "world": "strength",
+   "stage": 3.956631099936951,
+   "outcome": "clean",
+   "T_Nm": 0.08464954853892417,
+   "p_energy_before": 0.48849999999999966,
+   "p_energy_after": 0.6084999999999996
+  },
+  {
+   "seed": 7186,
+   "world": "strength",
+   "stage": 3.7388164376530892,
+   "outcome": "clean",
+   "T_Nm": 0.1751663663623404,
+   "p_energy_before": 0.4851145734998889,
+   "p_energy_after": 0.5294999999999996
+  },
+  {
+   "seed": 7187,
+   "world": "strength",
+   "stage": 3.1468548147503275,
+   "outcome": "clean",
+   "T_Nm": 0.8711753600470927,
+   "p_energy_before": 0.5114191002798087,
+   "p_energy_after": 0.1764999999999999
+  },
+  {
+   "seed": 7188,
+   "world": "strength",
+   "stage": 3.838148627642078,
+   "outcome": "clean",
+   "T_Nm": 0.2215915411913421,
+   "p_energy_before": 0.4944999999999997,
+   "p_energy_after": 0.4994999999999997
+  },
+  {
+   "seed": 7189,
+   "world": "strength",
+   "stage": 3.370586469278661,
+   "outcome": "clean",
+   "T_Nm": 0.4833175895107619,
+   "p_energy_before": 0.5141793965546073,
+   "p_energy_after": 0.2749999999999998
+  },
+  {
+   "seed": 7190,
+   "world": "strength",
+   "stage": 3.53174836046286,
+   "outcome": "clean",
+   "T_Nm": 0.25819988127137006,
+   "p_energy_before": 0.4962343613445864,
+   "p_energy_after": 0.4474999999999997
+  },
+  {
+   "seed": 7191,
+   "world": "strength",
+   "stage": 3.5028041718974974,
+   "outcome": "clean",
+   "T_Nm": 0.10112860369878578,
+   "p_energy_before": 0.4775892426656644,
+   "p_energy_after": 0.5639999999999997
+  },
+  {
+   "seed": 7192,
+   "world": "strength",
+   "stage": 1.4420766659319977,
+   "outcome": "stuck",
+   "T_Nm": 4.451911614298258,
+   "p_energy_before": 0.46999999999999975,
+   "p_energy_after": 0.44633192229132573
+  },
+  {
+   "seed": 7193,
+   "world": "strength",
+   "stage": 4.340630296740949,
+   "outcome": "clean",
+   "T_Nm": 0.10218461629043937,
+   "p_energy_before": 0.49199999999999966,
+   "p_energy_after": 0.5309999999999997
+  },
+  {
+   "seed": 7194,
+   "world": "strength",
+   "stage": 4.142297006892111,
+   "outcome": "clean",
+   "T_Nm": 0.078636502558308,
+   "p_energy_before": 0.4979999999999998,
+   "p_energy_after": 0.5499999999999996
+  },
+  {
+   "seed": 7195,
+   "world": "strength",
+   "stage": 1.9944723894883754,
+   "outcome": "stuck",
+   "T_Nm": 1.919393082312378,
+   "p_energy_before": 0.5174999999999996,
+   "p_energy_after": 0.47382514056202996
+  },
+  {
+   "seed": 7196,
+   "world": "strength",
+   "stage": 3.818095110580746,
+   "outcome": "clean",
+   "T_Nm": 0.1751390626145611,
+   "p_energy_before": 0.5229999999999997,
+   "p_energy_after": 0.5264999999999996
+  },
+  {
+   "seed": 7197,
+   "world": "strength",
+   "stage": 2.932861958089942,
+   "outcome": "torn",
+   "T_Nm": 0.5685531044560089,
+   "p_energy_before": 0.532502789605422,
+   "p_energy_after": 0.8294999999999995
+  },
+  {
+   "seed": 7198,
+   "world": "strength",
+   "stage": 3.2739250628756436,
+   "outcome": "clean",
+   "T_Nm": 0.3719818209226161,
+   "p_energy_before": 0.5280946293004338,
+   "p_energy_after": 0.5164999999999997
+  },
+  {
+   "seed": 7199,
+   "world": "strength",
+   "stage": 1.8906743738066292,
+   "outcome": "stuck",
+   "T_Nm": 3.9923856310973855,
+   "p_energy_before": 0.5109999999999997,
+   "p_energy_after": 0.47092180474128653
+  },
+  {
+   "seed": 7000,
+   "world": "energy",
+   "stage": 3.307067534447708,
+   "outcome": "clean",
+   "T_Nm": 0.1446507448352862,
+   "p_energy_before": 0.4926694922121175,
+   "p_energy_after": 0.6044999999999996
+  },
+  {
+   "seed": 7001,
+   "world": "energy",
+   "stage": 4.561599561523666,
+   "outcome": "clean",
+   "T_Nm": 0.07330101999148946,
+   "p_energy_before": 0.4904999999999997,
+   "p_energy_after": 0.5319999999999996
+  },
+  {
+   "seed": 7002,
+   "world": "energy",
+   "stage": 2.645074957714809,
+   "outcome": "stuck",
+   "T_Nm": 1.075020756725111,
+   "p_energy_before": 0.49525576227962087,
+   "p_energy_after": 0.4009999999999998
+  },
+  {
+   "seed": 7003,
+   "world": "energy",
+   "stage": 1.8061964151849077,
+   "outcome": "stuck",
+   "T_Nm": 1.8441105509196376,
+   "p_energy_before": 0.49599999999999966,
+   "p_energy_after": 0.4467760473151696
+  },
+  {
+   "seed": 7004,
+   "world": "energy",
+   "stage": 2.727955188844086,
+   "outcome": "torn",
+   "T_Nm": 0.6270323291739053,
+   "p_energy_before": 0.5464861086444803,
+   "p_energy_after": 0.8809999999999993
+  },
+  {
+   "seed": 7005,
+   "world": "energy",
+   "stage": 2.3518675568394194,
+   "outcome": "stuck",
+   "T_Nm": 1.0952081571419203,
+   "p_energy_before": 0.48480090594682657,
+   "p_energy_after": 0.3929999999999998
+  },
+  {
+   "seed": 7006,
+   "world": "energy",
+   "stage": 3.9749707114182833,
+   "outcome": "clean",
+   "T_Nm": 0.08692648361141854,
+   "p_energy_before": 0.5234999999999996,
+   "p_energy_after": 0.6154999999999996
+  },
+  {
+   "seed": 7007,
+   "world": "energy",
+   "stage": 4.281584829945498,
+   "outcome": "clean",
+   "T_Nm": 0.07461015330262621,
+   "p_energy_before": 0.5199999999999996,
+   "p_energy_after": 0.6524999999999996
+  },
+  {
+   "seed": 7008,
+   "world": "energy",
+   "stage": 3.160527290052701,
+   "outcome": "clean",
+   "T_Nm": 0.30596466466658084,
+   "p_energy_before": 0.48575394256536375,
+   "p_energy_after": 0.3979999999999998
+  },
+  {
+   "seed": 7009,
+   "world": "energy",
+   "stage": 1.023498033240691,
+   "outcome": "stuck",
+   "T_Nm": 3.8954998416146553,
+   "p_energy_before": 0.48899999999999966,
+   "p_energy_after": 0.46376602609036355
+  },
+  {
+   "seed": 7010,
+   "world": "energy",
+   "stage": 2.6640914106859466,
+   "outcome": "torn",
+   "T_Nm": 0.7844557158537869,
+   "p_energy_before": 0.5138380518477148,
+   "p_energy_after": 0.8339999999999994
+  },
+  {
+   "seed": 7011,
+   "world": "energy",
+   "stage": 3.3667731803310903,
+   "outcome": "clean",
+   "T_Nm": 0.26060833328130495,
+   "p_energy_before": 0.4965136575614899,
+   "p_energy_after": 0.5179999999999997
+  },
+  {
+   "seed": 7012,
+   "world": "energy",
+   "stage": 1.2313144737168042,
+   "outcome": "stuck",
+   "T_Nm": 2.8391041365662706,
+   "p_energy_before": 0.49199999999999966,
+   "p_energy_after": 0.463243055314855
+  },
+  {
+   "seed": 7013,
+   "world": "energy",
+   "stage": 3.59445692213232,
+   "outcome": "clean",
+   "T_Nm": 0.06607078981080622,
+   "p_energy_before": 0.4785979100495025,
+   "p_energy_after": 0.6744999999999995
+  },
+  {
+   "seed": 7014,
+   "world": "energy",
+   "stage": 1.9926910042331003,
+   "outcome": "stuck",
+   "T_Nm": 1.9274802735515413,
+   "p_energy_before": 0.49799999999999967,
+   "p_energy_after": 0.4433459688395247
+  },
+  {
+   "seed": 7015,
+   "world": "energy",
+   "stage": 3.653715750497942,
+   "outcome": "clean",
+   "T_Nm": 0.16301117348223937,
+   "p_energy_before": 0.5016948095889173,
+   "p_energy_after": 0.5479999999999996
+  },
+  {
+   "seed": 7016,
+   "world": "energy",
+   "stage": 2.0835514867723353,
+   "outcome": "stuck",
+   "T_Nm": 1.6949908918148706,
+   "p_energy_before": 0.5277753545796987,
+   "p_energy_after": 0.47149999999999975
+  },
+  {
+   "seed": 7017,
+   "world": "energy",
+   "stage": 2.9695171755422685,
+   "outcome": "clean",
+   "T_Nm": 0.32678913293162976,
+   "p_energy_before": 0.4927743722116579,
+   "p_energy_after": 0.6224999999999995
+  },
+  {
+   "seed": 7018,
+   "world": "energy",
+   "stage": 4.282913917572156,
+   "outcome": "clean",
+   "T_Nm": 0.1227476231131394,
+   "p_energy_before": 0.5089999999999997,
+   "p_energy_after": 0.5599999999999996
+  },
+  {
+   "seed": 7019,
+   "world": "energy",
+   "stage": 1.4839068311418249,
+   "outcome": "stuck",
+   "T_Nm": 1.0580836034530894,
+   "p_energy_before": 0.49849999999999967,
+   "p_energy_after": 0.43746379413765674
+  },
+  {
+   "seed": 7020,
+   "world": "energy",
+   "stage": 1.1695591321771381,
+   "outcome": "stuck",
+   "T_Nm": 4.256277243501198,
+   "p_energy_before": 0.5009999999999997,
+   "p_energy_after": 0.476456083990889
+  },
+  {
+   "seed": 7021,
+   "world": "energy",
+   "stage": 4.409179103903488,
+   "outcome": "clean",
+   "T_Nm": 0.16838181924781456,
+   "p_energy_before": 0.5239999999999997,
+   "p_energy_after": 0.40449999999999975
+  },
+  {
+   "seed": 7022,
+   "world": "energy",
+   "stage": 3.7816938289540922,
+   "outcome": "clean",
+   "T_Nm": 0.15841477395075876,
+   "p_energy_before": 0.5314999999999996,
+   "p_energy_after": 0.5719999999999996
+  },
+  {
+   "seed": 7023,
+   "world": "energy",
+   "stage": 3.016828781826384,
+   "outcome": "clean",
+   "T_Nm": 0.31406544105344164,
+   "p_energy_before": 0.4819910672124257,
+   "p_energy_after": 0.5159999999999997
+  },
+  {
+   "seed": 7024,
+   "world": "energy",
+   "stage": 3.224478255204261,
+   "outcome": "clean",
+   "T_Nm": 0.2651636093273879,
+   "p_energy_before": 0.5005713625980732,
+   "p_energy_after": 0.5449999999999996
+  },
+  {
+   "seed": 7025,
+   "world": "energy",
+   "stage": 4.408768217448614,
+   "outcome": "clean",
+   "T_Nm": 0.04927790069899599,
+   "p_energy_before": 0.5049999999999997,
+   "p_energy_after": 0.6374999999999995
+  },
+  {
+   "seed": 7026,
+   "world": "energy",
+   "stage": 1.1769064833705394,
+   "outcome": "stuck",
+   "T_Nm": 5.740279423672941,
+   "p_energy_before": 0.5089999999999997,
+   "p_energy_after": 0.4917644517840652
+  },
+  {
+   "seed": 7027,
+   "world": "energy",
+   "stage": 1.7518844870734,
+   "outcome": "stuck",
+   "T_Nm": 2.0943689487649126,
+   "p_energy_before": 0.4914999999999997,
+   "p_energy_after": 0.4662276602677746
+  },
+  {
+   "seed": 7028,
+   "world": "energy",
+   "stage": 3.4941436897779177,
+   "outcome": "clean",
+   "T_Nm": 0.1456144242759363,
+   "p_energy_before": 0.5180382133609227,
+   "p_energy_after": 0.6084999999999996
+  },
+  {
+   "seed": 7029,
+   "world": "energy",
+   "stage": 1.4175390492257485,
+   "outcome": "stuck",
+   "T_Nm": 1.3387961715448269,
+   "p_energy_before": 0.47399999999999975,
+   "p_energy_after": 0.4442627600763485
+  },
+  {
+   "seed": 7030,
+   "world": "energy",
+   "stage": 2.8857114322197805,
+   "outcome": "stuck",
+   "T_Nm": 1.1347432798201305,
+   "p_energy_before": 0.5157565494317731,
+   "p_energy_after": 0.34499999999999986
+  },
+  {
+   "seed": 7031,
+   "world": "energy",
+   "stage": 2.655996701312283,
+   "outcome": "stuck",
+   "T_Nm": 1.2529714075038692,
+   "p_energy_before": 0.5033351244654757,
+   "p_energy_after": 0.3584999999999998
+  },
+  {
+   "seed": 7032,
+   "world": "energy",
+   "stage": 2.883250071444653,
+   "outcome": "torn",
+   "T_Nm": 0.9704252583239416,
+   "p_energy_before": 0.516155187750583,
+   "p_energy_after": 0.5794999999999996
+  },
+  {
+   "seed": 7033,
+   "world": "energy",
+   "stage": 1.8355332305717313,
+   "outcome": "stuck",
+   "T_Nm": 1.1662181358428583,
+   "p_energy_before": 0.5074999999999996,
+   "p_energy_after": 0.4704532311005189
+  },
+  {
+   "seed": 7034,
+   "world": "energy",
+   "stage": 4.251607708893209,
+   "outcome": "clean",
+   "T_Nm": 0.08274510432471308,
+   "p_energy_before": 0.5044999999999996,
+   "p_energy_after": 0.6129999999999995
+  },
+  {
+   "seed": 7035,
+   "world": "energy",
+   "stage": 2.8805500079276802,
+   "outcome": "torn",
+   "T_Nm": 0.4637931757611926,
+   "p_energy_before": 0.49975436464583955,
+   "p_energy_after": 0.8509999999999995
+  },
+  {
+   "seed": 7036,
+   "world": "energy",
+   "stage": 1.081453479735656,
+   "outcome": "stuck",
+   "T_Nm": 2.4449108688278995,
+   "p_energy_before": 0.5444999999999997,
+   "p_energy_after": 0.5227575984854416
+  },
+  {
+   "seed": 7037,
+   "world": "energy",
+   "stage": 1.1507325095313046,
+   "outcome": "stuck",
+   "T_Nm": 1.2654272104560975,
+   "p_energy_before": 0.4579999999999997,
+   "p_energy_after": 0.44042038662148125
+  },
+  {
+   "seed": 7038,
+   "world": "energy",
+   "stage": 3.63044003215421,
+   "outcome": "clean",
+   "T_Nm": 0.16490973424526567,
+   "p_energy_before": 0.5349999999999996,
+   "p_energy_after": 0.5654999999999997
+  },
+  {
+   "seed": 7039,
+   "world": "energy",
+   "stage": 1.2178845002357122,
+   "outcome": "stuck",
+   "T_Nm": 4.278443025193607,
+   "p_energy_before": 0.4669999999999997,
+   "p_energy_after": 0.44329024636286174
+  },
+  {
+   "seed": 7040,
+   "world": "energy",
+   "stage": 3.4039013482983274,
+   "outcome": "clean",
+   "T_Nm": 0.10424029792745576,
+   "p_energy_before": 0.4713389377350181,
+   "p_energy_after": 0.5929999999999995
+  },
+  {
+   "seed": 7041,
+   "world": "energy",
+   "stage": 2.828753959512859,
+   "outcome": "torn",
+   "T_Nm": 0.5231316593729692,
+   "p_energy_before": 0.5113056596582384,
+   "p_energy_after": 0.8664999999999994
+  },
+  {
+   "seed": 7042,
+   "world": "energy",
+   "stage": 1.6461447477275457,
+   "outcome": "stuck",
+   "T_Nm": 1.782705964424608,
+   "p_energy_before": 0.49849999999999967,
+   "p_energy_after": 0.4769609780489815
+  },
+  {
+   "seed": 7043,
+   "world": "energy",
+   "stage": 1.2354425609248745,
+   "outcome": "stuck",
+   "T_Nm": 1.330935784407022,
+   "p_energy_before": 0.5104999999999997,
+   "p_energy_after": 0.49665197003462125
+  },
+  {
+   "seed": 7044,
+   "world": "energy",
+   "stage": 1.600570366992295,
+   "outcome": "stuck",
+   "T_Nm": 1.7263677717881976,
+   "p_energy_before": 0.5029999999999997,
+   "p_energy_after": 0.47210193121983296
+  },
+  {
+   "seed": 7045,
+   "world": "energy",
+   "stage": 3.72762903162506,
+   "outcome": "clean",
+   "T_Nm": 0.10008357182736292,
+   "p_energy_before": 0.5079999999999997,
+   "p_energy_after": 0.5669999999999996
+  },
+  {
+   "seed": 7046,
+   "world": "energy",
+   "stage": 2.268373600109155,
+   "outcome": "stuck",
+   "T_Nm": 1.3458274034606936,
+   "p_energy_before": 0.5031556136297282,
+   "p_energy_after": 0.3999999999999998
+  },
+  {
+   "seed": 7047,
+   "world": "energy",
+   "stage": 1.119432132417554,
+   "outcome": "stuck",
+   "T_Nm": 2.5051293073882914,
+   "p_energy_before": 0.49649999999999966,
+   "p_energy_after": 0.47441673719006855
+  },
+  {
+   "seed": 7048,
+   "world": "energy",
+   "stage": 1.1246630657717618,
+   "outcome": "stuck",
+   "T_Nm": 2.773992569612758,
+   "p_energy_before": 0.49549999999999966,
+   "p_energy_after": 0.473037565240924
+  },
+  {
+   "seed": 7049,
+   "world": "energy",
+   "stage": 3.606373738131812,
+   "outcome": "clean",
+   "T_Nm": 0.083570616442913,
+   "p_energy_before": 0.494540314341647,
+   "p_energy_after": 0.6384999999999995
+  },
+  {
+   "seed": 7050,
+   "world": "energy",
+   "stage": 1.6071440845950011,
+   "outcome": "stuck",
+   "T_Nm": 1.882655284741032,
+   "p_energy_before": 0.5254999999999996,
+   "p_energy_after": 0.4775261825400229
+  },
+  {
+   "seed": 7051,
+   "world": "energy",
+   "stage": 1.143460654799362,
+   "outcome": "stuck",
+   "T_Nm": 3.02583076020092,
+   "p_energy_before": 0.4794999999999997,
+   "p_energy_after": 0.46939805861151185
+  },
+  {
+   "seed": 7052,
+   "world": "energy",
+   "stage": 1.3907482698850977,
+   "outcome": "stuck",
+   "T_Nm": 1.6859056819886347,
+   "p_energy_before": 0.4884999999999997,
+   "p_energy_after": 0.4595325048685733
+  },
+  {
+   "seed": 7053,
+   "world": "energy",
+   "stage": 2.2709147724462557,
+   "outcome": "stuck",
+   "T_Nm": 1.3350690174396702,
+   "p_energy_before": 0.4773882453827778,
+   "p_energy_after": 0.40099999999999975
+  },
+  {
+   "seed": 7054,
+   "world": "energy",
+   "stage": 2.5013720933594774,
+   "outcome": "stuck",
+   "T_Nm": 1.364560193931078,
+   "p_energy_before": 0.4917037909721525,
+   "p_energy_after": 0.40249999999999975
+  },
+  {
+   "seed": 7055,
+   "world": "energy",
+   "stage": 3.3800194013536755,
+   "outcome": "clean",
+   "T_Nm": 0.17942541703813555,
+   "p_energy_before": 0.5200781799226171,
+   "p_energy_after": 0.6164999999999996
+  },
+  {
+   "seed": 7056,
+   "world": "energy",
+   "stage": 1.3650050143451073,
+   "outcome": "stuck",
+   "T_Nm": 1.640158763881054,
+   "p_energy_before": 0.48599999999999965,
+   "p_energy_after": 0.4557777891448811
+  },
+  {
+   "seed": 7057,
+   "world": "energy",
+   "stage": 2.41982384974735,
+   "outcome": "stuck",
+   "T_Nm": 1.0238139225839202,
+   "p_energy_before": 0.5243916783328354,
+   "p_energy_after": 0.4404999999999998
+  },
+  {
+   "seed": 7058,
+   "world": "energy",
+   "stage": 4.215326030511313,
+   "outcome": "clean",
+   "T_Nm": 0.048936798855391914,
+   "p_energy_before": 0.5064999999999996,
+   "p_energy_after": 0.5934999999999995
+  },
+  {
+   "seed": 7059,
+   "world": "energy",
+   "stage": 2.2203471606568463,
+   "outcome": "torn",
+   "T_Nm": 0.9763794135273508,
+   "p_energy_before": 0.4882935799602833,
+   "p_energy_after": 0.7284999999999995
+  },
+  {
+   "seed": 7060,
+   "world": "energy",
+   "stage": 1.2931776982100707,
+   "outcome": "stuck",
+   "T_Nm": 1.2537577707887158,
+   "p_energy_before": 0.5104999999999996,
+   "p_energy_after": 0.4749670920149792
+  },
+  {
+   "seed": 7061,
+   "world": "energy",
+   "stage": 3.9489973282533732,
+   "outcome": "clean",
+   "T_Nm": 0.0637058217147261,
+   "p_energy_before": 0.5119999999999996,
+   "p_energy_after": 0.6654999999999995
+  },
+  {
+   "seed": 7062,
+   "world": "energy",
+   "stage": 2.4383453008907563,
+   "outcome": "torn",
+   "T_Nm": 0.8998763106439583,
+   "p_energy_before": 0.5049864921262888,
+   "p_energy_after": 0.8364999999999994
+  },
+  {
+   "seed": 7063,
+   "world": "energy",
+   "stage": 3.0076498540755265,
+   "outcome": "torn",
+   "T_Nm": 0.37049560852657676,
+   "p_energy_before": 0.4916372484224278,
+   "p_energy_after": 0.7504999999999995
+  },
+  {
+   "seed": 7064,
+   "world": "energy",
+   "stage": 1.1700051046571256,
+   "outcome": "stuck",
+   "T_Nm": 1.5250385911640492,
+   "p_energy_before": 0.49599999999999966,
+   "p_energy_after": 0.47206353244206867
+  },
+  {
+   "seed": 7065,
+   "world": "energy",
+   "stage": 1.1470526801113894,
+   "outcome": "stuck",
+   "T_Nm": 2.943096244626657,
+   "p_energy_before": 0.48499999999999965,
+   "p_energy_after": 0.4699657553737608
+  },
+  {
+   "seed": 7066,
+   "world": "energy",
+   "stage": 1.495107205246183,
+   "outcome": "stuck",
+   "T_Nm": 1.7755150552394552,
+   "p_energy_before": 0.46649999999999975,
+   "p_energy_after": 0.41596184707699835
+  },
+  {
+   "seed": 7067,
+   "world": "energy",
+   "stage": 2.925929354536411,
+   "outcome": "clean",
+   "T_Nm": 0.4750513084975413,
+   "p_energy_before": 0.5074428562342257,
+   "p_energy_after": 0.8269999999999994
+  },
+  {
+   "seed": 7068,
+   "world": "energy",
+   "stage": 2.6695256168481896,
+   "outcome": "torn",
+   "T_Nm": 0.8689973180057161,
+   "p_energy_before": 0.44953062130694116,
+   "p_energy_after": 0.6319999999999996
+  },
+  {
+   "seed": 7069,
+   "world": "energy",
+   "stage": 1.2823081543034194,
+   "outcome": "stuck",
+   "T_Nm": 1.3265100811451982,
+   "p_energy_before": 0.49299999999999966,
+   "p_energy_after": 0.47239262083157296
+  },
+  {
+   "seed": 7070,
+   "world": "energy",
+   "stage": 2.0982141013127835,
+   "outcome": "torn",
+   "T_Nm": 0.8662444914967089,
+   "p_energy_before": 0.49699999999999966,
+   "p_energy_after": 0.8999999999999992
+  },
+  {
+   "seed": 7071,
+   "world": "energy",
+   "stage": 2.619721029459023,
+   "outcome": "stuck",
+   "T_Nm": 1.1131827295323569,
+   "p_energy_before": 0.49432324856485915,
+   "p_energy_after": 0.36449999999999977
+  },
+  {
+   "seed": 7072,
+   "world": "energy",
+   "stage": 3.2395280342875354,
+   "outcome": "clean",
+   "T_Nm": 0.24751669680763816,
+   "p_energy_before": 0.5093352537282971,
+   "p_energy_after": 0.5274999999999996
+  },
+  {
+   "seed": 7073,
+   "world": "energy",
+   "stage": 3.80885389899034,
+   "outcome": "clean",
+   "T_Nm": 0.07412163555364712,
+   "p_energy_before": 0.4864999999999997,
+   "p_energy_after": 0.5804999999999996
+  },
+  {
+   "seed": 7074,
+   "world": "energy",
+   "stage": 3.9472747651205493,
+   "outcome": "clean",
+   "T_Nm": 0.2621520156959611,
+   "p_energy_before": 0.5069999999999997,
+   "p_energy_after": 0.44349999999999973
+  },
+  {
+   "seed": 7075,
+   "world": "energy",
+   "stage": 2.756134281046691,
+   "outcome": "torn",
+   "T_Nm": 0.43393609113549825,
+   "p_energy_before": 0.5044292915074584,
+   "p_energy_after": 0.8139999999999994
+  },
+  {
+   "seed": 7076,
+   "world": "energy",
+   "stage": 1.5304963624179766,
+   "outcome": "stuck",
+   "T_Nm": 2.0492598656820413,
+   "p_energy_before": 0.5309999999999996,
+   "p_energy_after": 0.4853072835525092
+  },
+  {
+   "seed": 7077,
+   "world": "energy",
+   "stage": 2.399506108124604,
+   "outcome": "stuck",
+   "T_Nm": 2.4847027959255845,
+   "p_energy_before": 0.5149208051733597,
+   "p_energy_after": 0.3849999999999998
+  },
+  {
+   "seed": 7078,
+   "world": "energy",
+   "stage": 3.9673889575640184,
+   "outcome": "clean",
+   "T_Nm": 0.12453865809431271,
+   "p_energy_before": 0.5404999999999995,
+   "p_energy_after": 0.5939999999999995
+  },
+  {
+   "seed": 7079,
+   "world": "energy",
+   "stage": 1.7453569083118823,
+   "outcome": "stuck",
+   "T_Nm": 1.533397038241334,
+   "p_energy_before": 0.5014999999999996,
+   "p_energy_after": 0.4672741120392887
+  },
+  {
+   "seed": 7080,
+   "world": "energy",
+   "stage": 3.7134631766892534,
+   "outcome": "clean",
+   "T_Nm": 0.1485240774875479,
+   "p_energy_before": 0.5059999999999997,
+   "p_energy_after": 0.5424999999999996
+  },
+  {
+   "seed": 7081,
+   "world": "energy",
+   "stage": 3.863614324119411,
+   "outcome": "clean",
+   "T_Nm": 0.11362849487111422,
+   "p_energy_before": 0.5224999999999996,
+   "p_energy_after": 0.5934999999999996
+  },
+  {
+   "seed": 7082,
+   "world": "energy",
+   "stage": 1.9877594199909865,
+   "outcome": "stuck",
+   "T_Nm": 1.1043006407602367,
+   "p_energy_before": 0.5029999999999997,
+   "p_energy_after": 0.45948785029934336
+  },
+  {
+   "seed": 7083,
+   "world": "energy",
+   "stage": 2.5405748188645223,
+   "outcome": "stuck",
+   "T_Nm": 1.2726558785576374,
+   "p_energy_before": 0.5174032070840918,
+   "p_energy_after": 0.3849999999999998
+  },
+  {
+   "seed": 7084,
+   "world": "energy",
+   "stage": 3.0449706513168984,
+   "outcome": "clean",
+   "T_Nm": 0.20850746488869798,
+   "p_energy_before": 0.5119289985020705,
+   "p_energy_after": 0.6419999999999996
+  },
+  {
+   "seed": 7085,
+   "world": "energy",
+   "stage": 1.9703378621421324,
+   "outcome": "stuck",
+   "T_Nm": 1.0851371656368876,
+   "p_energy_before": 0.5141739966346046,
+   "p_energy_after": 0.4409999999999997
+  },
+  {
+   "seed": 7086,
+   "world": "energy",
+   "stage": 2.9502165650703804,
+   "outcome": "torn",
+   "T_Nm": 0.9973227142344764,
+   "p_energy_before": 0.49180971982984995,
+   "p_energy_after": 0.45349999999999974
+  },
+  {
+   "seed": 7087,
+   "world": "energy",
+   "stage": 4.419869876717284,
+   "outcome": "clean",
+   "T_Nm": 0.11713380069895463,
+   "p_energy_before": 0.49699999999999966,
+   "p_energy_after": 0.5159999999999997
+  },
+  {
+   "seed": 7088,
+   "world": "energy",
+   "stage": 4.372402940175627,
+   "outcome": "clean",
+   "T_Nm": 0.0637170817846166,
+   "p_energy_before": 0.45549999999999974,
+   "p_energy_after": 0.5819999999999996
+  },
+  {
+   "seed": 7089,
+   "world": "energy",
+   "stage": 3.601410176817478,
+   "outcome": "clean",
+   "T_Nm": 0.11151379333545747,
+   "p_energy_before": 0.5346089036238834,
+   "p_energy_after": 0.6159999999999997
+  },
+  {
+   "seed": 7090,
+   "world": "energy",
+   "stage": 3.8515542565147145,
+   "outcome": "clean",
+   "T_Nm": 0.12251582741803603,
+   "p_energy_before": 0.5009999999999997,
+   "p_energy_after": 0.5219999999999997
+  },
+  {
+   "seed": 7091,
+   "world": "energy",
+   "stage": 3.6137108914570826,
+   "outcome": "clean",
+   "T_Nm": 0.11657956402343994,
+   "p_energy_before": 0.5113789801546157,
+   "p_energy_after": 0.6174999999999995
+  },
+  {
+   "seed": 7092,
+   "world": "energy",
+   "stage": 1.162667419912988,
+   "outcome": "stuck",
+   "T_Nm": 1.8134333580764956,
+   "p_energy_before": 0.4819999999999997,
+   "p_energy_after": 0.43867806090288286
+  },
+  {
+   "seed": 7093,
+   "world": "energy",
+   "stage": 2.510350104512307,
+   "outcome": "stuck",
+   "T_Nm": 1.2963138606900144,
+   "p_energy_before": 0.49300836717149693,
+   "p_energy_after": 0.41049999999999975
+  },
+  {
+   "seed": 7094,
+   "world": "energy",
+   "stage": 2.508675111770975,
+   "outcome": "stuck",
+   "T_Nm": 1.861366645846243,
+   "p_energy_before": 0.5150602540132261,
+   "p_energy_after": 0.4059999999999998
+  },
+  {
+   "seed": 7095,
+   "world": "energy",
+   "stage": 3.1156006769519338,
+   "outcome": "clean",
+   "T_Nm": 0.4007438002304265,
+   "p_energy_before": 0.4796917219077915,
+   "p_energy_after": 0.41749999999999976
+  },
+  {
+   "seed": 7096,
+   "world": "energy",
+   "stage": 2.291421743630742,
+   "outcome": "torn",
+   "T_Nm": 0.9207758042297715,
+   "p_energy_before": 0.49440655811205486,
+   "p_energy_after": 0.8499999999999994
+  },
+  {
+   "seed": 7097,
+   "world": "energy",
+   "stage": 1.085457630442697,
+   "outcome": "stuck",
+   "T_Nm": 2.5186525717829458,
+   "p_energy_before": 0.5114999999999996,
+   "p_energy_after": 0.483491415548247
+  },
+  {
+   "seed": 7098,
+   "world": "energy",
+   "stage": 3.8035430216574913,
+   "outcome": "clean",
+   "T_Nm": 0.05650598684213309,
+   "p_energy_before": 0.5089999999999997,
+   "p_energy_after": 0.5264999999999996
+  },
+  {
+   "seed": 7099,
+   "world": "energy",
+   "stage": 2.982913618872522,
+   "outcome": "torn",
+   "T_Nm": 0.8017188668500392,
+   "p_energy_before": 0.5133480489858397,
+   "p_energy_after": 0.6634999999999995
+  },
+  {
+   "seed": 7100,
+   "world": "energy",
+   "stage": 2.1883668991739578,
+   "outcome": "stuck",
+   "T_Nm": 1.5757942001750709,
+   "p_energy_before": 0.4804698007545183,
+   "p_energy_after": 0.3874999999999998
+  },
+  {
+   "seed": 7101,
+   "world": "energy",
+   "stage": 2.2559064380108325,
+   "outcome": "stuck",
+   "T_Nm": 1.5446599458399506,
+   "p_energy_before": 0.49467263647641946,
+   "p_energy_after": 0.4299999999999997
+  },
+  {
+   "seed": 7102,
+   "world": "energy",
+   "stage": 4.3665942869097085,
+   "outcome": "clean",
+   "T_Nm": 0.1936924532649674,
+   "p_energy_before": 0.49649999999999966,
+   "p_energy_after": 0.4394999999999998
+  },
+  {
+   "seed": 7103,
+   "world": "energy",
+   "stage": 3.40265385946124,
+   "outcome": "clean",
+   "T_Nm": 0.15794912475787937,
+   "p_energy_before": 0.4966153435293107,
+   "p_energy_after": 0.4674999999999997
+  },
+  {
+   "seed": 7104,
+   "world": "energy",
+   "stage": 1.9923769498774302,
+   "outcome": "torn",
+   "T_Nm": 0.8370582559216836,
+   "p_energy_before": 0.5132891954731208,
+   "p_energy_after": 0.8359999999999994
+  },
+  {
+   "seed": 7105,
+   "world": "energy",
+   "stage": 3.407764588549829,
+   "outcome": "clean",
+   "T_Nm": 0.07893682833153554,
+   "p_energy_before": 0.5154325948150404,
+   "p_energy_after": 0.6374999999999995
+  },
+  {
+   "seed": 7106,
+   "world": "energy",
+   "stage": 3.4998714084448355,
+   "outcome": "clean",
+   "T_Nm": 0.14474511007892732,
+   "p_energy_before": 0.4714633247043871,
+   "p_energy_after": 0.5164999999999996
+  },
+  {
+   "seed": 7107,
+   "world": "energy",
+   "stage": 3.056550439542683,
+   "outcome": "clean",
+   "T_Nm": 0.11880744251886853,
+   "p_energy_before": 0.49334281373585964,
+   "p_energy_after": 0.6039999999999995
+  },
+  {
+   "seed": 7108,
+   "world": "energy",
+   "stage": 3.2694750428093315,
+   "outcome": "clean",
+   "T_Nm": 0.25509193826547405,
+   "p_energy_before": 0.5004769698905499,
+   "p_energy_after": 0.5959999999999996
+  },
+  {
+   "seed": 7109,
+   "world": "energy",
+   "stage": 1.4947338867022428,
+   "outcome": "stuck",
+   "T_Nm": 1.5998602983820425,
+   "p_energy_before": 0.49699999999999966,
+   "p_energy_after": 0.4703020047956802
+  },
+  {
+   "seed": 7110,
+   "world": "energy",
+   "stage": 3.1257485035205597,
+   "outcome": "clean",
+   "T_Nm": 0.3677215893968813,
+   "p_energy_before": 0.507342294973296,
+   "p_energy_after": 0.46899999999999975
+  },
+  {
+   "seed": 7111,
+   "world": "energy",
+   "stage": 4.464305666529706,
+   "outcome": "clean",
+   "T_Nm": 0.18864036298726894,
+   "p_energy_before": 0.5069999999999997,
+   "p_energy_after": 0.49399999999999966
+  },
+  {
+   "seed": 7112,
+   "world": "energy",
+   "stage": 4.44945739129672,
+   "outcome": "clean",
+   "T_Nm": 0.10988269061530306,
+   "p_energy_before": 0.48999999999999966,
+   "p_energy_after": 0.5424999999999996
+  },
+  {
+   "seed": 7113,
+   "world": "energy",
+   "stage": 3.2533943786643396,
+   "outcome": "clean",
+   "T_Nm": 0.22650791711760698,
+   "p_energy_before": 0.48083677102028993,
+   "p_energy_after": 0.5889999999999996
+  },
+  {
+   "seed": 7114,
+   "world": "energy",
+   "stage": 2.7574133076910186,
+   "outcome": "torn",
+   "T_Nm": 0.7856006921024359,
+   "p_energy_before": 0.4953621546407506,
+   "p_energy_after": 0.7554999999999994
+  },
+  {
+   "seed": 7115,
+   "world": "energy",
+   "stage": 1.3724138068841951,
+   "outcome": "stuck",
+   "T_Nm": 2.070176174158647,
+   "p_energy_before": 0.5344999999999996,
+   "p_energy_after": 0.5068522519860749
+  },
+  {
+   "seed": 7116,
+   "world": "energy",
+   "stage": 3.0673648396871904,
+   "outcome": "clean",
+   "T_Nm": 0.3036842630700015,
+   "p_energy_before": 0.504024961222415,
+   "p_energy_after": 0.4754999999999997
+  },
+  {
+   "seed": 7117,
+   "world": "energy",
+   "stage": 1.8879613188309867,
+   "outcome": "stuck",
+   "T_Nm": 1.0334686829744109,
+   "p_energy_before": 0.4879999999999997,
+   "p_energy_after": 0.4503864145262845
+  },
+  {
+   "seed": 7118,
+   "world": "energy",
+   "stage": 1.35376518438345,
+   "outcome": "stuck",
+   "T_Nm": 3.640031973849078,
+   "p_energy_before": 0.5289999999999997,
+   "p_energy_after": 0.508876380016199
+  },
+  {
+   "seed": 7119,
+   "world": "energy",
+   "stage": 3.5380485134425403,
+   "outcome": "clean",
+   "T_Nm": 0.09208355037735053,
+   "p_energy_before": 0.5108469644062332,
+   "p_energy_after": 0.5979999999999996
+  },
+  {
+   "seed": 7120,
+   "world": "energy",
+   "stage": 2.2787600902512413,
+   "outcome": "stuck",
+   "T_Nm": 1.2965753807609608,
+   "p_energy_before": 0.45382540122872717,
+   "p_energy_after": 0.3719999999999998
+  },
+  {
+   "seed": 7121,
+   "world": "energy",
+   "stage": 4.15435795357711,
+   "outcome": "clean",
+   "T_Nm": 0.10762800316503182,
+   "p_energy_before": 0.4894999999999997,
+   "p_energy_after": 0.5534999999999997
+  },
+  {
+   "seed": 7122,
+   "world": "energy",
+   "stage": 1.4621621890266236,
+   "outcome": "stuck",
+   "T_Nm": 1.3431686872319697,
+   "p_energy_before": 0.49649999999999966,
+   "p_energy_after": 0.4662734660676435
+  },
+  {
+   "seed": 7123,
+   "world": "energy",
+   "stage": 2.2615702014670394,
+   "outcome": "stuck",
+   "T_Nm": 1.9174786619535276,
+   "p_energy_before": 0.504279041014672,
+   "p_energy_after": 0.4359999999999997
+  },
+  {
+   "seed": 7124,
+   "world": "energy",
+   "stage": 1.3833816475852614,
+   "outcome": "stuck",
+   "T_Nm": 2.7654271998703632,
+   "p_energy_before": 0.5024999999999997,
+   "p_energy_after": 0.4626127990329559
+  },
+  {
+   "seed": 7125,
+   "world": "energy",
+   "stage": 2.94013141525778,
+   "outcome": "stuck",
+   "T_Nm": 1.1196502391106995,
+   "p_energy_before": 0.5067209960767952,
+   "p_energy_after": 0.3699999999999998
+  },
+  {
+   "seed": 7126,
+   "world": "energy",
+   "stage": 3.3163758510808266,
+   "outcome": "clean",
+   "T_Nm": 0.22378099615450023,
+   "p_energy_before": 0.49603390642971373,
+   "p_energy_after": 0.5384999999999996
+  },
+  {
+   "seed": 7127,
+   "world": "energy",
+   "stage": 2.6009846075101084,
+   "outcome": "stuck",
+   "T_Nm": 1.752928656529029,
+   "p_energy_before": 0.5098907715300294,
+   "p_energy_after": 0.41799999999999976
+  },
+  {
+   "seed": 7128,
+   "world": "energy",
+   "stage": 1.5005067224550297,
+   "outcome": "stuck",
+   "T_Nm": 3.396360197280513,
+   "p_energy_before": 0.47199999999999964,
+   "p_energy_after": 0.43062204607535437
+  },
+  {
+   "seed": 7129,
+   "world": "energy",
+   "stage": 2.624993981996389,
+   "outcome": "torn",
+   "T_Nm": 0.8949130780454458,
+   "p_energy_before": 0.49915333826371894,
+   "p_energy_after": 0.6444999999999995
+  },
+  {
+   "seed": 7130,
+   "world": "energy",
+   "stage": 2.9179652643133034,
+   "outcome": "torn",
+   "T_Nm": 0.3972755597643601,
+   "p_energy_before": 0.48581540724763467,
+   "p_energy_after": 0.8109999999999994
+  },
+  {
+   "seed": 7131,
+   "world": "energy",
+   "stage": 1.1701931075589451,
+   "outcome": "stuck",
+   "T_Nm": 1.9895441463639123,
+   "p_energy_before": 0.5109999999999997,
+   "p_energy_after": 0.49379203160678925
+  },
+  {
+   "seed": 7132,
+   "world": "energy",
+   "stage": 1.7363013447452678,
+   "outcome": "stuck",
+   "T_Nm": 1.8857644498426465,
+   "p_energy_before": 0.48599999999999965,
+   "p_energy_after": 0.44757047281593887
+  },
+  {
+   "seed": 7133,
+   "world": "energy",
+   "stage": 2.0864183804513154,
+   "outcome": "stuck",
+   "T_Nm": 2.407933395965995,
+   "p_energy_before": 0.49247770715370254,
+   "p_energy_after": 0.4229999999999998
+  },
+  {
+   "seed": 7134,
+   "world": "energy",
+   "stage": 3.5283989974485293,
+   "outcome": "clean",
+   "T_Nm": 0.18076795365758788,
+   "p_energy_before": 0.5099999999999997,
+   "p_energy_after": 0.5264999999999995
+  },
+  {
+   "seed": 7135,
+   "world": "energy",
+   "stage": 1.1977605477382738,
+   "outcome": "stuck",
+   "T_Nm": 2.0344956539017276,
+   "p_energy_before": 0.5104999999999997,
+   "p_energy_after": 0.47495571557600125
+  },
+  {
+   "seed": 7136,
+   "world": "energy",
+   "stage": 2.0921691870586216,
+   "outcome": "stuck",
+   "T_Nm": 1.0338830616823345,
+   "p_energy_before": 0.5064999999999996,
+   "p_energy_after": 0.4641334249173944
+  },
+  {
+   "seed": 7137,
+   "world": "energy",
+   "stage": 3.459653839128385,
+   "outcome": "clean",
+   "T_Nm": 0.11192561640265425,
+   "p_energy_before": 0.5173944798712569,
+   "p_energy_after": 0.6119999999999997
+  },
+  {
+   "seed": 7138,
+   "world": "energy",
+   "stage": 2.8160702704653984,
+   "outcome": "torn",
+   "T_Nm": 0.9962695994349308,
+   "p_energy_before": 0.4817101116796484,
+   "p_energy_after": 0.6044999999999996
+  },
+  {
+   "seed": 7139,
+   "world": "energy",
+   "stage": 2.841424049395836,
+   "outcome": "clean",
+   "T_Nm": 0.2761191786211055,
+   "p_energy_before": 0.5173284194569392,
+   "p_energy_after": 0.6624999999999996
+  },
+  {
+   "seed": 7140,
+   "world": "energy",
+   "stage": 3.2731635482202166,
+   "outcome": "clean",
+   "T_Nm": 0.19997825211732811,
+   "p_energy_before": 0.48612905383588445,
+   "p_energy_after": 0.5869999999999995
+  },
+  {
+   "seed": 7141,
+   "world": "energy",
+   "stage": 1.4561889193563895,
+   "outcome": "stuck",
+   "T_Nm": 1.490938414771454,
+   "p_energy_before": 0.5074999999999996,
+   "p_energy_after": 0.47980249007296627
+  },
+  {
+   "seed": 7142,
+   "world": "energy",
+   "stage": 1.0851903984581506,
+   "outcome": "stuck",
+   "T_Nm": 1.0873376171282192,
+   "p_energy_before": 0.5069999999999997,
+   "p_energy_after": 0.4836127659766397
+  },
+  {
+   "seed": 7143,
+   "world": "energy",
+   "stage": 1.1241359145123622,
+   "outcome": "stuck",
+   "T_Nm": 1.985112115482421,
+   "p_energy_before": 0.49599999999999966,
+   "p_energy_after": 0.4698443621725067
+  },
+  {
+   "seed": 7144,
+   "world": "energy",
+   "stage": 3.470428962976758,
+   "outcome": "clean",
+   "T_Nm": 0.1605798214402301,
+   "p_energy_before": 0.5035390269711586,
+   "p_energy_after": 0.6344999999999995
+  },
+  {
+   "seed": 7145,
+   "world": "energy",
+   "stage": 3.19729148422362,
+   "outcome": "clean",
+   "T_Nm": 0.3911197509053243,
+   "p_energy_before": 0.48998220003121956,
+   "p_energy_after": 0.8094999999999994
+  },
+  {
+   "seed": 7146,
+   "world": "energy",
+   "stage": 2.267089029146991,
+   "outcome": "stuck",
+   "T_Nm": 2.182414745089393,
+   "p_energy_before": 0.49572577388468303,
+   "p_energy_after": 0.4004999999999998
+  },
+  {
+   "seed": 7147,
+   "world": "energy",
+   "stage": 1.899093300317183,
+   "outcome": "stuck",
+   "T_Nm": 1.3363032562863053,
+   "p_energy_before": 0.5079999999999997,
+   "p_energy_after": 0.45797249858641853
+  },
+  {
+   "seed": 7148,
+   "world": "energy",
+   "stage": 2.859922147764994,
+   "outcome": "torn",
+   "T_Nm": 0.43643198184844095,
+   "p_energy_before": 0.48492870617492495,
+   "p_energy_after": 0.8174999999999994
+  },
+  {
+   "seed": 7149,
+   "world": "energy",
+   "stage": 3.1264990061683227,
+   "outcome": "clean",
+   "T_Nm": 0.27902378153961827,
+   "p_energy_before": 0.50340539423168,
+   "p_energy_after": 0.4814999999999997
+  },
+  {
+   "seed": 7150,
+   "world": "energy",
+   "stage": 2.440830998703005,
+   "outcome": "torn",
+   "T_Nm": 0.7585225982889675,
+   "p_energy_before": 0.5201237993676107,
+   "p_energy_after": 0.8079999999999994
+  },
+  {
+   "seed": 7151,
+   "world": "energy",
+   "stage": 1.3534276792867606,
+   "outcome": "stuck",
+   "T_Nm": 3.9118630370417273,
+   "p_energy_before": 0.5259999999999996,
+   "p_energy_after": 0.4930675891237082
+  },
+  {
+   "seed": 7152,
+   "world": "energy",
+   "stage": 3.7902527310393834,
+   "outcome": "clean",
+   "T_Nm": 0.11372107685829042,
+   "p_energy_before": 0.47599999999999965,
+   "p_energy_after": 0.5204999999999996
+  },
+  {
+   "seed": 7153,
+   "world": "energy",
+   "stage": 2.498107376753068,
+   "outcome": "stuck",
+   "T_Nm": 1.050812910619809,
+   "p_energy_before": 0.5077676777527197,
+   "p_energy_after": 0.3544999999999998
+  },
+  {
+   "seed": 7154,
+   "world": "energy",
+   "stage": 4.349621298468071,
+   "outcome": "clean",
+   "T_Nm": 0.10038256228969254,
+   "p_energy_before": 0.5109999999999997,
+   "p_energy_after": 0.5639999999999996
+  },
+  {
+   "seed": 7155,
+   "world": "energy",
+   "stage": 1.496708336073807,
+   "outcome": "stuck",
+   "T_Nm": 2.5914341412245236,
+   "p_energy_before": 0.5099999999999997,
+   "p_energy_after": 0.4871194007228855
+  },
+  {
+   "seed": 7156,
+   "world": "energy",
+   "stage": 3.9490563466758264,
+   "outcome": "clean",
+   "T_Nm": 0.0934498532269697,
+   "p_energy_before": 0.49299999999999966,
+   "p_energy_after": 0.6074999999999995
+  },
+  {
+   "seed": 7157,
+   "world": "energy",
+   "stage": 1.894143953526501,
+   "outcome": "stuck",
+   "T_Nm": 2.1881475593041335,
+   "p_energy_before": 0.4874999999999997,
+   "p_energy_after": 0.44709214769311034
+  },
+  {
+   "seed": 7158,
+   "world": "energy",
+   "stage": 1.1928770283811123,
+   "outcome": "stuck",
+   "T_Nm": 3.4746589073846676,
+   "p_energy_before": 0.48299999999999965,
+   "p_energy_after": 0.4398085044140174
+  },
+  {
+   "seed": 7159,
+   "world": "energy",
+   "stage": 4.526213861275291,
+   "outcome": "clean",
+   "T_Nm": 0.13163211555421386,
+   "p_energy_before": 0.49199999999999966,
+   "p_energy_after": 0.5024999999999996
+  },
+  {
+   "seed": 7160,
+   "world": "energy",
+   "stage": 3.615679631232438,
+   "outcome": "clean",
+   "T_Nm": 0.17183225196702956,
+   "p_energy_before": 0.4740768571534102,
+   "p_energy_after": 0.5164999999999996
+  },
+  {
+   "seed": 7161,
+   "world": "energy",
+   "stage": 4.476199873331754,
+   "outcome": "clean",
+   "T_Nm": 0.07540308964845115,
+   "p_energy_before": 0.5279999999999997,
+   "p_energy_after": 0.5949999999999996
+  },
+  {
+   "seed": 7162,
+   "world": "energy",
+   "stage": 2.091097452589948,
+   "outcome": "stuck",
+   "T_Nm": 1.620876318359857,
+   "p_energy_before": 0.4852508215872776,
+   "p_energy_after": 0.40349999999999975
+  },
+  {
+   "seed": 7163,
+   "world": "energy",
+   "stage": 3.6826320787757476,
+   "outcome": "clean",
+   "T_Nm": 0.13766679751754757,
+   "p_energy_before": 0.48321457792991485,
+   "p_energy_after": 0.5509999999999997
+  },
+  {
+   "seed": 7164,
+   "world": "energy",
+   "stage": 4.159343527814434,
+   "outcome": "clean",
+   "T_Nm": 0.08878657490223602,
+   "p_energy_before": 0.47999999999999965,
+   "p_energy_after": 0.5634999999999997
+  },
+  {
+   "seed": 7165,
+   "world": "energy",
+   "stage": 1.9120162122303395,
+   "outcome": "stuck",
+   "T_Nm": 1.4210376408936913,
+   "p_energy_before": 0.4999999999999996,
+   "p_energy_after": 0.46119140373967327
+  },
+  {
+   "seed": 7166,
+   "world": "energy",
+   "stage": 3.356448540506432,
+   "outcome": "clean",
+   "T_Nm": 0.26707716489954497,
+   "p_energy_before": 0.491067791232608,
+   "p_energy_after": 0.5194999999999996
+  },
+  {
+   "seed": 7167,
+   "world": "energy",
+   "stage": 2.6502415772325056,
+   "outcome": "stuck",
+   "T_Nm": 1.7279393175053004,
+   "p_energy_before": 0.4949420086865751,
+   "p_energy_after": 0.3469999999999998
+  },
+  {
+   "seed": 7168,
+   "world": "energy",
+   "stage": 4.108306471784122,
+   "outcome": "clean",
+   "T_Nm": 0.05872260818343738,
+   "p_energy_before": 0.5124999999999996,
+   "p_energy_after": 0.6249999999999996
+  },
+  {
+   "seed": 7169,
+   "world": "energy",
+   "stage": 2.301159189682748,
+   "outcome": "stuck",
+   "T_Nm": 1.4291960328624773,
+   "p_energy_before": 0.4958797739820433,
+   "p_energy_after": 0.3734999999999998
+  },
+  {
+   "seed": 7170,
+   "world": "energy",
+   "stage": 2.068852074364158,
+   "outcome": "torn",
+   "T_Nm": 0.9995263573189603,
+   "p_energy_before": 0.49973285248429533,
+   "p_energy_after": 0.8034999999999994
+  },
+  {
+   "seed": 7171,
+   "world": "energy",
+   "stage": 3.717609063569087,
+   "outcome": "clean",
+   "T_Nm": 0.09673024215452324,
+   "p_energy_before": 0.4904886806005005,
+   "p_energy_after": 0.5899999999999996
+  },
+  {
+   "seed": 7172,
+   "world": "energy",
+   "stage": 2.708812002607491,
+   "outcome": "torn",
+   "T_Nm": 0.892722476916383,
+   "p_energy_before": 0.5019465947636507,
+   "p_energy_after": 0.6159999999999997
+  },
+  {
+   "seed": 7173,
+   "world": "energy",
+   "stage": 3.6499525313353804,
+   "outcome": "clean",
+   "T_Nm": 0.11598504260863382,
+   "p_energy_before": 0.4915062112951447,
+   "p_energy_after": 0.5499999999999996
+  },
+  {
+   "seed": 7174,
+   "world": "energy",
+   "stage": 3.6629159708949013,
+   "outcome": "clean",
+   "T_Nm": 0.24244223667823347,
+   "p_energy_before": 0.4904999999999997,
+   "p_energy_after": 0.5179999999999997
+  },
+  {
+   "seed": 7175,
+   "world": "energy",
+   "stage": 3.629588171932046,
+   "outcome": "clean",
+   "T_Nm": 0.1568297014523466,
+   "p_energy_before": 0.48113363034890816,
+   "p_energy_after": 0.5544999999999995
+  },
+  {
+   "seed": 7176,
+   "world": "energy",
+   "stage": 3.5946464779591056,
+   "outcome": "clean",
+   "T_Nm": 0.09172161356040666,
+   "p_energy_before": 0.5164308477158259,
+   "p_energy_after": 0.5929999999999995
+  },
+  {
+   "seed": 7177,
+   "world": "energy",
+   "stage": 4.284505313387623,
+   "outcome": "clean",
+   "T_Nm": 0.10182637736741358,
+   "p_energy_before": 0.45999999999999974,
+   "p_energy_after": 0.5269999999999996
+  },
+  {
+   "seed": 7178,
+   "world": "energy",
+   "stage": 4.510014635242509,
+   "outcome": "clean",
+   "T_Nm": 0.042551446963171466,
+   "p_energy_before": 0.5104999999999996,
+   "p_energy_after": 0.7094999999999995
+  },
+  {
+   "seed": 7179,
+   "world": "energy",
+   "stage": 1.444285024313562,
+   "outcome": "stuck",
+   "T_Nm": 1.8447002224022386,
+   "p_energy_before": 0.5174999999999996,
+   "p_energy_after": 0.49173400647749754
+  },
+  {
+   "seed": 7180,
+   "world": "energy",
+   "stage": 2.542637565623384,
+   "outcome": "torn",
+   "T_Nm": 0.5640946834203655,
+   "p_energy_before": 0.5291269230996422,
+   "p_energy_after": 0.8889999999999993
+  },
+  {
+   "seed": 7181,
+   "world": "energy",
+   "stage": 2.170939254213679,
+   "outcome": "stuck",
+   "T_Nm": 1.58802889185589,
+   "p_energy_before": 0.49684356488830583,
+   "p_energy_after": 0.39049999999999974
+  },
+  {
+   "seed": 7182,
+   "world": "energy",
+   "stage": 3.370632245579385,
+   "outcome": "clean",
+   "T_Nm": 0.3505880231811848,
+   "p_energy_before": 0.5210662867837493,
+   "p_energy_after": 0.4804999999999997
+  },
+  {
+   "seed": 7183,
+   "world": "energy",
+   "stage": 2.3316833205137386,
+   "outcome": "torn",
+   "T_Nm": 0.7804730911374279,
+   "p_energy_before": 0.48800741857737084,
+   "p_energy_after": 0.9094999999999993
+  },
+  {
+   "seed": 7184,
+   "world": "energy",
+   "stage": 1.7580924100483144,
+   "outcome": "stuck",
+   "T_Nm": 2.0305191180729043,
+   "p_energy_before": 0.4814999999999997,
+   "p_energy_after": 0.45229362858000816
+  },
+  {
+   "seed": 7185,
+   "world": "energy",
+   "stage": 1.0867032510811323,
+   "outcome": "stuck",
+   "T_Nm": 2.330562774280948,
+   "p_energy_before": 0.49399999999999966,
+   "p_energy_after": 0.46312644580854445
+  },
+  {
+   "seed": 7186,
+   "world": "energy",
+   "stage": 4.447410270258382,
+   "outcome": "clean",
+   "T_Nm": 0.1541411930215309,
+   "p_energy_before": 0.4744999999999997,
+   "p_energy_after": 0.47799999999999965
+  },
+  {
+   "seed": 7187,
+   "world": "energy",
+   "stage": 2.240827911902663,
+   "outcome": "torn",
+   "T_Nm": 0.772683756854814,
+   "p_energy_before": 0.49000068504940897,
+   "p_energy_after": 0.8059999999999994
+  },
+  {
+   "seed": 7188,
+   "world": "energy",
+   "stage": 2.684134079760847,
+   "outcome": "stuck",
+   "T_Nm": 1.1147743343777847,
+   "p_energy_before": 0.49875725346709643,
+   "p_energy_after": 0.35699999999999976
+  },
+  {
+   "seed": 7189,
+   "world": "energy",
+   "stage": 2.8643580700737097,
+   "outcome": "stuck",
+   "T_Nm": 1.9197804877256992,
+   "p_energy_before": 0.5107650871035577,
+   "p_energy_after": 0.31799999999999984
+  },
+  {
+   "seed": 7190,
+   "world": "energy",
+   "stage": 4.152515496918723,
+   "outcome": "clean",
+   "T_Nm": 0.1675995838494629,
+   "p_energy_before": 0.4924999999999997,
+   "p_energy_after": 0.4444999999999998
+  },
+  {
+   "seed": 7191,
+   "world": "energy",
+   "stage": 3.221518973943577,
+   "outcome": "clean",
+   "T_Nm": 0.2341853665878568,
+   "p_energy_before": 0.47761446454318246,
+   "p_energy_after": 0.5914999999999997
+  },
+  {
+   "seed": 7192,
+   "world": "energy",
+   "stage": 4.522971507656569,
+   "outcome": "clean",
+   "T_Nm": 0.16712921784282775,
+   "p_energy_before": 0.5074999999999996,
+   "p_energy_after": 0.4429999999999997
+  },
+  {
+   "seed": 7193,
+   "world": "energy",
+   "stage": 4.251326512022785,
+   "outcome": "clean",
+   "T_Nm": 0.08409145373973471,
+   "p_energy_before": 0.4834999999999997,
+   "p_energy_after": 0.5004999999999997
+  },
+  {
+   "seed": 7194,
+   "world": "energy",
+   "stage": 3.1830943430811436,
+   "outcome": "clean",
+   "T_Nm": 0.5378540540620842,
+   "p_energy_before": 0.4927216120136795,
+   "p_energy_after": 0.1899999999999999
+  },
+  {
+   "seed": 7195,
+   "world": "energy",
+   "stage": 2.733101953724912,
+   "outcome": "stuck",
+   "T_Nm": 1.309910350614659,
+   "p_energy_before": 0.48968633980158144,
+   "p_energy_after": 0.3474999999999998
+  },
+  {
+   "seed": 7196,
+   "world": "energy",
+   "stage": 4.0169228577957234,
+   "outcome": "clean",
+   "T_Nm": 0.09748396692077209,
+   "p_energy_before": 0.5174999999999996,
+   "p_energy_after": 0.5399999999999996
+  },
+  {
+   "seed": 7197,
+   "world": "energy",
+   "stage": 3.2299881921347833,
+   "outcome": "clean",
+   "T_Nm": 0.20103271501383363,
+   "p_energy_before": 0.5310041405076825,
+   "p_energy_after": 0.6194999999999995
+  },
+  {
+   "seed": 7198,
+   "world": "energy",
+   "stage": 2.7251380994938454,
+   "outcome": "torn",
+   "T_Nm": 0.7171150307752416,
+   "p_energy_before": 0.5111862813799237,
+   "p_energy_after": 0.7654999999999995
+  },
+  {
+   "seed": 7199,
+   "world": "energy",
+   "stage": 3.333376032594776,
+   "outcome": "clean",
+   "T_Nm": 0.143141779614999,
+   "p_energy_before": 0.50527991826483,
+   "p_energy_after": 0.6454999999999995
+  }
+ ]
+}

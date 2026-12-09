@@ -294,11 +294,15 @@ function sdtRender(host) {
   const T = h("div", "card"); T.dataset.k = "torque"; T.append(h("h3", "", "This fruit: torque needed vs the robot's limit"), torqueChart(d),
     legend([["--ok", "crack along the interface: clean"], ["--warn", "crack into the flesh: torn"], ["--bad", "robot's twist limit: dotted curve above it = stuck", 1]]),
     kv([["twist apart", outcomeTag(f.twist.outcome)], ["path, strength", `${f.twist.path}, ${f.twist.tau_kPa.toFixed(1)} kPa`], ["torque needed", `${f.twist.T_needed_Nm.toFixed(2)} N·m`],
+        ["strength view", (() => { const x = f.by_form.strength, e = h("span"); e.append(outcomeTag(x.outcome), ` ${x.T_needed_Nm.toFixed(2)} N·m (${x.path})`); return e; })()],
+        ["energy view", (() => { const x = f.by_form.energy, e = h("span"); e.append(outcomeTag(x.outcome), ` ${x.T_needed_Nm.toFixed(2)} N·m (${x.path}, flesh layer ${f.layer_mm.toFixed(1)} mm)`); return e; })()],
+        ["the world runs", f.world_form],
         ["lift a quarter", outcomeTag(f.peel_front.outcome)], ["fruit factors U_si, U_f", `${f.U_si.toFixed(2)}, ${f.U_f.toFixed(2)} (true ${f.U_si_true.toFixed(2)}, ${f.U_f_true.toFixed(2)})`],
         ["stage", `${f.stage.toFixed(2)} (true ${f.stage_true.toFixed(2)})`]]));
   box.append(T);
   if (rb) { const R = h("div", "card"); R.dataset.k = "robot"; R.append(h("h3", "", "What the robot can expect (its belief, seed release only)"), stack(rb),
-      kv([["P clean / torn / stuck", `${rb.p_clean.toFixed(2)} / ${rb.p_torn.toFixed(2)} / ${rb.p_stuck.toFixed(2)}`], ["belief stage", `${rb.stage_mean.toFixed(2)} ± ${rb.stage_sd.toFixed(2)} (ESS ${rb.ess.toFixed(0)} of ${rb.n})`]]),
+      kv([["P clean / torn / stuck", `${rb.p_clean.toFixed(2)} / ${rb.p_torn.toFixed(2)} / ${rb.p_stuck.toFixed(2)}`], ["belief stage", `${rb.stage_mean.toFixed(2)} ± ${rb.stage_sd.toFixed(2)} (ESS ${rb.ess.toFixed(0)} of ${rb.n})`],
+          ["hybrid mechanism", rb.p_energy_form === null || rb.p_energy_form === undefined ? `world's form (${rb.world_form})` : `P(energy view governs) ${rb.p_energy_form.toFixed(2)} · strength ${(1 - rb.p_energy_form).toFixed(2)}`]]),
       h("div", "cap", "Over the belief's stages and seed sizes and the fruit factors it does not know, at its twist limit; full cut, no bridge, no cut stall — an analytic slice of the route atoms below."));
     if (d.run && d.run.route_atoms && d.run.route_atoms.length) R.append(h("h3", "", "Route atoms of the run"), h("div", "cap", "Judged at decision time with the full simulation (cut, bridge, all routes); the slice above uses the current belief."), table(d.run.route_atoms, [["route", "Route"], ["atom", "Atom"], ["estimate", "Estimate", 1], ["bound", "Bound", 1], ["verdict", "Verdict"]]));
     box.append(R); }

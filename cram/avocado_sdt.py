@@ -123,6 +123,11 @@ def particle_avocado(belief, i, wait_h=0.0):
     over = {k: float(P[k][i]) for k in AB.RANDOM}
     over["ripeness_stage"] = min(5.0, over["ripeness_stage"] + over["ripening_rate"] * wait_h / 24.0)
     over["testa_adheres_to"] = "flesh" if P["testa_flesh"][i] else "seed"
+    for k in AB.MECH:                                 # the hybrid mechanism: the particle's own factors and form
+        if k in P:
+            over[k] = float(P[k][i])
+    if "energy_form" in P:
+        over["release_form"] = "energy" if P["energy_form"][i] else "strength"
     return ImaginedAvocado(int(i), overrides=over)
 
 

@@ -199,6 +199,21 @@ ASSERTIONS.update({
                             "the likelihood needs 1/sd per particle (the sd depends on the particle's stiffness)"),
 })
 
+ASSERTIONS.update({
+    "A-hybrid-form": ("V-register", "which release form governs (strength or energy view of the effective strength) is a "
+                      "latent of each fruit hypothesis, prior 0.5 (register release_form_prior_energy), updated by the "
+                      "fruit's twist outcome, torque and stuck readings", "abstraction",
+                      "identifiability (tools/hybrid_identify.py, self-consistent worlds): per fruit weak (mean log-LR "
+                      "-0.20 / +0.18 per fruit in the strength / energy world); accumulated over fruit, 20 fruit decide "
+                      "(beyond 0.95) in ~60 %, 40 fruit in ~90 %, never wrongly", "-", "-", "-", "partly",
+                      "physically the form is a population property: the per-fruit latent must be carried across fruit "
+                      "(population learning) to accumulate; the strength view stays the manipulation-level prior"),
+    "A-layer-length": ("V-laws", "the energy view's length is the flesh layer between seed and skin, "
+                       "tau_eff = sqrt(2 mu G / h)", "idealization",
+                       "lap-joint form; a thin layer (h ~6 mm: small fruit, large seed) makes the energy view stiffer than "
+                       "the strength view; a cohesive-zone FEM of the twist would check it", "-", "-", "-", "unchecked", ""),
+})
+
 CONFLICTS = {
     "C-clean-law": ("V-scm", "two hypotheses for clean release: ripeness threshold (H_clean A) vs interface mechanics "
                     "(H_clean B)", "kept in the belief as law hypotheses; decided by evidence (real fruit). Since "
