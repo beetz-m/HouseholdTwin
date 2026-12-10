@@ -22,7 +22,7 @@ All records (belief variables, answers, imagined outcomes, monitoring) are offer
 
 Run (headless; CRAM main of 2026-11, cram-env):
     source /opt/ros/jazzy/setup.bash; source ~/ros_ws/install/setup.bash; source ~/.virtualenvs/cram-env/bin/activate
-    CORAPLEX_VISUALIZATION=none python ~/Documents/HouseholdTwin/cram/avocado_pr2_demo.py
+    CORAPLEX_VISUALIZATION=none python ~/WORK/HouseholdTwin/cram/avocado_pr2_demo.py
 Live CRAMERA is not available since 2026-11-06: CRAM main (cram-env) removed the cramera package and its
 cramera-live bridge, and the stand-alone cramera stack (~/.virtualenvs/cramera) runs the CRAM of 2026-10-27, which has
 the former plan API this script no longer uses.

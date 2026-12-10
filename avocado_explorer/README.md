@@ -33,7 +33,7 @@ krrood (the assist stack) reasons over it in two worlds:
 ## Run
 
 ```bash
-cd ~/Documents/HouseholdTwin
+cd ~/WORK/HouseholdTwin
 avocado_explorer/run.sh          # http://127.0.0.1:8774/ (AVOCADO_EXPLORER_PORT, AVOCADO_VENV, NO_OPEN=1)
 ```
 

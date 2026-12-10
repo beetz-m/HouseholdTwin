@@ -9,7 +9,7 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
 ## Prompt for a Claude session on the laptop
 
 > Update and start the avocado lab in CRAMERA from beetz-m/HouseholdTwin, following docs/AVOCADO_LAB_LAPTOP.md (read
-> it first). Pull ~/Documents/HouseholdTwin (clone it if missing) and unpack avocado_lab_data.tar.gz and
+> it first). Pull ~/WORK/HouseholdTwin (clone it if missing) and unpack avocado_lab_data.tar.gz and
 > avocado_explorer_data.tar.gz from branch lab-data; check both sha256 prefixes against the doc. If
 > ~/.virtualenvs/cramera-assist is missing or fails the import check, build the assist stack as described (don't
 > switch or reset checkouts other sessions work in). The robot is GARMI (hybrid): check that the ROS workspace has
@@ -27,8 +27,8 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
 
 1. **Repository and lab data**
    ```bash
-   git clone git@github.com:beetz-m/HouseholdTwin.git ~/Documents/HouseholdTwin   # or: git -C ~/Documents/HouseholdTwin pull
-   cd ~/Documents/HouseholdTwin
+   git clone git@github.com:beetz-m/HouseholdTwin.git ~/WORK/HouseholdTwin   # or: git -C ~/WORK/HouseholdTwin pull
+   cd ~/WORK/HouseholdTwin
    git fetch origin lab-data
    git show origin/lab-data:avocado_lab_data.tar.gz > avocado_lab_data.tar.gz && tar xzf avocado_lab_data.tar.gz
    sha256sum avocado_lab_data.tar.gz      # starts with eada16b013b8afc0
@@ -75,7 +75,7 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
 
 4. **Scripted check** (about 3 min, writes the recording `avocado_halve_pit`)
    ```bash
-   cd ~/Documents/HouseholdTwin
+   cd ~/WORK/HouseholdTwin
    AVOCADO_NO_MOTION=1 cram/avocado_lab.sh --do detect,squeeze,cut,twist,spoon --name avocado_halve_pit
    ```
    Expected (GPU PC, hybrid GARMI, decision mode, 2026-12-04, with the open-source priors):
@@ -97,7 +97,7 @@ The lab (`cram/avocado_lab.sh`) runs the avocado kitchen live in CRAMERA with it
 
 5. **Start the lab**
    ```bash
-   cd ~/Documents/HouseholdTwin && AVOCADO_NO_MOTION=1 nohup cram/avocado_lab.sh > /tmp/avocado_lab.log 2>&1 &
+   cd ~/WORK/HouseholdTwin && AVOCADO_NO_MOTION=1 nohup cram/avocado_lab.sh > /tmp/avocado_lab.log 2>&1 &
    xdg-open http://127.0.0.1:8773/        # once the log says "avocado lab: open ..." (about 30 s)
    ```
    - The lab page has the live 3D view on the left and the commands, missions, questions, typed requests and the
@@ -124,7 +124,7 @@ curl -s localhost:$P/api/sdt | python3 -c "import json,sys; d=json.load(sys.stdi
 Without the robot lab (no ROS, no CRAMERA viewer; only `~/.virtualenvs/cramera-assist`): a preview of the tab with a
 stand-in kitchen (a real SDT node with squeezes, a register fruit as the truth):
 ```bash
-cd ~/Documents/HouseholdTwin/cram
+cd ~/WORK/HouseholdTwin/cram
 PYTHONPATH=.. ~/.virtualenvs/cramera-assist/bin/python sdt_view_preview.py --seed 1006 --port 8790
 # open http://127.0.0.1:8790/#sdt   (the 3D view on the left stays empty)
 ```
@@ -139,7 +139,7 @@ the same environment as the lab (step 2). The 3D parts ship in the `lab-data` br
 `shapely`:
 
 ```bash
-cd ~/Documents/HouseholdTwin
+cd ~/WORK/HouseholdTwin
 git show origin/lab-data:avocado_explorer_data.tar.gz > avocado_explorer_data.tar.gz && tar xzf avocado_explorer_data.tar.gz
 sha256sum avocado_explorer_data.tar.gz     # starts with becd8f1e2dbd85c5
 avocado_explorer/run.sh                    # http://127.0.0.1:8774/ (AVOCADO_EXPLORER_PORT if taken)

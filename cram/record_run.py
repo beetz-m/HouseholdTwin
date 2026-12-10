@@ -3,7 +3,7 @@ variables, competence answers, imagined outcomes, execution monitoring -- and th
 cram/results/pr2_run.json (read by report/build_report.py).
 
 Run: source ~/ros_ws/install/setup.bash; source ~/.virtualenvs/cram-env/bin/activate
-     CORAPLEX_VISUALIZATION=none python ~/Documents/HouseholdTwin/cram/record_run.py
+     CORAPLEX_VISUALIZATION=none python ~/WORK/HouseholdTwin/cram/record_run.py
 """
 
 import json
