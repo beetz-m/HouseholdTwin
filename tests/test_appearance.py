@@ -49,7 +49,7 @@ def test_window_panes_are_glass_and_knife_splits():
     frame = trimesh.creation.box(extents=(0.05, 0.08, 2.6))
     frame.apply_translation((0.9, 0, 0))
     prims = A.window_prims(trimesh.util.concatenate([pane, frame]))
-    assert [m for _, m in prims] == ["glass", "lacquer_white"]
+    assert [m for _, m in prims] == ["glass", "aluminium"]          # frames aluminium since 3e419b1 (photos of the apartment)
     assert len(prims[0][0].faces) == 4                         # the pane's two large faces, front and back
     knife = trimesh.creation.box(extents=(0.37, 0.01, 0.03))
     names = [m for _, m in A.knife_prims(knife)]
