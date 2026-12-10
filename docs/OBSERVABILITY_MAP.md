@@ -165,6 +165,32 @@ squeezes taken a wait apart, and that ratio follows the ripening curve (next ste
 on the guessed spread and exponent; a bench set of real fruit (squeeze plus cut on the same fruit, several stages)
 would measure both.
 
+### Sensitivity and two squeezes (strength world, 40 fruit, exact; `--set`, `--two-squeezes`, `--wait-then-squeeze`)
+
+| After the cut | Ripeness | Flesh factor | Brier stuck |
+|---|---|---|---|
+| no invariant (60 fruit) | 0.33 | 0.66 | 0.077 |
+| stiffness spread 0.05 | 0.35 | 0.66 | 0.080 |
+| stiffness spread 0.15 (register, 60 fruit) | 0.42 | 0.73 | 0.098 |
+| stiffness spread 0.30 | 0.46 | 0.64 | 0.110 |
+
+The invariant never helps the decision across the range. At spread 0.30 the squeeze alone reaches the flesh factor (0.70),
+but the ripeness lost costs more. The conclusion doesn't hinge on the guessed spread.
+
+Two squeezes 48 h apart against the fair control (wait 48 h, squeeze once; the twist happens at the same time):
+
+| | Wait, one squeeze | Squeeze, wait, squeeze |
+|---|---|---|
+| ripeness after the squeeze / after the cut | 0.46 / 0.41 | 0.43 / 0.38 |
+| Brier stuck after the squeeze / after the cut | 0.069 / 0.060 | 0.051 / 0.046 |
+| flesh factor after the cut | 0.68 | 0.65 |
+
+A modest gain (about a quarter lower Brier; 40 fruit, no significance test). The flesh factor stays out of reach: the
+stiffness factor correlates only 0.56 with it. **Confound:** the belief treats each squeeze's model error (0.20 log)
+as independent, so part of the gain is averaging. If the error is systematic per fruit (the same FEM mismatch every
+time), only the ratio's cancellation of the fruit's own stiffness remains. Next: a squeeze model error split into a
+per-fruit systematic part and a per-reading part.
+
 ## What this changes in the plan
 
 - **S2 (context library):** first restore the missing invariant, a per-fruit link between stiffness and strength

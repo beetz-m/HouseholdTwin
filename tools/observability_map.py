@@ -272,6 +272,26 @@ def fresh(i, n, mode):
     return b
 
 
+def set_constants(pairs):
+    """--set key=value: override register constants for a sensitivity run (the modulus residual's spread is re-derived
+    from the stiffness spread and the exponent, as food/params.py states it)."""
+    for kv in pairs:
+        k, v = kv.split("=")
+        u, _, st, note = REG[k]
+        REG[k] = (u, float(v), st, note + " [overridden in this run]")
+    s_e, beta = REG["flesh_stiffness_log_sd"][1], REG["strength_stiffness_exponent"][1]
+    c = beta * s_e ** 2 / MAT.SIGMA_F ** 2
+    s_res = math.sqrt(max(s_e ** 2 - c ** 2 * MAT.SIGMA_F ** 2, 1e-12))
+    u, spec, st, note = REG["flesh_modulus_residual"]
+    REG["flesh_modulus_residual"] = (u, ("lognormal", 1.0, math.exp(s_res)), st, note)
+
+
+def ripen(t, hours, rng):
+    """The true fruit ripens as the belief's predict assumes (its own rate, process noise 0.05 stage per sqrt day)."""
+    d = hours / 24.0
+    t["ripeness_stage"] = np.clip(t["ripeness_stage"] + t["ripening_rate"] * d + rng.normal(0, 0.05 * math.sqrt(d)), 1, 5)
+
+
 def run_fruit(i, world, limit, n, mode, n_episode=None, episode_only=False):
     t = truth(i, world)
     rows = {}
@@ -286,6 +306,10 @@ def run_fruit(i, world, limit, n, mode, n_episode=None, episode_only=False):
     rows["prior_episode"] = state(b, t, limit)
     for step, chs in EPISODE:                             # the episode, cumulative
         for ch in chs:
+            if ch == "wait48":                            # the robot waits two days: belief and fruit ripen
+                b.predict(48, rng)
+                ripen(t, 48, rng)
+                continue
             b.observe(reading(ch, t, rng, limit), rng)
         rows["episode:" + step] = state(b, t, limit)
         if step in ("look", "squeeze", "cut"):              # decision points before the twist
@@ -333,14 +357,24 @@ def main():
     ap.add_argument("--particles", type=int, default=None, help="default: 40000 exact, 4000 filter")
     ap.add_argument("--mode", choices=["exact", "filter"], default="exact")
     ap.add_argument("--episode-only", action="store_true", help="only the episode (with the decision relevance)")
+    ap.add_argument("--set", nargs="*", default=[], help="register overrides key=value (sensitivity runs)")
+    ap.add_argument("--worlds", nargs="*", default=["strength", "energy"])
+    ap.add_argument("--two-squeezes", action="store_true", help="squeeze, wait 48 h, squeeze again before the cut")
+    ap.add_argument("--tag", default="", help="suffix of the output file")
+    ap.add_argument("--wait-then-squeeze", action="store_true", help="control for --two-squeezes: wait 48 h, squeeze once")
     ap.add_argument("--episode-particles", type=int, default=None, help="default: 400000 exact, as --particles filter")
     ap.add_argument("--limit", type=float, default=1.0, help="the robot's twist torque limit, N m")
     a = ap.parse_args()
     a.particles = a.particles or (40000 if a.mode == "exact" else 4000)
+    set_constants(a.set)
+    if a.two_squeezes:
+        EPISODE[1] = ("squeeze", ["squeeze", "wait48", "squeeze"])
+    if a.wait_then_squeeze:
+        EPISODE[1] = ("squeeze", ["wait48", "squeeze"])
     a.episode_particles = a.episode_particles or (400000 if a.mode == "exact" else a.particles)
     t0 = time.time()
     res = {}
-    for world in ("strength", "energy"):
+    for world in a.worlds:
         R = [run_fruit(i, world, a.limit, a.particles, a.mode, a.episode_particles, a.episode_only) for i in range(a.n)]
         S, base = summarise(R)
         res[world] = dict(summary=S, base_rate_stuck=base, stages=[r["stage"] for r in R])
@@ -354,12 +388,13 @@ def main():
     git = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     out = ROOT / "data" / "observability"
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"map_{a.mode}{'_episode' if a.episode_only else ''}{'' if a.particles in (4000, 40000) else f'_n{a.particles}'}.json").write_text(json.dumps(dict(mode=a.mode,
+    fname = f"map_{a.mode}{'_episode' if a.episode_only else ''}{'' if a.particles in (4000, 40000) else f'_n{a.particles}'}{a.tag}.json"
+    (out / fname).write_text(json.dumps(dict(mode=a.mode, overrides=a.set, two_squeezes=a.two_squeezes, wait_then_squeeze=a.wait_then_squeeze,
         about=__doc__.split("\n\n")[0], label="SIMULATION (self-consistent worlds)", git=git, n_fruit=a.n,
         particles=a.particles, episode_particles=a.episode_particles, limit_Nm=a.limit, targets=[k for k, _ in TARGETS], log_targets=[k for k, lg in TARGETS if lg],
         channels=CHANNELS, episode=EPISODE, laws=laws, population=population, result=res,
         seconds=round(time.time() - t0, 1)), indent=1, default=float))
-    print(f"-> {out} map_{a.mode}{'_episode' if a.episode_only else ''}.json ({time.time() - t0:.0f} s)")
+    print(f"-> {out / fname} ({time.time() - t0:.0f} s)")
 
 
 if __name__ == "__main__":
