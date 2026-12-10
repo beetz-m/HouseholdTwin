@@ -96,3 +96,25 @@ tbody tr { cursor: pointer; } tbody tr:hover td { background: #161b21; } tbody t
 /* the board of pieces: row captions (not answers) */
 .lab.cap { transform: translate(0, 0); background: transparent; border: 0; color: #8f9ba6; font-size: 11px; letter-spacing: .02em; box-shadow: none; }
 .lab.cap::after { display: none; }
+
+/* SDT tab (sdt.js) */
+.app.wide { grid-template-columns: minmax(0, 1fr) minmax(520px, 1.15fr); }
+.sdt-intro { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+.sdt-box { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.sdt-box h3 { font-size: 14.5px; margin: 6px 0 0; }
+.sdt-box p { margin: 0; font-size: 13px; }
+.sdt-scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+.sdt-graph { display: block; margin: 0 auto; }
+.sdt-node { cursor: pointer; } .sdt-node:focus { outline: none; } .sdt-node:focus rect, .sdt-node:hover rect { stroke: var(--accent); }
+.sdt-hit { cursor: pointer; } .sdt-hit:hover, .sdt-hit:focus { stroke: rgba(63,208,180,.25); outline: none; }
+.sdt-detail { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.sdt-kv { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 12px; font-size: 13px; }
+.sdt-kv .k, .sdt-detail > .k { color: var(--muted); font-size: 12px; }
+.sdt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sdt-legend { color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.sdt-legend i { display: inline-block; width: 18px; margin-right: 5px; vertical-align: 3px; }
+.sdt-bar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); }
+.sdt-chart { display: block; width: 100%; max-width: 620px; height: auto; }
+.sdt-sl { display: grid; grid-template-columns: minmax(0, 1fr) 4em; gap: 2px 10px; font-size: 12.5px; }
+.sdt-sl input { grid-column: 1 / -1; accent-color: var(--accent); }
+.sdt-sl output { text-align: right; font-variant-numeric: tabular-nums; }

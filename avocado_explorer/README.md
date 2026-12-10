@@ -126,6 +126,7 @@ recordings, with the answers shown on the kitchen's bodies: `cram/avocado_knowro
 | File | What |
 |---|---|
 | `build_kb.py` | writes `build/avocado-tbox.ttl`, `avocado-abox.ttl` and `avocado-closure.ttl` (details below) |
+| `sdt_api.py`, `web/sdt.js` | the **SDT tab**: the twin's levels (register status mix, which module holds each level); the scene-graph template as a hybrid automaton (198 configurations collapsed into 24 preparation modes, 45 transitions with their kind, guard = bond capacities, resets = L3 branches; click a mode to draw a configuration with `state(C)`, a transition to play a change with `animate(T)`); the material laws and seed release in the strength and the energy view, with what-if sliders computed live by `food/avocado_materials.py` (`GET /api/sdt/{layers,automaton,laws}`, `POST /api/sdt/laws {consts, limit}`; recorded copies `build/web/sdt_*.json`, written with `changes.json` by `build_kb.py`). Open directly: `?tab=sdt&sdt=automaton` |
 | `change_kb.py` | the structural changes: configurations, configured pieces, bonds, changes, derivations (from the scene-graph template's `changes.json`), their closure, and `build/web/changes.json` for the page |
 | `prep_kb.py` | the preparation's part of the module (classes, properties, individuals, closure), added by `build_kb.py`; new names only |
 | `queries.json` | 41 competency questions in 13 chapters: KnowRob query with visualization goals, independent SPARQL gold, answer phrasing (`say`), units |

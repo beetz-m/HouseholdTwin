@@ -795,6 +795,8 @@ function setTab(t) {
   S.tab = t;
   for (const b of document.querySelectorAll(".tabs button")) b.classList.toggle("on", b.dataset.tab === t);
   for (const s of document.querySelectorAll(".tab")) s.classList.toggle("on", s.id === "tab-" + t);
+  document.querySelector(".app").classList.toggle("wide", t === "sdt");
+  if (t === "sdt" && window.renderSDT) window.renderSDT();
   if (t === "explain") renderExplain(); else if (t === "explore") renderParts(); else renderKnowrob();
 }
 for (const b of document.querySelectorAll(".tabs button")) b.onclick = () => setTab(b.dataset.tab);
@@ -817,6 +819,9 @@ function showStatus() {
   else if (s.state === "failed") { dot.className = "dot bad"; st.textContent = "Knowledge base failed: " + (s.error || "").split("\n")[0] + " (recorded answers shown)"; }
   else { dot.className = "dot"; st.textContent = "Loading the knowledge base …"; }
 }
+
+// the SDT tab (web/sdt.js) drives the same 3D view: state(C), animate(T)
+window.EXPLORER = { applyView: (cmds) => applyView(cmds), data: () => D, setTab: (t) => setTab(t), isStatic: () => STATIC };
 
 async function start() {
   resize(); requestAnimationFrame(loop);

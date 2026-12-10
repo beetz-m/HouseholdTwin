@@ -151,7 +151,8 @@ The skin colour follows the twin's colour model (ashton2006 L*/C* path, hue path
 
 The CRAMERA avocado lab (`cram/avocado_lab.py`, tab SDT: node and layers, belief vs truth, material laws, crack path,
 torque vs limit, what the robot can expect, route atoms, predicted vs felt, what-if sliders); the avocado explorer
-(KnowRob queries over the generated OWL module); the lab hub; the abstraction ledger (`krr/abstraction_ledger.py`) that
+(KnowRob queries over the generated OWL module, and its SDT tab: the levels, the hybrid automaton with its 24 modes
+drawn in 3D, the laws in both release views with what-ifs; `avocado_explorer/sdt_api.py`); the lab hub; the abstraction ledger (`krr/abstraction_ledger.py`) that
 names every assumption the levels above rest on.
 
 ## 10. What this level does not yet give

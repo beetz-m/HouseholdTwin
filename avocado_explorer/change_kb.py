@@ -269,3 +269,5 @@ def write_web(ch, cid, INST):
                                     key=lambda x: x["shared_g"])["from_piece"] for d in chg["lineage"]})
     (HERE / "build/web").mkdir(parents=True, exist_ok=True)
     (HERE / "build/web/changes.json").write_text(json.dumps(out))
+    import sdt_api                                       # the SDT tab's recorded copy follows the same changes.json
+    sdt_api.export(HERE / "build/web")

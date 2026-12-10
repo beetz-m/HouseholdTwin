@@ -9,6 +9,9 @@ Routes:
   GET  /api/questions         queries.json with the recorded check of each question (build/answers.json)
   GET  /api/answers           build/answers.json (the recorded answers: the Explain chapters read them)
   POST /api/ask {query}       one KnowRob entity query: both worlds and the view commands
+  GET  /api/sdt/layers        the SDT tab (sdt_api.py): the twin's levels
+  GET  /api/sdt/automaton     the scene-graph template as a hybrid automaton (collapsed to preparation modes)
+  POST /api/sdt/laws {consts, limit}   material functions and seed release, computed by the twin's modules
 
     ~/.virtualenvs/cramera-assist/bin/python avocado_explorer/server.py [--port 8774]
 """
@@ -90,6 +93,13 @@ def make_handler(kb: KB):
                 return self._json(kb.status())
             if path == "/api/questions":
                 return self._json(avokb.questions())
+            if path in ("/api/sdt/layers", "/api/sdt/automaton", "/api/sdt/laws"):
+                import sdt_api
+                try:
+                    f = dict(layers=sdt_api.layers, automaton=sdt_api.automaton, laws=sdt_api.laws)[path.rsplit("/", 1)[1]]
+                    return self._json(f())
+                except Exception as e:  # noqa: BLE001 - reported to the tab
+                    return self._json(dict(error=f"{type(e).__name__}: {e}"), 500)
             if path == "/api/answers":
                 f = avokb.BUILD / "answers.json"
                 return self._json(json.loads(f.read_text()) if f.exists() else dict(questions=[], missing=True))
@@ -101,6 +111,14 @@ def make_handler(kb: KB):
             self._send(404, b"not found", "text/plain")
 
         def do_POST(self):
+            if self.path.split("?", 1)[0] == "/api/sdt/laws":
+                n = int(self.headers.get("Content-Length") or 0)
+                import sdt_api
+                try:
+                    body = json.loads(self.rfile.read(n) or b"{}")
+                    return self._json(sdt_api.laws(body.get("consts"), float(body.get("limit", 1.0))))
+                except Exception as e:  # noqa: BLE001 - reported to the tab
+                    return self._json(dict(error=f"{type(e).__name__}: {e}"), 500)
             if self.path.split("?", 1)[0] != "/api/ask":
                 return self._send(404, b"not found", "text/plain")
             n = int(self.headers.get("Content-Length") or 0)
