@@ -448,7 +448,10 @@ def bond_capacity(inst, kind, covered_deg=360.0, branch="clean"):
     avo, st = inst.avo, inst.stage
     Aint, r = PRC.seed_interface(avo)
     U_si, U_f = MAT.factors(avo)
-    tw = MAT.crack(st, U_si, U_f, "twist")                 # the fruit's crack path under torsion (avocado_materials)
+    h = MAT.layer_thickness(avo)
+    form = MAT.form_of(avo)
+    tw = MAT.crack(st, U_si, U_f, "twist", h_m=h, form=form)   # the fruit's crack path under torsion (avocado_materials)
+    pf = MAT.crack(st, U_si, U_f, "peel_front", h_m=h, form=form)   # under a peel front (quarter lift, spoon lever)
     tau = tw["tau"]
     if kind == "SeedFleshBond:b":                          # the interface a twist breaks (half_b releases)
         T = tau * Aint * r
@@ -456,17 +459,17 @@ def bond_capacity(inst, kind, covered_deg=360.0, branch="clean"):
                "(avocado_materials.crack)")
     elif kind == "SeedFleshBond:a":                        # half_a keeps the seed; lever capacity of the spoon
         T = tau * Aint * r * (1 + SGT_PARAMS["seed_side_asymmetry"][0])
-        F = 0.3 * MAT.crack(st, U_si, U_f, "peel_front")["tau"] * Aint   # remove_seed, spoon: F = 0.3 tau A
+        F = 0.3 * pf["tau"] * Aint                         # remove_seed, spoon: F = 0.3 tau A (peel front)
         return T, F, "avocado_process.remove_seed (spoon F = 0.3 tau A, peel front; knife twist T = tau A r) x side asymmetry"
     elif kind == "BridgeBond":
         T = PRC.bridge_torque_capacity(avo, inst.plane, st, covered_deg)
         law = "avocado_process.bridge_torque_capacity (flesh shear strength x polar moment of the uncut arc)"
     elif kind == "QuarterSeedBond":
-        T = tau * (Aint / 2) * r * V.P("quarter_peel_front_factor")
-        law = "avocado_vignette.pull_quarter: tau (A/2) r x peel-front factor"
+        T = pf["tau"] * (Aint / 2) * r * V.P("quarter_peel_front_factor")
+        law = "avocado_vignette.pull_quarter: tau (A/2) r x peel-front factor, tau along the peel-front crack path"
     elif kind == "QuarterSeedBond:pit":                    # the seed in the last quarter, levered out by the spoon
-        T = adh * (Aint / 2) * r * (1 + SGT_PARAMS["seed_side_asymmetry"][0])
-        F = 0.3 * adh * Aint / 2
+        T = pf["tau"] * (Aint / 2) * r * (1 + SGT_PARAMS["seed_side_asymmetry"][0])
+        F = 0.3 * pf["tau"] * Aint / 2
         return float(T), float(F), "avocado_vignette.pit_quarter (spoon F = 0.3 tau A/2) x side asymmetry for torque"
     else:
         raise ValueError(kind)

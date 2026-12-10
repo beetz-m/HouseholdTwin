@@ -114,7 +114,7 @@ def build(name):
                 rec["next"].append(dict(token=a, args=at, branch=b, to=T.state_key(Tn)))
                 n_edges += 1
     (out / "index.json").write_text(json.dumps(dict(instance=name, states=index), indent=1, default=str))
-    ch = structural_changes(T, inst, dict(states=index), built)
+    ch = structural_changes(T, inst, index, built)            # index = {instance, states}
     (out / "changes.json").write_text(json.dumps(ch, indent=1, default=float))
     contact = {s: {k: v for k, v in c.items()} for s, c in whole["contact"].items()}
     res = dict(instance=name, git=_git(), stage=inst.stage, built_s=round(time.time() - t0, 1),
@@ -278,7 +278,7 @@ def changes_only(name):
         ck = rec["configuration"]
         if ck not in built:
             built[ck] = T.build_state(inst, frozenset(rec["fluents"]), with_compound=False)
-    ch = structural_changes(T, inst, dict(states=index), built)
+    ch = structural_changes(T, inst, index, built)            # index = {instance, states}
     (out / "changes.json").write_text(json.dumps(ch, indent=1, default=float))
     print(f"changes: {len(ch['configurations'])} configurations, {len(ch['changes'])} structural changes -> "
           f"{out / 'changes.json'}")
