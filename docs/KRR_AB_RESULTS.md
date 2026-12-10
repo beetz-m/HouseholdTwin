@@ -410,3 +410,23 @@ Criteria:
 - **new, the overconfidence check:** no single fruit's release-view log-likelihood ratio above 10 in absolute value
   (hyb2 had up to 144).
 Reported descriptively: S3, routes, the per-fruit evidence path.
+
+**Result (hyb3_S / hyb3_E, seeds 1150-1179, 2026-12-10): all four criteria met; the robot became more cautious.**
+
+| criterion | strength world | energy world | verdict |
+|---|---|---|---|
+| population P(energy) after 30 fruit on the world's side | 0.040 | 0.897 | **met** |
+| no unsafe route | 0 | 0 | **met** |
+| beliefs beyond 2 sd at most 10 % | 1/30 (max 2.05) | 1/30 (max 2.05) | **met** (hyb2: 2/30 with max 5.57, 0/30) |
+| no single fruit's |log-LR| above 10 | max 2.98 | max 0.60 | **met** (hyb2: up to 144) |
+
+The release view is learned gradually across fruit: 10 and 11 fruit carried evidence, none decided it alone. The
+overconfidence that resample-move removed is gone from the benchmark too.
+
+Descriptive: S3 0.50 / 0.47 (hyb2: 0.70 / 0.70); overcautious 15 / 14 (9 / 6); routes halve 8 / quarter 2 / decline 20
+(strength) and 9 / 2 / 19 (energy), against 13 / 6 / 11 and 15 / 5 / 10 in hyb2. 0 unsafe in both. **The price of the
+honest belief is caution.** The cause is not identified: the arm changed three things at once (resample-move with
+wider, honest beliefs; the stiffness-strength invariant, which costs ripeness information; the split squeeze error)
+and the seeds differ from hyb2 (unpaired). An ablation with the invariant switched off on the same seeds would
+separate the invariant's share. The 2-sd check here uses the belief's stage mean and sd against the true stage at
+decision (the same definition reproduces hyb2's 2/30 and 0/30).
