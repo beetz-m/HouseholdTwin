@@ -191,6 +191,29 @@ as independent, so part of the gain is averaging. If the error is systematic per
 time), only the ratio's cancellation of the fruit's own stiffness remains. Next: a squeeze model error split into a
 per-fruit systematic part and a per-reading part.
 
+### The confound settled: squeeze model error split (2026-12-10)
+
+The squeeze's model error is now two parts. A per-fruit bias `squeeze_fruit_bias` (log sd 0.17, a latent of each
+candidate, the same at every squeeze of the fruit; in its true stiffness) and a per-reading variation
+`squeeze_reading_log_sd` 0.10 (in `end_effector.squeeze_reading`). Together they give the former 0.20. Both are
+ILLUSTRATIVE.
+
+| Twist at the same time (strength world, 40 fruit, exact) | Wait, one squeeze | Squeeze, wait, squeeze |
+|---|---|---|
+| Brier stuck after the squeeze / after the cut | 0.063 / 0.052 | 0.064 / 0.049 |
+| ripeness after the cut | 0.40 | 0.35 |
+| ripening rate after the cut | 0.95 | 0.88 |
+
+**The two-squeeze gain was mostly averaging independent errors.** With the fruit's own deviation systematic, the ratio
+of two squeezes adds almost nothing to the twist decision. It only tells a little about the ripening rate. The
+episode ends with an effective sample size of 38–72 here, so differences of 0.003 in Brier are noise.
+
+Overall reading of the invariant work: physical invariants link the observable to the hidden quantities, but in this
+model no non-destructive measurement separates ripeness from the fruit's own stiffness well enough to reach the flesh
+strength before the cut. The cut and the twist themselves remain the measurements of the flesh. A real-fruit bench
+set would tell whether the model's error sizes are right; with smaller per-fruit deviations, the squeeze would carry
+more.
+
 ## What this changes in the plan
 
 - **S2 (context library):** first restore the missing invariant, a per-fruit link between stiffness and strength

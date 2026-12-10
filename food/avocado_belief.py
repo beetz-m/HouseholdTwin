@@ -26,14 +26,15 @@ from .avocado import flesh_E_MPa, penetrometer_force, skin_colour  # noqa: F401 
 RANDOM = ["length_L", "diameter_D", "neck", "skin_thickness", "pebble_scale", "seed_length", "seed_width_ratio",
           "seed_offset", "ripeness_stage", "ripening_rate", "friction_skin_rubber", "stem_button_length"]
 MECH = ["interface_strength_factor", "flesh_strength_factor",   # the fruit's own strength factors (hybrid mechanism)
-        "flesh_modulus_residual"]                               # and its modulus (U_E = U_f^c R, stiffness-strength invariant)
+        "flesh_modulus_residual",                               # and its modulus (U_E = U_f^c R, stiffness-strength invariant)
+        "squeeze_fruit_bias"]                                   # and its deviation from the squeeze FEM table
 UNITS = {"length_L": "mm", "diameter_D": "mm", "neck": "1", "skin_thickness": "mm", "pebble_scale": "mm",
          "seed_length": "mm", "seed_width_ratio": "1", "seed_offset": "mm", "ripeness_stage": "1..5",
          "ripening_rate": "stage/d", "friction_skin_rubber": "1", "stem_button_length": "mm", "mass_g": "g",
          "aspect_L_over_D": "1", "penetrometer_N": "N", "flesh_E_MPa": "MPa", "squeeze_k_N_per_mm": "N/mm",
          "seed_mass_g": "g", "flesh_mass_g": "g", "bruised": "P", "testa_adheres_to_flesh": "P", "release_energy_form": "P",
          "interface_strength_factor": "1", "flesh_strength_factor": "1", "flesh_modulus_residual": "1",
-         "flesh_modulus_factor": "1"}
+         "flesh_modulus_factor": "1", "squeeze_fruit_bias": "1"}
 SQUEEZE_STAGE = np.array([1.0, 2.0, 3.0, 4.0, 4.5, 5.0])
 SQUEEZE_K = np.array([7.0, 5.4, 3.3, 2.4, 2.1, 1.8])       # register squeeze_stiffness_model (DERIVED, FEM table)
 
@@ -78,7 +79,8 @@ def derived(P):
         U_E = 1.0
     return {"mass_g": m * 1e3, "aspect_L_over_D": P["length_L"] / P["diameter_D"],
             "penetrometer_N": penetrometer_force(stage), "flesh_E_MPa": flesh_E_MPa(stage) * U_E,
-            "squeeze_k_N_per_mm": np.interp(stage, SQUEEZE_STAGE, SQUEEZE_K) * U_E, "seed_mass_g": Vs * rho_s * 1e3,
+            "squeeze_k_N_per_mm": np.interp(stage, SQUEEZE_STAGE, SQUEEZE_K) * U_E * P.get("squeeze_fruit_bias", 1.0),
+            "seed_mass_g": Vs * rho_s * 1e3,
             "flesh_mass_g": (V - Vs) * rho_f * 1e3, "bruised": P["bruised"].astype(float),
             "testa_adheres_to_flesh": P["testa_flesh"].astype(float) if "testa_flesh" in P else np.zeros(len(L)),
             **({"release_energy_form": P["energy_form"].astype(float)} if "energy_form" in P else {}),
@@ -296,7 +298,9 @@ class AvocadoBelief:
             pred = Dv["squeeze_k_N_per_mm"]
             if "instrument" in v:                             # the instrument's noise at each particle's own stiffness:
                 from food.end_effector import squeeze_log_sd  # ln k ~ N(ln pred, sd(pred) (+) 0.2 model), lognormal as
-                sd = np.hypot(squeeze_log_sd(v["instrument"], v.get("force_N", 4.0), pred), 0.2)   # the reading
+                model_sd = (PR.AVOCADO["squeeze_reading_log_sd"][1] if "squeeze_fruit_bias" in P else 0.2)  # per reading;
+                sd = np.hypot(squeeze_log_sd(v["instrument"], v.get("force_N", 4.0), pred), model_sd)  # the fruit's
+                # own bias is a latent of each particle (squeeze_fruit_bias); legacy beliefs keep 0.20 per reading
                 # normalised: the sd differs per particle, so 1/sd belongs to the likelihood (without it, stiff
                 # particles with a wide sd were favoured: the hands' unripe exam bias, KRR_AB_RESULTS 2026-12-08)
                 lik = np.exp(-0.5 * ((np.log(max(v["k"], 1e-9)) - np.log(pred)) / sd) ** 2) / sd
@@ -399,7 +403,7 @@ class AvocadoBelief:
     # ---------------------------------------------------------------- resample-move
     BLOCKS = [["length_L", "diameter_D", "neck", "skin_thickness", "seed_length", "seed_width_ratio", "seed_offset"],
               ["ripeness"],                                   # shift of the whole ripeness path and the ripening rate
-              ["interface_strength_factor", "flesh_strength_factor", "flesh_modulus_residual"],
+              ["interface_strength_factor", "flesh_strength_factor", "flesh_modulus_residual", "squeeze_fruit_bias"],
               ["pebble_scale", "friction_skin_rubber", "stem_button_length"],
               ["discrete"]]
 

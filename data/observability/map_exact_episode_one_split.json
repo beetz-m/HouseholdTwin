@@ -1,0 +1,819 @@
+{
+ "mode": "exact",
+ "overrides": [],
+ "two_squeezes": false,
+ "wait_then_squeeze": false,
+ "about": "Observability map (docs/OBSERVABILITY_MAP.md): which hidden quantities of the avocado each observation reaches,\nthrough which laws, and how much the robot's belief narrows - per channel alone and along the preparation episode.",
+ "label": "SIMULATION (self-consistent worlds)",
+ "git": "2273cdd",
+ "n_fruit": 40,
+ "particles": 40000,
+ "episode_particles": 400000,
+ "limit_Nm": 1.0,
+ "targets": [
+  "ripeness_stage",
+  "ripening_rate",
+  "seed_length",
+  "seed_width_ratio",
+  "diameter_D",
+  "skin_thickness",
+  "interface_strength_factor",
+  "flesh_strength_factor",
+  "flesh_modulus_residual"
+ ],
+ "log_targets": [
+  "interface_strength_factor",
+  "flesh_strength_factor",
+  "flesh_modulus_residual"
+ ],
+ "channels": [
+  "length",
+  "diameter",
+  "mass",
+  "photo_shape",
+  "skin_colour",
+  "squeeze",
+  "stem_button",
+  "seed_depths",
+  "cut_force",
+  "seed_length",
+  "twist",
+  "quarter_lift",
+  "seed_lift_force",
+  "testa_seen"
+ ],
+ "episode": [
+  [
+   "look",
+   [
+    "length",
+    "diameter",
+    "mass",
+    "photo_shape",
+    "skin_colour",
+    "stem_button"
+   ]
+  ],
+  [
+   "squeeze",
+   [
+    "squeeze"
+   ]
+  ],
+  [
+   "cut",
+   [
+    "seed_depths",
+    "cut_force"
+   ]
+  ],
+  [
+   "twist",
+   [
+    "twist"
+   ]
+  ],
+  [
+   "after_twist",
+   [
+    "seed_length",
+    "testa_seen"
+   ]
+  ]
+ ],
+ "laws": {
+  "length": [
+   {
+    "key": "length_L",
+    "status": "SOURCED"
+   }
+  ],
+  "diameter": [
+   {
+    "key": "diameter_D",
+    "status": "SOURCED"
+   }
+  ],
+  "mass": [
+   {
+    "key": "flesh_density",
+    "status": "DERIVED"
+   },
+   {
+    "key": "seed_density",
+    "status": "ILLUSTRATIVE"
+   }
+  ],
+  "photo_shape": [
+   {
+    "key": "neck",
+    "status": "ILLUSTRATIVE"
+   }
+  ],
+  "skin_colour": [
+   {
+    "key": "skin_colour_model",
+    "status": "?"
+   }
+  ],
+  "squeeze": [
+   {
+    "key": "squeeze_stiffness_model",
+    "status": "DERIVED"
+   }
+  ],
+  "stem_button": [
+   {
+    "key": "stem_button_length",
+    "status": "SOURCED-VERIFY"
+   }
+  ],
+  "seed_depths": [
+   {
+    "key": "seed_length",
+    "status": "SOURCED"
+   },
+   {
+    "key": "seed_width_ratio",
+    "status": "SOURCED"
+   }
+  ],
+  "cut_force": [
+   {
+    "key": "flesh_cut_toughness_unripe",
+    "status": "ANALOGUE"
+   },
+   {
+    "key": "flesh_strength_factor",
+    "status": "ILLUSTRATIVE"
+   }
+  ],
+  "seed_length": [
+   {
+    "key": "seed_length",
+    "status": "SOURCED"
+   }
+  ],
+  "twist": [
+   {
+    "key": "interface_strength_unripe",
+    "status": "ILLUSTRATIVE"
+   },
+   {
+    "key": "interface_strength_ripe",
+    "status": "ILLUSTRATIVE"
+   },
+   {
+    "key": "interface_softening_stage",
+    "status": "ILLUSTRATIVE"
+   },
+   {
+    "key": "interface_softening_width",
+    "status": "ILLUSTRATIVE"
+   },
+   {
+    "key": "flesh_shear_ratio",
+    "status": "DERIVED"
+   },
+   {
+    "key": "crack_kappa_twist",
+    "status": "ILLUSTRATIVE"
+   },
+   {
+    "key": "interface_toughness_unripe",
+    "status": "ILLUSTRATIVE"
+   },
+   {
+    "key": "interface_toughness_ripe",
+    "status": "ILLUSTRATIVE"
+   },
+   {
+    "key": "crack_deflection_ratio",
+    "status": "STANDARD"
+   },
+   {
+    "key": "contact_model_log_sd",
+    "status": "ILLUSTRATIVE"
+   }
+  ],
+  "quarter_lift": [
+   {
+    "key": "crack_kappa_peel_front",
+    "status": "ILLUSTRATIVE"
+   },
+   {
+    "key": "quarter_interface_fraction",
+    "status": "?"
+   },
+   {
+    "key": "quarter_peel_front_factor",
+    "status": "?"
+   },
+   {
+    "key": "contact_model_log_sd",
+    "status": "ILLUSTRATIVE"
+   }
+  ],
+  "seed_lift_force": [
+   {
+    "key": "crack_kappa_peel_front",
+    "status": "ILLUSTRATIVE"
+   }
+  ],
+  "testa_seen": [
+   {
+    "key": "testa_adheres_to",
+    "status": "SOURCED-VERIFY"
+   }
+  ]
+ },
+ "population": [
+  {
+   "key": "flesh_shear_ratio",
+   "value": 0.12,
+   "status": "DERIVED",
+   "in_belief": false
+  },
+  {
+   "key": "interface_strength_unripe",
+   "value": 600.0,
+   "status": "ILLUSTRATIVE",
+   "in_belief": false
+  },
+  {
+   "key": "interface_strength_ripe",
+   "value": 4.0,
+   "status": "ILLUSTRATIVE",
+   "in_belief": false
+  },
+  {
+   "key": "interface_softening_stage",
+   "value": 2.2,
+   "status": "ILLUSTRATIVE",
+   "in_belief": false
+  },
+  {
+   "key": "interface_softening_width",
+   "value": 0.3,
+   "status": "ILLUSTRATIVE",
+   "in_belief": false
+  },
+  {
+   "key": "crack_kappa_twist",
+   "value": 1.0,
+   "status": "ILLUSTRATIVE",
+   "in_belief": false
+  },
+  {
+   "key": "crack_kappa_peel_front",
+   "value": 2.0,
+   "status": "ILLUSTRATIVE",
+   "in_belief": false
+  },
+  {
+   "key": "crack_deflection_ratio",
+   "value": 0.25,
+   "status": "STANDARD",
+   "in_belief": false
+  },
+  {
+   "key": "interface_toughness_unripe",
+   "value": 150.0,
+   "status": "ILLUSTRATIVE",
+   "in_belief": false
+  },
+  {
+   "key": "interface_toughness_ripe",
+   "value": 1.5,
+   "status": "ILLUSTRATIVE",
+   "in_belief": false
+  }
+ ],
+ "result": {
+  "strength": {
+   "summary": {
+    "prior": {
+     "ripeness_stage": {
+      "contraction": 1.0,
+      "err_rms": 1.0154493336408137,
+      "z_rms": 0.9800924604568423
+     },
+     "ripening_rate": {
+      "contraction": 1.0,
+      "err_rms": 0.13643481113435418,
+      "z_rms": 1.0233638243955738
+     },
+     "seed_length": {
+      "contraction": 1.0,
+      "err_rms": 3.395203281532489,
+      "z_rms": 0.9269389264653198
+     },
+     "seed_width_ratio": {
+      "contraction": 1.0,
+      "err_rms": 0.044949951734862915,
+      "z_rms": 0.9504073205486884
+     },
+     "diameter_D": {
+      "contraction": 1.0,
+      "err_rms": 7.243142014348569,
+      "z_rms": 1.1105493538061797
+     },
+     "skin_thickness": {
+      "contraction": 1.0,
+      "err_rms": 0.22370612993377376,
+      "z_rms": 1.0449183811345624
+     },
+     "interface_strength_factor": {
+      "contraction": 1.0,
+      "err_rms": 0.2356477390375336,
+      "z_rms": 0.7863580957778553
+     },
+     "flesh_strength_factor": {
+      "contraction": 1.0,
+      "err_rms": 0.17201530172898516,
+      "z_rms": 0.8522338466812158
+     },
+     "flesh_modulus_residual": {
+      "contraction": 1.0,
+      "err_rms": 0.10395055955438716,
+      "z_rms": 0.8369848148565965
+     },
+     "twist_torque": {
+      "contraction": 1.0,
+      "err_rms": 1.4207045742666726,
+      "z_rms": 1.011842620091238
+     },
+     "ess_median": 40000.000000000015,
+     "release_view_bits": 0.9999926133887842,
+     "p_energy_mean": 0.49839999999999984,
+     "brier_stuck": 0.25561350562500007,
+     "brier_clean": 0.02770838636777961
+    },
+    "prior_episode": {
+     "ripeness_stage": {
+      "contraction": 1.002266059874051,
+      "err_rms": 1.014338294601142,
+      "z_rms": 0.9768066043720721
+     },
+     "ripening_rate": {
+      "contraction": 0.9967204540153538,
+      "err_rms": 0.1363630317615988,
+      "z_rms": 1.026190865178537
+     },
+     "seed_length": {
+      "contraction": 1.0081070347250314,
+      "err_rms": 3.396759838349755,
+      "z_rms": 0.9199061773562168
+     },
+     "seed_width_ratio": {
+      "contraction": 1.000916947284367,
+      "err_rms": 0.04501393883547327,
+      "z_rms": 0.9508883287506464
+     },
+     "diameter_D": {
+      "contraction": 0.9964887125808324,
+      "err_rms": 7.247982757669613,
+      "z_rms": 1.1152073707807093
+     },
+     "skin_thickness": {
+      "contraction": 0.999907058448626,
+      "err_rms": 0.22342520629030177,
+      "z_rms": 1.0437032064555627
+     },
+     "interface_strength_factor": {
+      "contraction": 1.0025473688017537,
+      "err_rms": 0.23556209568306016,
+      "z_rms": 0.7840749751958397
+     },
+     "flesh_strength_factor": {
+      "contraction": 0.9916606053042315,
+      "err_rms": 0.172230563838408,
+      "z_rms": 0.8604761934259212
+     },
+     "flesh_modulus_residual": {
+      "contraction": 0.9998686267842488,
+      "err_rms": 0.10401428354568541,
+      "z_rms": 0.837607944302573
+     },
+     "twist_torque": {
+      "contraction": 0.9997179123204342,
+      "err_rms": 1.419197181078588,
+      "z_rms": 1.0110542427591769
+     },
+     "ess_median": 399999.99999999977,
+     "release_view_bits": 0.9999997531368308,
+     "p_energy_mean": 0.4997075000000001,
+     "brier_stuck": 0.25536502922499993,
+     "brier_clean": 0.02747796197192633
+    },
+    "episode:look": {
+     "ripeness_stage": {
+      "contraction": 0.7014746276267834,
+      "err_rms": 0.7354081053967968,
+      "z_rms": 1.0272097339124495
+     },
+     "ripening_rate": {
+      "contraction": 0.9936931880312444,
+      "err_rms": 0.13772497095421693,
+      "z_rms": 1.0489663604095263
+     },
+     "seed_length": {
+      "contraction": 1.0000822311580917,
+      "err_rms": 3.4090472520622273,
+      "z_rms": 0.9210642320455869
+     },
+     "seed_width_ratio": {
+      "contraction": 0.9971806420058491,
+      "err_rms": 0.045312449006804124,
+      "z_rms": 0.9655200474871679
+     },
+     "diameter_D": {
+      "contraction": 0.13247371087724044,
+      "err_rms": 1.0191886014981504,
+      "z_rms": 1.1428674632304043
+     },
+     "skin_thickness": {
+      "contraction": 0.9944421496828627,
+      "err_rms": 0.22379743950497616,
+      "z_rms": 1.0423593756961318
+     },
+     "interface_strength_factor": {
+      "contraction": 1.001939462665958,
+      "err_rms": 0.23098412255498285,
+      "z_rms": 0.7702018192288068
+     },
+     "flesh_strength_factor": {
+      "contraction": 0.997561072333033,
+      "err_rms": 0.1720817057322272,
+      "z_rms": 0.8612298574974488
+     },
+     "flesh_modulus_residual": {
+      "contraction": 0.9970649302998585,
+      "err_rms": 0.10309474200811962,
+      "z_rms": 0.8367691795977948
+     },
+     "twist_torque": {
+      "contraction": 0.7867269293812018,
+      "err_rms": 1.130118812023559,
+      "z_rms": 1.0536963244998903
+     },
+     "ess_median": 1541.9215338113734,
+     "release_view_bits": 0.9983404775061018,
+     "p_energy_mean": 0.5028119338723535,
+     "brier_stuck": 0.1870914414974031,
+     "brier_clean": 0.046010411555044574,
+     "relevance": {
+      "ripeness_stage": 0.5163201167913728,
+      "ripening_rate": 0.006939908264507952,
+      "seed_length": 0.043485812694296695,
+      "seed_width_ratio": 0.019967591489549866,
+      "diameter_D": 0.010790680900018848,
+      "skin_thickness": 0.005951522692513786,
+      "interface_strength_factor": 0.00854758499402635,
+      "flesh_strength_factor": 0.009333871514963551,
+      "flesh_modulus_residual": 0.007556511201523164,
+      "energy_form": 0.031451516435480206
+     },
+     "relevance_n_uncertain": 40,
+     "relevance_clean": {
+      "ripeness_stage": 0.6255503550398412,
+      "ripening_rate": 0.017758678411541832,
+      "seed_length": 0.0942091833417837,
+      "seed_width_ratio": 0.04498700299936798,
+      "diameter_D": 0.021305872206437294,
+      "skin_thickness": 0.016992622174772466,
+      "interface_strength_factor": 0.03716913190866082,
+      "flesh_strength_factor": 0.05617757139748314,
+      "flesh_modulus_residual": 0.018350982960881095,
+      "energy_form": 0.07335792278401174
+     },
+     "relevance_clean_n_uncertain": 40
+    },
+    "episode:squeeze": {
+     "ripeness_stage": {
+      "contraction": 0.45792613140423444,
+      "err_rms": 0.3973075171927239,
+      "z_rms": 0.8608577198500212
+     },
+     "ripening_rate": {
+      "contraction": 0.9939616789488226,
+      "err_rms": 0.13799357692111877,
+      "z_rms": 1.0459603676999656
+     },
+     "seed_length": {
+      "contraction": 1.00532612793361,
+      "err_rms": 3.425784674494968,
+      "z_rms": 0.910426365519988
+     },
+     "seed_width_ratio": {
+      "contraction": 0.9921515798163785,
+      "err_rms": 0.04471100778684295,
+      "z_rms": 0.9625802626220331
+     },
+     "diameter_D": {
+      "contraction": 0.13085438055524057,
+      "err_rms": 1.027401286739754,
+      "z_rms": 1.1486137956829319
+     },
+     "skin_thickness": {
+      "contraction": 0.9954753854044905,
+      "err_rms": 0.22472649492622687,
+      "z_rms": 1.0551183876369439
+     },
+     "interface_strength_factor": {
+      "contraction": 1.0029816521268466,
+      "err_rms": 0.23071345904350954,
+      "z_rms": 0.7731752241204811
+     },
+     "flesh_strength_factor": {
+      "contraction": 0.9729295449824091,
+      "err_rms": 0.16548410884863948,
+      "z_rms": 0.8491332883928301
+     },
+     "flesh_modulus_residual": {
+      "contraction": 0.9381118936233841,
+      "err_rms": 0.11034866774815126,
+      "z_rms": 0.954466887844574
+     },
+     "twist_torque": {
+      "contraction": 0.5257030147233452,
+      "err_rms": 0.7111677015650927,
+      "z_rms": 0.941271482439068
+     },
+     "ess_median": 522.1549072085916,
+     "release_view_bits": 0.9941026215329766,
+     "p_energy_mean": 0.5044238539958901,
+     "brier_stuck": 0.09266953710730629,
+     "brier_clean": 0.034332549036089906,
+     "relevance": {
+      "ripeness_stage": 0.30075213581808224,
+      "ripening_rate": 0.038766057194817904,
+      "seed_length": 0.09306761947111604,
+      "seed_width_ratio": 0.05598236058347054,
+      "diameter_D": 0.03969779945522625,
+      "skin_thickness": 0.03998380993769617,
+      "interface_strength_factor": 0.04566471029632009,
+      "flesh_strength_factor": 0.03962631846142799,
+      "flesh_modulus_residual": 0.08507780810311545,
+      "energy_form": 0.05834740189988189
+     },
+     "relevance_n_uncertain": 37,
+     "relevance_clean": {
+      "ripeness_stage": 0.5437982724579885,
+      "ripening_rate": 0.06936955497785649,
+      "seed_length": 0.12849710332775094,
+      "seed_width_ratio": 0.08655124516978893,
+      "diameter_D": 0.0753390612849665,
+      "skin_thickness": 0.07218302899290274,
+      "interface_strength_factor": 0.09725030591239818,
+      "flesh_strength_factor": 0.1622480536557615,
+      "flesh_modulus_residual": 0.09007056961891587,
+      "energy_form": 0.04999219114830208
+     },
+     "relevance_clean_n_uncertain": 34
+    },
+    "episode:cut": {
+     "ripeness_stage": {
+      "contraction": 0.3777584811450422,
+      "err_rms": 0.3367143752537663,
+      "z_rms": 0.8457289629410744
+     },
+     "ripening_rate": {
+      "contraction": 0.9627839838009633,
+      "err_rms": 0.13848207857424866,
+      "z_rms": 1.1193606123662136
+     },
+     "seed_length": {
+      "contraction": 0.49092767282082894,
+      "err_rms": 1.8746482507222104,
+      "z_rms": 1.039726438214097
+     },
+     "seed_width_ratio": {
+      "contraction": 0.7801615254529194,
+      "err_rms": 0.03813638786622497,
+      "z_rms": 1.011749456228779
+     },
+     "diameter_D": {
+      "contraction": 0.1244684904612185,
+      "err_rms": 1.0275906761722229,
+      "z_rms": 1.2293042909683218
+     },
+     "skin_thickness": {
+      "contraction": 0.9707611420684583,
+      "err_rms": 0.23868720643792402,
+      "z_rms": 1.2423168867705687
+     },
+     "interface_strength_factor": {
+      "contraction": 0.9494071365655778,
+      "err_rms": 0.23591326812595353,
+      "z_rms": 0.8486979518562228
+     },
+     "flesh_strength_factor": {
+      "contraction": 0.7005951808535595,
+      "err_rms": 0.11142472813944305,
+      "z_rms": 0.7560206116283757
+     },
+     "flesh_modulus_residual": {
+      "contraction": 0.8514829520677136,
+      "err_rms": 0.10701778400049228,
+      "z_rms": 1.0323800533650396
+     },
+     "twist_torque": {
+      "contraction": 0.4080925951698767,
+      "err_rms": 0.6345352588768681,
+      "z_rms": 1.0593527989476998
+     },
+     "ess_median": 54.34308344173927,
+     "release_view_bits": 0.9731610993545552,
+     "p_energy_mean": 0.5098052753479257,
+     "brier_stuck": 0.09272804955219907,
+     "brier_clean": 0.03762805074213352,
+     "relevance": {
+      "ripeness_stage": 0.4217445071372422,
+      "ripening_rate": 0.16103263430307158,
+      "seed_length": 0.16341594239639323,
+      "seed_width_ratio": 0.16498314766294317,
+      "diameter_D": 0.12819833993625457,
+      "skin_thickness": 0.17501712948701323,
+      "interface_strength_factor": 0.16802119150263864,
+      "flesh_strength_factor": 0.30368645481457496,
+      "flesh_modulus_residual": 0.15806198013047612,
+      "energy_form": 0.11966924427465765
+     },
+     "relevance_n_uncertain": 23,
+     "relevance_clean": {
+      "ripeness_stage": 0.6208772448246649,
+      "ripening_rate": 0.2910031295827492,
+      "seed_length": 0.313691477841802,
+      "seed_width_ratio": 0.3122331972379588,
+      "diameter_D": 0.27415210652043637,
+      "skin_thickness": 0.27101706954273835,
+      "interface_strength_factor": 0.31615460499446446,
+      "flesh_strength_factor": 0.4910336998488948,
+      "flesh_modulus_residual": 0.2692835522598875,
+      "energy_form": 0.11221231478307006
+     },
+     "relevance_clean_n_uncertain": 28
+    },
+    "episode:twist": {
+     "ripeness_stage": {
+      "contraction": 0.26938603339210343,
+      "err_rms": 0.22904196751428843,
+      "z_rms": 0.8251778585651763
+     },
+     "ripening_rate": {
+      "contraction": 0.9518153289109768,
+      "err_rms": 0.13416058922844393,
+      "z_rms": 1.0897129284716076
+     },
+     "seed_length": {
+      "contraction": 0.4788826822209079,
+      "err_rms": 1.8429408833685932,
+      "z_rms": 1.007236475838426
+     },
+     "seed_width_ratio": {
+      "contraction": 0.7731969436349702,
+      "err_rms": 0.038955345225219914,
+      "z_rms": 1.0704307909903104
+     },
+     "diameter_D": {
+      "contraction": 0.1312514732967442,
+      "err_rms": 1.0095148342713145,
+      "z_rms": 1.2691817776688252
+     },
+     "skin_thickness": {
+      "contraction": 0.9595801999797751,
+      "err_rms": 0.23323057421982335,
+      "z_rms": 1.2200009446801359
+     },
+     "interface_strength_factor": {
+      "contraction": 0.9267109656979061,
+      "err_rms": 0.23432887779119668,
+      "z_rms": 0.9467434307905193
+     },
+     "flesh_strength_factor": {
+      "contraction": 0.5943314684630722,
+      "err_rms": 0.0913544410505932,
+      "z_rms": 0.6734636851296553
+     },
+     "flesh_modulus_residual": {
+      "contraction": 0.8262629653604238,
+      "err_rms": 0.10853579814076496,
+      "z_rms": 1.1952597191296603
+     },
+     "twist_torque": {
+      "contraction": 0.21704654690414116,
+      "err_rms": 0.30273709692752776,
+      "z_rms": 0.8378592556221274
+     },
+     "ess_median": 35.66575487601651,
+     "release_view_bits": 0.841744195228182,
+     "p_energy_mean": 0.36601631342407587,
+     "brier_stuck": 0.027516705223736216,
+     "brier_clean": 0.02157263071501256
+    },
+    "episode:after_twist": {
+     "ripeness_stage": {
+      "contraction": 0.245745616404529,
+      "err_rms": 0.23222736528925855,
+      "z_rms": 0.8785085517482604
+     },
+     "ripening_rate": {
+      "contraction": 0.9229152153582467,
+      "err_rms": 0.13471220594521433,
+      "z_rms": 1.2872061343268162
+     },
+     "seed_length": {
+      "contraction": 0.3094910813917753,
+      "err_rms": 0.9813722949977348,
+      "z_rms": 0.8523273135229442
+     },
+     "seed_width_ratio": {
+      "contraction": 0.7785384028880984,
+      "err_rms": 0.03493384381537905,
+      "z_rms": 1.173488908761368
+     },
+     "diameter_D": {
+      "contraction": 0.1287424111920486,
+      "err_rms": 1.0351989153930632,
+      "z_rms": 1.2873251167615556
+     },
+     "skin_thickness": {
+      "contraction": 0.962249241936249,
+      "err_rms": 0.22307056308280243,
+      "z_rms": 1.3103382793552212
+     },
+     "interface_strength_factor": {
+      "contraction": 0.9008552073905842,
+      "err_rms": 0.24022384349541454,
+      "z_rms": 1.4935659764880582
+     },
+     "flesh_strength_factor": {
+      "contraction": 0.5544035124065216,
+      "err_rms": 0.09595610791169326,
+      "z_rms": 0.763739333144114
+     },
+     "flesh_modulus_residual": {
+      "contraction": 0.796109819808529,
+      "err_rms": 0.1158694817663736,
+      "z_rms": 1.7192806361993882
+     },
+     "twist_torque": {
+      "contraction": 0.21344001305451188,
+      "err_rms": 0.2875553585697026,
+      "z_rms": 0.8424896507862334
+     },
+     "ess_median": 21.903406100883934,
+     "release_view_bits": 0.825000108837726,
+     "p_energy_mean": 0.3763701242683054,
+     "brier_stuck": 0.025491638822524493,
+     "brier_clean": 0.03068539855990635
+    }
+   },
+   "base_rate_stuck": 0.55,
+   "stages": [
+    1.134668388675097,
+    4.499163454017326,
+    3.8028221690675976,
+    2.4152347337190148,
+    1.3978262445272298,
+    2.6076070141882237,
+    3.0360897081983946,
+    3.9973523989763127,
+    2.7014454257704124,
+    3.2513142787610243,
+    3.9077611455113015,
+    3.4921269868360287,
+    1.338664417757692,
+    3.8744520064427137,
+    1.6514569273278354,
+    2.4428912778282887,
+    2.9319629657257957,
+    4.279881744829466,
+    2.793783581057834,
+    4.433501120559063,
+    1.0152631024675394,
+    2.7536231725981875,
+    1.6513007918843114,
+    3.251498681579257,
+    2.528805564138577,
+    3.2807705590032477,
+    1.4092316896226784,
+    3.868506735860371,
+    2.874196056852683,
+    3.014826058660614,
+    1.1354396286547395,
+    1.256421289003434,
+    1.7826210348592024,
+    1.7170173638691084,
+    3.2285974421972234,
+    1.3488599255225755,
+    3.5170742000285786,
+    2.8058413678697365,
+    2.91014966263951,
+    1.7879434388432025
+   ]
+  }
+ },
+ "seconds": 2145.3
+}

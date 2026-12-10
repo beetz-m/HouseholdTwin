@@ -210,8 +210,12 @@ def squeeze_log_sd(instrument, F_N, k_N_per_mm):
 
 def squeeze_reading(instrument, F_N, k_true, rng):
     """A stiffness reading k = F / d: lognormal around the true stiffness (median k_true), never <= 0. Replaced the
-    Gaussian relative error k (1 + N(0, rel)) on 2026-12-08, which read k <= 0 for a 1 N hand press (rel > ~0.3)."""
-    return float(k_true) * math.exp(rng.normal(0.0, float(squeeze_log_sd(instrument, F_N, k_true))))
+    Gaussian relative error k (1 + N(0, rel)) on 2026-12-08, which read k <= 0 for a 1 N hand press (rel > ~0.3).
+    Since 2026-12-10 the reading also varies with where and how the fruit is held (register squeeze_reading_log_sd);
+    the fruit's own deviation from the FEM table is in its true stiffness (squeeze_fruit_bias, avocado_belief.derived)."""
+    from .params import AVOCADO
+    sd = math.hypot(float(squeeze_log_sd(instrument, F_N, k_true)), AVOCADO["squeeze_reading_log_sd"][1])
+    return float(k_true) * math.exp(rng.normal(0.0, sd))
 
 
 def grip_force(instrument, safe_N):

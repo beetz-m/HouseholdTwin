@@ -753,6 +753,13 @@ AVOCADO = {
                                "R in the fruit's modulus factor U_E = U_f^c R, c = beta s_E^2 / s_f^2 = 0.422; log sd of R "
                                "= sqrt(s_E^2 - c^2 s_f^2) = 0.124, so log U_E has sd s_E and correlates 0.56 with log U_f "
                                "(from flesh_stiffness_log_sd, strength_stiffness_exponent, flesh_strength_factor)"),
+    # the squeeze's model error, split (2026-12-10): before, 0.20 log independent per reading
+    "squeeze_fruit_bias": ("1", ("lognormal", 1.0, 1.1853), "ILLUSTRATIVE",
+                           "per-fruit factor between this fruit's squeeze stiffness and the FEM table at its stage and "
+                           "modulus (shape, skin, seed position): the same at every squeeze of the fruit (log sd 0.17)"),
+    "squeeze_reading_log_sd": ("log", 0.10, "ILLUSTRATIVE",
+                               "reading-to-reading variation of one fruit's squeeze response (where and how it is held); "
+                               "with the per-fruit bias (0.17) it gives the former total model error 0.20"),
     "crack_kappa_twist": ("1", 1.0, "ILLUSTRATIVE",
                           "kappa of the strength competition under torsion: the crack runs along the interface iff "
                           "tau_si U_si < kappa tau_f U_f (strength form; torsion shears interface and adjacent flesh "
@@ -1384,7 +1391,8 @@ def draw(spec, rng):
 # entries added after instances were built: drawn from a second random stream per instance (sample), so the
 # earlier draws -- and the built assets -- stay the same
 EXT_DRAW = {"egg": ("lay_SG", "hu_fresh", "yi_fresh", "ph_fresh", "ageing_rate_factor"),
-            "avocado": ("interface_strength_factor", "flesh_strength_factor", "flesh_modulus_residual")}
+            "avocado": ("interface_strength_factor", "flesh_strength_factor", "flesh_modulus_residual",
+                        "squeeze_fruit_bias")}
 
 
 def sample(kind, seed):
