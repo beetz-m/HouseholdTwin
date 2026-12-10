@@ -278,10 +278,19 @@ def crack_vec(stage, U_si, U_f, energy, loading="twist", h_m=0.015, consts=None)
     return np.where(energy, a_en, a_st), np.where(energy, t_en, t_st)
 
 
+def modulus_factor(U_f, R, consts=None):
+    """The fruit's flesh modulus factor U_E = U_f^c R (the stiffness-strength invariant): c = beta s_E^2 / s_f^2, so
+    log U_E has the register's spread and correlates with the flesh strength factor as strength ~ modulus^beta."""
+    s_e, beta = value("flesh_stiffness_log_sd", consts), value("strength_stiffness_exponent", consts)
+    c = beta * s_e ** 2 / SIGMA_F ** 2
+    return np.asarray(U_f, float) ** c * np.asarray(R, float)
+
+
 def register_rows():
     """(key, value, status) of every constant this module reads (for reports and the ledger)."""
     keys = ["flesh_E", "flesh_cut_toughness_unripe", "flesh_shear_ratio", "interface_strength_unripe",
             "interface_strength_ripe", "interface_softening_stage", "interface_softening_width",
-            "interface_strength_factor", "flesh_strength_factor", "crack_kappa_twist", "crack_kappa_peel_front",
+            "interface_strength_factor", "flesh_strength_factor", "flesh_stiffness_log_sd",
+            "strength_stiffness_exponent", "flesh_modulus_residual", "crack_kappa_twist", "crack_kappa_peel_front",
             "spoon_rim_gouge"]
     return [(k, REG[k][1], REG[k][2]) for k in keys if k in REG]

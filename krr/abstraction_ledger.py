@@ -219,6 +219,14 @@ ASSERTIONS.update({
                        "tau_eff = sqrt(2 mu G / h)", "idealization",
                        "lap-joint form; a thin layer (h ~6 mm: small fruit, large seed) makes the energy view stiffer than "
                        "the strength view; a cohesive-zone FEM of the twist would check it", "-", "-", "-", "unchecked", ""),
+    "A-stiffness-strength": ("V-laws", "between fruit of one stage, flesh strength scales with flesh modulus as "
+                             "strength ~ modulus^0.75 (cellular solids); the modulus factor U_E = U_f^0.42 R has log sd "
+                             "0.15 and correlates 0.56 with the flesh factor", "idealization",
+                             "the exponent is an open-cell foam analogue, the spread within a stage a guess (GAP); a "
+                             "bench set with a squeeze and a cut or shear test on the same fruit would measure both",
+                             "-", "the squeeze against the cut force on the same fruit", "-", "unchecked",
+                             "the only non-destructive route to the flesh strength before the cut "
+                             "(docs/OBSERVABILITY_MAP.md); template and physics sim still use the stage modulus"),
 })
 
 CONFLICTS = {

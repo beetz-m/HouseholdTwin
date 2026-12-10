@@ -131,6 +131,40 @@ suite 98/99 (the appearance failure predates phase A). **Every hybrid benchmark 
 matA, the form-robustness and confound runs) carries the overconfidence and needs a rerun before its numbers are
 used again.**
 
+## With the stiffness-strength invariant (2026-12-10, exact, 60 fruit per world)
+
+Between fruit of one stage, the flesh modulus now varies (log sd 0.15, ILLUSTRATIVE) and the flesh strength follows it
+(strength ~ modulus^0.75, ANALOGUE): U_E = U_f^0.42 R, correlation 0.56 (food/params.py, avocado_materials.modulus_factor;
+ledger row A-stiffness-strength). The squeeze and the bruise threshold read the fruit's own modulus. Earlier maps:
+data/observability/before_invariant/.
+
+| Exact, both worlds | Without the invariant | With it |
+|---|---|---|
+| squeeze alone: flesh factor | 1.00 | 0.98 |
+| squeeze alone: ripeness | 0.47 | 0.55–0.56 |
+| squeeze alone: Brier stuck | 0.082–0.085 | 0.102–0.111 |
+| episode after the squeeze: ripeness | 0.42–0.43 | 0.48–0.49 |
+| episode after the cut: ripeness | 0.33–0.34 | 0.39–0.42 |
+| episode after the cut: flesh factor | 0.65–0.66 | 0.72–0.73 |
+| episode after the cut: Brier stuck | 0.065–0.077 | 0.076–0.098 |
+
+**The invariant makes the robot worse at the decision.** The squeeze now carries two unknowns, ripeness and the
+fruit's own stiffness, and can't separate them. Its model error (0.20 log) is large next to the stiffness spread (0.15)
+and the correlation is only 0.56, so it learns almost nothing about the flesh strength and loses some ripeness. The cut
+slope, read against a less certain ripeness, also says less about the flesh factor. Colour doesn't make up for it.
+
+**What decides clean or torn** (share of the remaining uncertainty about "clean" among released twists, after the cut;
+floor about 0.2): ripeness 0.57–0.63, flesh factor 0.41–0.47, seed size 0.20–0.26, interface factor at the floor. One
+caveat about the measure: knowing the flesh factor exactly would also pin down ripeness through the cut slope, so part
+of its share is ripeness. "Stuck" after the cut: ripeness 0.36–0.37, flesh factor 0.24–0.26 (floor 0.09–0.11).
+
+**Reading:** for both twist decisions, the decisive hidden quantity is ripeness first. Physical honesty that adds a
+nuisance to the main ripeness sensor costs more than the strength information it brings, unless a measurement
+separates the two. The physics suggests one: the stiffness factor is multiplicative, so it cancels in the ratio of two
+squeezes taken a wait apart, and that ratio follows the ripening curve (next step). Whether any of this holds depends
+on the guessed spread and exponent; a bench set of real fruit (squeeze plus cut on the same fruit, several stages)
+would measure both.
+
 ## What this changes in the plan
 
 - **S2 (context library):** first restore the missing invariant, a per-fruit link between stiffness and strength

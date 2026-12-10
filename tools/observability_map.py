@@ -47,7 +47,7 @@ REG = PR.AVOCADO
 TARGETS = [  # (key, log scale)
     ("ripeness_stage", False), ("ripening_rate", False), ("seed_length", False), ("seed_width_ratio", False),
     ("diameter_D", False), ("skin_thickness", False),
-    ("interface_strength_factor", True), ("flesh_strength_factor", True)]
+    ("interface_strength_factor", True), ("flesh_strength_factor", True), ("flesh_modulus_residual", True)]
 
 # which laws (register keys) each channel passes through to the hidden quantities, for the map's law column
 LAWS = {
@@ -205,12 +205,21 @@ def relevance(b, limit, bins=10):
     matter has a large share."""
     P, w = b.particles, b.weights / b.weights.sum()
     A, r = AB.seed_half_interface(P)
-    _, tau = MAT.crack_vec(P["ripeness_stage"], P["interface_strength_factor"], P["flesh_strength_factor"],
-                           P["energy_form"], "twist", AB.layer_thickness(P))
+    along, tau = MAT.crack_vec(P["ripeness_stage"], P["interface_strength_factor"], P["flesh_strength_factor"],
+                               P["energy_form"], "twist", AB.layer_thickness(P))
     y = (tau * A * r > limit).astype(float)
+    out = share(P, w, y)
+    rel = y < 0.5                                          # released twists: clean (along the interface) or torn
+    if (w * rel).sum() > 1e-6:
+        out["clean"] = share(P, w * rel / (w * rel).sum(), along.astype(float))
+    return out
+
+
+def share(P, w, y, bins=10):
+    """Share of the Bernoulli variance of y (weights w) explained by knowing each hidden quantity exactly."""
     p = float((w * y).sum())
     V = p * (1 - p)
-    out = dict(p_stuck=p, variance=V)
+    out = dict(p=p, variance=V)
     keys = [k for k, _ in TARGETS] + ["energy_form"]
     for k in keys:
         x = P[k].astype(float)
@@ -304,11 +313,15 @@ def summarise(R):
         bc = [r["rows"][key]["decision"]["brier_clean"] for r in R if r["rows"][key]["decision"]["brier_clean"] is not None]
         row["brier_clean"] = float(np.mean(bc)) if bc else None
         rel = [r["rows"][key].get("relevance") for r in R]
-        rel = [x for x in rel if x and x["variance"] > 0.01]    # fruit whose twist outcome is still uncertain
-        if rel:
-            row["relevance"] = {k: float(np.mean([x[k] for x in rel if x[k] is not None]))
-                                for k in [kk for kk, _ in TARGETS] + ["energy_form"]}
-            row["relevance_n_uncertain"] = len(rel)
+        names = [kk for kk, _ in TARGETS] + ["energy_form"]
+        st = [x for x in rel if x and x["variance"] > 0.01]       # fruit whose twist outcome is still uncertain
+        if st:
+            row["relevance"] = {k: float(np.mean([x[k] for x in st if x[k] is not None])) for k in names}
+            row["relevance_n_uncertain"] = len(st)
+        cl = [x["clean"] for x in rel if x and x.get("clean") and x["clean"]["variance"] > 0.01]
+        if cl:
+            row["relevance_clean"] = {k: float(np.mean([x[k] for x in cl if x[k] is not None])) for k in names}
+            row["relevance_clean_n_uncertain"] = len(cl)
         S[key] = row
     base = np.mean([r["rows"]["prior"]["decision"]["stuck"] for r in R])
     return S, float(base)

@@ -25,13 +25,15 @@ from .avocado import flesh_E_MPa, penetrometer_force, skin_colour  # noqa: F401 
 
 RANDOM = ["length_L", "diameter_D", "neck", "skin_thickness", "pebble_scale", "seed_length", "seed_width_ratio",
           "seed_offset", "ripeness_stage", "ripening_rate", "friction_skin_rubber", "stem_button_length"]
-MECH = ["interface_strength_factor", "flesh_strength_factor"]   # the fruit's own strength factors (hybrid mechanism)
+MECH = ["interface_strength_factor", "flesh_strength_factor",   # the fruit's own strength factors (hybrid mechanism)
+        "flesh_modulus_residual"]                               # and its modulus (U_E = U_f^c R, stiffness-strength invariant)
 UNITS = {"length_L": "mm", "diameter_D": "mm", "neck": "1", "skin_thickness": "mm", "pebble_scale": "mm",
          "seed_length": "mm", "seed_width_ratio": "1", "seed_offset": "mm", "ripeness_stage": "1..5",
          "ripening_rate": "stage/d", "friction_skin_rubber": "1", "stem_button_length": "mm", "mass_g": "g",
          "aspect_L_over_D": "1", "penetrometer_N": "N", "flesh_E_MPa": "MPa", "squeeze_k_N_per_mm": "N/mm",
          "seed_mass_g": "g", "flesh_mass_g": "g", "bruised": "P", "testa_adheres_to_flesh": "P", "release_energy_form": "P",
-         "interface_strength_factor": "1", "flesh_strength_factor": "1"}
+         "interface_strength_factor": "1", "flesh_strength_factor": "1", "flesh_modulus_residual": "1",
+         "flesh_modulus_factor": "1"}
 SQUEEZE_STAGE = np.array([1.0, 2.0, 3.0, 4.0, 4.5, 5.0])
 SQUEEZE_K = np.array([7.0, 5.4, 3.3, 2.4, 2.1, 1.8])       # register squeeze_stiffness_model (DERIVED, FEM table)
 
@@ -69,13 +71,19 @@ def derived(P):
     rho_f, rho_s = reg["flesh_density"][1], reg["seed_density"][1]
     m = ((V - Vs) * rho_f + Vs * rho_s) * 1.021              # calibrated on the built twins (denser skin; DERIVED)
     stage = P["ripeness_stage"]
+    if "flesh_modulus_residual" in P and "flesh_strength_factor" in P:     # the fruit's own modulus (the squeeze FEM
+        from . import avocado_materials as MAT                          # table is linear elastic: k scales with E)
+        U_E = MAT.modulus_factor(P["flesh_strength_factor"], P["flesh_modulus_residual"])
+    else:
+        U_E = 1.0
     return {"mass_g": m * 1e3, "aspect_L_over_D": P["length_L"] / P["diameter_D"],
-            "penetrometer_N": penetrometer_force(stage), "flesh_E_MPa": flesh_E_MPa(stage),
-            "squeeze_k_N_per_mm": np.interp(stage, SQUEEZE_STAGE, SQUEEZE_K), "seed_mass_g": Vs * rho_s * 1e3,
+            "penetrometer_N": penetrometer_force(stage), "flesh_E_MPa": flesh_E_MPa(stage) * U_E,
+            "squeeze_k_N_per_mm": np.interp(stage, SQUEEZE_STAGE, SQUEEZE_K) * U_E, "seed_mass_g": Vs * rho_s * 1e3,
             "flesh_mass_g": (V - Vs) * rho_f * 1e3, "bruised": P["bruised"].astype(float),
             "testa_adheres_to_flesh": P["testa_flesh"].astype(float) if "testa_flesh" in P else np.zeros(len(L)),
             **({"release_energy_form": P["energy_form"].astype(float)} if "energy_form" in P else {}),
-            **{k: P[k] for k in MECH if k in P}}
+            **{k: P[k] for k in MECH if k in P},
+            **({"flesh_modulus_factor": U_E} if not np.isscalar(U_E) else {})}
 
 
 def seed_depths_mm(P):
@@ -124,6 +132,9 @@ def truth_particle(hp, stage=None):
     P = {k: np.array([float(hp[k])]) for k in RANDOM}
     if stage is not None:
         P["ripeness_stage"] = np.array([float(stage)])
+    for k in MECH:                                        # the fruit's own factors (its modulus enters the squeeze)
+        if k in hp:
+            P[k] = np.array([float(hp[k])])
     P["bruised"] = np.array([False])
     P["testa_flesh"] = np.array([hp.get("testa_adheres_to") == "flesh"])
     return P
@@ -388,7 +399,7 @@ class AvocadoBelief:
     # ---------------------------------------------------------------- resample-move
     BLOCKS = [["length_L", "diameter_D", "neck", "skin_thickness", "seed_length", "seed_width_ratio", "seed_offset"],
               ["ripeness"],                                   # shift of the whole ripeness path and the ripening rate
-              ["interface_strength_factor", "flesh_strength_factor"],
+              ["interface_strength_factor", "flesh_strength_factor", "flesh_modulus_residual"],
               ["pebble_scale", "friction_skin_rubber", "stem_button_length"],
               ["discrete"]]
 
