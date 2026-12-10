@@ -397,3 +397,16 @@ overconfidence: the torque likelihood allows 15 % (log) model error and the illu
 strength and toughness, the flesh ratio) are held fixed, so "energy vs strength" is partly "which fixed curve fits the
 torques". Next: uncertainty over those constants in the belief (as the causal model's population parameters) and a
 torque model error nearer 30 %, judged on new seeds.
+
+## Hybrid mechanism with the fixed belief (criteria fixed 2026-12-10, before the run)
+
+Arms `hyb3_S` / `hyb3_E`, hybrid only, fresh seeds 1150-1179, decision mode, colour loop off, rendered seed-coat look,
+as hyb2. Code: resample-move belief (a9a57f5), the stiffness-strength invariant (a22e8f5) and the split squeeze model
+error (per fruit 0.17, per reading 0.10). The arm therefore tests the current model, not the resample-move alone.
+Criteria:
+- population P(energy) after 30 fruit < 0.5 in hyb3_S and > 0.5 in hyb3_E (as hyb2);
+- no unsafe route;
+- beliefs at decision beyond 2 sd in at most 10 % of the fruit per arm;
+- **new, the overconfidence check:** no single fruit's release-view log-likelihood ratio above 10 in absolute value
+  (hyb2 had up to 144).
+Reported descriptively: S3, routes, the per-fruit evidence path.
