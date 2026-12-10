@@ -1,0 +1,275 @@
+{
+ "handled": [
+  {
+   "stage": 3.88,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-09 22:16"
+  },
+  {
+   "stage": 3.7,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-09 22:39"
+  },
+  {
+   "stage": 3.94,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-09 22:45"
+  },
+  {
+   "stage": 4.24,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-09 22:50"
+  },
+  {
+   "stage": 4.21,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-09 22:55"
+  },
+  {
+   "stage": 4.71,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-09 23:10"
+  },
+  {
+   "stage": 4.7,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-09 23:24"
+  },
+  {
+   "stage": 4.18,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-09 23:35"
+  },
+  {
+   "stage": 4.14,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-09 23:45"
+  },
+  {
+   "stage": 3.92,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-10 00:03"
+  },
+  {
+   "stage": 3.94,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-10 00:09"
+  },
+  {
+   "stage": 4.82,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-10 00:23"
+  },
+  {
+   "stage": 3.7,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-10 00:32"
+  },
+  {
+   "stage": 4.02,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-10 00:38"
+  },
+  {
+   "stage": 4.17,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-10 00:43"
+  },
+  {
+   "stage": 4.61,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-10 00:56"
+  },
+  {
+   "stage": 3.88,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-10 01:02"
+  },
+  {
+   "stage": 4.11,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-10 01:07"
+  },
+  {
+   "stage": 4.19,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-10 01:12"
+  }
+ ],
+ "commitments": [],
+ "release_form": {
+  "logodds": -5.0,
+  "fruits": 30,
+  "history": [
+   {
+    "fruit": "lab",
+    "llr": 0.0216,
+    "p_energy": 0.5054
+   },
+   {
+    "fruit": "lab",
+    "llr": -0.3758,
+    "p_energy": 0.4124
+   },
+   {
+    "fruit": "lab",
+    "llr": -1.1118,
+    "p_energy": 0.1875
+   },
+   {
+    "fruit": "lab",
+    "llr": -7.4108,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": -10.1879,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": -0.4992,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": 1.588,
+    "p_energy": 0.0319
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0319
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.6746,
+    "p_energy": 0.0608
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0608
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0608
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0608
+   },
+   {
+    "fruit": "lab",
+    "llr": -0.0968,
+    "p_energy": 0.0555
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.8214,
+    "p_energy": 0.1179
+   },
+   {
+    "fruit": "lab",
+    "llr": -0.3666,
+    "p_energy": 0.0848
+   },
+   {
+    "fruit": "lab",
+    "llr": -1.5315,
+    "p_energy": 0.0196
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0196
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.7047,
+    "p_energy": 0.0389
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0389
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0389
+   },
+   {
+    "fruit": "lab",
+    "llr": -1.0518,
+    "p_energy": 0.014
+   },
+   {
+    "fruit": "lab",
+    "llr": -7.3421,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0067
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.0067
+   }
+  ]
+ }
+}

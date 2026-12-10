@@ -379,3 +379,21 @@ Criteria:
 - no unsafe route;
 - beliefs at decision beyond 2 sd in at most 10 % of the fruit per arm.
 Reported: the per-fruit evidence path, routes, S3.
+
+**Result of the rerun (hyb2_S / hyb2_E, seeds 1120-1149, 2026-12-10): all three criteria met, with a caveat on size.**
+
+| criterion | strength world | energy world | verdict |
+|---|---|---|---|
+| population P(energy) after 30 fruit on the world's side | 0.007 | 0.993 | **met** |
+| no unsafe route | 0 | 0 | **met** |
+| beliefs beyond 2 sd at most 10 % | 2/30 | 0/30 | **met** |
+
+Descriptive: S3 0.70 in both (overcautious 9 / 6), routes halve 13 / quarter 6 / decline 11 (strength) and 15 / 5 / 10
+(energy); 15 and 14 fruit carried form evidence (twisted or quartered); squeezes and cuts added 0.
+
+Caveat: single fruit decide too much. The strength world reached the cap (0.007) after one fruit and moved back up to
+0.12 before settling; one energy-world fruit gave a log-likelihood ratio of 144. The direction is right, the size is
+overconfidence: the torque likelihood allows 15 % (log) model error and the illustrative constants (ripe interface
+strength and toughness, the flesh ratio) are held fixed, so "energy vs strength" is partly "which fixed curve fits the
+torques". Next: uncertainty over those constants in the belief (as the causal model's population parameters) and a
+torque model error nearer 30 %, judged on new seeds.
