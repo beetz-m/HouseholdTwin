@@ -139,6 +139,15 @@ class AvocadoBelief:
     history: list = field(default_factory=list)
     log_evidence: float = 0.0
     form_llr: float = 0.0          # evidence for the energy view over the strength view from form-informative contacts
+    # resample-move (2026-12-10): each candidate's ripeness at every observation since the prior and its ripeness at
+    # the prior's time, so a Metropolis move can replay the whole history exactly (None: legacy belief, no moves)
+    stage_paths: np.ndarray = None
+    stage0: np.ndarray = None
+    obs_log: list = field(default_factory=list)
+    obs_time_h: list = field(default_factory=list)   # the belief's own clock at each logged observation
+    p_energy: float = 0.5
+    moves: int = 2                 # Metropolis sweeps after each resampling (0: the old jitter only)
+    move_accept: list = field(default_factory=list)
 
     @classmethod
     def prior(cls, n=4000, seed=0, p_energy=None):
@@ -153,7 +162,8 @@ class AvocadoBelief:
             P[k] = np.array([d[k] for d in draws], float)
         p_en = PR.AVOCADO["release_form_prior_energy"][1] if p_energy is None else float(p_energy)
         P["energy_form"] = np.random.default_rng([seed, 77]).random(n) < p_en
-        return cls(n, P, np.full(n, 1.0 / n))
+        return cls(n, P, np.full(n, 1.0 / n), stage_paths=np.zeros((n, 0)), stage0=P["ripeness_stage"].copy(),
+                   p_energy=p_en)
 
     # ---------------------------------------------------------------- bookkeeping
     def bounds(self, k):
@@ -170,10 +180,19 @@ class AvocadoBelief:
         return float(1.0 / np.sum(self.weights ** 2))
 
     def resample(self, rng, jitter=0.05):
-        """Systematic resampling; regularising jitter (jitter x the weighted sd of each variable), clipped to the
-        register bounds, so the particle set does not collapse onto a few values."""
+        """Systematic resampling. With the history kept (beliefs from ``prior``): resample-move - the copies are
+        moved by Metropolis steps that leave the posterior given every observation so far invariant (``move``), so
+        the set keeps the spread the evidence leaves. Legacy beliefs: regularising jitter (jitter x the weighted sd),
+        which loses spread on quantities no observation informs (docs/OBSERVABILITY_MAP.md)."""
         u = (rng.random() + np.arange(self.n)) / self.n
         idx = np.minimum(np.searchsorted(np.cumsum(self.weights), u), self.n - 1)
+        if self.stage_paths is not None and self.moves > 0:
+            for k in self.particles:
+                self.particles[k] = self.particles[k][idx]
+            self.stage_paths, self.stage0 = self.stage_paths[idx], self.stage0[idx]
+            self.weights = np.full(self.n, 1.0 / self.n)
+            self.move(rng, self.moves)
+            return
         for k in RANDOM + [m for m in MECH if m in self.particles]:
             v = self.particles[k][idx]
             sd = math.sqrt(np.cov(self.particles[k], aweights=self.weights)) if self.n > 1 else 0.0
@@ -225,8 +244,19 @@ class AvocadoBelief:
 
     # ---------------------------------------------------------------- measurement models
     def observe(self, obs, rng):
-        """Bayesian update with one observation (likelihood per particle)."""
-        P, Dv, v = self.particles, derived(self.particles), obs.value
+        """Bayesian update with one observation (likelihood per particle). The particles' ripeness at this moment
+        is kept (``stage_paths``), so a resample-move step can later replay the whole history exactly."""
+        lik = self.likelihood(obs, self.particles)
+        if self.stage_paths is not None:
+            self.stage_paths = np.column_stack([self.stage_paths, self.particles["ripeness_stage"]])
+            self.obs_log.append(obs)
+            self.obs_time_h.append(self.time_h)
+        self._apply(lik, obs, rng)
+
+    def likelihood(self, obs, P):
+        """The likelihood of ``obs`` for every candidate in ``P`` (a squeeze also sets the bruise flag in ``P``)."""
+        Dv, v = derived(P), obs.value
+        n = len(P["ripeness_stage"])
         k = obs.kind
         if k == "length_mm":                                  # calliper, sd 1 mm (ILLUSTRATIVE)
             lik = np.exp(-0.5 * ((P["length_L"] - v["value"]) / v.get("sd", 1.0)) ** 2)
@@ -274,7 +304,7 @@ class AvocadoBelief:
         elif k == "seed_depths":                              # blade stop depths round the seed (cut), sd 1.5 mm
             pr = seed_depths_mm(P)
             sd = v.get("sd", 1.5)
-            lik = np.ones(self.n)
+            lik = np.ones(n)
             for kk in ("side", "top", "bottom"):
                 if v.get(kk) is not None:
                     lik *= np.exp(-0.5 * ((pr[kk] - v[kk]) / sd) ** 2)
@@ -308,12 +338,12 @@ class AvocadoBelief:
                 if v.get("T_Nm"):
                     lik = lik * np.exp(-0.5 * ((np.log(v["T_Nm"]) - np.log(T_p)) / PR.AVOCADO["contact_model_log_sd"][1]) ** 2)
         elif k == "quarter_lift":
-            lik = np.ones(self.n)
+            lik = np.ones(n)
         elif k == "twist":                                    # legacy beliefs without the factors: P(clean) DERIVED
             from . import avocado_materials as MAT
             st_ = P["ripeness_stage"]
             if v.get("stuck"):
-                lik = np.ones(self.n)
+                lik = np.ones(n)
             else:
                 pc = np.clip(MAT.p_clean(st_, "twist"), 1e-6, 1 - 1e-6)
                 lik = pc if v["clean"] else 1 - pc
@@ -353,7 +383,106 @@ class AvocadoBelief:
             lik = np.where(P["bruised"], p_det if v["seen"] else 1 - p_det, 0.05 if v["seen"] else 0.95)
         else:
             raise ValueError(f"unknown observation kind {k}")
-        self._apply(lik, obs, rng)
+        return lik
+
+    # ---------------------------------------------------------------- resample-move
+    BLOCKS = [["length_L", "diameter_D", "neck", "skin_thickness", "seed_length", "seed_width_ratio", "seed_offset"],
+              ["ripeness"],                                   # shift of the whole ripeness path and the ripening rate
+              ["interface_strength_factor", "flesh_strength_factor"],
+              ["pebble_scale", "friction_skin_rubber", "stem_button_length"],
+              ["discrete"]]
+
+    def _logprior(self, k, x):
+        """Register prior density of variable k (lognormal factors: of log x, the space they are moved in)."""
+        spec = PR.AVOCADO[k][1]
+        if spec[0] == "normal":
+            ok = (x >= spec[3]) & (x <= spec[4])
+            return np.where(ok, -0.5 * ((x - spec[1]) / spec[2]) ** 2, -np.inf)
+        if spec[0] == "uniform":
+            return np.where((x >= spec[1]) & (x <= spec[2]), 0.0, -np.inf)
+        if spec[0] == "lognormal":
+            return -0.5 * ((np.log(x) - math.log(spec[1])) / math.log(spec[2])) ** 2
+        raise ValueError(f"no prior density for {k}: {spec}")
+
+    def _days(self):
+        return np.array(self.obs_time_h, float) / 24.0, self.time_h / 24.0
+
+    def history_loglik(self, P, paths):
+        """log-likelihood of every observation so far for each candidate (ripeness from its path; the bruise flag
+        rebuilt by replaying the squeezes). Returns (loglik, bruised after the replay)."""
+        n = len(P["ripeness_stage"])
+        Q = {k: v for k, v in P.items()}
+        Q["bruised"] = np.zeros(n, bool)
+        ll = np.zeros(n)
+        for j, obs in enumerate(self.obs_log):
+            Q["ripeness_stage"] = paths[:, j]
+            ll += np.log(np.clip(self.likelihood(obs, Q), 1e-300, None))
+        return ll, Q["bruised"]
+
+    def move(self, rng, sweeps=2, scale=1.0):
+        """Blocked random-walk Metropolis under (register prior x likelihood of the whole history). Ripeness is moved
+        as a path: a shift of the starting stage and of the ripening rate changes every recorded stage consistently
+        (the process noise increments are kept), so the move is exact for the ripening model of ``predict``."""
+        P = self.particles
+        ll, _ = self.history_loglik(P, self.stage_paths)
+        d_obs, d_now = self._days()
+        acc = []
+        for _ in range(sweeps):
+            for block in self.BLOCKS:
+                Q = {k: v.copy() for k, v in P.items()}
+                paths, s0 = self.stage_paths, self.stage0
+                lp_old = np.zeros(self.n)
+                lp_new = np.zeros(self.n)
+                if block == ["ripeness"]:
+                    sd0 = max(float(np.std(s0)), 1e-3)
+                    sdr = max(float(np.std(P["ripening_rate"])), 1e-3)
+                    dz = rng.normal(0, scale * sd0, self.n)
+                    dr = rng.normal(0, scale * sdr, self.n)
+                    s0n = s0 + dz
+                    Q["ripening_rate"] = P["ripening_rate"] + dr
+                    paths = self.stage_paths + dz[:, None] + dr[:, None] * d_obs[None, :]
+                    Q["ripeness_stage"] = P["ripeness_stage"] + dz + dr * d_now
+                    inside = (paths.min(axis=1, initial=5.0) >= 1.0) & (paths.max(axis=1, initial=1.0) <= 5.0) & \
+                             (Q["ripeness_stage"] >= 1.0) & (Q["ripeness_stage"] <= 5.0)
+                    lp_old = self._logprior("ripeness_stage", s0) + self._logprior("ripening_rate", P["ripening_rate"])
+                    lp_new = np.where(inside, self._logprior("ripeness_stage", s0n) +
+                                      self._logprior("ripening_rate", Q["ripening_rate"]), -np.inf)
+                elif block == ["discrete"]:
+                    fe = rng.random(self.n) < 0.5
+                    ft = rng.random(self.n) < 0.5
+                    pe = min(max(self.p_energy, 1e-6), 1 - 1e-6)
+                    pt = 0.15                                   # register testa_adheres_to: flesh 0.15
+                    Q["energy_form"] = P["energy_form"] ^ fe
+                    Q["testa_flesh"] = P["testa_flesh"] ^ ft
+                    lpe = lambda e: np.where(e, math.log(pe), math.log(1 - pe))  # noqa: E731
+                    lpt = lambda t: np.where(t, math.log(pt), math.log(1 - pt))  # noqa: E731
+                    lp_old = lpe(P["energy_form"]) + lpt(P["testa_flesh"])
+                    lp_new = lpe(Q["energy_form"]) + lpt(Q["testa_flesh"])
+                else:
+                    keys = [k for k in block if k in P]
+                    for k in keys:
+                        logsp = PR.AVOCADO[k][1][0] == "lognormal"
+                        x = np.log(P[k]) if logsp else P[k]
+                        sd = max(float(np.std(x)), 1e-6)
+                        xn = x + rng.normal(0, scale * sd / math.sqrt(len(keys)), self.n)
+                        Q[k] = np.exp(xn) if logsp else xn
+                        lp_old = lp_old + self._logprior(k, P[k])
+                        lp_new = lp_new + self._logprior(k, Q[k])
+                ok = np.isfinite(lp_new)
+                lln = np.full(self.n, -np.inf)
+                if ok.any():
+                    sub = {k: v[ok] for k, v in Q.items()}
+                    lln[ok], _ = self.history_loglik(sub, paths[ok])
+                a = np.log(rng.random(self.n)) < (lln + lp_new) - (ll + lp_old)
+                for k in P:
+                    P[k] = np.where(a, Q[k], P[k])
+                if block == ["ripeness"]:
+                    self.stage_paths = np.where(a[:, None], paths, self.stage_paths)
+                    self.stage0 = np.where(a, s0n, self.stage0)
+                ll = np.where(a, lln, ll)
+                acc.append(float(a.mean()))
+        _, P["bruised"] = self.history_loglik(P, self.stage_paths)
+        self.move_accept.append(acc)
 
     # ---------------------------------------------------------------- summaries
     def summary(self, bins=24):
@@ -377,8 +506,11 @@ class AvocadoBelief:
         return out
 
     def save(self, path):
+        extra = {} if self.stage_paths is None else dict(stage_paths=self.stage_paths, stage0=self.stage0,
+                                                           prior_energy=self.p_energy,
+                                                           obs_time_h=np.array(self.obs_time_h, float))
         np.savez_compressed(path, weights=self.weights, time_h=self.time_h, history=json.dumps(self.history),
-                            log_evidence=self.log_evidence, **{f"p_{k}": v for k, v in self.particles.items()})
+                            log_evidence=self.log_evidence, **extra, **{f"p_{k}": v for k, v in self.particles.items()})
 
     @classmethod
     def load(cls, path):
@@ -391,6 +523,11 @@ class AvocadoBelief:
             P["energy_form"] = P["energy_form"].astype(bool)
         b = cls(len(d["weights"]), P, d["weights"], float(d["time_h"]), json.loads(str(d["history"])),
                 float(d["log_evidence"]))
+        if "stage_paths" in d.files:                      # resample-move state: rebuild the observation log
+            b.stage_paths, b.stage0, b.p_energy = d["stage_paths"], d["stage0"], float(d["prior_energy"])
+            b.obs_time_h = d["obs_time_h"].tolist()
+            b.obs_log = [Observation(**{k: h[k] for k in ("kind", "value", "time_h", "source", "note")})
+                         for h in b.history if h["kind"] != "predict"]
         return b
 
     def sdt_attributes(self, sidecar):

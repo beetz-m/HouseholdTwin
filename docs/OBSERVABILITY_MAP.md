@@ -110,6 +110,27 @@ candidates the loss shrinks but doesn't vanish. **The proper fix is resampling w
 move the candidates by Metropolis steps under the likelihood of all observations so far, which needs a replay of the
 observation history including the ripening between observations.
 
+### Fixed: resample-move (2026-12-10)
+
+`food/avocado_belief.py` now moves the copies after each resampling. It uses blocked random-walk Metropolis steps
+under the register prior × the likelihood of every observation so far. Each candidate's ripeness at every observation
+is kept, so a move of the starting stage or the ripening rate shifts the whole path consistently with `predict`, and
+the history replays exactly. Legacy beliefs without a history keep the old jitter.
+
+| After the episode | Exact | Old filter, 4000 | Resample-move, 4000 |
+|---|---|---|---|
+| ripening rate (uninformed) | 0.95–0.96 | 0.52–0.53 | 1.00 |
+| skin thickness (uninformed) | 0.98–1.00 | 0.55–0.59 | 0.98–0.99 |
+| interface factor | 0.96–0.97 | 0.47–0.56 | 0.97 |
+| flesh factor | 0.58 | 0.37–0.39 | 0.57–0.60 |
+| release view, bits left | 0.85–0.90 | 0.45–0.50 | 0.89–0.94 |
+| Brier stuck after the cut | 0.065–0.077 | 0.091–0.113 | 0.060–0.074 |
+
+Cost: about 6 s for one fruit's episode instead of about 1 s. Tests: tests/test_belief_resample_move.py (3); full
+suite 98/99 (the appearance failure predates phase A). **Every hybrid benchmark before this fix (hyb, hyb2, recal,
+matA, the form-robustness and confound runs) carries the overconfidence and needs a rerun before its numbers are
+used again.**
+
 ## What this changes in the plan
 
 - **S2 (context library):** first restore the missing invariant, a per-fruit link between stiffness and strength
@@ -117,7 +138,6 @@ observation history including the ripening between observations.
   factor. That gives the robot a non-destructive route to the decisive quantity before the cut.
 - **Separate the "clean or torn" decision** from "stuck" in the relevance analysis; the interface becomes
   decision-relevant there.
-- **Fix the belief (resampling with MCMC moves)** before any further benchmark: every hybrid result so far carries
-  this overconfidence.
+- ~~Fix the belief~~ done (resample-move, above); rerun the hybrid benchmarks.
 - **Population constants into the belief** (COIN-style contexts), as planned; the map shows they are the only route
   to the release view.
