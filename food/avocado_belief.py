@@ -72,7 +72,8 @@ def derived(P):
     rho_f, rho_s = reg["flesh_density"][1], reg["seed_density"][1]
     m = ((V - Vs) * rho_f + Vs * rho_s) * 1.021              # calibrated on the built twins (denser skin; DERIVED)
     stage = P["ripeness_stage"]
-    if "flesh_modulus_residual" in P and "flesh_strength_factor" in P:     # the fruit's own modulus (the squeeze FEM
+    if ("flesh_modulus_residual" in P and "flesh_strength_factor" in P     # the fruit's own modulus (the squeeze FEM
+            and os.environ.get("AVOCADO_STIFFNESS_INVARIANT", "1") != "0"):  # (ablation switch: 0 = stage modulus)
         from . import avocado_materials as MAT                          # table is linear elastic: k scales with E)
         U_E = MAT.modulus_factor(P["flesh_strength_factor"], P["flesh_modulus_residual"])
     else:
@@ -159,7 +160,7 @@ class AvocadoBelief:
     obs_log: list = field(default_factory=list)
     obs_time_h: list = field(default_factory=list)   # the belief's own clock at each logged observation
     p_energy: float = 0.5
-    moves: int = 2                 # Metropolis sweeps after each resampling (0: the old jitter only)
+    moves: int = int(os.environ.get("AVOCADO_BELIEF_MOVES", "2"))   # Metropolis sweeps per resampling (0: old jitter)
     move_accept: list = field(default_factory=list)
 
     @classmethod

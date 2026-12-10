@@ -430,3 +430,41 @@ wider, honest beliefs; the stiffness-strength invariant, which costs ripeness in
 and the seeds differ from hyb2 (unpaired). An ablation with the invariant switched off on the same seeds would
 separate the invariant's share. The 2-sd check here uses the belief's stage mean and sd against the true stage at
 decision (the same definition reproduces hyb2's 2/30 and 0/30).
+
+## Ablations of hyb3_S: where the caution comes from (2026-12-10)
+
+Same seeds 1150-1179, strength world, everything else as hyb3_S. Switches in `food/avocado_belief.py`:
+`AVOCADO_STIFFNESS_INVARIANT=0` (stage modulus only) and `AVOCADO_BELIEF_MOVES=0` (old jitter, no Metropolis moves).
+The invariant switch acts in `derived()`, which the benchmark's world uses too: hyb3a changes world and belief together
+(a consistent pair, not a misspecified belief). Scored with `tools/score_ablation.py`.
+
+| arm | S3 | overcautious | halve / quarter / decline | ripeness sd at decision (median) | beyond 2 sd | max |log-LR| | P(energy) after 30 |
+|---|---|---|---|---|---|---|---|
+| hyb2_S (other seeds) | 0.70 | 9 | 13 / 6 / 11 | 0.21 | 2/30 (max 5.57) | 144 | n/a |
+| hyb3_S | 0.50 | 15 | 8 / 2 / 20 | 0.44 | 1/30 (max 2.05) | 2.98 | 0.040 |
+| hyb3a_S, invariant off | 0.57 | 13 | 10 / 4 / 16 | 0.33 | 0/30 (max 1.72) | 1.30 | 0.479 |
+| hyb3b_S, invariant off, no moves | 0.53 | 14 | 9 / 4 / 17 | 0.32 | 2/30 (max 3.52) | 4.27 | 0.007 |
+
+Reference routes are alike in both seed sets (halve 22 / decline 8 in hyb2, 23 / 7 here), so the seeds are not
+harder. 0 unsafe in every arm.
+
+Findings, paired by seed:
+- **The moves do not change decisions** (hyb3a vs hyb3b: 29/30 same route; ripeness sd 0.33 vs 0.32). Without them the
+  release-view evidence is overconfident again (max |log-LR| 4.27, beliefs up to 3.5 sd off). Resample-move buys
+  calibration at no cost in competence.
+- **The invariant's share is within noise.** It widens the ripeness belief (0.33 to 0.44: the squeeze stiffness now
+  also carries the fruit's flesh strength), but the decisions differ on 8 seeds, right only with the invariant on 3,
+  only without it on 5 (sign test p about 0.7).
+- **Most of the caution was already there without both**: ripeness sd 0.21 in hyb2 against 0.32-0.33 here. What
+  changed between them is the world and model of the squeeze (per-fruit deviation from the FEM table, log sd 0.17,
+  4c5c2f6) and the torque contact error 0.30 (87f9446). The squeeze is the robot's main ripeness sensor; when a fruit
+  can deviate from the table by 17 %, one squeeze says less about ripeness, and the chance constraint (stuck at most
+  0.05) then declines. The arm does not separate 4c5c2f6 from 87f9446; the ripeness sd points to the squeeze.
+- **A hint, not a result:** without the invariant the release view was not learned (14 fruit with evidence, sum of
+  log-LR -0.08, 9 of 14 pointing the wrong way); with it, -3.19. Earlier (87f9446) form learning was found confounded
+  with flesh strength; the invariant gives the squeeze a handle on flesh strength. One sequence per arm cannot show
+  this; it needs several fruit orders (as form_robustness does).
+
+Consequence: the robot's competence now hangs on an ILLUSTRATIVE constant, the per-fruit squeeze deviation (0.17).
+Without a bench test, the next step is to source it from published firmness-ripeness scatter of Hass avocados
+(firmness against dry matter or days to ripe, between fruit at equal stage), then rerun hyb3_S.
