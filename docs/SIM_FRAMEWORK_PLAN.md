@@ -139,6 +139,14 @@ the core belief + a "predicted vs felt" card per step in the SDT tab; (3) the te
   which only the twist or the spoon reveal. Candidate: a probe twist (torque ramped to a fraction of the limit, the
   rotation-torque curve read, abort before separation) as a contact measurement of the interface - to be modelled.
 
+- Overconfidence and robustness (2026-12-10, tools/form_robustness.py; contact model error now a register entry,
+  `contact_model_log_sd` 0.30, was 0.15 / 0.10): with perturbed interface constants (ripe strength and toughness x1.5,
+  peel-front bonus 1.5, quarter front 0.35) the form is still learned (0 wrong of 64 sequences at 0.15 and 0.30;
+  single-fruit |log-LR| p95 5-12 at 0.30). **But the form is confounded with the flesh strength:** in a strength world
+  with flesh_shear_ratio 0.05 (robot: 0.12) the robot concludes "energy" in 5 of 8 sequences, at 0.07 in 1 of 8.
+  Lower torques look like the energy view. Remedy: uncertainty over the flesh strength in the belief (it is the
+  register's least supported constant, docs/FLESH_MECHANICS_SOURCES.md), or the bench torsion test.
+
 ## Open (author)
 
 - The surprise rule (KRR_AB_RESULTS): one surprise commits a whole stage band; with better laws it fires differently.

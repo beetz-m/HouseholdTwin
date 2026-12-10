@@ -286,12 +286,12 @@ class AvocadoBelief:
             T_p = tau * A * r
             if v.get("stuck"):                                # halves did not part: the torque exceeded the limit
                 from scipy.special import ndtr
-                lik = ndtr((np.log(T_p) - math.log(v["T_max"])) / 0.10)
+                lik = ndtr((np.log(T_p) - math.log(v["T_max"])) / PR.AVOCADO["contact_model_log_sd"][1])
             else:
                 pe = 0.05                                     # misperception of clean / torn (cavity look)
                 lik = np.where(along, 1 - pe, pe) if v["clean"] else np.where(along, pe, 1 - pe)
                 if v.get("T_Nm") is not None and v.get("full_cut", True):   # torque reading, model + sensor 15 % (log)
-                    lik = lik * np.exp(-0.5 * ((np.log(v["T_Nm"]) - np.log(T_p)) / 0.15) ** 2)
+                    lik = lik * np.exp(-0.5 * ((np.log(v["T_Nm"]) - np.log(T_p)) / PR.AVOCADO["contact_model_log_sd"][1]) ** 2)
         elif k == "quarter_lift" and "energy_form" in P:    # a quarter rolled off the seed: peel-front loading
             from . import avocado_materials as MAT
             from .avocado_vignette import P as VP
@@ -301,12 +301,12 @@ class AvocadoBelief:
             T_p = tau * A * VP("quarter_interface_fraction") * r * VP("quarter_peel_front_factor")
             if v.get("stuck"):
                 from scipy.special import ndtr
-                lik = ndtr((np.log(T_p) - math.log(v["T_max"])) / 0.10)
+                lik = ndtr((np.log(T_p) - math.log(v["T_max"])) / PR.AVOCADO["contact_model_log_sd"][1])
             else:
                 pe = 0.05
                 lik = np.where(along, 1 - pe, pe) if v["clean"] else np.where(along, pe, 1 - pe)
                 if v.get("T_Nm"):
-                    lik = lik * np.exp(-0.5 * ((np.log(v["T_Nm"]) - np.log(T_p)) / 0.15) ** 2)
+                    lik = lik * np.exp(-0.5 * ((np.log(v["T_Nm"]) - np.log(T_p)) / PR.AVOCADO["contact_model_log_sd"][1]) ** 2)
         elif k == "quarter_lift":
             lik = np.ones(self.n)
         elif k == "twist":                                    # legacy beliefs without the factors: P(clean) DERIVED

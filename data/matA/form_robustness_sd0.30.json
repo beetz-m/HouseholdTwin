@@ -1,0 +1,44 @@
+{
+ "about": "Hybrid release mechanism: is the robot's learning of the release form robust when the world's constants are not its\nown? Sequences of fruit (population belief carried across fruit, as cram/avocado_vignette_run does); each fruit is\neither halved (one twist) or quartered (three lifts), at the robot's limit; worlds: strength or energy form, with the\nrobot's constants or perturbed ones (the ripe interface strength and toughness x1.5, the peel-front bonus 1.5 instead\nof 2, the quarter's peel-front factor 0.35 instead of 0.5). The robot's contact model error is the register's\ncontact_model_log_sd, or --model-sd. Reports per world: the per-fruit evidence spread and how often the sequence ends\ndecided right / decided wrong (|P - 0.5| beyond 0.45).",
+ "model_sd": 0.3,
+ "reps": 8,
+ "fruit": 30,
+ "limit_Nm": 1.0,
+ "perturb": {
+  "interface_strength_ripe": 6.0,
+  "interface_toughness_ripe": 2.25,
+  "crack_kappa_peel_front": 1.5
+ },
+ "quarter_front_perturbed": 0.35,
+ "label": "SIMULATION",
+ "result": {
+  "strength/nominal": {
+   "final_P_median": 0.0066928509242848554,
+   "decided_right": 1.0,
+   "decided_wrong": 0.0,
+   "llr_abs_p95": 7.7339722050119875,
+   "llr_abs_max": 34.550487445787304
+  },
+  "strength/perturbed": {
+   "final_P_median": 0.014002775487260527,
+   "decided_right": 0.875,
+   "decided_wrong": 0.0,
+   "llr_abs_p95": 4.614079634129325,
+   "llr_abs_max": 10.22327177782681
+  },
+  "energy/nominal": {
+   "final_P_median": 0.9821057227609711,
+   "decided_right": 0.875,
+   "decided_wrong": 0.0,
+   "llr_abs_p95": 10.496524111396402,
+   "llr_abs_max": 29.428171437226062
+  },
+  "energy/perturbed": {
+   "final_P_median": 0.9933071490757153,
+   "decided_right": 1.0,
+   "decided_wrong": 0.0,
+   "llr_abs_p95": 12.032676721679454,
+   "llr_abs_max": 20.926224154340566
+  }
+ }
+}

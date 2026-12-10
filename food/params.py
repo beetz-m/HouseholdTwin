@@ -754,6 +754,11 @@ AVOCADO = {
                                    "(stage, width) as the strength, chosen so that the clean-release transition lies where "
                                    "the strength form has it; GAP: no interface toughness found"),
     "interface_toughness_ripe": ("J/m2", 1.5, "ILLUSTRATIVE", "energy form only: the ripe interface's fracture energy"),
+    "contact_model_log_sd": ("log", 0.30, "ILLUSTRATIVE",
+                             "model error of the belief's torque and force predictions at contacts (twist, quarter lift, "
+                             "stuck readings): absorbs the illustrative factors that relate the release views to each other "
+                             "(peel-front factor and bonus, spoon factor); was 0.15 (torque) and 0.10 (stuck) until "
+                             "2026-12-10, which let single fruit decide the release form (log-LR up to 144)"),
     "release_form_prior_energy": ("P", 0.5, "ILLUSTRATIVE",
                                   "hybrid mechanism: the robot's prior probability that the energy form governs a "
                                   "fruit's seed release (the strength form otherwise); neutral, moved by the fruit's "
