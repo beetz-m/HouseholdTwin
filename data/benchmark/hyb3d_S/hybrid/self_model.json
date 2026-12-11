@@ -1,0 +1,223 @@
+{
+ "handled": [
+  {
+   "stage": 4.54,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-11 11:23"
+  },
+  {
+   "stage": 4.17,
+   "fruit": "lab",
+   "outcome": "recover_slices",
+   "t": "2026-12-11 11:34"
+  },
+  {
+   "stage": 4.65,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-11 11:55"
+  },
+  {
+   "stage": 4.29,
+   "fruit": "lab",
+   "outcome": "halve",
+   "t": "2026-12-11 12:09"
+  },
+  {
+   "stage": 4.52,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-11 12:17"
+  },
+  {
+   "stage": 4.62,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-11 12:35"
+  },
+  {
+   "stage": 4.6,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-11 12:41"
+  },
+  {
+   "stage": 3.96,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-11 13:15"
+  },
+  {
+   "stage": 4.17,
+   "fruit": "lab",
+   "outcome": "slice",
+   "t": "2026-12-11 13:24"
+  }
+ ],
+ "commitments": [
+  {
+   "lo": 3.77,
+   "hi": 4.57,
+   "action": "slice from the start",
+   "why": "halves tore at stage 4.2, which I had judged unlikely (P 0.03)",
+   "t": "2026-12-11 11:34"
+  }
+ ],
+ "release_form": {
+  "logodds": -0.6090459410049655,
+  "fruits": 30,
+  "history": [
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.5
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.5
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.5
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.5
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.5
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.5
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.5
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.5
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.1815,
+    "p_energy": 0.5452
+   },
+   {
+    "fruit": "lab",
+    "llr": -0.8369,
+    "p_energy": 0.3418
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.3418
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.3418
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.3418
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0501,
+    "p_energy": 0.3531
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0035,
+    "p_energy": 0.3539
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.4365,
+    "p_energy": 0.4588
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.4588
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.4588
+   },
+   {
+    "fruit": "lab",
+    "llr": -0.6566,
+    "p_energy": 0.3054
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.5608,
+    "p_energy": 0.4351
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.4351
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.4351
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.4351
+   },
+   {
+    "fruit": "lab",
+    "llr": -0.5917,
+    "p_energy": 0.2989
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.2989
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.2437,
+    "p_energy": 0.3523
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.3523
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.3523
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.3523
+   },
+   {
+    "fruit": "lab",
+    "llr": 0.0,
+    "p_energy": 0.3523
+   }
+  ]
+ }
+}

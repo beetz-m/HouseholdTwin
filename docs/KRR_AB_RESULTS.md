@@ -465,6 +465,38 @@ Findings, paired by seed:
   with flesh strength; the invariant gives the squeeze a handle on flesh strength. One sequence per arm cannot show
   this; it needs several fruit orders (as form_robustness does).
 
-Consequence: the robot's competence now hangs on an ILLUSTRATIVE constant, the per-fruit squeeze deviation (0.17).
-Without a bench test, the next step is to source it from published firmness-ripeness scatter of Hass avocados
-(firmness against dry matter or days to ripe, between fruit at equal stage), then rerun hyb3_S.
+Consequence drawn at the time: the robot's competence hangs on the per-fruit squeeze deviation (0.17). **Refuted on
+2026-12-11 by the sensitivity runs below**: at 0.10 the robot is no better than at 0.17.
+
+## Sensitivity to the per-fruit squeeze deviation (2026-12-11)
+
+The deviation was calibrated first (e68c657): in the model one squeeze explains R2 0.69-0.77 of log flesh firmness or
+modulus at 0.17; published Hass/Fuerte device pairs give 0.53-0.91 (register sources uarrota22, landahl12, galili98,
+shmulevich03), so 0.10-0.30 is plausible and the value is now DERIVED. Arms `hyb3c_S` (0.10) and `hyb3d_S` (0.30),
+`AVOCADO_SQUEEZE_BIAS_LOG_SD`, world and belief together, same seeds and settings as hyb3_S (0.17).
+
+| deviation | S3 | overcautious | halve / quarter / decline | unsafe | ripeness sd at decision | beyond 2 sd | max |log-LR| | P(energy) |
+|---|---|---|---|---|---|---|---|---|
+| 0.10 (hyb3c_S) | 0.50 | 15 | 8 / 4 / 18 | 0 | 0.37 | 0/30 | 2.68 | 0.14 |
+| 0.17 (hyb3_S) | 0.50 | 15 | 8 / 2 / 20 | 0 | 0.44 | 1/30 | 2.98 | 0.04 |
+| 0.30 (hyb3d_S) | 0.23 | 22 | 2 / 7 / 21 | **1** | 0.56 | 0/30 | 0.84 | 0.35 |
+
+Paired by seed: 0.10 vs 0.17 right on 3 seeds only with one, 3 only with the other (no difference); 0.17 vs 0.30
+8 against 0 (sign test p 0.008).
+
+- **Flat from 0.10 to 0.17, collapse at 0.30.** Within the lower half of the plausible range the deviation does not
+  set competence. The earlier attribution of the caution to the squeeze deviation is wrong: at 0.10 the squeeze error
+  (per fruit 0.10, per reading 0.10) is no larger than hyb2's 0.20 per reading, and the ripeness belief is still
+  0.37 wide against 0.21.
+- **The unsafe route at 0.30 (fruit 1159):** ripeness known (2.76 +- 0.16, true 2.74), halving certified within the
+  stuck bound (estimate 0.034, upper 0.049), the true twist needed 1.06 N m against the 0.99 limit: torn. The truth
+  lay above every imagined torque (quantile 1.0), so the belief's torque spread at given ripeness was too narrow for
+  this fruit; with the squeeze carrying less about flesh strength, the twist depends on what the cut force alone says.
+  The tear then changed later choices: "last time one like this tore ... I slice it from the start" (1173, 1175
+  quartered where halving was right), and wider squeeze spread made more fruit "softer than any I have handled"
+  (novelty, quartered).
+- **Still unexplained: the gap to hyb2** (0.70, ripeness sd 0.21). Every single change since hyb2 has been ablated
+  (moves, invariant, squeeze split at 0.10) or does not enter the decision (contact model error 0.30 enters only the
+  torque likelihood); hyb2 ran on other seeds. Control running: the hyb2 code (c56c65d, git worktree) on seeds
+  1150-1179 (`hyb2x_S`). If it reaches about 0.70 the gap is the code (then the joint effect of the changes, or a
+  change not yet suspected); if about 0.50 it is the seeds.
