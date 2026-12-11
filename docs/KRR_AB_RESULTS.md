@@ -500,3 +500,17 @@ Paired by seed: 0.10 vs 0.17 right on 3 seeds only with one, 3 only with the oth
   torque likelihood); hyb2 ran on other seeds. Control running: the hyb2 code (c56c65d, git worktree) on seeds
   1150-1179 (`hyb2x_S`). If it reaches about 0.70 the gap is the code (then the joint effect of the changes, or a
   change not yet suspected); if about 0.50 it is the seeds.
+
+## Control: the hyb2 code on the hyb3 seeds (2026-12-11)
+
+Arm `hyb2x_S`: code at c56c65d (git worktree, its own KB build), seeds 1150-1179, otherwise as hyb3_S.
+
+| arm | S3 | overcautious | halve / quarter / decline | unsafe | ripeness sd | beyond 2 sd | max |log-LR| | undetermined atoms |
+|---|---|---|---|---|---|---|---|---|
+| hyb2 code, hyb2 seeds (hyb2_S) | 0.70 | 9 | 13 / 6 / 11 | 0 | 0.21 | 2/30 | 144 | n/a |
+| hyb2 code, hyb3 seeds (hyb2x_S) | 0.63 | 11 | 12 / 1 / 17 | 0 | 0.31 | 1/30 | 35.3 | 0 |
+| current code (hyb3_S) | 0.50 | 15 | 8 / 2 / 20 | 0 | 0.44 | 1/30 | 2.98 | 6 |
+
+- **Both seeds and code contribute, and neither difference is significant.** The seeds account for 0.70 to 0.63; the code changes since hyb2 account for 0.63 to 0.50. Paired by seed, hyb2x is right where hyb3 is wrong on 5 fruit, the reverse on 1 (sign test p about 0.2). The "price of honesty" claim stands only as a trend.
+- What the code changes did buy is not in doubt: release-view overconfidence drops from max |log-LR| 35 (144 on other seeds) to 3, with no unsafe route either way.
+- A candidate mechanism for the remaining caution: hyb3 leaves 6 route verdicts undetermined (the bound's confidence interval straddles the limit), hyb2x none. Undetermined routes end in a decline; the wider honest belief makes the certification harder, not the point estimate worse. Next test: the undetermined-route policy (an open user decision) and a larger sample per certification.
