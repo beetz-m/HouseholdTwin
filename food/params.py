@@ -12,6 +12,8 @@ Status (the D016 rule of the lab twin carried over: no invented physical paramet
 Distributions are what the hidden-world sampler draws per object instance; the robot's SDT starts from the same
 distribution as its prior and only learns the instance's values through observations.
 """
+import math
+import os
 
 SOURCES = {
     "llanos2003": "Llanos 2003 USPP14089P3 'Llanos Hass': comparison table vs Hass (WA trial; 10 Hass trees, fruit "
@@ -58,6 +60,15 @@ SOURCES = {
     "fsct2008": "J. Food Sci. Technol. (Iran) 5(18):37-44 (2008): bruise volume at 410 and 1210 mJ impacts; Golden "
                 "Delicious about 1 % of fruit volume at 410 mJ; bruise volume rises with impact energy.",
     "hertz": "Hertz contact theory (Johnson, Contact Mechanics, 1985): sphere-on-flat force, pressure, impact.",
+    "uarrota22": "Uarrota et al. (2022) Folia Horticulturae 34(1), doi 10.2478/fhort-2022-0005: 'Hass', 3200 fruit, "
+                 "non-destructive TA.XT compression vs destructive Wagner FT327 penetrometer, Spearman rho 0.41-0.51, "
+                 "regression variance explained 0.53-0.63 (abstract).",
+    "landahl12": "Landahl, Terry, Ford (2012) Acta Hortic. 945:239: 'Hass', LDV resonant frequency vs Instron compression "
+                 "firmness (304.1 to 2.1 N over 6 d), r = 0.87 with log firmness, n = 104 (abstract).",
+    "galili98": "Galili, Shmulevich, Benichou (1998) Trans. ASAE 41(2):399: acoustic parameters vs maximum penetration "
+                "force, R = 0.659-0.806 (abstract).",
+    "shmulevich03": "Shmulevich, Galili, Howarth (2003) WAC5 p687: 'Fuerte', Sinclair low-mass impact vs modulus of "
+                    "elasticity R = 0.953, vs cone penetration R = 0.955 (abstract).",
     "avo_au_stages": "Avocados Australia, 'Avocado Stages of Ripeness chart for Hass' (2017): stages 1 (hard) .. 5 "
                      "(ripe/eat now); penetrometer (11.1 mm tip, 8 mm into skinless flesh) >10 kgf at stage 1, "
                      "0.4-0.6 kgf at 'eat now'; firmness is a better ripeness index than skin colour.",
@@ -754,9 +765,18 @@ AVOCADO = {
                                "= sqrt(s_E^2 - c^2 s_f^2) = 0.124, so log U_E has sd s_E and correlates 0.56 with log U_f "
                                "(from flesh_stiffness_log_sd, strength_stiffness_exponent, flesh_strength_factor)"),
     # the squeeze's model error, split (2026-12-10): before, 0.20 log independent per reading
-    "squeeze_fruit_bias": ("1", ("lognormal", 1.0, 1.1853), "ILLUSTRATIVE",
+    "squeeze_fruit_bias": ("1", ("lognormal", 1.0, round(math.exp(float(os.environ.get("AVOCADO_SQUEEZE_BIAS_LOG_SD", "0.17"))), 4)),
+                           "DERIVED",
                            "per-fruit factor between this fruit's squeeze stiffness and the FEM table at its stage and "
-                           "modulus (shape, skin, seed position): the same at every squeeze of the fruit (log sd 0.17)"),
+                           "modulus (shape, skin, turgor, seed position): the same at every squeeze of the fruit (log sd "
+                           "0.17). Calibrated to the agreement of whole-fruit non-destructive firmness with flesh "
+                           "firmness in the same fruit: in the model a squeeze explains R2 0.69-0.77 of log flesh "
+                           "firmness/modulus at 0.17 (0.80-0.89 at 0, 0.54-0.60 at 0.30); published R2 0.53-0.63 "
+                           "(uarrota22, Hass, compression vs penetrometer, 3200 fruit), 0.76 (landahl12, Hass, LDV vs "
+                           "log firmness), 0.43-0.65 (galili98, acoustic vs penetration), 0.91 (shmulevich03, Fuerte, "
+                           "low-mass impact vs modulus). Plausible range 0.10-0.30; published R2 include the reference "
+                           "test's own error, so they bound the bias from above. Env AVOCADO_SQUEEZE_BIAS_LOG_SD for "
+                           "sensitivity runs"),
     "squeeze_reading_log_sd": ("log", 0.10, "ILLUSTRATIVE",
                                "reading-to-reading variation of one fruit's squeeze response (where and how it is held); "
                                "with the per-fruit bias (0.17) it gives the former total model error 0.20"),
