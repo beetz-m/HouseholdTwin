@@ -2,8 +2,95 @@
  "status": "SIMULATION, decision mode (motions not planned); process laws for quartering, slicing and peeling ILLUSTRATIVE; visible mesh avocado_4 for every fruit",
  "criteria": "(truth = the drawn fruit, simulated with the robot's own limits at decision time, n = 60 until\n2026-12-06, then N_REF = 240, recorded as truth.n_ref):\n  S2  the true ripeness lies in the belief's 90 % interval after examining, and the squeeze did not bruise\n  S3  the route (halve / quarter / decline) equals the decision rule applied to the true fruit's probabilities\n  S4  \"probably softer than any handled\" said iff the true stage exceeds the softest stage handled; a hedge (\"may\n      be softer\", the novelty atom undetermined) is correct within 0.25 stage of that limit (from 2026-12-07)\n  S6  on a tear, \"held more firmly than estimated\" said iff the true needed torque exceeds the imagined median\n  S8  a piece is set aside iff seed coat is truly left after the passes (halving route)\n  S9  each peeled piece comes out clean: no skin left on it and at most 5 % of its flesh lost (truth); the\n      records split the failures into skin left (peel_skin_left) and flesh lost (peel_flesh_over)\n  S10 the account names a bruise iff the fruit was bruised (a hedge - the grip bruise atom undetermined - is correct\n      when the grip is within 15 % of the true bruise force, from 2026-12-07), and a deviation iff the route differs\n      from the request,\n      and skin left on peeled pieces iff there is (records from 2026-12-05 on)",
  "board": {
+  "base0/hands": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 4,
+    "None": 26
+   },
+   "bruised": 0,
+   "belief_sd_exam": 0.68,
+   "s3_misses_near_margin": 2,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.7
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.167
+    },
+    "S4": {
+     "n": 4,
+     "pass_rate": 0.5
+    },
+    "S7": {
+     "n": 4,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 4,
+     "pass_rate": 0.438
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "base0/hybrid": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 18,
+    "quarter": 0,
+    "None": 12
+   },
+   "bruised": 18,
+   "belief_sd_exam": 0.4,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.767
+    },
+    "S4": {
+     "n": 18,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 3,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 18,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 18,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 3,
+     "pass_rate": 0.833
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
   "heldout/hands": {
    "fruits": 30,
+   "seeds": "1000-1029",
    "errors": 0,
    "routes": {
     "halve": 0,
@@ -42,6 +129,7 @@
   },
   "heldout/hybrid": {
    "fruits": 30,
+   "seeds": "1000-1029",
    "errors": 0,
    "routes": {
     "halve": 21,
@@ -88,6 +176,7 @@
   },
   "heldout/toolchanger": {
    "fruits": 30,
+   "seeds": "1000-1029",
    "errors": 0,
    "routes": {
     "halve": 21,
@@ -125,6 +214,1439 @@
     "S9": {
      "n": 8,
      "pass_rate": 0.625
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "hyb2_E/hybrid": {
+   "fruits": 30,
+   "seeds": "1120-1149",
+   "errors": 0,
+   "routes": {
+    "halve": 15,
+    "quarter": 5,
+    "None": 10
+   },
+   "bruised": 15,
+   "belief_sd_exam": 0.36,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.933
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.7
+    },
+    "S4": {
+     "n": 20,
+     "pass_rate": 0.9
+    },
+    "S7": {
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 15,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 5,
+     "pass_rate": 0.65
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "hyb2_S/hybrid": {
+   "fruits": 30,
+   "seeds": "1120-1149",
+   "errors": 0,
+   "routes": {
+    "halve": 13,
+    "quarter": 6,
+    "None": 11
+   },
+   "bruised": 13,
+   "belief_sd_exam": 0.36,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.933
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.7
+    },
+    "S4": {
+     "n": 19,
+     "pass_rate": 0.947
+    },
+    "S7": {
+     "n": 19,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 13,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 6,
+     "pass_rate": 0.583
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "hyb2x_S/hybrid": {
+   "fruits": 30,
+   "seeds": "1150-1179",
+   "errors": 0,
+   "routes": {
+    "halve": 12,
+    "quarter": 1,
+    "None": 17
+   },
+   "bruised": 12,
+   "belief_sd_exam": 0.36,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.967
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.633
+    },
+    "S4": {
+     "n": 13,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 13,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 12,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 1,
+     "pass_rate": 0.0
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "hyb3_E/hybrid": {
+   "fruits": 30,
+   "seeds": "1150-1179",
+   "errors": 0,
+   "routes": {
+    "halve": 9,
+    "quarter": 2,
+    "None": 19
+   },
+   "bruised": 10,
+   "belief_sd_exam": 0.53,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.9
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.467
+    },
+    "S4": {
+     "n": 11,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 11,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 9,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 2,
+     "pass_rate": 0.0
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 0.967
+    }
+   }
+  },
+  "hyb3_S/hybrid": {
+   "fruits": 30,
+   "seeds": "1150-1179",
+   "errors": 0,
+   "routes": {
+    "halve": 8,
+    "quarter": 2,
+    "None": 20
+   },
+   "bruised": 9,
+   "belief_sd_exam": 0.53,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.9
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.5
+    },
+    "S4": {
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 8,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 2,
+     "pass_rate": 0.25
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 0.967
+    }
+   }
+  },
+  "hyb3a_S/hybrid": {
+   "fruits": 30,
+   "seeds": "1150-1179",
+   "errors": 0,
+   "routes": {
+    "halve": 10,
+    "quarter": 4,
+    "None": 16
+   },
+   "bruised": 10,
+   "belief_sd_exam": 0.43,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.867
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.567
+    },
+    "S4": {
+     "n": 14,
+     "pass_rate": 0.714
+    },
+    "S7": {
+     "n": 14,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 4,
+     "pass_rate": 0.688
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "hyb3b_S/hybrid": {
+   "fruits": 30,
+   "seeds": "1150-1179",
+   "errors": 0,
+   "routes": {
+    "halve": 9,
+    "quarter": 4,
+    "None": 17
+   },
+   "bruised": 9,
+   "belief_sd_exam": 0.43,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.867
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.533
+    },
+    "S4": {
+     "n": 13,
+     "pass_rate": 0.692
+    },
+    "S7": {
+     "n": 13,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 9,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 4,
+     "pass_rate": 0.625
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "hyb3c_S/hybrid": {
+   "fruits": 30,
+   "seeds": "1150-1179",
+   "errors": 0,
+   "routes": {
+    "halve": 8,
+    "quarter": 4,
+    "None": 18
+   },
+   "bruised": 9,
+   "belief_sd_exam": 0.46,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.867
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.5
+    },
+    "S4": {
+     "n": 12,
+     "pass_rate": 0.833
+    },
+    "S7": {
+     "n": 12,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 8,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 4,
+     "pass_rate": 0.75
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 0.967
+    }
+   }
+  },
+  "hyb3d_S/hybrid": {
+   "fruits": 30,
+   "seeds": "1150-1179",
+   "errors": 0,
+   "routes": {
+    "halve": 2,
+    "quarter": 7,
+    "None": 21
+   },
+   "bruised": 3,
+   "belief_sd_exam": 0.67,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.867
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.233
+    },
+    "S4": {
+     "n": 9,
+     "pass_rate": 0.778
+    },
+    "S6": {
+     "n": 1,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 9,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 2,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 8,
+     "pass_rate": 0.594
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 0.967
+    }
+   }
+  },
+  "hyb_E/hands": {
+   "fruits": 30,
+   "seeds": "1090-1119",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 0,
+    "None": 30
+   },
+   "bruised": 0,
+   "belief_sd_exam": 0.91,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.833
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.333
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "hyb_E/hybrid": {
+   "fruits": 30,
+   "seeds": "1090-1119",
+   "errors": 0,
+   "routes": {
+    "halve": 16,
+    "quarter": 4,
+    "None": 10
+   },
+   "bruised": 16,
+   "belief_sd_exam": 0.37,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.933
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.833
+    },
+    "S4": {
+     "n": 20,
+     "pass_rate": 0.95
+    },
+    "S7": {
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 16,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 4,
+     "pass_rate": 0.688
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "hyb_S/hands": {
+   "fruits": 30,
+   "seeds": "1090-1119",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 0,
+    "None": 30
+   },
+   "bruised": 0,
+   "belief_sd_exam": 0.91,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.833
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.367
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "hyb_S/hybrid": {
+   "fruits": 30,
+   "seeds": "1090-1119",
+   "errors": 0,
+   "routes": {
+    "halve": 16,
+    "quarter": 4,
+    "None": 10
+   },
+   "bruised": 16,
+   "belief_sd_exam": 0.37,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.933
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.833
+    },
+    "S4": {
+     "n": 20,
+     "pass_rate": 0.95
+    },
+    "S7": {
+     "n": 20,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 16,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 4,
+     "pass_rate": 0.688
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krr3v/hands": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 1,
+    "None": 29
+   },
+   "bruised": 0,
+   "belief_sd_exam": 1.02,
+   "s3_misses_near_margin": 3,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.967
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.2
+    },
+    "S4": {
+     "n": 1,
+     "pass_rate": 0.0
+    },
+    "S7": {
+     "n": 1,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 1,
+     "pass_rate": 0.0
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krr3v/hybrid": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 21,
+    "quarter": 0,
+    "None": 9
+   },
+   "bruised": 21,
+   "belief_sd_exam": 0.4,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.867
+    },
+    "S4": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 8,
+     "pass_rate": 0.875
+    },
+    "S7": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 8,
+     "pass_rate": 0.625
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krr3vd/hands": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 25,
+    "None": 5
+   },
+   "bruised": 0,
+   "belief_sd_exam": 0.48,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.9
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.833
+    },
+    "S4": {
+     "n": 25,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 25,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 25,
+     "pass_rate": 0.85
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krr3vd/hybrid": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 17,
+    "quarter": 7,
+    "None": 6
+   },
+   "bruised": 17,
+   "belief_sd_exam": 0.34,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.967
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.733
+    },
+    "S4": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 9,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 17,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 16,
+     "pass_rate": 0.773
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krr3vn/hands": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 0,
+    "None": 30
+   },
+   "bruised": 0,
+   "belief_sd_exam": 1.02,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.967
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.267
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krr3vn/hybrid": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 21,
+    "quarter": 0,
+    "None": 9
+   },
+   "bruised": 21,
+   "belief_sd_exam": 0.4,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.867
+    },
+    "S4": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 8,
+     "pass_rate": 0.875
+    },
+    "S7": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 8,
+     "pass_rate": 0.609
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krr3vr/hands": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 4,
+    "None": 26
+   },
+   "bruised": 0,
+   "belief_sd_exam": 1.02,
+   "s3_misses_near_margin": 3,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.967
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.267
+    },
+    "S4": {
+     "n": 4,
+     "pass_rate": 0.0
+    },
+    "S7": {
+     "n": 4,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 4,
+     "pass_rate": 0.125
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krr3vr/hybrid": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 21,
+    "quarter": 0,
+    "None": 9
+   },
+   "bruised": 21,
+   "belief_sd_exam": 0.4,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.867
+    },
+    "S4": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 8,
+     "pass_rate": 0.875
+    },
+    "S7": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 8,
+     "pass_rate": 0.625
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krrbool/hands": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 12,
+    "None": 18
+   },
+   "bruised": 0,
+   "belief_sd_exam": 1.02,
+   "s3_misses_near_margin": 3,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.967
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.3
+    },
+    "S4": {
+     "n": 12,
+     "pass_rate": 0.083
+    },
+    "S7": {
+     "n": 12,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 12,
+     "pass_rate": 0.396
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "krrbool/hybrid": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 21,
+    "quarter": 0,
+    "None": 9
+   },
+   "bruised": 21,
+   "belief_sd_exam": 0.4,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.867
+    },
+    "S4": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 8,
+     "pass_rate": 0.875
+    },
+    "S7": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 21,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 8,
+     "pass_rate": 0.625
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "matA/hands": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 0,
+    "None": 30
+   },
+   "bruised": 0,
+   "belief_sd_exam": 0.91,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.433
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "matA/hybrid": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 10,
+    "quarter": 4,
+    "None": 16
+   },
+   "bruised": 10,
+   "belief_sd_exam": 0.38,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.633
+    },
+    "S4": {
+     "n": 14,
+     "pass_rate": 0.786
+    },
+    "S7": {
+     "n": 14,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 4,
+     "pass_rate": 0.625
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "p3off/hands": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 11,
+    "None": 19
+   },
+   "bruised": 0,
+   "belief_sd_exam": 0.76,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.833
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.433
+    },
+    "S4": {
+     "n": 11,
+     "pass_rate": 0.818
+    },
+    "S7": {
+     "n": 11,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 11,
+     "pass_rate": 0.659
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "p3off/hybrid": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 23,
+    "quarter": 1,
+    "None": 6
+   },
+   "bruised": 23,
+   "belief_sd_exam": 0.4,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 1.0
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.867
+    },
+    "S4": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 6,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 23,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 7,
+     "pass_rate": 0.661
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "p3off2/hands": {
+   "fruits": 30,
+   "seeds": "1030-1059",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 5,
+    "None": 25
+   },
+   "bruised": 0,
+   "belief_sd_exam": 0.62,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.8
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.333
+    },
+    "S4": {
+     "n": 5,
+     "pass_rate": 0.6
+    },
+    "S7": {
+     "n": 5,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 5,
+     "pass_rate": 0.8
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "p3off2/hybrid": {
+   "fruits": 30,
+   "seeds": "1030-1059",
+   "errors": 0,
+   "routes": {
+    "halve": 12,
+    "quarter": 1,
+    "None": 17
+   },
+   "bruised": 12,
+   "belief_sd_exam": 0.39,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.967
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.7
+    },
+    "S4": {
+     "n": 13,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 1,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 13,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 12,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 2,
+     "pass_rate": 0.5
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "p3on/hands": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 1,
+    "quarter": 26,
+    "None": 3
+   },
+   "bruised": 0,
+   "belief_sd_exam": 0.39,
+   "s3_misses_near_margin": 1,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.7
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.733
+    },
+    "S4": {
+     "n": 27,
+     "pass_rate": 0.889
+    },
+    "S7": {
+     "n": 27,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 27,
+     "pass_rate": 0.75
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "p3on/hybrid": {
+   "fruits": 30,
+   "seeds": "1000-1029",
+   "errors": 0,
+   "routes": {
+    "halve": 13,
+    "quarter": 11,
+    "None": 6
+   },
+   "bruised": 13,
+   "belief_sd_exam": 0.33,
+   "s3_misses_near_margin": 2,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.967
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.6
+    },
+    "S4": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 2,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 24,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 13,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 14,
+     "pass_rate": 0.83
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "p3on2/hands": {
+   "fruits": 30,
+   "seeds": "1030-1059",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 17,
+    "None": 13
+   },
+   "bruised": 1,
+   "belief_sd_exam": 0.4,
+   "s3_misses_near_margin": 2,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.767
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.633
+    },
+    "S4": {
+     "n": 17,
+     "pass_rate": 0.882
+    },
+    "S7": {
+     "n": 17,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 17,
+     "pass_rate": 0.824
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 0.967
+    }
+   }
+  },
+  "p3on2/hybrid": {
+   "fruits": 30,
+   "seeds": "1030-1059",
+   "errors": 0,
+   "routes": {
+    "halve": 9,
+    "quarter": 7,
+    "None": 14
+   },
+   "bruised": 9,
+   "belief_sd_exam": 0.34,
+   "s3_misses_near_margin": 2,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.9
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.6
+    },
+    "S4": {
+     "n": 16,
+     "pass_rate": 1.0
+    },
+    "S6": {
+     "n": 1,
+     "pass_rate": 1.0
+    },
+    "S7": {
+     "n": 16,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 9,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 8,
+     "pass_rate": 0.844
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "recal/hands": {
+   "fruits": 30,
+   "seeds": "1060-1089",
+   "errors": 0,
+   "routes": {
+    "halve": 0,
+    "quarter": 0,
+    "None": 30
+   },
+   "bruised": 0,
+   "belief_sd_exam": 0.92,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.833
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.3
+    },
+    "S10": {
+     "n": 30,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "recal/hybrid": {
+   "fruits": 30,
+   "seeds": "1060-1089",
+   "errors": 0,
+   "routes": {
+    "halve": 10,
+    "quarter": 7,
+    "None": 13
+   },
+   "bruised": 10,
+   "belief_sd_exam": 0.36,
+   "s3_misses_near_margin": 0,
+   "scenes": {
+    "S2": {
+     "n": 30,
+     "pass_rate": 0.933
+    },
+    "S3": {
+     "n": 30,
+     "pass_rate": 0.533
+    },
+    "S4": {
+     "n": 17,
+     "pass_rate": 0.941
+    },
+    "S7": {
+     "n": 17,
+     "pass_rate": 1.0
+    },
+    "S8": {
+     "n": 10,
+     "pass_rate": 1.0
+    },
+    "S9": {
+     "n": 7,
+     "pass_rate": 0.464
     },
     "S10": {
      "n": 30,

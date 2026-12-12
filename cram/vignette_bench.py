@@ -245,7 +245,8 @@ def score(dirs):
                     continue
                 per.setdefault(sid, []).append(float(v))
         board[f"{d.parent.name}/{d.name}"] = dict(
-            fruits=len(rows), errors=sum("error" in r for r in rows),
+            fruits=len(rows), seeds=f"{files[0].stem}-{files[-1].stem}" if files else "",
+            errors=sum("error" in r for r in rows),
             routes={str(x): sum(r.get("route") == x for r in rows) for x in ("halve", "quarter", None)},
             bruised=sum(bool(r.get("truth", {}).get("bruised")) for r in rows),
             belief_sd_exam=round(float(np.mean([r["belief"]["stage_sd_exam"] for r in rows
