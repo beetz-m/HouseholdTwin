@@ -26,6 +26,7 @@ twist, measure, and fill its row in `outcomes.csv`. Commit the twin before the f
 | mass_g | g | kitchen scale |
 | length_mm | mm | calliper, stem end to blossom end |
 | diameter_mm | mm | calliper, widest point across the long axis |
+| diameter_stem20_mm | mm | calliper, at 20 % of the length from the stem end (picks the cup's neck variant: `assets/realfruit/README.md`) |
 | photo | | file name of the photo on the twin's cutting board (optional) |
 | squeeze1_force_N, squeeze1_indent_mm | N, mm | force gauge on the stand, 30 mm flat disc with a thin silicone pad (the twin's probe); press at the equator to 4 N, read the indentation; never above 4 N |
 | squeeze2_force_N, squeeze2_indent_mm | N, mm | the same on the opposite side |

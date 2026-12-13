@@ -44,7 +44,7 @@ HUMAN_MAX_NM = 5.0
 N_PART = 300
 KGF = 9.80665
 FRUIT_COLS = ["id", "batch", "shop", "purchase_date", "days_since_purchase", "storage_temp_C", "mass_g", "length_mm",
-              "diameter_mm", "photo", "squeeze1_force_N", "squeeze1_indent_mm", "squeeze2_force_N", "squeeze2_indent_mm"]
+              "diameter_mm", "diameter_stem20_mm", "photo", "squeeze1_force_N", "squeeze1_indent_mm", "squeeze2_force_N", "squeeze2_indent_mm"]
 OUTCOME_COLS = ["id", "outcome", "torque_peak_Nm", "outcome_rater2", "coat_side", "pen1_kgf", "pen2_kgf", "tip_mm",
                 "notes"]
 
