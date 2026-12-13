@@ -1,0 +1,50 @@
+{
+ "id": "sim03",
+ "frozen_at": "2026-12-13T17:59:17+0100",
+ "twin_commit": "6af365131cee8507f6b573ef42905b4d10e1c73c",
+ "twin_dirty": true,
+ "input_sha256": "2dad80cf65273dfca247d8832a33257bd3bdfdd4503f63ec99f8527f56951b65",
+ "input": {
+  "id": "sim03",
+  "batch": "0",
+  "shop": "sim",
+  "purchase_date": "",
+  "days_since_purchase": "",
+  "storage_temp_C": "20",
+  "mass_g": "216.9",
+  "length_mm": "98.3",
+  "diameter_mm": "66.5",
+  "photo": "",
+  "squeeze1_force_N": "4.0",
+  "squeeze1_indent_mm": "0.653",
+  "squeeze2_force_N": "4.0",
+  "squeeze2_indent_mm": "0.607"
+ },
+ "prediction": {
+  "p_clean": 0.023333333333333334,
+  "p_torn": 0.8533333333333334,
+  "p_not_separated_5Nm": 0.12333333333333334,
+  "p_needs_more_than": {
+   "0.1": 1.0,
+   "0.5": 0.9933333333333333,
+   "1.0": 0.9366666666666666,
+   "1.5": 0.77
+  },
+  "torque_needed_Nm": {
+   "p05": 0.9164767662660772,
+   "p50": 2.246160691483328,
+   "p95": 6.419076168224181
+  },
+  "stage": {
+   "mean": 1.7250288892102947,
+   "sd": 0.47383970542880843
+  },
+  "p_coat_in_flesh": 0.14808982708452503,
+  "squeeze_k": [
+   6.125574272588055,
+   6.589785831960461
+  ],
+  "colour": false,
+  "n_particles": 300
+ }
+}

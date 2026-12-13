@@ -1,0 +1,59 @@
+{
+ "n_fruit": 40,
+ "criteria": {
+  "C1": {
+   "n": 40,
+   "slope": 3.10476891701766,
+   "midpoint": 2.827839587839222,
+   "slope_ci": [
+    2.1909428441311967,
+    7.738469553059487
+   ],
+   "midpoint_ci": [
+    2.527708185425293,
+    3.1590929315742087
+   ],
+   "pass": true
+  },
+  "C2": {
+   "n": 40,
+   "median_ratio": 0.37975328110815826,
+   "pass_": true
+  },
+  "C3": {
+   "n_clean": 25,
+   "n_torn": 15,
+   "slope_log_torque_clean": -0.354282661856266,
+   "slope_log_torque_torn": -0.6722009676092637,
+   "pass_": false
+  },
+  "C4": {
+   "n": 40,
+   "table_ratio_stage_ge3": 1.0292331136787471,
+   "per_fruit_log_spread": 0.14752898417383253,
+   "pass_": true
+  },
+  "C5": {
+   "clean": {
+    "n": 40,
+    "skill": 0.32875938858665577,
+    "ci": [
+     -0.0755568055481466,
+     0.6159017980631092
+    ]
+   },
+   "pass_": true
+  },
+  "C6": {
+   "n": 40,
+   "share_flesh": 0.25,
+   "ci": [
+    0.14186967895549518,
+    0.40194259066970106
+   ],
+   "pass_": true
+  }
+ },
+ "rater_agreement": 1.0,
+ "label": "SIMULATION (dry run, world logistic_A)"
+}
