@@ -48,6 +48,7 @@ is adequate*, plus the measurements that would establish that.
 | C | W from literature (fruit-tissue fracture energies, peel tests, interface strengths of stone fruit), each range with its source; sensitivity of every decision point to every parameter | per process an adequacy verdict in emulation and a ranked measurement list |
 | D | Rendering of the new outcome states; perception atoms rerun | atoms' false-alarm and detection rates reported on the new renders |
 | E | Bench tests (lab): torsion on halves, 90° peel on skin strips, skin tensile, flesh compression, knife force; ~20 fruit across ripeness each | W shrinks to measured ranges; adequacy rerun |
+|   | Minimal form proposed 2026-12-13: `docs/REAL_FRUIT_CHECK.md` (40 fruit, hand tools, predictions frozen before cutting, criteria C1–C6) | revisits the 2026-12-10 decision; not yet agreed |
 | F | Tracy (two UR10e): P1's "predict, then halve" | P1's pre-registered criteria |
 
 ## Phase A in detail (GPU PC)
