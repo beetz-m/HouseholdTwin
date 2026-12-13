@@ -19,6 +19,8 @@ hex_af = 12.7;         // mm across flats (option B only: replace by the torque 
 hex_len = 15;          // mm
 grip_ribs = 6;         // ribs inside the cavity against slipping of the lining
 neck = 0.14;           // stem-end taper (register neck, mean of uniform 0.08-0.2)
+label_font = "DejaVu Sans:style=Bold";
+mark_depth = 0.8;      // mm, depth of the engraved label and of the rim notch
 seed_shift = 0.10;     // seed centre from the middle towards the wide end, in units of the length (twin: -0.10 L)
 
 dims = size == "S" ? [90, 58] : size == "L" ? [122, 76] : [106, 67];   // [length, diameter] of the fruit, mm
@@ -49,10 +51,27 @@ module cavity() {                                 // the fruit grown by the lini
         }
 }
 
+// stem-end markers: a V-notch in the rim at the stem tip (seen from above while placing the half) and, on the flat
+// underside, an engraved label with size, neck and an arrow to the stem end (reads correctly when the cup is turned over)
+x_tip = xs + Lf / 2 + lining;                     // the cavity's stem tip
+module rim_notch() {
+    translate([x_tip + wall / 2, 0, 0]) rotate([0, 0, 0])
+        linear_extrude(height = 8, center = true)          // 4 mm deep into the rim
+            polygon([[-wall, 0], [wall, -wall * 0.9], [wall, wall * 0.9]]);
+}
+module bottom_label() {
+    lbl = str(size, " n", round(neck * 100) < 10 ? "0" : "", round(neck * 100), "  STEM >");
+    translate([xs + Lf * 0.05, -Df * 0.28, -depth - wall - 0.01])
+        mirror([0, 1, 0]) linear_extrude(mark_depth + 0.01)
+            text(lbl, size = Df * 0.085, font = label_font, halign = "center", valign = "center");
+}
+
 module body() {
     difference() {
         translate([xs, 0, -depth - wall]) linear_extrude(depth + wall) outline2d(lining + wall);
         cavity();
+        rim_notch();
+        bottom_label();
     }
     for (i = [0 : grip_ribs - 1])                // shallow ribs on the cavity floor
         rotate([0, 0, i * 180 / grip_ribs]) translate([0, 0, -depth + 0.5])

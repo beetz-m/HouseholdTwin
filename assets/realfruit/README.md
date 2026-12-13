@@ -44,4 +44,8 @@ lever measures the torque about the seed. The lever leaves from the stem end. Pr
 plane (at 50 N on 100 mm the stress at the root is about 15 MPa, roughly a third of PETG's strength). Keep the pull
 perpendicular to the arm (5° off: 0.4 % torque error).
 
+Stem-end marks on every cup: a 4 mm V-notch in the rim at the stem tip (seen from above while placing the half) and an
+engraved label on the flat underside with size, neck and an arrow to the stem end (for example `M n14  STEM >`), which
+also tells the 18 printed cups apart.
+
 Renders: `png/` (M size; top views of the three neck variants).
