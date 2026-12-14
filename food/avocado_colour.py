@@ -232,7 +232,7 @@ def look_at_half_b(chunks, seed, out_dir):
         cmd = [str(RENDER_PY), str(ROOT / "scripts" / "tear_abs_render.py"), "--one", str(ply), "--light-seed",
                str(int(seed)), "--out", str(png), "--view-az", f"{az:g}"]
         # AVOCADO_RENDER_TIMEOUT: seconds; a loaded machine (several benchmark arms at once) can need far more than 300
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=float(os.environ.get("AVOCADO_RENDER_TIMEOUT", "300")))
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=float(os.environ.get("AVOCADO_RENDER_TIMEOUT", "300")))
         if r.returncode != 0:
             raise RuntimeError(f"render failed: {r.stderr[-400:]}")
         E = np.nan_to_num(np.load(ROOT / exp).astype(np.float32), nan=0.0)
