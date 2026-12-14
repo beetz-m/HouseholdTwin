@@ -161,9 +161,17 @@ def bench(k, seeds=None):
     out = OUT / tag / robot
     out.mkdir(parents=True, exist_ok=True)
     os.environ["AVOCADO_SELF_MODEL"] = str(out / "self_model.json")
-    (out / "self_model.json").unlink(missing_ok=True)
+    # AVOCADO_BENCH_RESUME=1 continues an interrupted run: the self model (experience and commitments carried from
+    # fruit to fruit) is kept and fruits with a record are skipped, so the sequence stays the one a single run makes.
+    # The self model is saved at the end of a fruit, its record a little later: check before resuming that the
+    # handled count matches the non-declined records (a fruit killed in between would be counted twice).
+    resume = os.environ.get("AVOCADO_BENCH_RESUME") == "1"
+    if not resume:
+        (out / "self_model.json").unlink(missing_ok=True)
     done = 0
     for s in seeds:
+        if resume and (out / f"{s}.json").exists():
+            continue
         os.environ["AVOCADO_FRUIT_SEED"] = str(s)
         k.do_reset()
         t0 = time.time()

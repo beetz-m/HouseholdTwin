@@ -314,7 +314,7 @@ def rule_ok(p):
 def run_declined(a):
     base = ROOT / "data" / "benchmark"
     out = {}
-    for arm in ("krrbool", "krr3v", "krr3vr", "krr3vn", "krr3vd"):
+    for arm in ("krrbool", "krr3v", "krr3vr", "krr3vn", "krr3vd", "c13_bool", "c13_3v", "c13_3vd"):
         for design in ("hybrid", "hands"):
             d = base / arm / design
             if not d.is_dir():
