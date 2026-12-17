@@ -85,6 +85,9 @@ def p_mash(th, s, thickness_mm):
     return 1 / (1 + np.exp(-(s - s0) / _E("mash_width")))
 
 
+FULL_CUT_DEG = 355.0           # a cut closes on itself at or above this coverage (avocado_process twist_apart, full_cut)
+
+
 def soft_over(load, limit):
     return ndtr((np.log(load) - math.log(limit)) / M.SIG["th"])
 
@@ -115,6 +118,7 @@ class HiddenFruit:
     rng: np.random.Generator
     t_h: float = 0.0
     testa_left: bool = False
+    covered_deg: float = 360.0     # how far the last cut went round the seed: world state, set by the cut, read by the twist
 
     @classmethod
     def draw(cls, th, seed, s0=None, register_seed=None):
@@ -156,10 +160,16 @@ class HiddenFruit:
                 return "no entry", dict(no_entry=True)
             F = float(cut_force(th, s, self.zG, g))
             stalled = r.random() < float(soft_over(F, Fm))
-            br = ("partly scored" if stalled else "scored") if token == "CutRoundSeed" else \
-                ("partly quartered" if stalled else "quartered")
+            # the executive turns the fruit `coverage_deg` round under the blade (default: all the way); below
+            # FULL_CUT_DEG a flesh bridge stays (avocado_process: measured full_cut = covered_deg >= 355)
+            cov = 300.0 if stalled else float(a.get("coverage_deg", 360.0)) if token == "CutRoundSeed" else 360.0
+            partly = stalled or cov < FULL_CUT_DEG
+            br = ("partly scored" if partly else "scored") if token == "CutRoundSeed" else \
+                ("partly quartered" if partly else "quartered")
+            if token == "CutRoundSeed":
+                self.covered_deg = cov
             return br, dict(no_entry=False, stalled=bool(stalled), F_peak=None if stalled else self._lognoise(F, M.SIG["force"]),
-                            covered_deg=300.0 if stalled else 360.0)
+                            covered_deg=cov)
         tau = float(tau_of(th, s, self.zU))
         if token in ("TwistApart", "LiftQuarter"):
             q = token == "LiftQuarter"
@@ -167,7 +177,7 @@ class HiddenFruit:
                 return "seed in quarter", dict(seed_in_quarter=True)
             pc = float(M.p_clean(th, s, tau, quarter=q))
             clean = r.random() < pc
-            T = float(twist_torque(th, s, tau, g, "clean" if clean else "torn", a.get("covered_deg", 360.0), q))
+            T = float(twist_torque(th, s, tau, g, "clean" if clean else "torn", 360.0 if q else self.covered_deg, q))
             Tm = a.get("T_max_Nm", 1.0 if q else 1.5)
             if r.random() < float(soft_over(T, Tm)):
                 return "stuck", dict(outcome="stuck", T_peak=None)
