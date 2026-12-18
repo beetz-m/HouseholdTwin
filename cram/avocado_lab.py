@@ -186,7 +186,9 @@ class RemovedPieces:
                                           probs=getattr(self.k, "route_probs", None),
                                           limits=getattr(self.k, "decision_limits", None),
                                           applied=getattr(self.k, "applied_commitment", None))
-        (bundle / "scene.json").write_text(json.dumps(scene))
+            from vignette_bench import vignette_fruit_record   # the hidden truth, as the benchmark keeps it per fruit
+            scene["fruitRecord"] = vignette_fruit_record(self.k)
+        (bundle / "scene.json").write_text(json.dumps(scene, default=str))
         (bundle / "trajectory.json").write_text(json.dumps(traj))
         K.say(f"recording completed: {len(added)} removed pieces added, {len(scene['objects'])} objects")
 

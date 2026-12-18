@@ -152,6 +152,27 @@ def fruit_record(k, seed):
             "instead of halving", "not what you asked"))))
 
 
+def vignette_fruit_record(k):
+    """The fruit record of a recorded scenario run (cram/avocado_lab.py writes it into the recording's scene.json as
+    "fruitRecord"): the same record the benchmark keeps per fruit, so score_fruit judges a recording like a benchmark
+    episode. The fruit is the drawn one (AVOCADO_FRUIT_SEED) or the named lab fruit (AVOCADO_FRUIT: lab, firm, soft).
+    A failure here must not lose the recording: it is returned as {"error": ...}, which score_fruit skips. A scenario
+    that failed (an exception in a motion, say) is marked "aborted" with the command's status: its route is None
+    because the run stopped, not because the robot declined, so it must not be scored as a decision (the benchmark
+    keeps such fruits apart as errors in the same way)."""
+    seed = os.environ.get("AVOCADO_FRUIT_SEED")
+    failed = next((s_["status"] for s_ in reversed(getattr(k, "lab_steps", None) or [])
+                   if s_.get("command") == "vignette" and str(s_.get("status", "")).startswith("failed")), None)
+    try:
+        rec = fruit_record(k, int(seed) if seed else None)
+    except Exception as e:  # noqa: BLE001 - recorded, never raised
+        return dict(error=f"{type(e).__name__}: {str(e)[:300]}")
+    rec["fruit"] = f"seed {seed}" if seed else os.environ.get("AVOCADO_FRUIT", "lab")
+    if failed:
+        rec["aborted"] = str(failed)[:300]
+    return rec
+
+
 def bench(k, seeds=None):
     """Run the scenario on each fruit in turn (the lab's kitchen ``k``); one JSON per fruit."""
     import avocado_vignette_run as VR
