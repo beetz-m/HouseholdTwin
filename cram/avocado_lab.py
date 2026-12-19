@@ -178,6 +178,9 @@ class RemovedPieces:
             row["f0"] = next((i for i, t in enumerate(at) if t >= row["t0"]), max(len(at) - 1, 0))
             row["f1"] = max((i for i, t in enumerate(at) if t <= row.get("t1", row["t0"])), default=row["f0"])
             row["frames"] = len(at)
+        log = getattr(getattr(self.k, "truth", None), "log", None)   # the executed outcomes on the true fruit, with
+        if log is not None:                                          # the model and version that computed each
+            scene["processOutcomes"] = log.to_json()
         if getattr(self.k, "physics", None) is not None:   # the BWS physics over the whole recording
             scene["physics"] = self.k.physics.summary()
         if scene.get("vignette"):                         # the route decision of the scenario (KB: RouteDecision)

@@ -493,6 +493,10 @@ class AvocadoKitchen:
                                bruised=hurt, true_bruise_N=round(float(true_bf), 2), p_bruise=round(p_b, 4),
                                bruise_atom=atom.verdict.value)
         self.ee_terms["twist"] = dict(terms, T_max_Nm=round(min(caps), 3))
+        hurt_any = any(t.get("bruised") for t in terms.values())
+        self.truth.log.add(dict(ok=not hurt_any, outcome="bruised" if hurt_any else "intact", measured={},
+                                truth=dict(terms, T_max_Nm=round(min(caps), 3))),
+                           "food/end_effector.py", self.truth.stage, action="grip")
         return min(caps)
 
     def holding_hand(self):
@@ -1128,7 +1132,8 @@ class AvocadoKitchen:
             self.tool_T_spoon = (np.linalg.inv(self.R.end_effector.tool_frame.global_pose.to_np()) @
                                  self.spoon.global_pose.to_np())
         self.perform(M.spoon_moves(self.world, self.R, M.peel_coat_waypoints(g), self.tool_T_spoon))
-        out = PRC.peel_seed_coat(None, self.truth.rng, self.remnant, passes=1)
+        out = self.truth.log.add(PRC.peel_seed_coat(None, self.truth.rng, self.remnant, passes=1),
+                                 "food/avocado_process.py", self.truth.stage)
         self.remnant = out.truth["testa_remnant_fraction"]
         self.gouged = self.gouged or bool(out.truth["gouges"])
         seen = out.measured["testa_visible_in_cavity"]

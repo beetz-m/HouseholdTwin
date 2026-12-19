@@ -95,6 +95,8 @@ class TrueAvocado:
         self.rng = np.random.default_rng(2)
         self.sensor = np.random.default_rng(11)          # squeeze sensor noise (not the emulator's stream)
         self.truth = dict(stage=self.stage, seed_length=hp["seed_length"], testa_adheres_to=hp["testa_adheres_to"])
+        from outcome_record import OutcomeLog
+        self.log = OutcomeLog()                          # executed outcomes on this true fruit (scene.json processOutcomes)
 
     def bruise_force(self, instrument="thumb"):
         from food.end_effector import bruise_force
@@ -108,16 +110,24 @@ class TrueAvocado:
         from food.end_effector import squeeze_reading
         k0 = float(D["squeeze_k_N_per_mm"][0])
         k = squeeze_reading(instrument, force_N, k0, self.sensor)   # multiplicative (lognormal), never <= 0
-        return k, force_N > self.bruise_force(instrument)
+        limit = self.bruise_force(instrument)
+        self.log.add(dict(ok=True, outcome="bruised" if force_N > limit else "intact",
+                          measured=dict(force_N=force_N, stiffness_N_per_mm=k),
+                          truth=dict(bruise_force_N=limit, stiffness_true_N_per_mm=k0, instrument=instrument)),
+                     "food/end_effector.py", self.stage, action="squeeze")
+        return k, force_N > limit
 
     def cut_round_seed(self, F_max=40.0):
-        return PRC.cut_round_seed(self.avo, self.plane, self.rng, self.stage, F_max)
+        return self.log.add(PRC.cut_round_seed(self.avo, self.plane, self.rng, self.stage, F_max),
+                            "food/avocado_process.py", self.stage, F_max_N=F_max)
 
     def twist_apart(self, T_max=1.5):
-        return PRC.twist_apart(self.avo, self.plane, self.rng, self.stage, self.plane.coverage_deg, T_max)
+        return self.log.add(PRC.twist_apart(self.avo, self.plane, self.rng, self.stage, self.plane.coverage_deg, T_max),
+                            "food/avocado_process.py", self.stage, T_max_Nm=T_max)
 
     def remove_seed(self, method="spoon", F_max=25.0):
-        return PRC.remove_seed(self.avo, self.rng, self.stage, method, F_max, 1.0)
+        return self.log.add(PRC.remove_seed(self.avo, self.rng, self.stage, method, F_max, 1.0),
+                            "food/avocado_process.py", self.stage, method=method, F_max_N=F_max)
 
 
 # %% the query panel

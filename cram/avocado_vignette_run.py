@@ -714,14 +714,14 @@ def slice_route(k, S, recut=False):
         lines.append(k.do_quarter_cut())
     except Exception as e:  # noqa: BLE001 - a stalled motion is reported; the process model goes on
         lines.append(f"quartering cut motion failed ({type(e).__name__}); process model only")
-    out = V.quarter_cut(t.avo, t.plane, t.rng, t.stage, L.get("cut", 40.0))
+    out = t.log.add(V.quarter_cut(t.avo, t.plane, t.rng, t.stage, L.get("cut", 40.0)), "food/avocado_vignette.py", t.stage)
     lines.append(f"second cut (perpendicular): {out.outcome}")
     swap(k, [x for x in list(k.pieces) if x.startswith("avocado_")],
          [f"quarter_{q + 1}" for q in range(4)] + ["seed"])
     k.quarters = []
     for q in range(4):
-        o = V.pull_quarter(t.avo, t.rng, t.stage, q, T_max=L.get("twist", 1.0), plane=t.plane,
-                           removed=tuple(range(q)))
+        o = t.log.add(V.pull_quarter(t.avo, t.rng, t.stage, q, T_max=L.get("twist", 1.0), plane=t.plane,
+                                     removed=tuple(range(q))), "food/avocado_vignette.py", t.stage, quarter=q + 1)
         k.quarters.append(o)
         k.node.perceive(__import__("food.avocado_tasks", fromlist=["x"]).observations(o))   # contact as measurement
         lines.append(f"quarter {q + 1}: {o.outcome} (T {o.measured.get('T_peak_Nm', 0):.3f} Nm)")
@@ -730,7 +730,8 @@ def slice_route(k, S, recut=False):
     k.node.integrity = "quartered"
     # the last quarter came off with the seed in it: pit it (L3 PitQuarter, added 2026-12-04); before, the seed was
     # set "out" here without any action, so the recorded quartering episodes served the seed (pi_seed, EC-T7)
-    pq = V.pit_quarter(t.avo, t.rng, t.stage, L.get("spoon", 25.0))
+    pq = t.log.add(V.pit_quarter(t.avo, t.rng, t.stage, L.get("spoon", 25.0)), "food/avocado_vignette.py", t.stage,
+                   action="pit_quarter")
     k.pit_quarter = pq
     pq.action = "pit_quarter"
     k.node.perceive(__import__("food.avocado_tasks", fromlist=["x"]).observations(pq))
@@ -757,7 +758,8 @@ def slice_pieces(k, S, tags):
         if tag not in k.pieces:
             continue
         T = k.pieces[tag].global_pose.to_np()
-        o = V.slice_piece(t.avo, t.rng, t.stage, piece, 4, (k.node.ee_limits or {}).get("cut", 40.0))
+        o = t.log.add(V.slice_piece(t.avo, t.rng, t.stage, piece, 4, (k.node.ee_limits or {}).get("cut", 40.0)),
+                      "food/avocado_vignette.py", t.stage, piece=piece)
         res.append(f"{prefix}: {o.outcome}, {o.measured.get('mean_thickness_mm', 0):.1f} mm slices")
         if o.outcome == "mashed":
             S.say(f"The {prefix.replace('_', ' ')} mashes under the knife; it is too soft for clean slices.")
@@ -795,7 +797,9 @@ def peel(k, S, method, fmt):
         pared = alarms = 0
     for i in range(n):
         if regulated:
-            r = PC.peel_regulated(t.avo, t.rng, bst, bsk, bw, t.stage, kind, plane=t.plane, k=i % 4, say=S.say)
+            r = t.log.add(PC.peel_regulated(t.avo, t.rng, bst, bsk, bw, t.stage, kind, plane=t.plane, k=i % 4,
+                                            say=S.say), "food/avocado_peel_control.py", t.stage, action="peel_skin",
+                          piece_index=i)
             if i == 0:
                 u = r["plans"][0]["u"]
                 S.say(f"Peeling {'with ' + u[0] if u[0] != 'strip' else f'the skin off at {u[1]:.0f} degrees'}; "
@@ -814,7 +818,8 @@ def peel(k, S, method, fmt):
             if kind == "quarter":
                 swap(k, [f"avocado_quarter_{i + 1}"], [f"quarter_{i + 1}_peeled"])
             continue
-        o = V.peel_skin(t.avo, t.rng, t.stage, kind, feedback=True, plane=t.plane, k=i % 4)
+        o = t.log.add(V.peel_skin(t.avo, t.rng, t.stage, kind, feedback=True, plane=t.plane, k=i % 4),
+                      "food/avocado_vignette.py", t.stage, piece_index=i)
         lost += o.truth.get("flesh_lost_ml", 0.0)
         ok += bool(o.ok)
         skin_seen += any(o.measured.get("strip_broke", []))          # a broken strip leaves a visible patch
